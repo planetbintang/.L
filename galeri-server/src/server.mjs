@@ -85,9 +85,11 @@ async function sendStored(res,file,{inline=false,cache='private, no-store'}={}) 
 const server=http.createServer(async(req,res)=>{
  try{
   if(!originAllowed(req))return json(res,403,{error:'Origin tidak diizinkan'});
+  if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!req.headers.origin)return json(res,403,{error:'Origin wajib disertakan untuk permintaan perubahan data'});
   if(req.headers.origin)res.setHeader('access-control-allow-origin',req.headers.origin);
   res.setHeader('access-control-allow-credentials','true');res.setHeader('vary','Origin');
   res.setHeader('access-control-allow-headers','content-type');res.setHeader('access-control-allow-methods','GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('referrer-policy','no-referrer');res.setHeader('x-frame-options','DENY');res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');
   if(req.method==='OPTIONS'){res.writeHead(204);return res.end()}
   const url=new URL(req.url,'http://localhost'),p=url.pathname;
   if(req.method==='GET'&&p==='/api/v1/health')return json(res,200,{service:'GALERI',status:'ok',version:'1.2.0',storage:{provider:STORAGE_PROVIDER,configured:true},timestamp:new Date().toISOString()});
