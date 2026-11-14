@@ -84,6 +84,19 @@ table{color:#e7ebf2}th,td{border-color:#303440}
 @media(max-width:1100px){.view .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.shell{grid-template-columns:1fr}.shell>aside{padding:8px}.shell .side{display:flex;overflow:auto}.shell .side button{width:auto;white-space:nowrap;font-size:12px}.shell.sidebar-collapsed{grid-template-columns:1fr}.shell.sidebar-collapsed>aside{padding:8px}.shell.sidebar-collapsed .side button{font-size:12px;padding:10px}.shell.sidebar-collapsed .side button::first-letter{font-size:12px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.login-wrap{margin:3vh auto}.login-wrap .panel{padding:22px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 12px}}
+
+/* Consistent admin media grid and registration form */
+.view .card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.media-card h3{font-size:14px;line-height:1.35;min-height:2.7em}
+.media-card p{font-size:12px;line-height:1.5}
+#registerForm{padding-top:12px;border-top:1px solid #343945}
+#registerForm .field{min-width:0}
+#registerForm .btn{min-height:44px}
+.side button{font-size:12px;line-height:1.35}
+@media(max-width:1250px){.view .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.view .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.side button{flex:0 0 auto}}
+@media(max-width:600px){.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-card h3{font-size:12px}.media-card p{font-size:10px}}
 </style>
 </head>
 <body>
@@ -180,13 +193,14 @@ async function refreshAll(){await loadItems();try{const data=await api('/api/v1/
 async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encodeURIComponent(id)+'/'+action,{method:'POST',body:JSON.stringify(extra)});await refreshAll()}
 $('#loginForm').addEventListener('submit',login);$('#registerForm').addEventListener('submit',register);
 try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||location.origin;base=new URL(saved,location.href).origin;localStorage.setItem(API_KEY,base)}catch{base=location.origin}
-$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.mediaType)$('#contentForm').elements.type.value=b.dataset.mediaType});\n$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Perluas sidebar':'Ciutkan sidebar')});
+$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.mediaType)$('#contentForm').elements.type.value=b.dataset.mediaType});
+$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Perluas sidebar':'Ciutkan sidebar')});
 function show(name){$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name));if(name==='storage')drawStorage();if(name==='posts')drawPosts()}
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
 $('#contentRows').addEventListener('click',async e=>{if(demoMode)return;const b=e.target.closest('[data-action]');if(!b)return;try{await action(b.dataset.id,b.dataset.action,b.dataset.action==='feature'?{placement:'featured'}:{})}catch(err){alert(err.message)}});
 $('#statusFilter').addEventListener('change',drawItems);$('#refreshStorage').addEventListener('click',()=>refreshAll().catch(err=>alert(err.message)));
 ['refreshOverview','refreshLibrary','refreshFeatured'].forEach(id=>$('#'+id).addEventListener('click',()=>refreshAll().catch(err=>alert(err.message))));
-async function submitContent(statusOverride){const f=$('#contentForm'),fd=new FormData(f),file=fd.get('file');if(statusOverride)fd.set('status',statusOverride);try{message($('#uploadStatus'),'Mengirim metadata ke server…');const meta=await api('/api/v1/admin/media',{method:'POST',body:JSON.stringify({title:fd.get('title'),type:fd.get('type'),placement:fd.get('placement'),description:fd.get('description'),status:fd.get('status'),fileName:file.name,sizeBytes:file.size,mimeType:file.type})});if(!meta.uploadUrl)throw Error('Server tidak mengembalikan uploadUrl.');message($('#uploadStatus'),'Mengunggah berkas…');const put=await fetch(base+meta.uploadUrl,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file});if(!put.ok)throw Error('Upload berkas gagal ('+put.status+').');message($('#uploadStatus'),'Konten tersimpan. Status: '+(fd.get('status')||'draft'),'ok');f.reset();await refreshAll()}catch(err){message($('#uploadStatus'),err.message,'error')}}$('#contentForm').addEventListener('submit',async e=>{e.preventDefault();await submitContent()});$('#saveDraft').addEventListener('click',()=>submitContent('draft'));$('#postContent').addEventListener('click',()=>submitContent('review'));
+async function submitContent(statusOverride){const f=$('#contentForm');if(!f.reportValidity())return;const fd=new FormData(f),file=fd.get('file');if(!file||!file.name){message($('#uploadStatus'),'Pilih berkas gambar, video, atau film terlebih dahulu.','error');return}if(statusOverride)fd.set('status',statusOverride);try{message($('#uploadStatus'),'Mengirim metadata ke server…');const meta=await api('/api/v1/admin/media',{method:'POST',body:JSON.stringify({title:fd.get('title'),type:fd.get('type'),placement:fd.get('placement'),description:fd.get('description'),status:fd.get('status'),fileName:file.name,sizeBytes:file.size,mimeType:file.type})});if(!meta.uploadUrl)throw Error('Server tidak mengembalikan uploadUrl.');message($('#uploadStatus'),'Mengunggah berkas…');const put=await fetch(base+meta.uploadUrl,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file});if(!put.ok)throw Error('Upload berkas gagal ('+put.status+').');message($('#uploadStatus'),'Konten tersimpan. Status: '+(fd.get('status')||'draft'),'ok');f.reset();await refreshAll()}catch(err){message($('#uploadStatus'),err.message,'error')}}$('#contentForm').addEventListener('submit',async e=>{e.preventDefault();await submitContent()});$('#saveDraft').addEventListener('click',()=>submitContent('draft'));$('#postContent').addEventListener('click',()=>submitContent('review'));
 $('#recheckAccess').addEventListener('click',()=>verify().catch(err=>{alert(err.message);location.reload()}));
 $('#logout').addEventListener('click',async()=>{if(!demoMode){try{await api('/api/v1/logout',{method:'POST'})}catch{}}location.href='./'});
 // Tidak ada pemeriksaan sesi otomatis: halaman statis tidak menghubungi API sampai login reguler diminta.
