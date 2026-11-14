@@ -45,7 +45,7 @@ function AccountPage() {
   const [refreshedAt, setRefreshedAt] = useState<string | null>(null);
 
   const refresh = async (activeToken: string) => {
-    const [me, storedFiles, storedSettings, storedUsage] = await Promise.all([
+    const [me, storedFiles, storedSettings, storedUsage, storedAudit] = await Promise.all([
       api("GET", "me", undefined, activeToken), api("GET", "files", undefined, activeToken), api("GET", "settings", undefined, activeToken), api("GET", "usage", undefined, activeToken), api("GET", "audit", undefined, activeToken),
     ]);
     setUser(me.user); setName(me.user.name); setFiles(storedFiles.files || []); setUsage(storedUsage); setAuditEvents(storedAudit.audit || []); setAuditCursor(storedAudit.nextCursor ?? null); setRefreshedAt(new Date().toISOString());
