@@ -21,9 +21,13 @@ CREATE TABLE IF NOT EXISTS galeri.media(
  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),owner_id UUID NOT NULL REFERENCES galeri.users(id) ON DELETE RESTRICT,
  title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',media_type TEXT NOT NULL CHECK(media_type IN ('image','video','film','animation','documentary','sport','music','technology','nature','science','other')),
  placement TEXT NOT NULL DEFAULT 'gallery' CHECK(placement IN ('gallery','featured','hero')),
- status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','review','published','archived')),
+ status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','review','published','archived','deleted')),
  original_name TEXT NOT NULL,storage_key TEXT NOT NULL UNIQUE,mime_type TEXT NOT NULL,size_bytes BIGINT NOT NULL CHECK(size_bytes>0),
- uploaded_at TIMESTAMPTZ,published_at TIMESTAMPTZ,created_at TIMESTAMPTZ NOT NULL DEFAULT now(),updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ uploaded_at TIMESTAMPTZ,published_at TIMESTAMPTZ,deleted_at TIMESTAMPTZ,deleted_by UUID REFERENCES galeri.users(id) ON DELETE SET NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now(),updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE galeri.media ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+ALTER TABLE galeri.media ADD COLUMN IF NOT EXISTS deleted_by UUID REFERENCES galeri.users(id) ON DELETE SET NULL;
+ALTER TABLE galeri.media DROP CONSTRAINT IF EXISTS media_status_check;
+ALTER TABLE galeri.media ADD CONSTRAINT media_status_check CHECK(status IN ('draft','review','published','archived','deleted'));
 CREATE INDEX IF NOT EXISTS media_public_idx ON galeri.media(status,published_at DESC) WHERE status='published';
 CREATE INDEX IF NOT EXISTS media_owner_idx ON galeri.media(owner_id,updated_at DESC);
