@@ -20,13 +20,14 @@ Menyelaraskan kontrak root File Manager dengan implementasi yang sudah berjalan,
 2. Mengoreksi policy `/sys` agar sumber rekonstruksi disebut sebagai `/system_ext` dan `/cache`.
 3. Menetapkan `system_ext` sebagai nama kanonis dan menyimpan `systsm_ext` hanya sebagai alias kompatibilitas metadata lama.
 4. Mengoreksi daftar `flow` JSON agar tahap pertama menggunakan `system_ext`, bukan alias historis `systsm_ext`.
-5. Memperjelas di dokumen root bahwa alias lama tidak boleh digunakan untuk path, folder, route, atau properti baru.
-6. Menegaskan bahwa `sys/system_ext` adalah mirror kompatibilitas di dalam `/sys`, bukan pengganti root staging `/system_ext`.
-7. Tidak membuat file massal, tidak mengubah snapshot repositori, dan tidak mengklaim akses ke partisi Android atau server.
+5. Memperjelas metadata kompatibilitas: `systsm_ext` hanya alias baca untuk metadata lama; nama kanonis untuk seluruh path dan alur baru tetap `system_ext`.
+6. Memperjelas di dokumen root bahwa alias lama tidak boleh digunakan untuk path, folder, route, atau properti baru.
+7. Menegaskan bahwa `sys/system_ext` adalah mirror kompatibilitas di dalam `/sys`, bukan pengganti root staging `/system_ext`.
+8. Tidak membuat file massal, tidak mengubah snapshot repositori, dan tidak mengklaim akses ke partisi Android atau server.
 
 ## Berkas yang diubah
-- `data/system-root-map.json`
-- `SYSTEM-ROOT-MAP.md`
+- `data/system-root-map.json` (flow canonical diperbarui pada commit `e3bcc698c5cbe282855c74d2a22f0595fa15c106`)
+- `SYSTEM-ROOT-MAP.md` (klarifikasi sebelumnya)
 
 ## Batasan dan verifikasi
 - Perubahan kontrak root tersimpan di branch `io` pada commit `194f45482d88f8a493e9bb030f2a00d757e0688d`; klarifikasi dokumentasi menyusul pada commit `2532b0e78e6fbd4160f6f48a213e81b6368034ea`.
@@ -35,4 +36,4 @@ Menyelaraskan kontrak root File Manager dengan implementasi yang sudah berjalan,
 - IndexedDB workspace, localStorage preferensi folder, dan snapshot GitHub tetap merupakan jalur data berbeda. File Manager tidak mendapat akses langsung ke penyimpanan Android atau filesystem server.
 
 ## Status
-Prompt 064: perbaikan kontrak nama root diterapkan; verifikasi UI/browser dan publikasi commit terbaru masih terbuka.
+Prompt 064: kontrak nama root dan alur rekonstruksi kanonis diterapkan. Verifikasi UI/browser dan publikasi commit terbaru masih terbuka.
