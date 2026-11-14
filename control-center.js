@@ -34,6 +34,18 @@
       ['Daftar domain','Lihat domain dan host yang terpetakan dari snapshot.', '#hosts','Buka peta domain']
     ]}
   };
+  const controlNav = [
+    ['repository-hub','Repository Hub'],
+    ['media-center','Media & Dokumen'],
+    ['system-integration','Integrasi'],
+    ['sync-deploy','Sync & Deploy'],
+    ['insights-growth','Insights & Growth']
+  ];
+  function navigationHtml(activeKey) {
+    return '<nav class="control-tabs" aria-label="Pusat kontrol">' + controlNav.map(([key,label]) =>
+      '<a href="#control/'+key+'"'+(key===activeKey?' aria-current="page"':'')+'>'+esc(label)+'</a>'
+    ).join('') + '</nav>';
+  }
   let selectedFiles = [];
   function currentKey() {
     const hash = location.hash.replace(/^#/, '');
@@ -57,7 +69,7 @@
     const updated = snapshot?.updatedAt ? new Date(snapshot.updatedAt).toLocaleString('id-ID') : 'Belum tersedia';
     const count = repos.length || snapshot?.repositoryCount || 0;
     root.innerHTML = '<div class="control-shell"><header class="control-hero"><div><p class="eyebrow">PLANETBINTANG <span>/</span> '+esc(page.eyebrow)+'</p><h1>'+esc(page.title)+'</h1><p>'+esc(page.description)+'</p></div><span class="control-status"><i></i>'+ (snapshot ? 'SNAPSHOT TERSEDIA' : 'MENUNGGU SNAPSHOT')+'</span></header>'+
-      '<nav class="control-tabs" aria-label="Pusat kontrol"><a href="#control/repository-hub" '+(key==='repository-hub'?'aria-current="page"':'')+'>Repository Hub</a><a href="#control/media-center" '+(key==='media-center'?'aria-current="page"':'')+'>Media & Dokumen</a><a href="#control/system-integration" '+(key==='system-integration'?'aria-current="page"':'')+'>Integrasi</a><a href="#control/sync-deploy" '+(key==='sync-deploy'?'aria-current="page"':'')+'>Sync & Deploy</a><a href="#control/insights-growth" '+(key==='insights-growth'?'aria-current="page"':'')+'>Insights & Growth</a></nav>'+
+      navigationHtml(key)+
       '<section class="control-kpis"><article><small>REPO PADA SNAPSHOT</small><b>'+esc(count)+'</b><span>Metadata tersedia</span></article><article><small>PEMBARUAN SNAPSHOT</small><b class="control-kpi-date">'+esc(updated)+'</b><span>Waktu dari sumber snapshot</span></article><article><small>MODE OPERASI</small><b>TERKONTROL</b><span>Tidak mengeksekusi kode repo</span></article></section>'+
       '<div class="control-card-grid">'+page.cards.map(cardHtml).join('')+'</div>'+
       (key==='media-center'?mediaPanel(): '')+
