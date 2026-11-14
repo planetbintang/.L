@@ -1,0 +1,36 @@
+# File Manager — Prompt 064
+
+Tanggal pemeriksaan: 2026-11-15  
+Repository: `planetbintang/.L`  
+Branch: `io`
+
+## Tujuan
+Menyelaraskan kontrak root File Manager dengan implementasi yang sudah berjalan, menjaga perbedaan antara pohon Git asli dan namespace virtual, serta menghindari klaim bahwa folder virtual adalah filesystem perangkat.
+
+## Temuan
+- File Manager utama dimuat dari `file-manager.js` oleh `index.html`.
+- File Manager menggabungkan pohon repositori `.L` yang diindeks dengan shortcut namespace virtual. Folder nyata seperti `/data` diprioritaskan agar tidak tertutup oleh folder virtual bernama sama.
+- Namespace yang digunakan antarmuka adalah `/acct`, `/sys`, `/system_ext`, `/cache`, `/config`, `/media`, dan `/data`; beberapa shortcut pendukung juga ditampilkan.
+- File Manager menyediakan navigasi folder, filter ekstensi, pencarian, inspector, preferensi tampilan lokal, pratinjau kode sebagai teks, dan pratinjau HTML dalam iframe sandbox.
+- `SYSTEM-ROOT-MAP.md` sudah menyebut `/system_ext` sebagai root staging kanonis.
+- Sebaliknya, `data/system-root-map.json` sebelumnya memakai key salah eja `systsm_ext`, dan policy `/sys` juga menyebut salah eja tersebut. Ini membuat kontrak JSON berbeda dari UI dan dokumen Markdown.
+
+## Implementasi Prompt 064
+1. Mengganti key root JSON dari `systsm_ext` menjadi `system_ext`.
+2. Mengoreksi policy `/sys` agar sumber rekonstruksi disebut sebagai `/system_ext` dan `/cache`.
+3. Menetapkan `system_ext` sebagai nama kanonis dan menyimpan `systsm_ext` hanya sebagai alias kompatibilitas metadata lama.
+4. Memperjelas di `SYSTEM-ROOT-MAP.md` bahwa `sys/system_ext` adalah mirror kompatibilitas di dalam `/sys`, bukan pengganti root staging `/system_ext`.
+5. Tidak membuat file massal, tidak mengubah snapshot repositori, dan tidak mengklaim akses ke partisi Android atau server.
+
+## Berkas yang diubah
+- `data/system-root-map.json`
+- `SYSTEM-ROOT-MAP.md`
+
+## Batasan dan verifikasi
+- Perubahan kontrak root sudah disimpan di branch `io`.
+- Pemeriksaan konsistensi dilakukan dengan membandingkan JSON root map terhadap nama root yang dipakai `file-manager.js` dan tabel `SYSTEM-ROOT-MAP.md`.
+- Belum ada workflow unit test khusus untuk File Manager root. Pemeriksaan browser langsung, navigasi setiap root, filter ekstensi, inspector, dan responsivitas masih perlu dilakukan setelah Pages menerbitkan commit terbaru.
+- IndexedDB workspace, localStorage preferensi folder, dan snapshot GitHub tetap merupakan jalur data berbeda. File Manager tidak mendapat akses langsung ke penyimpanan Android atau filesystem server.
+
+## Status
+Prompt 064: perbaikan kontrak nama root diterapkan; verifikasi UI/browser dan publikasi commit terbaru masih terbuka.
