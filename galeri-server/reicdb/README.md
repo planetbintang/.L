@@ -4,6 +4,9 @@ REICDB is the approved PlanetBintang-native database target for GALERI. This imp
 
 ## Added in this phase
 
+- Transaction commits build and validate the complete candidate state before appending to the WAL; invalid writes are rejected without changing the committed sequence.
+- Data rules include email format, scrypt hash format, allowed account roles/statuses, session expiry, folder-name bounds, relative storage keys, unique identities, ownership references, media workflow states and storage quota bounds.
+
 - Append-only WAL with sequential transactions, SHA-256 checksums, replay and torn-tail recovery.
 - Atomic transaction validation against collection schemas: required fields, primitive types, unique constraints, check constraints and foreign-key references.
 - GALERI schema catalog for users, profiles, sessions, folders, files, storage quotas, media and audit events.
