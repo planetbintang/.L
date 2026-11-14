@@ -233,7 +233,7 @@ table{color:#e7ebf2}th,td{border-color:#303440}
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const API_KEY='planetbintang.galeri.api.v1';let base='',admin=null,items=[];
+const API_KEY='planetbintang.galeri.api.v1';let base='',admin=null,items=[],activityCursor=null,activityRows=[];
 const DEMO_EMAIL='demo@planetbintang.rrppbb',DEMO_PASSWORD='demo000';let demoMode=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(el,msg,type=''){el.textContent=msg;el.className='status'+(type?' '+type:'')}
@@ -253,7 +253,17 @@ function drawStorage(){const el=$('#storageList'),list=items.filter(x=>x.status!
 function drawPosts(){const el=$('#postsList'),list=items.filter(x=>['review','published','draft'].includes(x.status));el.innerHTML=list.length?list.map(mediaCard).join(''):'<p class="muted">Belum ada post media.</p>'}
 function drawFeatured(){const list=items.filter(x=>x.status==='published');$('#featuredList').innerHTML=list.length?list.map(x=>'<div class="panel"><h3>'+esc(x.title)+'</h3><p class="muted">'+esc(x.placement||'gallery')+'</p><button class="btn" data-action="feature" data-id="'+esc(x.id)+'">Jadikan sorotan</button></div>').join(''):'<p class="muted">Belum ada konten publik.</p>'}
 function drawStats(data={}){const stats=data.stats||{};$('#statAll').textContent=Number.isFinite(Number(stats.total))?Number(stats.total).toLocaleString('id-ID'):'—';$('#statLive').textContent=Number.isFinite(Number(stats.published))?Number(stats.published).toLocaleString('id-ID'):'—';$('#statDraft').textContent=Number.isFinite(Number(stats.draft_review))?Number(stats.draft_review).toLocaleString('id-ID'):'—';$('#statStorage').textContent=data.storage_used_label||'—';$('#recentList').innerHTML=items.slice(0,6).map(mediaCard).join('')||'<p class="muted">Belum ada publikasi.</p>'}
-async function refreshAll(){await loadItems();drawTrash();try{const data=await api('/api/v1/admin/activity');const logs=data.items||[];$('#activityList').innerHTML=logs.length?'<table><thead><tr><th>WAKTU</th><th>AKTIVITAS</th><th>AKTOR</th></tr></thead><tbody>'+logs.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.actor||'—')+'</td></tr>').join('')+'</tbody></table>':'Belum ada aktivitas.'}catch{}}
+async function loadActivity({append=false}={}){
+ if(!append){activityCursor=null;activityRows=[]}
+ const query=new URLSearchParams({limit:'50'});if(append&&activityCursor)query.set('cursor',activityCursor);
+ const data=await api('/api/v1/admin/activity?'+query.toString());
+ activityRows=append?activityRows.concat(data.items||[]):(data.items||[]);
+ activityCursor=data.nextCursor||null;
+ const table=activityRows.length?'<table><thead><tr><th>WAKTU</th><th>AKTIVITAS</th><th>AKTOR</th></tr></thead><tbody>'+activityRows.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.actor||'—')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Belum ada aktivitas.</p>';
+ $('#activityList').innerHTML=table+(activityCursor?'<div class="panel-head" style="justify-content:center;padding-top:14px"><button class="btn" id="loadMoreActivity" type="button">Muat aktivitas berikutnya</button></div>':'');
+ const more=$('#loadMoreActivity');if(more)more.addEventListener('click',async()=>{more.disabled=true;more.textContent='Memuat…';try{await loadActivity({append:true})}catch(error){more.disabled=false;more.textContent='Coba lagi';$('#activityList').insertAdjacentText('beforeend',' '+error.message)}});
+}
+async function refreshAll(){await loadItems();drawTrash();try{await loadActivity()}catch(error){$('#activityList').textContent='Aktivitas tidak dapat dimuat: '+error.message}}
 async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encodeURIComponent(id)+'/'+action,{method:'POST',body:JSON.stringify(extra)});await refreshAll()}
 $('#loginForm').addEventListener('submit',login);$('#registerForm').addEventListener('submit',register);
 try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(saved){base=new URL(saved).origin;}}catch{base=''}
