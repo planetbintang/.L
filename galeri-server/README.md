@@ -53,6 +53,18 @@ Catatan: direktori RILEMANAJER dan database harus berada pada server REIC yang s
 
 Workflow manual berada di .github/workflows/galeri-backend-deploy.yml dan hanya berjalan jika input confirm_production disetujui. Siapkan environment GitHub bernama production dan secrets berikut sebelum menjalankan workflow: GALERI_SSH_HOST, GALERI_SSH_USER, GALERI_SSH_PRIVATE_KEY, GALERI_SSH_KNOWN_HOSTS (host key yang sudah diverifikasi), dan GALERI_API_HEALTH_URL (URL HTTPS lengkap ke /api/v1/health). Akun SSH harus memiliki sudo non-interaktif untuk memasang service. File .env dan data database tidak dikirim dari GitHub. Workflow akan mengirim source, menjalankan installer, lalu memeriksa endpoint health. Jangan menyalakan workflow sebelum database, file environment, TLS, dan host key sudah disiapkan.
 
+## Metadata aksesibilitas dan GALERI PWA
+
+- Metadata media mendukung `alt_text` untuk deskripsi visual yang dibaca teknologi bantu. Kolom ditambahkan secara idempoten dengan nilai default kosong agar record lama tetap kompatibel.
+- Form upload admin menerima teks alternatif maksimal 300 karakter; frontend publik memakai teks alternatif tersebut dan menggunakan judul sebagai fallback.
+- GALERI menyediakan `manifest.webmanifest`, ikon SVG, dan service worker untuk app shell publik.
+- Service worker tidak menyimpan respons `/api/` maupun halaman `admin.html`; data akun, sesi, audit, dan konten privat tetap di luar cache offline.
+- Video grid memakai `preload=none`; metadata video baru diminta ketika pengguna membuka viewer. Gambar memakai lazy loading dan asynchronous decoding.
+
+## Batas penyimpanan privat
+
+Storage key wajib berupa segmen relatif yang dibatasi karakter alfanumerik, titik, garis bawah, dan tanda hubung. Segmen kosong, `.`, `..`, path absolut, backslash, dan NUL ditolak sebelum akses filesystem. Resolver ini memperkuat pemeriksaan containment; direktori root tetap harus dimiliki user service dan berada di luar web root. Hindari symlink yang dapat mengarah keluar dari direktori data.
+
 ## API v1
 
 - GET /api/v1/health
