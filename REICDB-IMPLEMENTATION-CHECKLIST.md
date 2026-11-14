@@ -31,7 +31,7 @@ Artefak: `REICDB-SCHEMA-V1.json`.
 
 ## 3. Prompt 017 — Kontrak provider
 
-- Provider-neutral contract tersedia di `reicdb/provider.ts`.
+- Provider-neutral contract tersedia di `REICDB-PROVIDER.ts`.
 - Adapter hanya boleh berjalan di server tepercaya.
 - Implementasi harus menerapkan pagination, transaksi, health check, dan filter tenant.
 - Limit halaman adalah 1–500 record.
