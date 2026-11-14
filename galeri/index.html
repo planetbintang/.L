@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050b17"><meta name="description" content="Galeri multimedia PlanetBintang — jelajahi foto, video, film, animasi, dokumenter, dan karya digital.">
 <title>Galeri Multimedia · PlanetBintang</title>
+<script src="./api-config.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#040b17;--panel:#091a2d;--panel2:#0d2239;--line:#1b4164;--text:#f3f8ff;--muted:#a9bdd2;--blue:#087dff;--cyan:#08baff;--green:#13bd78;--shadow:0 14px 34px #0006}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#153f69 0,transparent 55%),linear-gradient(180deg,#030916,#071426 60%,#030916);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{color:inherit}
@@ -397,7 +398,7 @@ filterItems();
 const API_KEY='planetbintang.galeri.api.v1';
 let galeriApiBase='',galeriUser=null;
 const apiInput=$('#galeriApiBase'),accountState=$('#accountState'),accountStatus=$('#galeriAccountStatus');
-try{galeriApiBase=localStorage.getItem(API_KEY)||'';if(galeriApiBase.endsWith('/'))galeriApiBase=galeriApiBase.slice(0,-1)}catch{}
+try{galeriApiBase=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(galeriApiBase.endsWith('/'))galeriApiBase=galeriApiBase.slice(0,-1);if(galeriApiBase)localStorage.setItem(API_KEY,galeriApiBase)}catch{}
 apiInput.value=galeriApiBase;
 function setAccountMessage(message){accountStatus.textContent=message}
 async function apiRequest(route,options={}){
