@@ -23,7 +23,7 @@ Karena itu, REICDB pada tahap ini dibangun sebagai kontrak penyimpanan logis yan
 - Sediakan query berhalaman, transaksi, pemeriksaan kesehatan, dan batas limit.
 - Batasi ukuran halaman antara 1 dan 500 record.
 - Implementasi provider harus berada di server, bukan bundle GitHub Pages.
-- Kontrak awal tersedia di `reicdb/provider.ts`; adapter konkret belum dibuat.
+- Kontrak awal tersedia di `REICDB-PROVIDER.ts`; adapter konkret belum dibuat.
 
 ## Prompt 018 — Isolasi tenant dan kontrol akses
 
