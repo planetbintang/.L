@@ -21,3 +21,23 @@ test('GALERI frontend calls the authenticated API and uploads bytes to server st
   assert.match(html, /method:'PUT',[\s\S]{0,120}body:file/);
   assert.match(html, /loadRemoteFiles/);
 });
+
+const adminHtml = await readFile(new URL('../../galeri/admin.html', import.meta.url), 'utf8');
+
+test('GALERI admin sidebar has an accessible responsive toggle', () => {
+  assert.match(adminHtml, /id="sidebarToggle"[^>]*aria-expanded="true"/);
+  assert.match(adminHtml, /\.sidebar-collapsed\s*\{/);
+  assert.match(adminHtml, /@media\s*\(max-width:\s*850px\)[\s\S]*?\.shell\.sidebar-collapsed/);
+  assert.match(adminHtml, /\$\('#sidebarToggle'\)\.addEventListener\('click'/);
+  assert.match(adminHtml, /setAttribute\('aria-expanded',String\(!collapsed\)\)/);
+  assert.match(adminHtml, /collapsed\?'Buka sidebar':'Ciutkan sidebar'/);
+});
+
+test('GALERI admin separates login and registration and exposes core content actions', () => {
+  for (const id of ['showLogin', 'showRegister', 'loginForm', 'registerForm', 'sidebarToggle']) {
+    assert.ok(adminHtml.includes('id="' + id + '"'), 'missing admin control: ' + id);
+  }
+  for (const action of ['Upload Gambar', 'Antrean Review', 'Sudah Publish', 'Berkas Dihapus']) {
+    assert.ok(adminHtml.includes(action), 'missing admin action: ' + action);
+  }
+});
