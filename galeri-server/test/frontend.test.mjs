@@ -23,6 +23,8 @@ test('GALERI frontend calls the authenticated API and uploads bytes to server st
 });
 
 const adminHtml = await readFile(new URL('../../galeri/admin.html', import.meta.url), 'utf8');
+const serviceWorker = await readFile(new URL('../../galeri/service-worker.js', import.meta.url), 'utf8');
+const manifest = await readFile(new URL('../../galeri/manifest.webmanifest', import.meta.url), 'utf8');
 
 test('GALERI admin sidebar has an accessible responsive toggle', () => {
   assert.match(adminHtml, /id="sidebarToggle"[^>]*aria-expanded="true"/);
@@ -88,4 +90,15 @@ test('GALERI public media defers video fetches and asynchronously decodes lazy i
   assert.match(html, /media\.decoding='async'/);
   assert.match(html, /copy\.preload='metadata'/);
   assert.match(html, /loading="lazy" decoding="async"/);
+});
+
+
+test('GALERI PWA caches only the public app shell and never caches API or admin responses', () => {
+  assert.match(html, /rel="manifest" href="\.\/manifest\.webmanifest"/);
+  assert.match(html, /serviceWorker\.register\('\.\/service-worker\.js'/);
+  assert.match(serviceWorker, /url\.pathname\.includes\('\/api\/'\)/);
+  assert.match(serviceWorker, /url\.pathname\.endsWith\('\/admin\.html'\)/);
+  assert.match(serviceWorker, /request\.mode === 'navigate'/);
+  assert.match(manifest, /"scope": "\.\/"/);
+  assert.match(manifest, /"display": "standalone"/);
 });
