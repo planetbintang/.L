@@ -6,7 +6,7 @@
     "owner": "PlanetBintang",
     "mode": "embedded-transactional",
     "contractVersion": "1.0",
-    "productionStatus": "specification-and-migration-foundation",
+    "productionStatus": "specification-and-experimental-foundation",
     "engineStatus": "not-yet-implemented",
     "sourceOfTruth": "REIC schema contracts",
     "runtimeAdapter": "REICDB driver",
@@ -14,7 +14,8 @@
     "encoding": "UTF-8",
     "identifier": "UUID",
     "timestamps": "UTC ISO-8601",
-    "records": "typed records with schema validation"
+    "records": "typed records with schema validation",
+    "prototypeStatus": "experimental-wal-foundation"
   },
   "capabilities": {
     "transactions": {
@@ -121,6 +122,7 @@
     "dualWriteProduction": false
   },
   "releaseGates": [
+    "experimental-wal-tests-passed",
     "native-engine-implemented",
     "crash-recovery-tested",
     "concurrency-tested",
@@ -134,6 +136,7 @@
     "Do not label PostgreSQL as REICDB.",
     "Do not silently substitute SQLite or another database engine for native REICDB.",
     "Do not delete or mutate source data during export.",
-    "Do not switch production traffic while any release gate is failing."
+    "Do not switch production traffic while any release gate is failing.",
+    "Do not connect the experimental WAL prototype to production GALERI traffic."
   ]
 }
