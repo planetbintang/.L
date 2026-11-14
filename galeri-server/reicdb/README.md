@@ -1,43 +1,28 @@
-# REICDB — Fondasi Database PlanetBintang
+# REICDB — experimental engine foundation
 
-REICDB ditetapkan sebagai target database utama GALERI dan sistem PlanetBintang. Dokumen ini mendefinisikan kontrak dan tahapan implementasi; dokumen ini **bukan klaim bahwa mesin REICDB native telah selesai atau aktif**.
+REICDB is the intended PlanetBintang-native database target for GALERI. This directory documents the migration and the experimental engine boundary.
 
-## Prinsip arsitektur
+## Implemented in this phase
 
-- REICDB dimiliki dan diberi versi oleh PlanetBintang.
-- Skema deklaratif disimpan sebagai kontrak `.reic`.
-- Data berada pada volume privat REIC Server, di luar web root.
-- Mesin wajib menyediakan transaksi atomik, WAL tahan-crash, indeks, constraint, penguncian multi-proses, checksum, backup konsisten, dan pemulihan.
-- Adapter aplikasi menjadi satu-satunya jalur akses data; endpoint tidak boleh mengakses berkas database secara langsung.
-- PostgreSQL tetap menjadi sumber data produksi yang ada sampai migrasi dan cutover disetujui.
+- `src/reicdb/engine.mjs`: an isolated append-only write-ahead-log (WAL) prototype.
+- `test/reicdb.test.mjs`: tests for batch commits, reopen/replay, aborted callbacks, deletion, torn-tail recovery, checksum rejection and writer-lock exclusion.
+- The WAL uses versioned transaction envelopes, sequential commit numbers, SHA-256 checksums and an fsync before a transaction is reported committed.
+- Reads and writes reload the WAL under an exclusive directory lock so separate processes do not silently use stale in-memory state.
 
-## Koleksi inti GALERI
+## Explicit limitations
 
-`users`, `profiles`, `sessions`, `folders`, `files`, `storage_quotas`, `media`, dan `audit_events`.
+This is an experimental foundation, **not a production database engine** and not connected to the GALERI API. It does not yet provide indexed query planning, schema/foreign-key enforcement, snapshots/compaction, lock-owner crash recovery, backup/restore tooling, bounded WAL growth, online migrations, or a production-grade concurrency and security review. A stale lock after process termination requires operator inspection; it must not be deleted automatically.
 
-Kredensial tetap berupa hash; token sesi disimpan sebagai hash; relasi pemilik dan status publikasi harus dipertahankan. Konten publik hanya boleh berasal dari media berstatus `published` dengan unggahan lengkap.
+The GALERI API still uses PostgreSQL through the `pg` package. PostgreSQL remains the only active source of truth. Do not route user, session, media or quota writes to this prototype.
 
-## Tahapan implementasi
+## Next engineering gates
 
-1. Spesifikasi kontrak dan versi skema.
-2. Implementasi engine REICDB dan driver Node.js.
-3. Pengujian transaksi, crash recovery, konkurensi, indeks, dan constraint.
-4. Ekspor snapshot PostgreSQL yang konsisten tanpa mengubah sumber.
-5. Transformasi dan impor ke REICDB.
-6. Rekonsiliasi jumlah baris, checksum, relasi, kuota, sesi, dan status media.
-7. Uji kompatibilitas seluruh API GALERI.
-8. Cutover pada maintenance window dengan sumber lama read-only dan rencana rollback.
-9. Penghapusan PostgreSQL hanya setelah penerimaan migrasi dan backup terverifikasi.
+1. Define typed collection schemas, constraints and secondary indexes.
+2. Add safe snapshot creation, WAL rotation and verified restore.
+3. Add process-crash tests, kill/restart tests and multi-process stress tests.
+4. Define stale-lock recovery with owner identity and race-safe fencing.
+5. Build a migration/export/import/reconciliation tool for the actual GALERI schema.
+6. Implement an adapter behind the existing repository interface and run full API compatibility tests.
+7. Conduct security review and obtain explicit operator approval before any production cutover.
 
-## Status saat ini
-
-- Kontrak REICDB: ditetapkan.
-- Mesin REICDB native: belum diimplementasikan.
-- Driver dan adapter GALERI: belum dialihkan.
-- Migrasi data: belum dijalankan.
-- PostgreSQL: masih digunakan oleh backend GALERI yang ada.
-- Produksi: tidak boleh dianggap telah berpindah.
-
-## Larangan keselamatan
-
-Tidak boleh mengganti nama dependency atau variabel lingkungan saja lalu menyebut sistem sudah memakai REICDB. Tidak boleh menghapus database sumber, melakukan dual-write produksi, atau mengalihkan trafik sebelum semua release gate lulus.
+The engine status in `galeri/reic/reicdb.reic` remains `not-yet-implemented` for production purposes. A prototype file is not equivalent to a complete native database engine.
