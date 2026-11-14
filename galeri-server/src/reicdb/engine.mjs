@@ -54,7 +54,35 @@ async function loadWal(file) {
   }
   return { state, sequence };
 }
-async function withLock(lockPath, action) {
+function validateState(state, schemas) {
+  for (const [name, def] of Object.entries(schemas)) {
+    const records = state.get(name) || new Map();
+    for (const [key, row] of records) {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error(name + ': record must be an object');
+      for (const field of def.required || []) if (row[field] === undefined || row[field] === null || row[field] === '') throw new Error(name + ': required field ' + field);
+      for (const [field, type] of Object.entries(def.fields || {})) {
+        if (row[field] === undefined || row[field] === null) continue;
+        const valid = type === 'string' ? typeof row[field] === 'string' : type === 'number' ? Number.isFinite(row[field]) : type === 'boolean' ? typeof row[field] === 'boolean' : type === 'object' ? typeof row[field] === 'object' : true;
+        if (!valid) throw new Error(name + ': invalid type for ' + field);
+      }
+      for (const check of def.checks || []) if (!check.test(row)) throw new Error(name + ': check constraint ' + check.name + ' failed for ' + key);
+    }
+    for (const fields of def.unique || []) {
+      const seen = new Set();
+      for (const row of records.values()) {
+        if (fields.some(field => row[field] === undefined || row[field] === null)) continue;
+        const value = JSON.stringify(fields.map(field => row[field]));
+        if (seen.has(value)) throw new Error(name + ': unique constraint ' + fields.join('_') + ' failed');
+        seen.add(value);
+      }
+    }
+    for (const fk of def.foreignKeys || []) for (const row of records.values()) {
+      const value = row[fk.field];
+      if (value !== undefined && value !== null && !(state.get(fk.collection) || new Map()).has(String(value))) throw new Error(name + ': foreign key ' + fk.field + ' references missing ' + fk.collection);
+    }
+  }
+}
+\nasync function withLock(lockPath, action) {
   await mkdir(path.dirname(lockPath), { recursive: true, mode: 0o700 });
   try { await mkdir(lockPath, { mode: 0o700 }); }
   catch (error) {
@@ -69,7 +97,7 @@ async function withLock(lockPath, action) {
  * Experimental append-only REICDB WAL prototype.
  * It intentionally does not claim indexes, snapshots, constraints, or production readiness.
  */
-export async function openReicDb(directory) {
+export async function openReicDb(directory, { schemas = {} } = {}) {
   if (typeof directory !== 'string' || !directory.trim()) throw new TypeError('A private REICDB directory is required');
   const root = path.resolve(directory);
   await mkdir(root, { recursive: true, mode: 0o700 });
