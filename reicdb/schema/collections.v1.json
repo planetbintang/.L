@@ -1,0 +1,116 @@
+{
+  "format": "reicdb.collection-catalog.v1",
+  "database": "planetbintang",
+  "version": 1,
+  "collections": {
+    "users": {
+      "description": "Account profile metadata only; credentials belong in a trusted auth service.",
+      "ownerScoped": true,
+      "fields": [
+        "emailNormalized",
+        "displayName",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "sensitive": true
+    },
+    "sessions": {
+      "description": "Session references and revocation metadata; never store raw bearer tokens.",
+      "ownerScoped": true,
+      "fields": [
+        "userId",
+        "tokenHash",
+        "expiresAt",
+        "revokedAt",
+        "createdAt"
+      ],
+      "sensitive": true
+    },
+    "projects": {
+      "description": "PlanetBintang project registry.",
+      "ownerScoped": true,
+      "fields": [
+        "name",
+        "slug",
+        "domain",
+        "description",
+        "systemPath",
+        "status",
+        "config"
+      ],
+      "sensitive": false
+    },
+    "files": {
+      "description": "User-owned file metadata and content references; binary payloads belong in object storage.",
+      "ownerScoped": true,
+      "fields": [
+        "path",
+        "name",
+        "mime",
+        "size",
+        "storageKey",
+        "checksumSha256",
+        "metadata"
+      ],
+      "sensitive": true
+    },
+    "assets": {
+      "description": "Gallery/media metadata and public/private visibility.",
+      "ownerScoped": true,
+      "fields": [
+        "name",
+        "mime",
+        "size",
+        "storageKey",
+        "checksumSha256",
+        "visibility",
+        "altText"
+      ],
+      "sensitive": true
+    },
+    "settings": {
+      "description": "Per-user application preferences.",
+      "ownerScoped": true,
+      "fields": [
+        "settings"
+      ],
+      "sensitive": true
+    },
+    "audit_events": {
+      "description": "Append-only security and administrative audit records.",
+      "ownerScoped": false,
+      "fields": [
+        "actorId",
+        "action",
+        "targetType",
+        "targetId",
+        "result",
+        "occurredAt",
+        "requestId"
+      ],
+      "sensitive": true
+    },
+    "repository_snapshots": {
+      "description": "Public-safe repository metadata snapshots only; never secrets or private blob contents.",
+      "ownerScoped": false,
+      "fields": [
+        "repository",
+        "headSha",
+        "manifestSha256",
+        "generatedAt",
+        "visibility"
+      ],
+      "sensitive": false
+    }
+  },
+  "constraints": {
+    "ids": "Globally unique within a collection.",
+    "ownerIsolation": "Every ownerScoped read/write must be scoped by authenticated ownerId at the trusted service boundary.",
+    "uniqueness": "Enforce unique indexes for users.emailNormalized, projects.slug, and files(ownerId,path).",
+    "audit": "audit_events are append-only; updates/deletes are prohibited for normal application roles.",
+    "content": "Large/binary content must use object storage; REICDB stores metadata and opaque storageKey references.",
+    "secrets": "Never store raw passwords, raw session tokens, API keys, private keys, or credentials in REICDB."
+  }
+}

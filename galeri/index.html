@@ -275,6 +275,7 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
 #galeriRemoteFiles:empty:after{content:"Belum ada berkas untuk ditampilkan.";display:block;color:#8fa8bf;font-size:12px;padding:16px}
 @media(max-width:640px){#accountPanel .auth-shell{padding:13px;margin:14px 0}#accountPanel .auth-form{grid-template-columns:1fr}#accountPanel .auth-actions .btn{width:100%}}
 </style>
+ <link rel="stylesheet" href="./quality-011-015.css?v=20261115-gallery-quality" />
 </head>
 <body>
 <header class="brandbar">
@@ -377,7 +378,7 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
 </section>
 <section class="panel hidden" id="composerPanel"><div class="section-head"><div><h2>＋ Tambahkan Media</h2><p>Unggah media ke penyimpanan akun GALERI</p></div><button class="viewer-close" id="closeComposer" type="button">Tutup ✕</button></div><form id="postForm" class="composer"><label>Judul media<input name="title" maxlength="100" required placeholder="Contoh: Pemandangan Danau"></label><label>Kategori<select name="type"><option value="image">Foto</option><option value="video">Video</option><option value="film">Film</option><option value="animation">Animasi</option><option value="documentary">Dokumenter</option><option value="sport">Sport</option><option value="music">Musik</option><option value="technology">Teknologi</option><option value="nature">Alam</option><option value="science">Sains</option><option value="other">Lainnya</option></select></label><label class="wide">Deskripsi<textarea name="description" maxlength="600" placeholder="Tuliskan keterangan media"></textarea></label><label class="wide">Pilih berkas<input name="file" type="file" required accept="image/*,video/*"></label><div class="wide"><button class="btn primary" type="submit">Unggah ke GALERI</button><p class="hint">Berkas dikirim ke API GALERI dan disimpan pada storage privat server. Login dan alamat API aktif diperlukan.</p><p class="upload-status" id="uploadStatus" role="status"></p></div></form></section>
 </main>
-<aside class="right-rail" aria-label="Ringkasan akun dan penyimpanan"><section class="rail-card"><div class="storage-head"><span class="storage-ring">◉</span><div><h3>Penyimpanan</h3><p id="railStorageText">Menunggu koneksi akun</p></div></div><div class="rail-separator"></div><p>Aktivitas Terbaru</p><strong id="railRecentActivity">Belum ada aktivitas terbaru</strong></section><section class="rail-card"><h3>Profil Pengguna & Ringkasan Penyimpanan</h3><p>Penyimpanan Terpakai</p><strong id="railStorageUsage">— / —</strong><div class="progress"><span id="railStorageProgress"></span></div><strong id="railStoragePercent">0%</strong><div class="rail-separator"></div><a class="btn primary" href="#accountPanel">Kelola Akun</a><div class="rail-separator"></div><p>Recent Activity</p><div class="activity-item" id="railActivityItem">GALERI siap menerima konten yang dipublikasikan.</div></section></aside><div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-card"><div class="viewer-media" id="viewerMedia"></div><div class="viewer-info"><div><h2 id="viewerTitle">Detail media</h2><p id="viewerDescription">Informasi media</p></div><button class="viewer-close" id="viewerClose" type="button">Tutup ✕</button></div></div></div>
+<aside class="right-rail" aria-label="Ringkasan akun dan penyimpanan"><section class="rail-card"><div class="storage-head"><span class="storage-ring">◉</span><div><h3>Penyimpanan</h3><p id="railStorageText">Menunggu koneksi akun</p></div></div><div class="rail-separator"></div><p>Aktivitas Terbaru</p><strong id="railRecentActivity">Belum ada aktivitas terbaru</strong></section><section class="rail-card"><h3>Profil Pengguna & Ringkasan Penyimpanan</h3><p>Penyimpanan Terpakai</p><strong id="railStorageUsage">— / —</strong><div class="progress"><span id="railStorageProgress"></span></div><strong id="railStoragePercent">0%</strong><div class="rail-separator"></div><a class="btn primary" href="#accountPanel">Kelola Akun</a><div class="rail-separator"></div><p>Recent Activity</p><div class="activity-item" id="railActivityItem">GALERI siap menerima konten yang dipublikasikan.</div></section></aside><div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-card"><div class="viewer-media" id="viewerMedia"></div><div class="viewer-info"><div><h2 id="viewerTitle">Detail media</h2><p id="viewerDescription">Informasi media</p><div id="viewerMeta"></div><p id="viewerAlt"></p><p id="viewerDimensions" class="hint"></p></div><button class="viewer-close" id="viewerClose" type="button">Tutup ✕</button></div></div></div>
 <section class="script-studio" id="aksara" aria-labelledby="scriptTitle">
   <div class="script-heading">
     <div><span class="script-kicker">SISTEM AKSARA GEOMETRIS · PB-03</span><h2 id="scriptTitle">Aksara Titik &amp; Garis PlanetBintang</h2>
@@ -411,17 +412,17 @@ const slides=[{image:'./1777794051d51d.png?v=20261104-gallery-assets-v2',title:'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function getCards(){return $$('#feed .tile')}
 function updateMetrics(){const cards=getCards(),videos=cards.filter(c=>['video','film'].some(t=>(c.dataset.category||'').split(/\s+/).includes(t))).length,photos=cards.filter(c=>(c.dataset.category||'').split(/\s+/).includes('image')).length;$('#mediaMetric').textContent=cards.length;$('#videoMetric').textContent=videos;$('#heroMediaTotal').textContent=cards.length;$('#heroVideoTotal').textContent=videos;$('#heroPhotoTotal').textContent=photos}
-function filterItems(){const q=$('#filter').value.trim().toLocaleLowerCase('id'),type=$('#typeFilter').value,sort=$('#sortFilter').value;const cards=getCards();cards.sort((a,b)=>{const x=(a.dataset.title||a.querySelector('h3')?.textContent||'').toLocaleLowerCase('id'),y=(b.dataset.title||b.querySelector('h3')?.textContent||'').toLocaleLowerCase('id');return sort==='az'?x.localeCompare(y,'id'):sort==='za'?y.localeCompare(x,'id'):0}).forEach(c=>feed.append(c));let shown=0;cards.forEach(card=>{const cats=(card.dataset.category||'').split(/\s+/),title=(card.dataset.title||card.textContent).toLocaleLowerCase('id'),ok=(activeCategory==='all'||cats.includes(activeCategory))&&(type==='all'||cats.includes(type))&&(!q||title.includes(q));card.classList.toggle('hidden',!ok);if(ok)shown++});$('#count').textContent=shown+' dari '+cards.length+' media';updateMetrics();let empty=$('#emptyResult');if(!shown){if(!empty){empty=document.createElement('div');empty.id='emptyResult';empty.className='empty-state';empty.textContent='Tidak ada media yang cocok. Ubah kata kunci atau kategori.';feed.append(empty)}}else empty?.remove()}
+function filterItems(){const q=$('#filter').value.trim().toLocaleLowerCase('id'),type=$('#typeFilter').value,sort=$('#sortFilter').value;const cards=getCards();cards.sort((a,b)=>{const x=(a.dataset.title||a.querySelector('h3')?.textContent||'').toLocaleLowerCase('id'),y=(b.dataset.title||b.querySelector('h3')?.textContent||'').toLocaleLowerCase('id');return sort==='az'?x.localeCompare(y,'id'):sort==='za'?y.localeCompare(x,'id'):0}).forEach(c=>feed.append(c));let shown=0;cards.forEach(card=>{const cats=(card.dataset.category||'').split(/\s+/),title=((card.dataset.title||'')+' '+(card.querySelector('h3')?.textContent||'')+' '+(card.querySelector('p')?.textContent||'')+' '+(card.querySelector('img')?.alt||'')+' '+(card.querySelector('img')?.getAttribute('src')||'')).toLocaleLowerCase('id'),ok=(activeCategory==='all'||cats.includes(activeCategory))&&(type==='all'||cats.includes(type))&&(!q||title.includes(q));card.classList.toggle('hidden',!ok);if(ok)shown++});$('#count').textContent=shown+' dari '+cards.length+' media';updateMetrics();let empty=$('#emptyResult');if(!shown){if(!empty){empty=document.createElement('div');empty.id='emptyResult';empty.className='empty-state';empty.textContent='Tidak ada media yang cocok. Ubah kata kunci atau kategori.';feed.append(empty)}}else empty?.remove()}
 function wireCard(card){card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Buka detail '+(card.querySelector('h3')?.textContent||'media'));if(card.dataset.wired==='1')return;card.dataset.wired='1';card.addEventListener('click',e=>{if(e.target.closest('button,a,video'))return;openMedia(card)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMedia(card)}});const open=card.querySelector('.tile-open');open?.addEventListener('click',e=>{e.stopPropagation();openMedia(card)})}
 const viewer=$('#mediaViewer'),viewerMedia=$('#viewerMedia');
-function openMedia(card){const media=card.querySelector('img,video');if(!media)return;lastFocus=document.activeElement;$('#viewerTitle').textContent=card.dataset.title||card.querySelector('h3')?.textContent||'Media Galeri';$('#viewerDescription').textContent=card.querySelector('p')?.textContent||'Koleksi multimedia PlanetBintang';viewerMedia.replaceChildren();const copy=media.cloneNode(true);copy.removeAttribute('loading');if(copy.tagName==='VIDEO'){copy.controls=true;copy.autoplay=false}viewerMedia.append(copy);viewer.classList.add('open');document.body.style.overflow='hidden';$('#viewerClose').focus()}
+function openMedia(card){const media=card.querySelector('img,video');if(!media)return;lastFocus=document.activeElement;const title=card.querySelector('h3')?.textContent||card.dataset.title||'Media Galeri';const description=card.querySelector('p')?.textContent||'Koleksi multimedia PlanetBintang';const src=media.currentSrc||media.getAttribute('src')||'';let fileName='Media tersimpan';try{fileName=decodeURIComponent(new URL(src,document.baseURI).pathname.split('/').pop())||fileName}catch{}$('#viewerTitle').textContent=title;$('#viewerDescription').textContent=description;const meta=$('#viewerMeta');if(meta){meta.replaceChildren();[media.tagName==='VIDEO'?'Video':'Gambar',fileName,card.dataset.category||'media'].forEach(value=>{const chip=document.createElement('span');chip.textContent=value;meta.append(chip)})}const alt=$('#viewerAlt');if(alt)alt.textContent=media.tagName==='IMG'?'Teks alternatif: '+(media.alt||'Belum tersedia'):'Pratinjau video';viewerMedia.replaceChildren();const copy=media.cloneNode(true);copy.removeAttribute('loading');copy.removeAttribute('data-image-state');if(copy.tagName==='VIDEO'){copy.controls=true;copy.autoplay=false}else{copy.alt=media.alt||title;copy.addEventListener('load',()=>{const dimensions=$('#viewerDimensions');if(dimensions)dimensions.textContent=copy.naturalWidth+' × '+copy.naturalHeight+' px'})}viewerMedia.append(copy);viewer.classList.add('open');document.body.style.overflow='hidden';$('#viewerClose').focus()}
 function closeMedia(){viewer.classList.remove('open');viewerMedia.replaceChildren();document.body.style.overflow='';lastFocus?.focus()}
 $('#viewerClose').addEventListener('click',closeMedia);viewer.addEventListener('click',e=>{if(e.target===viewer)closeMedia()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(viewer.classList.contains('open'))closeMedia();if(!panel.classList.contains('hidden'))panel.classList.add('hidden')}if(e.key==='ArrowRight'&&!viewer.classList.contains('open'))showSlide(slide+1);if(e.key==='ArrowLeft'&&!viewer.classList.contains('open'))showSlide(slide-1)});
 $$('#feed .tile,#featuredGrid .tile,#miniGrid .tile').forEach(wireCard);
 $('#kategori')?.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;activeCategory=b.dataset.category;$('#kategori button').forEach(x=>x.classList.toggle('active',x===b));$('#typeFilter').value='all';filterItems();$('#koleksi').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#filter').addEventListener('input',filterItems);$('#typeFilter').addEventListener('change',filterItems);$('#sortFilter').addEventListener('change',filterItems);
 $('#headerSearch').addEventListener('input',e=>{$('#filter').value=e.target.value;filterItems()});
-$$('[data-quick]').forEach(a=>a.addEventListener('click',()=>{activeCategory=a.dataset.quick;$$('#categoryBar button').forEach(x=>x.classList.toggle('active',x.dataset.category===activeCategory));$('#typeFilter').value='all';filterItems()}));
+$('[data-quick]').forEach(a=>a.addEventListener('click',()=>{const category=a.dataset.quick==='video'||a.dataset.quick==='film'?a.dataset.quick:'image';activeCategory=category;$('#typeFilter').value='all';$('#kategori button[data-category]').forEach(x=>x.classList.toggle('active',x.dataset.category===category));filterItems()}));$('[data-select-category]').forEach(a=>a.addEventListener('click',()=>{activeCategory=a.dataset.selectCategory;$('#typeFilter').value='all';$('#kategori button[data-category]').forEach(x=>x.classList.toggle('active',x.dataset.category===activeCategory));filterItems();$('#koleksi').scrollIntoView({behavior:'smooth',block:'start'})}));
 function showSlide(n){slide=(n+slides.length)%slides.length;const s=slides[slide];$('#heroBackground').style.backgroundImage='linear-gradient(90deg,rgba(2,9,20,.96),rgba(2,12,27,.82) 38%,rgba(3,12,25,.1) 83%),linear-gradient(0deg,rgba(3,10,21,.3),transparent 60%),url("'+s.image+'")';$('#heroTitle').innerHTML=esc(s.title)+'<span>'+esc(s.subtitle)+'</span>';$('#heroDescription').textContent=s.description;$$('#heroDots button').forEach((b,i)=>b.setAttribute('aria-current',String(i===slide)))}
 $('#heroPrev').addEventListener('click',()=>showSlide(slide-1));$('#heroNext').addEventListener('click',()=>showSlide(slide+1));$('#heroDots').addEventListener('click',e=>{const i=$$('#heroDots button').indexOf(e.target);if(i>=0)showSlide(i)});
 function applyTheme(){}
@@ -449,17 +450,6 @@ form.addEventListener('submit',async e=>{
 // Sinkronisasi koleksi: tampilkan setiap gambar yang tersimpan di folder /galeri sebagai kartu posting.
 // Arsip posting Galeri diselaraskan dengan berkas gambar yang benar-benar tersedia di folder ini.
 const repositoryGalleryImages = [
- '_2604121201484.jpg',
- '_2604121203027.jpg',
- '_2604130358577.jpg',
- '_2604130403186.jpg',
- '_2604130404401.jpg',
- '_2604130442179.jpg',
- '_2604130444407.jpg',
- '_2604130447372.jpg',
- '_2605190140057.jpg',
- '_2605190141060.jpg',
- '_2605190148281.jpg',
  '1777794051d51d.png',
  '1779938449.png',
  '1779938543.png',
@@ -480,11 +470,23 @@ const repositoryGalleryImages = [
  'ALUNIVERS8.jpg',
  'ALUNIVERSINDONESIA.jpg',
  'APLIKASI.jpg',
- 'd482119cdabc9232339169.png',
  'MONITOR.jpg',
  'MONITORLAYAR.jpg',
+ 'PEMIMPINUMUMPERSMEDIA.png',
  'PERSMEDIA.png',
  'PLANETBINTANGREIC.png',
+ '_2604121201484.jpg',
+ '_2604121203027.jpg',
+ '_2604130358577.jpg',
+ '_2604130403186.jpg',
+ '_2604130404401.jpg',
+ '_2604130442179.jpg',
+ '_2604130444407.jpg',
+ '_2604130447372.jpg',
+ '_2605190140057.jpg',
+ '_2605190141060.jpg',
+ '_2605190148281.jpg',
+ 'd482119cdabc9232339169.png',
  'sumberbrowser.png',
  'sumberbrowserpencarian.png',
  'sumberfolderfilemanajer.png',
@@ -557,6 +559,9 @@ function addRepositoryGalleryPosts(){
 cleanUnavailableGalleryPosts();
 
 addRepositoryGalleryPosts();
+const galleryArchiveStatus=document.createElement('div');galleryArchiveStatus.id='galleryLoadStatus';galleryArchiveStatus.innerHTML='<span>ARSIP REPOSITORI · <strong>'+repositoryGalleryImages.length+' berkas gambar terdaftar</strong></span><span>Daftar diverifikasi dari folder /galeri</span>';
+$('#koleksi')?.insertBefore(galleryArchiveStatus,$('#koleksi').querySelector('.library-tools'));
+document.querySelectorAll('#feed img,#featuredGrid img,#miniGrid img').forEach(img=>{img.addEventListener('error',()=>{const card=img.closest('.tile');if(card){card.dataset.imageState='error';card.remove();filterItems()}},{once:true})});
 // Sepuluh media demo juga ditampilkan di feed utama GALERI.
 const demoGallerySamples=[{"title":"Senja di Pantai","file":"sampel-01-senja-pantai.png","num":1},{"title":"Danau Pegunungan","file":"sampel-02-danau-pegunungan.png","num":2},{"title":"Hutan Tropis","file":"sampel-03-hutan-tropis.png","num":3},{"title":"Kota Malam","file":"sampel-04-kota-malam.png","num":4},{"title":"Teknologi Digital","file":"sampel-05-teknologi-digital.png","num":5},{"title":"Galaksi","file":"sampel-06-galaksi.png","num":6},{"title":"Bunga Mekar","file":"sampel-07-bunga-mekar.png","num":7},{"title":"Arsitektur Modern","file":"sampel-08-arsitektur.png","num":8},{"title":"Ombak Laut","file":"sampel-09-ombak-laut.png","num":9},{"title":"Media & Pers","file":"sampel-10-media-pers.png","num":10}];
 function addDemoGallerySamples(){
