@@ -108,10 +108,13 @@
       "uploadBinary": "PUT {uploadUrl}",
       "sendReview": "POST /api/v1/admin/media/{id}/review",
       "publish": "POST /api/v1/admin/media/{id}/publish",
+      "softDelete": "POST /api/v1/admin/media/{id}/delete",
+      "restore": "POST /api/v1/admin/media/{id}/restore",
+      "privatePreview": "GET /api/v1/admin/media/{id}/content",
       "archive": "POST /api/v1/admin/media/{id}/archive",
       "activity": "GET /api/v1/admin/activity"
     },
-    "notYetAvailable": ["trash-query", "restore", "permanent-delete", "native-reicdb-transaction-adapter"]
+    "notYetAvailable": ["permanent-delete", "native-reicdb-transaction-adapter"]
   },
   "releaseGates": [
     "native-reicdb-engine-implemented",
