@@ -58,3 +58,18 @@ Jangan menghapus modul yang memiliki fungsi atau konten penting hanya demi mengu
 - [ ] Tidak ada error konsol atau aset utama yang gagal dimuat.
 - [ ] Konten penting tetap ada; hanya dekorasi berulang yang dikurangi.
 - [ ] GitHub Pages diuji setelah workflow deployment untuk commit yang tepat berhasil.
+
+
+## Catatan implementasi Prompt 006–010
+
+Status pekerjaan pada branch `work/prompts-001-005-homepage`:
+
+- **006 — Hero:** hierarki judul, deskripsi, metadata, dan dua CTA dipertahankan; lebar teks dan susunan mobile diperjelas.
+- **007 — Dekorasi:** empat kartu dekoratif PlanetBintang/Galaxy/Alamsemesta/Listrikmagnet pada bagian `provider-matrix` dihapus. Modul informatif lain, termasuk identitas RPB dan Media Partner, tetap dipertahankan.
+- **008 — Interaksi:** status hover, focus-visible, menu aktif, dropdown terbuka, kontrol disabled, dan reduced-motion diseragamkan.
+- **009 — Navigasi:** pemeriksaan statis dilakukan pada tautan langsung yang ditemukan di halaman utama. Direktori utama diperiksa memiliki `index.html`; tautan hash diperiksa terhadap ID halaman atau kontrak `data-system-route` pada `system-navigation.js`. Rute bertingkat File Manager, Workspace, Platform, Control Center, AirCloud, dan Enterprise diproses oleh router, bukan oleh elemen ID HTML biasa.
+- **010 — Layout:** token lebar konten, jarak antarseksi, tinggi kontrol, dan aturan responsif dipusatkan pada `homepage-development-006-010.css`.
+
+### Batas verifikasi
+
+Pemeriksaan ini merupakan audit statis terhadap sumber pada branch kerja. Belum membuktikan perilaku browser, keberhasilan pemuatan setiap aset eksternal, atau status publikasi GitHub Pages. Uji visual desktop/mobile dan pemeriksaan runtime tetap wajib sebelum PR digabungkan.
