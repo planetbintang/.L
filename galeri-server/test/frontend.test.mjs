@@ -66,3 +66,10 @@ test('GALERI admin loads audit trail incrementally using server cursors', () => 
   assert.match(adminHtml, /Muat aktivitas berikutnya/);
   assert.match(adminHtml, /activityRows\.concat\(data\.items\|\|\[\]\)/);
 });
+
+
+test('GALERI admin confirms soft-delete and exposes restore as draft', () => {
+  assert.match(adminHtml, /Pindahkan berkas ini ke Berkas Dihapus/);
+  assert.match(adminHtml, /Pulihkan sebagai Draf/);
+  assert.match(adminHtml, /data-action==='delete'&&\!confirm/);
+});
