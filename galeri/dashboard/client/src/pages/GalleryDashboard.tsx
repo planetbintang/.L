@@ -1,4 +1,5 @@
 import { API_BASE } from "@/const";
+import { REIC, reicComponent } from "@/reic/registry";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -51,8 +52,8 @@ export default function GalleryDashboard(){
   async function action(id:string,kind:"review"|"publish"|"archive"){
     try{await api(`/api/v1/admin/media/${id}/${kind}`,{method:"POST"});setNotice(`Status media diperbarui: ${kind}`);await load()}catch(e){setNotice(e instanceof Error?e.message:"Aksi gagal")}
   }
-  if(loading)return <main className="pb-auth-loading">Memuat sesi GALERI…</main>;
-  if(!user)return <main className="pb-auth-gate" style={{maxWidth:520,margin:"8vh auto",padding:28}}>
+  if(loading)return <main className="pb-auth-loading" {...reicComponent(REIC.loading)}>Memuat sesi GALERI…</main>;
+  if(!user)return <main className="pb-auth-gate" {...reicComponent(register?REIC.register:REIC.login)} style={{maxWidth:520,margin:"8vh auto",padding:28}}>
     <div className="pb-auth-mark">✦</div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>{register?"Buat akun GALERI":"Masuk ke GALERI"}</h1>
     <p className="pb-muted">Akun dan sesi dikelola langsung oleh REIC Server. Kata sandi minimal 12 karakter.</p>
     {register&&<label className="pb-form-field">Nama tampilan<input value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Nama pengguna"/></label>}
@@ -63,23 +64,23 @@ export default function GalleryDashboard(){
     {notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}
     <p><Link href="/home" className="pb-text-link">Kembali ke halaman GALERI</Link></p>
   </main>;
-  return <main className="pb-dashboard-shell" style={{display:"block",minHeight:"100vh",padding:24}}>
-    <header className="pb-dashboard-topbar" style={{position:"sticky",top:0,zIndex:2}}><div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>Ruang Kerja</h1></div><div className="pb-top-profile"><strong>{user.name}</strong><span>{user.email} · {user.role}</span><button className="pb-button pb-button-secondary" onClick={()=>void logout()}>Keluar</button></div></header>
+  return <main className="pb-dashboard-shell" {...reicComponent(REIC.shell)} style={{display:"block",minHeight:"100vh",padding:24}}>
+    <header {...reicComponent(REIC.profile)} className="pb-dashboard-topbar" style={{position:"sticky",top:0,zIndex:2}}><div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>Ruang Kerja</h1></div><div className="pb-top-profile"><strong>{user.name}</strong><span>{user.email} · {user.role}</span><button className="pb-button pb-button-secondary" onClick={()=>void logout()}>Keluar</button></div></header>
     <section className="pb-dashboard-content" style={{maxWidth:1200,margin:"24px auto"}}>
-      {notice&&<p className="pb-card" role="status">{notice}</p>}
-      <div className="pb-overview-grid">
+      {notice&&<p {...reicComponent(REIC.notification)} className="pb-card" role="status">{notice}</p>}
+      <div {...reicComponent(REIC.overview)} className="pb-overview-grid">
         <article className="pb-card"><span className="pb-card-kicker">AKUN</span><h2>{user.name}</h2><p>{user.email}</p><p>Peran: <strong>{user.role.toUpperCase()}</strong></p></article>
         <article className="pb-card"><span className="pb-card-kicker">RILEMANAJER STORAGE</span><h2>{bytes(Number(user.used_bytes)||0)} / {bytes(Number(user.quota_bytes)||0)}</h2><p>File disimpan pada namespace privat akun.</p></article>
         <article className="pb-card"><span className="pb-card-kicker">FILE PRIBADI</span><h2>{files.length} berkas</h2><label className="pb-button pb-button-primary">Unggah file<input type="file" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void uploadFile(f);e.currentTarget.value=""}}/></label></article>
       </div>
-      <section className="pb-card" style={{marginTop:20}}><div className="pb-section-heading"><div><span className="pb-card-kicker">PRIVATE STORAGE</span><h2>File Saya</h2></div></div>
+      <section {...reicComponent(REIC.privateFiles)} className="pb-card" style={{marginTop:20}}><div className="pb-section-heading"><div><span className="pb-card-kicker">PRIVATE STORAGE</span><h2>File Saya</h2></div></div>
         {files.length?files.map(f=><div className="pb-item-row" key={f.id}><div><strong>{f.original_name}</strong><small>{f.mime_type} · {bytes(Number(f.size_bytes))}</small></div><span>{new Date(f.created_at).toLocaleDateString("id-ID")}</span><a href={`${API_BASE}/api/v1/files/${f.id}/content`} target="_blank" rel="noreferrer">Unduh</a></div>):<p className="pb-empty">Belum ada file tersimpan.</p>}
       </section>
-      {canManage&&<section className="pb-card" style={{marginTop:20}}><span className="pb-card-kicker">EDITORIAL WORKFLOW</span><h2>Kelola Media GALERI</h2><p className="pb-muted">Editor mengirim Draft ke Review. Hanya Admin yang dapat menerbitkan.</p>
+      {canManage&&<section {...reicComponent(REIC.mediaLibrary)} className="pb-card" style={{marginTop:20}}><span className="pb-card-kicker">EDITORIAL WORKFLOW</span><h2>Kelola Media GALERI</h2><p className="pb-muted">Editor mengirim Draft ke Review. Hanya Admin yang dapat menerbitkan.</p>
         <label className="pb-form-field">Judul media<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Judul konten"/></label>
         <label className="pb-form-field">Deskripsi<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Deskripsi media"/></label>
-        <label className="pb-button pb-button-secondary">Tambah foto/video<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden onChange={e=>{const f=e.target.files?.[0];if(f){setBusy(true);void createMedia(f).catch(err=>setNotice(err instanceof Error?err.message:"Gagal membuat media")).finally(()=>setBusy(false))}e.currentTarget.value=""}}/></label>
-        <div style={{marginTop:18}}>{media.map(item=><div className="pb-item-row" key={item.id}><div><strong>{item.title}</strong><small>{item.owner_email||"GALERI"} · {bytes(Number(item.size_bytes))}</small></div><span className="pb-badge">{item.status}</span>{item.status==="draft"&&<button className="pb-button pb-button-secondary" onClick={()=>void action(item.id,"review")}>Kirim Review</button>}{item.status==="review"&&user.role==="admin"&&<button className="pb-button pb-button-primary" onClick={()=>void action(item.id,"publish")}>Terbitkan</button>}{item.status!=="archived"&&user.role==="admin"&&<button className="pb-button pb-button-secondary" onClick={()=>void action(item.id,"archive")}>Arsipkan</button>}</div>)}</div>
+        <label {...reicComponent(REIC.mediaUploader)} className="pb-button pb-button-secondary">Tambah foto/video<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden onChange={e=>{const f=e.target.files?.[0];if(f){setBusy(true);void createMedia(f).catch(err=>setNotice(err instanceof Error?err.message:"Gagal membuat media")).finally(()=>setBusy(false))}e.currentTarget.value=""}}/></label>
+        <div style={{marginTop:18}}>{media.map(item=><div className="pb-item-row" key={item.id}><div><strong>{item.title}</strong><small>{item.owner_email||"GALERI"} · {bytes(Number(item.size_bytes))}</small></div><span {...reicComponent(REIC.workflowStatus)} className="pb-badge">{item.status}</span>{item.status==="draft"&&<button className="pb-button pb-button-secondary" {...reicComponent(REIC.submitReview)} onClick={()=>void action(item.id,"review")}>Kirim Review</button>}{item.status==="review"&&user.role==="admin"&&<button className="pb-button pb-button-primary" {...reicComponent(REIC.publish)} onClick={()=>void action(item.id,"publish")}>Terbitkan</button>}{item.status!=="archived"&&user.role==="admin"&&<button className="pb-button pb-button-secondary" onClick={()=>void action(item.id,"archive")}>Arsipkan</button>}</div>)}</div>
       </section>}
     </section>
   </main>;
