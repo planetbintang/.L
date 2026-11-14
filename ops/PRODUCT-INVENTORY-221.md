@@ -92,3 +92,30 @@ Pemeriksaan keberadaan file HTML pada branch `io` mengonfirmasi halaman sumber b
 
 ### Keputusan status Prompt 221
 Inventaris sumber HTML kini mencakup beranda, Galeri, Dashboard/Admin Galeri, VendorDomain, VMDESKTOPREIC, OS MEDIA, AIREBER, Hosting, BINTANG, Monitoring, RILE, IRC, Leksikon, REIC Dokumen, dan Perusahaan. Namun audit penuh atas semua berkas, endpoint, pemilik, dependensi, dan uji perilaku belum selesai. Karena itu Prompt 221 tetap **dalam audit**, bukan dinyatakan selesai.
+
+
+## 9. Dependensi lintas modul dan temuan referensi
+
+Pemeriksaan lanjutan pada HTML modul mencatat referensi aset berikut (daftar tidak lengkap):
+
+| Modul | Referensi sumber yang ditemukan | Catatan audit |
+|---|---|---|
+| VendorDomain | `account.js`, `account.css`, tema global | 4 form dan 96 tombol ditemukan dalam markup; alur form dan izin belum diuji. |
+| VMDESKTOPREIC | `bios-auth.js`, `runtime.reicjs`, `reic-language.js`, file REIC/REICSS | 40 tombol ditemukan; validasi login/runtime belum diuji. |
+| OS MEDIA | `index.js`, `account.js`, `hosting/api-config.js`, `hosting-core.js` | Menggunakan modul inti Hosting; kontrak integrasi belum diuji. |
+| AIREBER | `reber-chat-engine.js`, `reber-config.js`, `reber-chat.js`, `reber-app.js`, `ai-feature-center.js` | Menggunakan local file store; autentikasi dan gateway perlu audit backend. |
+| Hosting | `api-config.js`, `account-center.js` | Banyak tautan ke modul `.reic`; perlu validasi rute dan endpoint. |
+| Monitoring | `monitoring.js`, `monitoring.css` | Sumber tersedia; sumber data dan kesegaran status belum diverifikasi. |
+| IRC | `irc.js`, `irc.css` | Form ada; pengiriman pesan dan keamanan belum diuji. |
+| Leksikon | `reic-account.js`, data JSONL dan format entri | Referensi sumber eksternal perlu ditinjau; sinkronisasi akun belum diuji. |
+| Galeri Dashboard/Admin | `dashboard.js`, `api-config.js`, stylesheet dashboard | Terdapat rute upload/library/trash/activity; kontrol akses server belum dibuktikan. |
+
+### Referensi yang perlu diperbaiki atau diverifikasi
+- `aireber/index.html` merujuk `../shared-osmediavm-theme.css`, sedangkan file bernama `shared-osmedia-theme.css` tersedia dan nama yang dirujuk tidak ditemukan pada root branch `io`.
+- `dokumen/index.html` merujuk `../osmediavm/`, tetapi `osmediavm/index.html` tidak ditemukan pada branch `io`. Modul OS MEDIA yang ditemukan berada di `osmedia/index.html`.
+
+Dua temuan di atas adalah hasil pemeriksaan nama/path melalui GitHub Contents API. Belum dilakukan uji browser untuk memastikan dampak aktual; jangan menyatakan semua halaman gagal karenanya. Catat sebagai kandidat perbaikan terverifikasi sebelum mengubah referensi.
+
+## 10. Status Prompt 221 setelah perluasan audit
+
+Status: **audit inventaris sumber dan dependensi awal selesai; Prompt 221 keseluruhan belum selesai**. Yang masih kurang: inventaris file penuh di setiap submodul, pemilik layanan, endpoint/backend, pemetaan izin server-side, dan pengujian fungsi serta keamanan. Lanjutkan dengan audit terarah dan tutup temuan path setelah verifikasi runtime.
