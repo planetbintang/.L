@@ -103,3 +103,15 @@ node scripts/set-role.mjs editor@domain.tld editor
 Alur wajib: `draft → review → published`. Konten tidak bisa dipublikasikan sebelum upload lengkap dan status review. Endpoint publik menjalankan query dengan filter `status='published' AND uploaded_at IS NOT NULL`; berkas draft/review/archived tidak memiliki jalur baca publik. File disimpan di root RILEMANAJER di luar web root, sedangkan PostgreSQL menyimpan metadata dan status publikasi.
 
 Sesudah deploy kode, migrasi `schema/galeri.reic` dijalankan installer. Untuk produksi, siapkan backup PostgreSQL dan direktori data RILEMANAJER, batasi izin direktori, aktifkan TLS, lalu uji peran Admin/Editor dan feed publik sebelum membuka dashboard kepada tim.
+
+
+## Standar REIC GALERI
+
+Kontrak sistem GALERI berada di `galeri/reic/` dan menjadi sumber deklaratif untuk arsitektur, komponen, workflow, dan batas keamanan:
+
+- `system.reic`: modul, runtime adapter, storage dan release gates.
+- `components.reic`: registry komponen antarmuka REIC dan aturan UX.
+- `workflow.reic`: state machine publikasi dan alur upload.
+- `security.reic`: matriks hak akses, batas keamanan, serta prasyarat produksi.
+
+Berkas kontrak menggunakan JSON valid dengan namespace REIC agar dapat divalidasi otomatis dan diproses tooling. Validator `scripts/check-reic-contract.mjs` dijalankan oleh `npm run check`; CI gagal bila modul inti, komponen, transisi publikasi, atau pembatasan role tidak sesuai. React/TypeScript dan Node.js tetap merupakan adapter runtime aktif saat ini. Mengganti nama source menjadi ekstensi REIC saja tidak akan mengubah runtime menjadi interpreter REIC native.
