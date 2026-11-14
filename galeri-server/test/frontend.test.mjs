@@ -112,3 +112,12 @@ test('GALERI search and category filters include both photo and video collection
   assert.match(html, /cards\.filter\(c=>c\.parentElement===feed\)/);
   assert.match(html, /function filterItems\(\)/);
 });
+
+test('GALERI distinguishes unavailable, empty, successful, and failed public feed states from demo samples', () => {
+  assert.match(html, /id="publishedFeedStatus" class="hint" role="status" aria-live="polite"/);
+  assert.match(html, /API publik belum dikonfigurasi[\s\S]*?konten pengguna tidak disimulasikan/);
+  assert.match(html, /Feed publik aktif[\s\S]*?Sampel DEMO tetap diberi label terpisah/);
+  assert.match(html, /belum ada konten pengguna yang diterbitkan/);
+  assert.match(html, /Feed publik gagal dimuat[\s\S]*?koleksi DEMO yang tersedia tetap diberi label sampel/);
+  assert.match(html, /data-demo-sample/);
+});
