@@ -218,8 +218,8 @@ table{color:#e7ebf2}th,td{border-color:#303440}
    <section class="panel"><div id="activityList" class="table-wrap">Belum ada data aktivitas.</div></section>
   </section>
   <section class="view" id="view-trash">
-   <div class="heading"><div><p class="eyebrow">RECYCLE & ARCHIVE</p><h1>Berkas Dihapus</h1><p class="muted">Daftar konten yang telah diarsipkan atau dikeluarkan dari alur publikasi.</p></div><button class="btn" id="refreshTrash" type="button">Segarkan</button></div>
-   <div class="trash-note">Status ini menggunakan arsip konten yang dikembalikan oleh API GALERI. Penghapusan permanen dan pemulihan belum diaktifkan dari halaman ini agar data tidak terhapus tanpa dukungan endpoint server yang terverifikasi.</div>
+   <div class="heading"><div><p class="eyebrow">RECYCLE & ARCHIVE</p><h1>Berkas Dihapus</h1><p class="muted">Arsip dan berkas soft-delete. Berkas yang dihapus dapat dipulihkan kembali sebagai draf.</p></div><button class="btn" id="refreshTrash" type="button">Segarkan</button></div>
+   <div class="trash-note">Penghapusan dari daftar konten menggunakan soft-delete sehingga berkas tidak langsung dimusnahkan. Gunakan tombol Pulihkan untuk mengembalikan berkas terhapus menjadi draf. Penghapusan permanen tetap dinonaktifkan sampai kebijakan retensi dan backup produksi diverifikasi.</div>
    <section class="panel"><div class="panel-head"><h2>Arsip / Berkas Dihapus</h2><span class="pill" id="trashCount">0 item</span></div><div id="trashList" class="card-grid"><p class="muted">Data arsip dimuat setelah login.</p></div></section>
   </section>
   <section class="view" id="view-settings">
