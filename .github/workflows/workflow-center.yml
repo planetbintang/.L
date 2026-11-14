@@ -45,10 +45,17 @@ jobs:
             ".github/workflows/deploy-pages.yml"
           )
           for file in "${required[@]}"; do
-            test -s "$file" || {
-              echo "::error file=$file::Required release input is missing or empty."
-              exit 1
-            }
+            if [[ "$file" == ".nojekyll" ]]; then
+              test -f "$file" || {
+                echo "::error file=$file::Required Pages marker is missing."
+                exit 1
+              }
+            else
+              test -s "$file" || {
+                echo "::error file=$file::Required release input is missing or empty."
+                exit 1
+              }
+            fi
           done
           echo "Required release inputs are present."
 
