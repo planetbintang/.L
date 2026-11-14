@@ -246,6 +246,17 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
 </style>
 <style id="galeri-quality-refresh">
 :root{--galeri-ink:#10243d;--galeri-blue:#1768c5;--galeri-cyan:#40b7e9}
+#mainNav .gallery-nav-group{min-width:0;border:1px solid rgba(114,160,197,.15);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.16)}
+#mainNav .gallery-nav-group summary{min-height:42px;padding:0 11px;display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;color:#54718e;font-size:12px;font-weight:750}
+#mainNav .gallery-nav-group summary::-webkit-details-marker{display:none}
+#mainNav .gallery-nav-group summary:hover,#mainNav .gallery-nav-group[open] summary{color:#155bb3;background:rgba(255,255,255,.5)}
+#mainNav .gallery-nav-chevron{margin-left:auto;transition:transform .16s}
+#mainNav .gallery-nav-group[open] .gallery-nav-chevron{transform:rotate(180deg)}
+#mainNav .gallery-nav-group>a{min-height:36px!important;padding:7px 12px 7px 43px!important;font-size:11px!important;border-top:1px solid rgba(114,160,197,.12)}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-label,body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-chevron{display:none}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group summary{justify-content:center;padding:0!important}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!important}
+@media(max-width:950px){#mainNav .gallery-nav-group>a{padding-left:43px!important}body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-label{display:inline}}
 #accountPanel{scroll-margin-top:88px}
 #accountPanel .section-head{align-items:flex-start}
 #accountPanel .auth-shell{max-width:760px;margin:18px auto 24px;padding:18px;background:linear-gradient(145deg,#0b2035,#102d49);border:1px solid #315a7c;border-radius:14px;box-shadow:0 18px 44px #00172b55}
@@ -283,6 +294,17 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
     <a href="#koleksi" data-quick="image" title="Images"><span class="gallery-nav-icon">▧</span><span class="gallery-nav-label">Images</span></a>
     <a href="#accountPanel" title="Shared Files"><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Shared Files</span></a>
     <a href="#pilihan" title="Favorites"><span class="gallery-nav-icon">☆</span><span class="gallery-nav-label">Favorites</span></a>
+  </div>
+  <div class="gallery-sidebar-section">
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">▦</span><span class="gallery-nav-label">Kategori Media</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#kategori" data-select-category="all">Semua Media</a><a href="#kategori" data-select-category="image">Foto & Gambar</a><a href="#kategori" data-select-category="video">Video</a><a href="#kategori" data-select-category="film">Film</a><a href="#kategori" data-select-category="animation">Animasi</a><a href="#kategori" data-select-category="documentary">Dokumenter</a><a href="#kategori" data-select-category="sport">Sport</a><a href="#kategori" data-select-category="music">Musik</a><a href="#kategori" data-select-category="technology">Teknologi</a><a href="#kategori" data-select-category="nature">Alam</a><a href="#kategori" data-select-category="science">Sains</a><a href="#kategori" data-select-category="other">Lainnya</a>
+    </details>
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Perpustakaan</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#koleksi">Semua Koleksi</a><a href="#pilihan">Koleksi Pilihan</a><a href="#koleksi">Media Terbaru</a><a href="#videoSection">Video & Film</a><a href="#search">Cari Media</a>
+    </details>
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">♙</span><span class="gallery-nav-label">Akun & Sistem</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#accountPanel">Profil Akun</a><a href="#accountPanel">Shared Files</a><a href="#accountPanel">Cloud Storage</a><a href="./dashboard/">Dashboard</a><a href="./admin.html">Pusat Admin</a>
+    </details>
   </div>
   <div class="gallery-sidebar-section gallery-sidebar-bottom"><span class="gallery-sidebar-label">LAINNYA</span>
     <a href="#accountPanel" title="Settings"><span class="gallery-nav-icon">⚙</span><span class="gallery-nav-label">Settings</span></a>
@@ -623,13 +645,6 @@ async function loadRemoteFiles(){
  });
  $('#galeriFileSummary').textContent=files.length+' berkas tersimpan di server';
 }
-$('#saveApiBase').addEventListener('click',async()=>{
- try{const value=new URL(apiInput.value.trim());if(value.protocol!=='https:')throw new Error('Alamat API produksi harus menggunakan HTTPS.');
-  galeriApiBase=value.origin;localStorage.setItem(API_KEY,galeriApiBase);setAccountMessage('Memeriksa koneksi API…');
-  const health=await apiRequest('/api/v1/health');setAccountMessage('API GALERI terhubung · '+health.status);
-  try{await loadGaleriProfile()}catch{setGaleriUser(null);setAccountMessage('API terhubung. Silakan login atau register.')}
- }catch(error){setAccountMessage(error.message)}
-});
 async function submitGaleriAuth(mode){
  const fd=new FormData($('#galeriAuthForm'));
  try{
@@ -795,6 +810,18 @@ toggle.addEventListener('click',()=>{
 sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile()){setMobileOpen(false);render()}}));
 window.addEventListener('resize',()=>{if(!mobile())setMobileOpen(false);render()});
 render();
+})();
+</script>
+<script id="galeri-submenu-controller">
+(()=>{'use strict';
+document.querySelectorAll('#mainNav [data-select-category]').forEach(link=>link.addEventListener('click',()=>{
+ const category=link.dataset.selectCategory;
+ const target=document.querySelector('#kategori [data-category="'+category+'"]');
+ if(target)target.click();
+}));
+document.querySelectorAll('#mainNav .gallery-nav-group').forEach(group=>{
+ group.addEventListener('toggle',()=>{if(group.open)document.querySelectorAll('#mainNav .gallery-nav-group').forEach(other=>{if(other!==group)other.open=false})});
+});
 })();
 </script>
 </body></html>
