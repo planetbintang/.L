@@ -344,6 +344,7 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
 <section id="videoSection"><div class="section-head"><div><h2>Video Gallery</h2><p>Video dan film yang telah dipublikasikan</p></div><a href="./admin.html">Kelola →</a></div><div class="library-grid" id="videoFeed"><div class="empty-state">Video dan film publik akan muncul di sini setelah dipublikasikan dari Dashboard Admin.</div></div></section>
 <section id="koleksi"><div class="section-head"><div><h2>Photo Collections</h2><p>Perpustakaan media · Cari, saring, urutkan, dan buka detail setiap berkas</p></div><button class="btn primary" id="toggleComposer" type="button">＋ Tambah Media</button></div>
 <div class="library-tools" id="search"><input id="filter" type="search" placeholder="⌕ Cari judul atau deskripsi media…" aria-label="Cari koleksi"><select id="typeFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="image">Foto</option><option value="video">Video</option><option value="film">Film</option><option value="animation">Animasi</option><option value="documentary">Dokumenter</option><option value="sport">Sport</option><option value="music">Musik</option><option value="technology">Teknologi</option><option value="nature">Alam</option><option value="science">Sains</option><option value="other">Lainnya</option></select><select id="sortFilter" aria-label="Urutkan koleksi"><option value="default">Urutan bawaan</option><option value="az">Nama A–Z</option><option value="za">Nama Z–A</option></select><span class="count" id="count" aria-live="polite">13 media</span></div>
+<p id="publishedFeedStatus" class="hint" role="status" aria-live="polite">Memeriksa feed publik GALERI…</p>
 <div class="library-grid" id="feed">
 
 
@@ -664,7 +665,9 @@ if(!galeriApiBase)setAccountMessage('Layanan akun belum terhubung. Login dan reg
 $('#galeriLogout').addEventListener('click',async()=>{try{await apiRequest('/api/v1/logout',{method:'POST'});setGaleriUser(null);$('#galeriRemoteFiles').replaceChildren();$('#galeriLogout').hidden=true;setAccountMessage('Anda telah logout.')}catch(error){setAccountMessage(error.message)}});
 $('#refreshGaleriFiles').addEventListener('click',async()=>{try{await loadGaleriProfile();setAccountMessage('Daftar penyimpanan diperbarui.')}catch(error){setAccountMessage(error.message)}});
 async function loadPublishedMedia(){
- if(!galeriApiBase)return;
+ const feedStatus=$('#publishedFeedStatus');
+ if(!galeriApiBase){if(feedStatus)feedStatus.textContent='API publik belum dikonfigurasi. Koleksi sampel yang diberi label DEMO tetap ditampilkan; konten pengguna tidak disimulasikan.';return}
+ if(feedStatus)feedStatus.textContent='Memuat konten yang sudah dipublikasikan dari server…';
  try{
   const response=await fetch(galeriApiBase+'/api/v1/public/media?limit=100',{credentials:'omit',cache:'no-store'});
   if(!response.ok)throw new Error('Feed publik belum tersedia ('+response.status+')');
@@ -690,7 +693,13 @@ async function loadPublishedMedia(){
   });
   filterItems();
   if(videoFeed.querySelectorAll('.tile').length===0)videoFeed.innerHTML='<div class="empty-state">Belum ada video atau film yang dipublikasikan.</div>';
- }catch(error){console.warn('[GALERI public feed]',error)}
+  if(feedStatus)feedStatus.textContent=published.length
+   ? 'Feed publik aktif · '+published.length+' konten diterbitkan dari server. Sampel DEMO tetap diberi label terpisah.'
+   : 'Feed publik berhasil diakses, tetapi belum ada konten pengguna yang diterbitkan. Sampel DEMO bukan publikasi pengguna.';
+ }catch(error){
+  console.warn('[GALERI public feed]',error);
+  if(feedStatus)feedStatus.textContent='Feed publik gagal dimuat. Konten server tidak ditampilkan; koleksi DEMO yang tersedia tetap diberi label sampel.';
+ }
 }
 if(galeriApiBase){loadPublishedMedia();window.addEventListener('focus',loadPublishedMedia);setInterval(loadPublishedMedia,60000);apiRequest('/api/v1/health').then(()=>loadGaleriProfile()).catch(()=>setAccountMessage('API publik dimuat bila tersedia; sesi akun belum login.'))}
 
