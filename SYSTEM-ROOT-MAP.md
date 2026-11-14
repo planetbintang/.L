@@ -14,6 +14,8 @@ Pemetaan ini menjadi kontrak namespace root pada File Manager. Root sistem merup
 
 ## Alur rekonstruksi
 
+Nama root kanonis untuk staging adalah `/system_ext`. Alias salah eja `systsm_ext` hanya metadata kompatibilitas lama dan tidak boleh muncul dalam alur baru.
+
 1. Deteksi/inventaris yang diizinkan masuk ke `/system_ext` sebagai staging.
 2. Tugas rekonstruksi diproses di `/cache`; tugas berat dapat ditunda saat mode hemat baterai aktif.
 3. Validasi skema, izin, checksum, dependensi, dan kompatibilitas dilakukan sebelum promosi.
