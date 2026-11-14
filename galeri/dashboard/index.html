@@ -7,6 +7,21 @@
   <meta name="description" content="Dashboard GALERI PlanetBintang yang terintegrasi dengan sistem galeri repository .L.">
   <title>GALERI Dashboard · PlanetBintang</title>
   <link rel="stylesheet" href="./dashboard.css">
+<style id="dashboard-refinement">
+.sidebar{position:relative;transition:width .2s,padding .2s;min-width:0}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:2px}
+.sidebar-head .side-label{margin:9px 9px 5px}
+.sidebar-collapse{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);background:#f1f7ff;color:var(--blue);font-size:21px;font-weight:800;cursor:pointer}
+.layout.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.layout.sidebar-collapsed .sidebar{padding:25px 8px}
+.layout.sidebar-collapsed .sidebar-head{justify-content:center}
+.layout.sidebar-collapsed .sidebar-head .side-label,.layout.sidebar-collapsed .side-link:not(.active),.layout.sidebar-collapsed .sidebar-note{display:none}
+.layout.sidebar-collapsed .sidebar .side-link{justify-content:center;font-size:0;padding:13px 4px;border-left:0}
+.layout.sidebar-collapsed .sidebar .side-link span{font-size:17px}
+.layout.sidebar-collapsed .sidebar-collapse{transform:rotate(180deg)}
+.menu-card:focus-visible,.sidebar-collapse:focus-visible,.button:focus-visible{outline:2px solid #2b8ce8;outline-offset:2px}
+@media(max-width:720px){.sidebar-head{display:none}.layout.sidebar-collapsed{display:block}.layout.sidebar-collapsed .sidebar{padding:8px}.layout.sidebar-collapsed .sidebar .side-link{display:flex;font-size:12px;padding:10px 12px;justify-content:flex-start}.layout.sidebar-collapsed .sidebar .side-link span{font-size:inherit}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -14,8 +29,8 @@
     <div class="top-actions"><span class="runtime-pill"><i></i> GitHub Pages · Static mode</span><a class="top-link" href="../">Buka GALERI</a><a class="top-link primary" href="../admin.html">Pusat Admin</a></div>
   </header>
   <div class="layout">
-    <aside class="sidebar">
-      <p class="side-label">WORKSPACE</p>
+    <aside class="sidebar" id="dashboardSidebar">
+      <div class="sidebar-head"><p class="side-label">WORKSPACE</p><button class="sidebar-collapse" id="dashboardSidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" title="Ciutkan sidebar">‹</button></div>
       <a class="side-link active" href="./"><span>▦</span> Dashboard</a>
       <p class="side-label">GALERI EXISTING</p>
       <a class="side-link" href="../#kategori"><span>▧</span> Kategori</a>
@@ -44,6 +59,10 @@
         <a class="menu-card" data-menu="akun penyimpanan login register upload api" href="../#accountPanel"><span class="menu-icon green">◉</span><div><h3>Akun & Penyimpanan</h3><p>Login, register, koneksi API, profil, daftar file, dan upload ke storage server.</p><small>Backend-aware · fallback static</small></div><b>→</b></a>
         <a class="menu-card" data-menu="aksara pb-03 geometris titik garis" href="../#aksara"><span class="menu-icon orange">✧</span><div><h3>Aksara PB-03</h3><p>Studio pembentuk aksara titik dan garis dengan tiga sistem glyph dan atlas 26 karakter.</p><small>Interactive script studio</small></div><b>→</b></a>
         <a class="menu-card" data-menu="pusat admin konten publikasi draft review" href="../admin.html"><span class="menu-icon red">⚙</span><div><h3>Pusat Admin</h3><p>Content management, upload, featured, activity, dan pengaturan peran melalui API.</p><small>Server permission aware</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="upload media gambar video film" href="../admin.html?view=upload"><span class="menu-icon blue">⇧</span><div><h3>Upload Media</h3><p>Masuk ke formulir upload gambar, video, film, dan berkas konten.</p><small>Pusat Admin · Upload</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="publish review draf publikasi" href="../admin.html?view=library"><span class="menu-icon green">✓</span><div><h3>Review & Publish</h3><p>Periksa draf, antrean review, dan status konten yang sudah diterbitkan.</p><small>Pusat Admin · Publikasi</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="berkas file storage penyimpanan arsip dihapus" href="../admin.html?view=trash"><span class="menu-icon red">▧</span><div><h3>Arsip & Berkas Dihapus</h3><p>Lihat daftar media yang diarsipkan atau ditandai terhapus oleh layanan.</p><small>Pusat Admin · Arsip</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="aktivitas audit log riwayat" href="../admin.html?view=activity"><span class="menu-icon slate">◷</span><div><h3>Aktivitas & Audit</h3><p>Telusuri aktivitas pengelolaan konten dan catatan audit dari server.</p><small>Pusat Admin · Audit Trail</small></div><b>→</b></a>
         <a class="menu-card" data-menu="hub planetbintang beranda sistem" href="../../"><span class="menu-icon slate">⌂</span><div><h3>Hub PlanetBintang</h3><p>Kembali ke root .L untuk mengakses sistem dan domain PlanetBintang lainnya.</p><small>Repository root</small></div><b>→</b></a>
       </section>
       <section class="system-panel"><div><p class="eyebrow">RUNTIME STATUS</p><h2>Mode publikasi GitHub Pages</h2><p id="syncStatus">Memeriksa katalog existing dari <code>../index.html</code>…</p></div><div class="system-actions"><a class="button" href="https://github.com/planetbintang/.L/tree/io/galeri" target="_blank" rel="noreferrer">Lihat source GALERI ↗</a><button class="button" id="refreshStatus" type="button">Segarkan status</button></div></section>
@@ -51,5 +70,31 @@
     </main>
   </div>
   <script src="./dashboard.js"></script>
+  <script id="dashboard-sidebar-controller">
+(() => {
+  const layout=document.querySelector('.layout');
+  const toggle=document.getElementById('dashboardSidebarToggle');
+  if(!layout||!toggle)return;
+  const mobile=()=>window.matchMedia('(max-width:720px)').matches;
+  let collapsed=false;
+  try{collapsed=localStorage.getItem('planetbintang.galeri.dashboard.sidebar')==='collapsed'}catch(_){}
+  function render(){
+    const isCollapsed=layout.classList.contains('sidebar-collapsed');
+    toggle.setAttribute('aria-expanded',String(!isCollapsed));
+    toggle.setAttribute('aria-label',isCollapsed?'Buka sidebar':'Ciutkan sidebar');
+    toggle.title=isCollapsed?'Buka sidebar':'Ciutkan sidebar';
+    toggle.textContent=isCollapsed?'›':'‹';
+  }
+  if(collapsed&&!mobile())layout.classList.add('sidebar-collapsed');
+  toggle.addEventListener('click',()=>{
+    if(mobile())return;
+    layout.classList.toggle('sidebar-collapsed');
+    try{localStorage.setItem('planetbintang.galeri.dashboard.sidebar',layout.classList.contains('sidebar-collapsed')?'collapsed':'expanded')}catch(_){}
+    render();
+  });
+  window.addEventListener('resize',render);
+  render();
+})();
+</script>
 </body>
 </html>
