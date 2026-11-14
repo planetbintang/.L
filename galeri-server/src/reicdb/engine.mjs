@@ -120,6 +120,19 @@ export async function openReicDb(directory, { schemas = {} } = {}) {
         return [...(state.get(collection) || new Map()).entries()].map(([key, value]) => ({ key, value: clone(value) }));
       });
     },
+    async exportSnapshot(collections) {
+      if (!Array.isArray(collections) || !collections.length) throw new TypeError('Explicit collection list required');
+      return withLock(lockPath, async () => {
+        const { state, sequence } = await loadWal(walPath);
+        validateState(state, schemas);
+        const records = {};
+        for (const name of collections) {
+          validateCollection(name);
+          records[name] = [...(state.get(name) || new Map()).entries()].map(([key, value]) => ({ key, value: clone(value) }));
+        }
+        return { sequence, records };
+      });
+    },
     async transaction(callback) {
       if (typeof callback !== 'function') throw new TypeError('transaction requires a callback');
       return withLock(lockPath, async () => {
