@@ -1,0 +1,43 @@
+/* PlanetBintang authentication UI foundation.
+   Presentation only: does not authenticate users or grant access. */
+:root{
+  --pb-auth-ink:#10213f;--pb-auth-muted:#65748b;--pb-auth-line:rgba(38,86,157,.2);
+  --pb-auth-blue:#0753c8;--pb-auth-soft:#eaf1ff;--pb-auth-danger:#b42318;
+  --pb-auth-success:#137547;--pb-auth-surface:#fff;
+}
+.auth-shell{width:min(100% - 32px,520px);margin:clamp(24px,7vh,76px) auto;padding:clamp(20px,4vw,36px);background:var(--pb-auth-surface);border:1px solid var(--pb-auth-line);box-shadow:0 18px 48px rgba(16,33,63,.08);color:var(--pb-auth-ink)}
+.auth-shell *{box-sizing:border-box}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.auth-brand img{width:42px;height:42px;object-fit:contain}
+.auth-brand strong{display:block;font-size:12px;letter-spacing:.1em}
+.auth-brand small{display:block;margin-top:3px;color:var(--pb-auth-muted);font-size:10px}
+.auth-heading{margin:0;font-size:clamp(25px,4vw,34px);line-height:1.12;letter-spacing:-.045em}
+.auth-description{margin:10px 0 24px;color:var(--pb-auth-muted);font-size:13px;line-height:1.7}
+.auth-form{display:grid;gap:16px}
+.auth-field{display:grid;gap:7px;min-width:0}
+.auth-field label{font-size:11px;font-weight:700}
+.auth-field input,.auth-field select{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--pb-auth-line);border-radius:0;background:#fff;color:var(--pb-auth-ink);font:inherit;font-size:13px}
+.auth-field input::placeholder{color:#98a3b3}
+.auth-field input[aria-invalid=true]{border-color:var(--pb-auth-danger)}
+.auth-hint{font-size:10px;line-height:1.55;color:var(--pb-auth-muted)}
+.auth-error{font-size:11px;line-height:1.5;color:var(--pb-auth-danger)}
+.auth-success{font-size:11px;line-height:1.5;color:var(--pb-auth-success)}
+.auth-submit{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid var(--pb-auth-blue);border-radius:0;background:var(--pb-auth-blue);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.auth-submit:hover{background:#0646a8}
+.auth-submit:disabled{opacity:.55;cursor:not-allowed}
+.auth-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px}
+.auth-links a{color:var(--pb-auth-blue);font-size:11px;text-underline-offset:3px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--pb-auth-muted);font-size:10px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--pb-auth-line)}
+.auth-notice{padding:12px 14px;border:1px solid var(--pb-auth-line);background:var(--pb-auth-soft);font-size:11px;line-height:1.6;color:var(--pb-auth-ink)}
+.auth-notice--warning{border-color:#f0d4a5;background:#fff8e8;color:#785300}
+.auth-status{display:inline-flex;align-items:center;gap:7px;font:10px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.auth-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.auth-status--pending{color:#8a5a00}.auth-status--verified{color:var(--pb-auth-success)}
+.auth-password-meter{height:4px;background:#e8edf5;overflow:hidden}
+.auth-password-meter>span{display:block;height:100%;width:0;background:var(--pb-auth-blue);transition:width .18s ease}
+.auth-consent{display:flex;align-items:flex-start;gap:9px;color:var(--pb-auth-muted);font-size:10px;line-height:1.55}
+.auth-consent input{margin-top:2px;accent-color:var(--pb-auth-blue)}
+.auth-shell :focus-visible{outline:2px solid var(--pb-auth-blue);outline-offset:3px}
+@media(max-width:480px){.auth-shell{width:calc(100% - 20px);margin:18px auto;padding:20px}.auth-brand{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.auth-shell *{transition:none!important}}
