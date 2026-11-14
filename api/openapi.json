@@ -3,7 +3,7 @@
   "info": {
     "title": "PlanetBintang GALERI API",
     "version": "1.0.0",
-    "description": "Contract baseline for API routes already called by the GALERI static client. This document records the client-observed contract; it does not claim a deployed backend."
+    "description": "Contract baseline for API routes already called by the GALERI static client. This document records the client-observed contract; it does not claim a deployed backend. Security controls in this document are deployment requirements, not evidence of an active authentication backend."
   },
   "servers": [
     {
@@ -36,7 +36,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "__Host-pb_session",
-        "description": "Session cookie name is a recommended deployment target; confirm the actual backend cookie before enabling this scheme."
+        "description": "Recommended production cookie: host-only __Host-pb_session; Secure, HttpOnly, Path=/, SameSite=Lax or stricter, no Domain attribute. Backend must issue, rotate, expire, and revoke opaque sessions. Not confirmed as deployed."
       }
     },
     "schemas": {
@@ -45,6 +45,16 @@
         "properties": {
           "error": {
             "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+            "description": "Stable machine-readable error code; never contains secrets."
+          },
+          "requestId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Opaque correlation identifier; contains no credentials or personal data."
           }
         },
         "required": [
@@ -505,7 +515,7 @@
         ],
         "operationId": "registerAccount",
         "summary": "Register a GALERI account",
-        "description": "The current client sends email, password, and optional displayName. Registration must not return a reusable password or secret.",
+        "description": "The current client sends email, password, and optional displayName. Registration must not return a reusable password or secret. Server requirements: validate request size and fields, use generic authentication failure responses, enforce origin/CSRF protections against login CSRF, rate-limit by account and network signals, and never log request bodies or passwords.",
         "requestBody": {
           "required": true,
           "content": {
@@ -539,6 +549,12 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Rate limit exceeded; include Retry-After when applicable."
+          },
+          "503": {
+            "description": "Authentication service temporarily unavailable."
           }
         }
       }
@@ -580,8 +596,15 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Rate limit exceeded; include Retry-After when applicable."
+          },
+          "503": {
+            "description": "Authentication service temporarily unavailable."
           }
-        }
+        },
+        "description": " Server requirements: validate request size and fields, use generic authentication failure responses, enforce origin/CSRF protections against login CSRF, rate-limit by account and network signals, and never log request bodies or passwords."
       }
     },
     "/api/v1/logout": {
@@ -610,7 +633,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "Session-bound anti-CSRF token. Also validate Origin/Referer against configured trusted origins.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ]
       }
     },
     "/api/v1/me": {
@@ -765,7 +800,19 @@
           "415": {
             "description": "Unsupported or mismatched media signature"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "Session-bound anti-CSRF token; validate trusted Origin on server.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ]
       }
     },
     "/api/v1/files/{fileId}/content": {
@@ -829,6 +876,16 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "Session-bound anti-CSRF token. Also validate Origin/Referer against configured trusted origins.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
             }
           }
         ],
