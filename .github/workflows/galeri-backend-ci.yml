@@ -19,11 +19,12 @@ permissions:
 
 concurrency:
   group: galeri-backend-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: galeri-server
