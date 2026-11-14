@@ -97,10 +97,12 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, audit: rows });
         }
         if (action === "usage") {
-          const rows = auth.user.role === "admin"
+          if (auth.user.role === "admin" && !hasPermission(auth.user.role, "members:read")) return fail(request, "Izin members:read diperlukan.", 403);
+          const isAdmin = hasPermission(auth.user.role, "members:read");
+          const rows = isAdmin
             ? await db.select().from(aireberUsage).orderBy(desc(aireberUsage.createdAt)).limit(200)
             : await db.select().from(aireberUsage).where(eq(aireberUsage.userId, auth.user.id)).orderBy(desc(aireberUsage.createdAt)).limit(100);
-          const members = auth.user.role === "admin"
+          const members = isAdmin
             ? (await db.select().from(aireberUsers).orderBy(desc(aireberUsers.createdAt)).limit(250)).map((member) => ({ id: member.id, email: member.email, name: member.displayName, plan: member.plan, quotaRequests: member.quotaRequests, usedRequests: member.usedRequests, status: member.status }))
             : undefined;
           return json(request, { ok: true, quota: { plan: auth.user.plan, limit: auth.user.quotaRequests, used: auth.user.usedRequests, remaining: Math.max(0, auth.user.quotaRequests - auth.user.usedRequests), resetAt: auth.user.quotaResetAt }, usage: rows, members });
