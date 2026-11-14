@@ -656,7 +656,7 @@ async function submitGaleriAuth(mode){
 }
 $('#authModeLogin').addEventListener('click',()=>setAuthMode('login'));
 $('#authModeRegister').addEventListener('click',()=>setAuthMode('register'));
-$('#galeriAuthForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;submitGaleriAuth(authMode)});
+$('#galeriAuthForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;if(authMode==='login')submitGaleriAuth('login');else submitGaleriAuth('register')});
 $('#galeriLogout').hidden=true;
 setAuthMode('login');
 if(!galeriApiBase)setAccountMessage('Layanan akun belum terhubung. Login dan registrasi tidak akan berpura-pura berhasil; data hanya dapat tersimpan setelah backend aktif.');
