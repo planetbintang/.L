@@ -259,3 +259,28 @@ Status: temuan kode navigasi didokumentasikan; runtime belum diverifikasi.
 Pembacaan dua file navigasi tidak cukup untuk menyimpulkan kontrak API, autentikasi, atau otorisasi backend. Hasil pencarian kode berbasis indeks yang kosong/tidak relevan juga tidak membuktikan endpoint tidak ada. Daftar endpoint dan model izin harus diturunkan dari sumber backend per modul dan diuji langsung pada lingkungan yang berwenang. Tidak ada secret, akun, data pengguna, DNS, pembayaran, atau konfigurasi produksi yang diubah.
 
 Gerbang Prompt 221 tetap terbuka. Audit navigasi menambah bukti sumber, tetapi inventaris osmedia/ per subfolder, endpoint per modul, owner operasional, health-check, serta tes runtime dan keamanan masih belum selesai.
+
+
+## 20. Audit terperinci OS MEDIA — infrastruktur-150
+
+Pemeriksaan dilakukan melalui Git Trees API pada subtree `osmedia/infra-150` di branch `io`, menggunakan subtree SHA `8b6ff2e872cc2461709951a9953d551d15a996b7`.
+
+Hasil yang dapat dihitung tanpa pemotongan:
+- 464 entri total: 454 berkas dan 10 direktori.
+- Tepat 151 berkas `.reic`, 151 berkas `.css`, dan 151 berkas `.js`, ditambah satu README.
+- 10 kelompok tingkat pertama: `ai-otomasi`, `database-data`, `desktop-navigasi`, `devops-deployment`, `filemanager-filesystem`, `identitas-desain`, `keamanan-privasi`, `ketahanan-tata-kelola`, `runtime-api`, dan `server-cloud`.
+- Pola pasangan file menunjukkan satu definisi REIC, satu stylesheet, dan satu JavaScript untuk setiap komponen yang terdaftar pada subtree ini. Keberadaan tiga berkas bukan bukti bahwa komponen telah diimpor atau dijalankan oleh runtime.
+
+### Pemeriksaan katalog OS MEDIA
+
+- `osmedia/README.md` menyebut runtime membaca konfigurasi JSON dan menyajikan katalog; halaman statis tidak menjalankan proses OS, server, DNS, atau kode aplikasi arbitrer.
+- `osmedia/index.js` memuat katalog dari `./recordin/manifest.json`, lalu fallback ke `../scripts/html-reic-migration-manifest.txt`; jika keduanya tidak tersedia, UI menampilkan pesan katalog belum tersedia.
+- Filter awal pada halaman katalog adalah `infrastruktur-150`; rendering dibatasi 180 kartu per tampilan dan pencarian mempersempit hasil.
+- Halaman `osmedia/components/index.html` memuat manifest induk dan shard, memeriksa jumlah komponen sama dengan 15.000, serta menampilkan file REIC/CSS/JS dan tautan GitHub/Pages. Kegagalan jumlah manifest memunculkan error komponen.
+- Halaman komponen menyebut tujuan domain `planetbintang.com`, namun teksnya sendiri mengingatkan DNS dan sertifikat harus aktif. Ini bukan bukti domain tersebut aktif.
+
+### Batas audit OS MEDIA
+
+Subtree `infra-150` berhasil dihitung lengkap dan tidak truncated. Ini tidak menyelesaikan inventaris `osmedia/` keseluruhan: folder `berkas_sistem`, `infra-1500`, `infra-15000`, `pusat_aplikasi`, `pusat_integrasi`, `mesin_runtime`, dan `recordin` perlu diaudit terpisah. Belum ada uji browser, pemuatan manifest di GitHub Pages, atau verifikasi bahwa seluruh file JavaScript/CSS terhubung ke katalog.
+
+Status Prompt 221 tetap **belum selesai** sampai subfolder besar lain diinventaris, manifest divalidasi, runtime diuji, dan pemilik operasional ditetapkan.
