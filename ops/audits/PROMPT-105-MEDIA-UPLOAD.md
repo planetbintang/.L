@@ -1,24 +1,18 @@
 # PROMPT 105 — ALUR UNGGAH DAN PUBLIKASI MEDIA
 
 Tanggal: 2026-11-15
+Branch: `work/prompts-101-120-gallery-admin-quality`
 
-## Hasil pemeriksaan
-- Tidak ditemukan implementasi unggah Galeri pada paket yang diperiksa.
-- Tidak ada direktori `galeri-server/` dalam tree commit, walaupun workflow CI/deploy merujuk direktori tersebut.
-- Tidak ada endpoint storage atau kontrak API unggah yang dapat diverifikasi.
-- Tidak ada mekanisme server-side untuk memeriksa isi berkas, MIME, ukuran, izin admin, atau audit log.
+## Implementasi UI
+- Mengganti placeholder `bintang/packages/reicmedia/index.html` dengan formulir persiapan media.
+- Memvalidasi tipe JPEG, PNG, WebP dan batas ukuran 10 MB di browser.
+- Menyediakan pratinjau lokal, metadata judul/deskripsi/teks alternatif, dan pesan status.
+- Membersihkan object URL pratinjau.
+- Menyatakan dengan jelas bahwa belum ada unggah, penyimpanan, atau publikasi server.
+- Memperbarui README dengan kebutuhan validasi server dan keamanan.
 
-## Keputusan keamanan
-Form unggah yang hanya berjalan di browser tidak dapat memberikan penyimpanan persisten atau publikasi terkontrol. Karena itu, tombol unggah/publikasi tidak dibuat sebagai simulasi dan tidak ada berkas yang diunggah ke produksi.
-
-## Prasyarat implementasi
-1. Sediakan backend dan object storage dengan konfigurasi rahasia di server.
-2. Validasi ukuran, MIME, signature/isi berkas, dan nama objek di server.
-3. Terapkan otorisasi admin pada endpoint, bukan hanya menyembunyikan tombol.
-4. Buat alur draft, review, dan publish yang eksplisit.
-5. Tambahkan metadata judul, deskripsi, dan teks alternatif.
-6. Tambahkan idempotency, audit log, pembatalan, dan penanganan kegagalan.
-7. Uji unggah, pratinjau, publikasi, dan pemulihan pada staging.
+## Batasan
+Validasi klien dapat dilewati dan tidak membuktikan keamanan isi berkas. Backend belum tersedia untuk pemeriksaan MIME/isi, penyimpanan objek, izin admin, status draf/tinjau/publikasi, idempotensi, atau audit log. Tidak ada berkas yang dikirim ke server.
 
 ## Status
-Prompt 105 **tertahan oleh backend dan object storage yang belum tersedia**. Tidak ada perubahan data produksi atau operasi destruktif.
+Prompt 105: kerangka UI persiapan unggah diterapkan. Unggah persisten dan publikasi tetap tertahan sampai backend dan kontrol keamanan tersedia.
