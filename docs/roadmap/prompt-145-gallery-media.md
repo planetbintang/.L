@@ -43,7 +43,7 @@ Tidak ada unggahan pengguna, metadata, file media, status publikasi, atau isi di
 
 - Perubahan dan pengujian telah disimpan pada branch `io` dan dibaca kembali.
 - GitHub Actions `GALERI Backend CI` untuk SHA pengujian terdeteksi `pending` saat pemeriksaan.
-- GitHub Pages untuk SHA pengujian terdeteksi `queued`; deployment belum boleh dinyatakan berhasil.
+- GitHub Pages untuk SHA pengujian `9c1fec6e46d90177ea6b36ff65029c6a3aefc612` berakhir `cancelled`; deployment untuk perubahan aplikasi ini belum berhasil diverifikasi. Workflow Pages untuk HEAD dokumentasi terbaru `95d784d62b6475532e8fe5863dbd67852849f245` masih `queued` saat pemeriksaan.
 - Workflow `create-500-repositories.yml` kembali berstatus `failure` pada SHA pengujian. Workflow tersebut tidak dijalankan ulang dan tidak diubah.
 - Pengujian browser nyata, upload ke server aktif, alur publikasi nyata, dan pemulihan data produksi belum dilakukan.
 - README backend menyatakan API/PostgreSQL/storage perlu dipasang pada server; kode di branch tidak membuktikan API GALERI sudah online.
