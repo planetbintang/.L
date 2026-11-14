@@ -225,3 +225,37 @@ Hitungan ini memperluas cakupan inventaris direktori, tetapi belum menjadi inven
 - Tidak ada browser runtime, endpoint health produksi, database, atau server eksternal yang diuji langsung.
 
 Prompt 221 tetap **belum selesai**. Langkah audit selanjutnya adalah memecah inventaris `osmedia/` dan submodul besar lain per folder, memverifikasi route/API masing-masing modul, menetapkan owner operasional, dan menguji layanan yang benar-benar telah dideploy.
+
+
+## 18. Audit navigasi dan pengendali rute (pemeriksaan lanjutan)
+
+Sumber yang diperiksa pada branch produksi io: system-navigation.js dan navigation-fix.js.
+
+- Peta rute JavaScript mencakup beranda, pencarian #cari, workspace, File Manager, repositori, host, Control Center, Manage/Execute, SNAPS, Air Cloud, platform, dan Enterprise.
+- routeFromHash() menerjemahkan hash menjadi rute. applyRoute() mengatur visibilitas halaman [data-system-page], status tautan aktif, event planetbintang:route-change, dan URL melalui History API.
+- Deep-link khusus didukung untuk #fileManager/<path>, #enterprise/arch/<slug>, dan #aircloud/<slug>.
+- navigation-fix.js mengelola dropdown, menutup dropdown lain, memposisikan panel, menangani ArrowDown/Escape, dan menyelaraskan aria-expanded.
+- Handler dropdown dipusatkan di navigation-fix.js; komentar pada system-navigation.js menjelaskan bahwa handler kedua dapat menyebabkan toggle ganda. Ini adalah temuan kode, bukan hasil uji browser.
+
+### Risiko yang ditemukan dari pembacaan statis
+
+1. Hash yang tidak dikenal menghasilkan null. Handler popstate dan hashchange hanya menerapkan rute jika hasilnya truthy; perilaku URL tak dikenal perlu ditetapkan agar halaman tidak tertinggal pada tampilan lama tanpa pesan.
+2. Belum ada bukti pengujian pembaca layar, urutan fokus, navigasi keyboard lengkap, kontras, dan zoom.
+3. Posisi dropdown berbasis viewport memerlukan pengujian pada layar sempit, zoom 200%, orientasi, serta menu dekat tepi kanan.
+4. Peta rute tidak membuktikan setiap target halaman, komponen renderer, atau backend tersedia.
+
+### Matriks uji yang wajib dilakukan
+
+- Setiap tautan utama/submenu: hash tujuan, halaman yang terlihat, status aktif, dan tidak ada error konsol.
+- Dropdown: pointer, Enter, Space, ArrowDown, Escape, Tab, Shift+Tab; hanya satu dropdown terbuka.
+- Deep-link, refresh, Back/Forward, hash tidak dikenal, dan path bersarang.
+- Viewport 320/360 px, tablet, desktop, zoom 200%, portrait dan landscape.
+- Atribut ARIA dan fokus harus konsisten dengan status visual.
+
+Status: temuan kode navigasi didokumentasikan; runtime belum diverifikasi.
+
+## 19. Status endpoint dan keamanan setelah pemeriksaan navigasi
+
+Pembacaan dua file navigasi tidak cukup untuk menyimpulkan kontrak API, autentikasi, atau otorisasi backend. Hasil pencarian kode berbasis indeks yang kosong/tidak relevan juga tidak membuktikan endpoint tidak ada. Daftar endpoint dan model izin harus diturunkan dari sumber backend per modul dan diuji langsung pada lingkungan yang berwenang. Tidak ada secret, akun, data pengguna, DNS, pembayaran, atau konfigurasi produksi yang diubah.
+
+Gerbang Prompt 221 tetap terbuka. Audit navigasi menambah bukti sumber, tetapi inventaris osmedia/ per subfolder, endpoint per modul, owner operasional, health-check, serta tes runtime dan keamanan masih belum selesai.
