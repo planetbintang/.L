@@ -173,9 +173,9 @@ export const Route = createFileRoute("/api/account")({
         }
         if (action === "save-file") {
           const path = safePath(body.path);
-          const name = clean(body.name, 180).replace(/[\\u0000-\\u001f\\u007f]/g, "");
+          const name = clean(body.name, 180).replace(/[\u0000-\u001f\u007f]/g, "");
           const content = String(body.content ?? "");
-          if (!path || !name || name === "." || name === ".." || name.includes("/") || name.includes("\\\\")) {
+          if (!path || !name || name === "." || name === ".." || name.includes("/") || name.includes("\\")) {
             return fail(request, "Path atau nama file tidak valid.", 400);
           }
           const size = new TextEncoder().encode(content).byteLength;
