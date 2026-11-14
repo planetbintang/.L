@@ -1,4 +1,4 @@
-import { API_BASE, startLogin } from "@/const";
+import { API_BASE } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
