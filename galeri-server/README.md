@@ -115,3 +115,9 @@ Kontrak sistem GALERI berada di `galeri/reic/` dan menjadi sumber deklaratif unt
 - `security.reic`: matriks hak akses, batas keamanan, serta prasyarat produksi.
 
 Berkas kontrak menggunakan JSON valid dengan namespace REIC agar dapat divalidasi otomatis dan diproses tooling. Validator `scripts/check-reic-contract.mjs` dijalankan oleh `npm run check`; CI gagal bila modul inti, komponen, transisi publikasi, atau pembatasan role tidak sesuai. React/TypeScript dan Node.js tetap merupakan adapter runtime aktif saat ini. Mengganti nama source menjadi ekstensi REIC saja tidak akan mengubah runtime menjadi interpreter REIC native.
+
+## Target database: REICDB
+
+REICDB is now the approved PlanetBintang database target and its contract is defined in `galeri/reic/reicdb.reic`. The native engine, Node.js driver, import tooling, and production cutover are not implemented yet. The current GALERI backend still imports `pg` and uses PostgreSQL; this is intentionally retained as the source of truth until migration gates pass. Do not remove PostgreSQL or claim REICDB is active before engine tests, data reconciliation, API compatibility tests, backup/restore verification, and an approved rollback-capable cutover.
+
+See `reicdb/README.md` for the implementation sequence and safety requirements.
