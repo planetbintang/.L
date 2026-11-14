@@ -1,0 +1,22 @@
+/* GALERI quality and collection refresh — prompts 011–015 */
+:root{--gallery-card-border:#2d3b50;--gallery-accent:#147df5}
+#featuredGrid,#miniGrid,#feed,#videoFeed{align-items:stretch}
+#feed .tile,#featuredGrid .tile,#miniGrid .tile,#videoFeed .tile{display:flex;flex-direction:column;min-height:100%}
+#feed .tile img,#featuredGrid .tile img,#miniGrid .tile img,#videoFeed .tile img,
+#feed .tile video,#featuredGrid .tile video,#miniGrid .tile video,#videoFeed .tile video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0c1726}
+#feed .tile-body,#featuredGrid .tile-body,#miniGrid .tile-body{display:flex;flex:1;flex-direction:column;align-items:stretch}
+#feed .tile-footer{margin-top:auto}
+#feed .tile:focus-visible,#featuredGrid .tile:focus-visible,#miniGrid .tile:focus-visible{outline:3px solid #4bb5ff;outline-offset:3px}
+#feed .tile img[ data-image-state="error"]{opacity:.35}
+#galleryLoadStatus{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;margin:0 0 12px;border:1px solid #31506e;background:#111c2b;color:#b9cbe0;font-size:11px}
+#galleryLoadStatus strong{color:#8ed4ff}
+#mediaViewer .viewer-card{border-radius:12px}
+#mediaViewer .viewer-media{padding:12px;min-height:180px}
+#mediaViewer .viewer-media img{max-width:100%;max-height:66vh;object-fit:contain}
+#mediaViewer .viewer-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+#viewerMeta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+#viewerMeta span{display:inline-flex;align-items:center;min-height:26px;padding:4px 8px;border:1px solid #36516f;background:#101f32;color:#c3d6ea;font-size:10px;border-radius:5px}
+#viewerAlt{margin-top:8px;color:#9fb5ce;font-size:11px;overflow-wrap:anywhere}
+#kategori button:focus-visible,#mainNav a:focus-visible,#filter:focus-visible,#typeFilter:focus-visible,#sortFilter:focus-visible{outline:2px solid #56baff;outline-offset:2px}
+.gallery-filter-empty{grid-column:1/-1}
+@media(max-width:680px){#mediaViewer .viewer-info{grid-template-columns:1fr}#mediaViewer .viewer-close{justify-self:end;grid-row:1}#viewerMeta span{font-size:9px}}
