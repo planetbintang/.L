@@ -187,15 +187,76 @@ main{max-width:none;width:auto;margin:0!important;padding:88px 24px 52px!importa
 @media(max-width:1050px){.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-left:18px!important;padding-right:18px!important}}
 @media(max-width:680px){main{padding:72px 10px 82px!important}.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile-body{padding:9px}.tile h3,.tile-body h3{font-size:12px}.tile p,.tile-body p{font-size:10px;min-height:3em}.section-head h2{font-size:16px}.section-head p{font-size:10px}}
 @media(max-width:380px){.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style id="galeri-collapsible-sidebar">
+:root{--gallery-sidebar-open:244px;--gallery-sidebar-closed:68px}
+body{--gallery-sidebar-width:var(--gallery-sidebar-open)}
+body.gallery-sidebar-collapsed{--gallery-sidebar-width:var(--gallery-sidebar-closed)}
+.brandbar{margin-left:var(--gallery-sidebar-width)!important;transition:margin-left .22s ease}
+.nav#mainNav{position:fixed!important;z-index:60!important;inset:0 auto 0 0!important;width:var(--gallery-sidebar-open)!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;white-space:normal!important;background:linear-gradient(180deg,#e8f5ff 0%,#dceefc 100%)!important;color:#244968!important;border-right:1px solid #d4e8f7!important;box-shadow:5px 0 22px rgba(36,88,132,.07);transition:width .22s ease,transform .22s ease!important}
+.gallery-sidebar-head{min-height:74px;padding:0 14px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(114,160,197,.22)}
+.gallery-sidebar-brand{min-width:0;display:flex;align-items:center;gap:11px;color:#183b5d!important}
+.gallery-sidebar-mark{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;color:#fff;background:linear-gradient(145deg,#54b6ef,#2563eb);border-radius:11px;font-size:21px;font-weight:900}
+.gallery-sidebar-brand-copy{min-width:0}.gallery-sidebar-brand-copy strong,.gallery-sidebar-brand-copy small{display:block;white-space:nowrap}.gallery-sidebar-brand-copy strong{font-size:15px;letter-spacing:.04em}.gallery-sidebar-brand-copy small{margin-top:3px;color:#7691aa;font-size:9px;letter-spacing:.1em}
+.gallery-sidebar-toggle{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;color:#567895;background:rgba(255,255,255,.65);border:1px solid #c9deef;border-radius:9px;font-size:22px;line-height:1;cursor:pointer}
+.gallery-sidebar-toggle:hover{color:#0755c9;background:#fff;border-color:#9dc9ed}
+.toggle-closed{display:none}
+.gallery-sidebar-section{padding:17px 11px 5px;display:grid;gap:5px}
+.gallery-sidebar-label{padding:0 11px 7px;color:#88a1b7;font-size:9px;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+.nav#mainNav .gallery-sidebar-section a{min-height:42px;padding:0 11px!important;display:flex!important;align-items:center!important;gap:12px!important;color:#54718e!important;background:transparent!important;border:0!important;border-radius:9px!important;font-size:13px!important;font-weight:650!important;letter-spacing:0!important;white-space:nowrap!important;transition:background .16s,color .16s!important}
+.nav#mainNav .gallery-sidebar-section a:hover{color:#24598d!important;background:rgba(255,255,255,.62)!important}
+.nav#mainNav .gallery-sidebar-section a.active{color:#155bb3!important;background:#c5e5ff!important;box-shadow:inset 0 0 0 1px rgba(133,198,243,.27)}
+.gallery-nav-icon{width:22px;height:22px;display:grid;place-items:center;flex:0 0 22px;color:#4e83b0;font-size:19px;font-weight:700}
+.gallery-nav-label{overflow:hidden;text-overflow:ellipsis}
+.gallery-sidebar-bottom{margin-top:12px;padding-top:14px;border-top:1px solid rgba(114,160,197,.2)}
+.gallery-sidebar-foot{margin-top:auto;min-height:56px;padding:13px 20px;display:flex;align-items:center;gap:9px;border-top:1px solid rgba(114,160,197,.2);color:#7895ad;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.gallery-sidebar-status{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#25b981;box-shadow:0 0 0 4px #25b98120}
+body{padding-left:var(--gallery-sidebar-width);transition:padding-left .22s ease}
+.brandbar{margin-left:0!important}
+main{margin-left:0!important}
+.right-rail{right:18px}
+body.gallery-sidebar-collapsed .nav#mainNav{width:var(--gallery-sidebar-closed)!important}
+body.gallery-sidebar-collapsed .gallery-sidebar-head{padding:0;justify-content:center;flex-direction:column;gap:6px}
+body.gallery-sidebar-collapsed .gallery-sidebar-brand-copy,
+body.gallery-sidebar-collapsed .gallery-sidebar-label,
+body.gallery-sidebar-collapsed .gallery-nav-label{display:none}
+body.gallery-sidebar-collapsed .gallery-sidebar-brand{justify-content:center}
+body.gallery-sidebar-collapsed .gallery-sidebar-toggle{width:36px;height:30px}
+body.gallery-sidebar-collapsed .toggle-open{display:none}
+body.gallery-sidebar-collapsed .toggle-closed{display:inline}
+body.gallery-sidebar-collapsed .gallery-sidebar-section{padding-left:8px;padding-right:8px}
+body.gallery-sidebar-collapsed .nav#mainNav .gallery-sidebar-section a{justify-content:center;padding:0!important}
+body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padding:12px 0}
+@media(max-width:950px){body{padding-left:0}.brandbar{margin-left:0!important}.nav#mainNav{transform:translateX(-100%);width:min(280px,84vw)!important;box-shadow:12px 0 35px #173b5b33}.nav#mainNav.gallery-sidebar-mobile-open{transform:translateX(0)}body.gallery-sidebar-collapsed .nav#mainNav{width:min(280px,84vw)!important}body.gallery-sidebar-collapsed .gallery-sidebar-head{padding:0 14px 0 18px;flex-direction:row;justify-content:space-between}body.gallery-sidebar-collapsed .gallery-sidebar-brand-copy,body.gallery-sidebar-collapsed .gallery-sidebar-label,body.gallery-sidebar-collapsed .gallery-nav-label{display:block}body.gallery-sidebar-collapsed .gallery-sidebar-section{padding-left:11px;padding-right:11px}body.gallery-sidebar-collapsed .nav#mainNav .gallery-sidebar-section a{justify-content:flex-start;padding:0 11px!important}body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:flex-start;padding:13px 20px}body.gallery-sidebar-collapsed .gallery-sidebar-toggle{width:34px;height:34px}.gallery-sidebar-toggle .toggle-closed{display:none!important}.gallery-sidebar-toggle .toggle-open{display:inline!important}.gallery-sidebar-toggle[aria-expanded=false] .toggle-open{display:none!important}.gallery-sidebar-toggle[aria-expanded=false] .toggle-closed{display:inline!important}}
+@media(max-width:680px){.brandbar{padding-left:12px!important;padding-right:12px!important}.right-rail{display:none!important}main{margin-right:0!important}}
+@media(min-width:951px){.gallery-sidebar-toggle[aria-expanded=true] .toggle-open{display:inline}.gallery-sidebar-toggle[aria-expanded=true] .toggle-closed{display:none}}
+</style>
+</head>
 <body>
 <header class="brandbar">
 <a class="brand" href="./"><span class="mark">✦</span><span><strong>GALERI</strong><small>PLANETBINTANG · MEDIA CENTER</small></span></a>
 <label class="search"><input id="headerSearch" type="search" placeholder="Cari foto, video, film, koleksi..." aria-label="Cari media GALERI"><span>⌕</span></label>
 <div class="utility-links"><button class="header-icon" type="button" aria-label="Notifikasi">♧</button><button class="header-action" id="headerUpload" type="button">⇧ Upload</button><a class="profile-chip" href="#accountPanel"><span class="profile-avatar">P</span><span><b>Pengguna GALERI</b><small id="headerAccountStatus">Login / Register</small></span></a></div>
 </header>
-<nav class="nav" id="mainNav" aria-label="Menu utama">
-<a href="./" class="active">Home</a><a href="#videoSection" data-quick="video">Videos</a><a href="#videoSection" data-quick="film">Movies</a><a href="#koleksi" data-quick="image">Images</a><a href="#accountPanel">Shared Files</a><a href="#pilihan">Favorites</a><a href="#accountPanel">Settings</a><a href="#accountPanel">Help</a><a href="./admin.html">Admin</a>
+<nav class="nav" id="mainNav" aria-label="Menu utama" data-sidebar>
+  <div class="gallery-sidebar-head">
+    <a class="gallery-sidebar-brand" href="./"><span class="gallery-sidebar-mark">✦</span><span class="gallery-sidebar-brand-copy"><strong>GALERI</strong><small>PLANETBINTANG</small></span></a>
+    <button class="gallery-sidebar-toggle" id="gallerySidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="mainNav" title="Ciutkan sidebar"><span class="toggle-open" aria-hidden="true">‹</span><span class="toggle-closed" aria-hidden="true">☰</span></button>
+  </div>
+  <div class="gallery-sidebar-section"><span class="gallery-sidebar-label">MENU UTAMA</span>
+    <a href="./" class="active" title="Home"><span class="gallery-nav-icon">⌂</span><span class="gallery-nav-label">Home</span></a>
+    <a href="#videoSection" data-quick="video" title="Videos"><span class="gallery-nav-icon">▷</span><span class="gallery-nav-label">Videos</span></a>
+    <a href="#videoSection" data-quick="film" title="Movies"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Movies</span></a>
+    <a href="#koleksi" data-quick="image" title="Images"><span class="gallery-nav-icon">▧</span><span class="gallery-nav-label">Images</span></a>
+    <a href="#accountPanel" title="Shared Files"><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Shared Files</span></a>
+    <a href="#pilihan" title="Favorites"><span class="gallery-nav-icon">☆</span><span class="gallery-nav-label">Favorites</span></a>
+  </div>
+  <div class="gallery-sidebar-section gallery-sidebar-bottom"><span class="gallery-sidebar-label">LAINNYA</span>
+    <a href="#accountPanel" title="Settings"><span class="gallery-nav-icon">⚙</span><span class="gallery-nav-label">Settings</span></a>
+    <a href="#accountPanel" title="Help"><span class="gallery-nav-icon">?</span><span class="gallery-nav-label">Help</span></a>
+    <a href="./admin.html" title="Admin"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Admin</span></a>
+  </div>
+  <div class="gallery-sidebar-foot"><span class="gallery-sidebar-status"></span><span class="gallery-sidebar-label">MEDIA CENTER</span></div>
 </nav>
 <main>
 <section class="hero" aria-label="Sorotan galeri">
@@ -641,6 +702,36 @@ $('#scriptConvert').addEventListener('click',updateScript);
 $('#scriptClear').addEventListener('click',()=>{scriptInput.value='';updateScript();scriptInput.focus()});
 scriptInput.addEventListener('input',updateScript);
 
+})();
+</script>
+
+<script id="galeri-sidebar-controller">
+(()=>{'use strict';
+const sidebar=document.getElementById('mainNav');
+const toggle=document.getElementById('gallerySidebarToggle');
+if(!sidebar||!toggle)return;
+const mobile=()=>window.matchMedia('(max-width: 950px)').matches;
+const saved=(()=>{try{return localStorage.getItem('planetbintang.galeri.sidebar')==='collapsed'}catch(_){return false}})();
+if(saved&&!mobile())document.body.classList.add('gallery-sidebar-collapsed');
+function render(){
+ const isMobile=mobile();
+ const collapsed=document.body.classList.contains('gallery-sidebar-collapsed');
+ const open= isMobile ? sidebar.classList.contains('gallery-sidebar-mobile-open') : !collapsed;
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar'));
+ toggle.title=isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar');
+}
+toggle.addEventListener('click',()=>{
+ if(mobile()){sidebar.classList.toggle('gallery-sidebar-mobile-open')}
+ else{
+  document.body.classList.toggle('gallery-sidebar-collapsed');
+  try{localStorage.setItem('planetbintang.galeri.sidebar',document.body.classList.contains('gallery-sidebar-collapsed')?'collapsed':'expanded')}catch(_){}
+ }
+ render();
+});
+sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile()){sidebar.classList.remove('gallery-sidebar-mobile-open');render()}}));
+window.addEventListener('resize',()=>{if(!mobile())sidebar.classList.remove('gallery-sidebar-mobile-open');render()});
+render();
 })();
 </script>
 </body></html>
