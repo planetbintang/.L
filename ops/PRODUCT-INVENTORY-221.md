@@ -186,3 +186,42 @@ Status tetap **BELUM SELESAI — audit lanjutan**. Peta backend awal telah ditam
 - akses lintas akun/tenant, role, upload, soft-delete/restore, dan publikasi diuji positif maupun negatif.
 
 Tidak ada perubahan runtime, migrasi database, DNS, pembayaran, secrets, atau deployment yang dilakukan dalam perluasan audit ini.
+
+
+## 16. Inventaris direktori utama — hitungan tingkat pertama
+
+Hitungan berikut adalah jumlah item langsung pada direktori saat dibaca dari GitHub Contents API; bukan total file rekursif.
+
+| Direktori | Item langsung | Folder | Berkas | Catatan |
+|---|---:|---:|---:|---|
+| `galeri/` | 59 | 2 | 57 | Termasuk halaman publik, admin, konfigurasi API, service worker, dan aset media |
+| `galeri-server/` | 9 | 6 | 3 | Backend, schema, skrip, tes, dan deploy |
+| `vendordomain/` | 38 | 21 | 17 | Backend, CIP, DNS, SSL, pricing, REIC, dan modul |
+| `hosting/` | 36 | 29 | 7 | Modul akun, API, backup, billing, DNS, storage, security, dan website |
+| `aireber/` | 36 | 8 | 28 | App, Netlify functions/database, route server, runtime AI |
+| `vmdesktopreic/` | 88 | 14 | 74 | Runtime desktop, File Manager, modal, keyboard, registri, REIC |
+| `osmedia/` | 1.000 dikembalikan | 988 | 12 | Respons mencapai batas 1.000 item; daftar direktori tidak lengkap |
+| `automation/` | 7 | 3 | 4 | Request, records, git catalog, dokumentasi integritas |
+| `system_ext/` | 1 | 1 | 0 | Berisi folder `git-features/` pada tingkat pertama |
+| `media/` | 9 | 3 | 6 | Manifest, brand, repository center |
+| `data/` | 20 | 3 | 17 | Registry, manifest, indeks menu, data repository |
+| `scripts/` | 43 | 1 | 42 | Generator, migrasi, validasi, integritas, otomasi |
+| `irc/` | 3 | 0 | 3 | HTML, CSS, JS |
+| `monitoring/` | 6 | 0 | 6 | Halaman, JS/CSS, snapshot dan targets |
+| `leksikon/` | 8 | 2 | 6 | Halaman, skema, data, akun |
+| `dokumen/` | 3 | 0 | 3 | README, ringkasan, halaman |
+| `bintang/` | 3 | 2 | 1 | Halaman, news, packages |
+| `perusahaan/` | 1 | 0 | 1 | Halaman perusahaan |
+| `.github/workflows/` | 39 | 0 | 39 | Workflow CI, Pages, backend, generator, domain, dan otomasi |
+
+Hitungan ini memperluas cakupan inventaris direktori, tetapi belum menjadi inventaris file penuh. Khusus `osmedia/`, API hanya mengembalikan 1.000 item sehingga harus dibagi ke subfolder untuk memperoleh manifest lengkap. Banyaknya direktori dialog dan komponen tidak boleh dianggap bukti setiap modul telah berfungsi.
+
+## 17. Pembaruan basis branch dan status bukti
+
+- Audit backend dan struktur utama dilakukan pada snapshot branch `io` yang tercatat pada bagian 11–13.
+- PR audit diperbarui agar berangkat dari HEAD branch `io` yang lebih baru, yaitu `de37f40086d1085870e75cf2f89818b56237ad6d`; branch audit hanya menambahkan dokumen ini.
+- Perbandingan branch pada saat pembaruan menunjukkan branch audit satu commit di depan dan tidak tertinggal dari `io`.
+- Status build Pages pada SHA `de37f40086d1085870e75cf2f89818b56237ad6d` masih `in_progress` pada saat pemeriksaan check-runs. Ini bukan bukti deployment sukses.
+- Tidak ada browser runtime, endpoint health produksi, database, atau server eksternal yang diuji langsung.
+
+Prompt 221 tetap **belum selesai**. Langkah audit selanjutnya adalah memecah inventaris `osmedia/` dan submodul besar lain per folder, memverifikasi route/API masing-masing modul, menetapkan owner operasional, dan menguji layanan yang benar-benar telah dideploy.
