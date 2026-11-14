@@ -8,7 +8,9 @@ type AccountFile = { id: number; path: string; name: string; mime: string; conte
 type AuditEvent = { id: number; userId: number | null; action: string; detail?: unknown; createdAt?: string };
 const TOKEN_KEY = "aireber.account.token.v1";
 const api = async (method: "GET" | "POST", action: string, body?: Record<string, unknown>, token?: string) => {
-  const response = await fetch("/api/account" + (method === "GET" ? "?action=" + encodeURIComponent(action) : ""), {
+  const [actionName, ...queryParts] = action.split("&");
+  const query = "?action=" + encodeURIComponent(actionName) + (queryParts.length ? "&" + queryParts.join("&") : "");
+  const response = await fetch("/api/account" + (method === "GET" ? query : ""), {
     method, headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}) },
     ...(method === "POST" ? { body: JSON.stringify({ action, ...body }) } : {}),
   });
