@@ -90,7 +90,7 @@ form.addEventListener('submit',async event=>{
   const actualMime=await signature(file),rule=MIME[actualMime];
   if(!rule)fail('UNSUPPORTED_MIME','Format media tidak didukung.');
   if(file.type&&file.type!==actualMime)fail('MIME_MISMATCH','Tipe berkas tidak cocok dengan tanda tangan berkas.');
-  if((type==='image')!==(rule.kind==='image') && !['video','film'].includes(type))fail('TYPE_MISMATCH','Kategori media tidak cocok dengan jenis berkas.');
+  const wantsVideo=['video','film'].includes(type);\n  if(wantsVideo!==(rule.kind==='video'))fail('TYPE_MISMATCH','Kategori media tidak cocok dengan jenis berkas.');
   const dimensions=await imageDimensions(file,actualMime);
   const checksum=await sha256(file);
   const base=apiBase();
