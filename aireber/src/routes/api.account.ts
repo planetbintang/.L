@@ -172,14 +172,22 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, settings });
         }
         if (action === "save-file") {
-          const path = safePath(body.path), name = clean(body.name, 180), content = String(body.content ?? "");
-          if (!path || !name) return fail(request, "Path dan nama file wajib diisi.", 400);
+          const path = safePath(body.path);
+          const name = clean(body.name, 180).replace(/[\\u0000-\\u001f\\u007f]/g, "");
+          const content = String(body.content ?? "");
+          if (!path || !name || name === "." || name === ".." || name.includes("/") || name.includes("\\\\")) {
+            return fail(request, "Path atau nama file tidak valid.", 400);
+          }
           const size = new TextEncoder().encode(content).byteLength;
           if (size > MAX_FILE_BYTES) return fail(request, "Ukuran file maksimal 5 MB.", 413);
-          const mime = clean(body.mime, 120) || "text/plain";
-          const [file] = await db.insert(aireberFiles).values({ userId: auth.user.id, path, name, content, mime, size, metadata: body.metadata && typeof body.metadata === "object" ? body.metadata : {} })
-            .onConflictDoUpdate({ target: [aireberFiles.userId, aireberFiles.path], set: { name, content, mime, size, updatedAt: new Date(), metadata: body.metadata && typeof body.metadata === "object" ? body.metadata : {} } }).returning();
-          await audit(auth.user.id, "SAVE_FILE", { path, size });
+          const mimeInput = clean(body.mime, 120) || "text/plain";
+          const mime = /^[a-z0-9][a-z0-9.+-]*\\/[a-z0-9][a-z0-9.+-]*$/i.test(mimeInput) ? mimeInput.toLowerCase() : "application/octet-stream";
+          const checksum = createHash("sha256").update(content, "utf8").digest("hex");
+          const clientMetadata = body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata as Record<string, unknown> : {};
+          const metadata = { ...clientMetadata, checksum: { algorithm: "sha256", value: checksum } };
+          const [file] = await db.insert(aireberFiles).values({ userId: auth.user.id, path, name, content, mime, size, metadata })
+            .onConflictDoUpdate({ target: [aireberFiles.userId, aireberFiles.path], set: { name, content, mime, size, updatedAt: new Date(), metadata } }).returning();
+          await audit(auth.user.id, "SAVE_FILE", { path, size, checksum });
           return json(request, { ok: true, file }, { status: 201 });
         }
         if (action === "update-member") {
