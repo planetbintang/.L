@@ -73,7 +73,9 @@ test('GALERI admin loads audit trail incrementally using server cursors', () => 
 test('GALERI admin confirms soft-delete and exposes restore as draft', () => {
   assert.match(adminHtml, /Pindahkan berkas ini ke Berkas Dihapus/);
   assert.match(adminHtml, /Pulihkan sebagai Draf/);
-  assert.match(adminHtml, /data-action==='delete'&&\!confirm/);
+  assert.match(adminHtml, /dataset\.action==='delete'&&\!confirm\(/);
+  assert.match(adminHtml, /data-action="restore"/);
+  assert.match(adminHtml, /action\(b\.dataset\.id,b\.dataset\.action/);
 });
 
 
@@ -105,7 +107,8 @@ test('GALERI PWA caches only the public app shell and never caches API or admin 
 
 
 test('GALERI search and category filters include both photo and video collections', () => {
-  assert.match(html, /function getCards\(\)\{return \$\$\('#feed \.tile,#videoFeed \.tile'\)\}/);
+  assert.match(html, /function getCards\(\)\{return \$\('#feed \.tile,#videoFeed \.tile'\)\}/);
   assert.match(html, /cards\.filter\(c=>c\.parentElement===videoFeed\)/);
   assert.match(html, /cards\.filter\(c=>c\.parentElement===feed\)/);
+  assert.match(html, /function filterItems\(\)/);
 });
