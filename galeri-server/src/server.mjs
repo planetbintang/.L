@@ -9,10 +9,14 @@ import pg from 'pg';
 
 const scrypt = promisify(scryptCallback);
 const { Pool } = pg;
-for (const key of ['DATABASE_URL', 'GALERI_STORAGE_DIR']) if (!process.env[key]) throw new Error(`Missing environment variable: ${key}`);
+const STORAGE_ROOT = process.env.RILEMANAJER_STORAGE_ROOT || process.env.GALERI_STORAGE_DIR;
+for (const [key, value] of [['DATABASE_URL', process.env.DATABASE_URL], ['RILEMANAJER_STORAGE_ROOT (atau GALERI_STORAGE_DIR untuk kompatibilitas)', STORAGE_ROOT]]) {
+  if (!value) throw new Error(`Missing environment variable: ${key}`);
+}
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10, ssl: process.env.PGSSL === 'true' ? { rejectUnauthorized: true } : undefined });
 const PORT = Number(process.env.PORT || 8787), HOST = process.env.HOST || '127.0.0.1';
-const STORAGE = path.resolve(process.env.GALERI_STORAGE_DIR), MAX_UPLOAD = Number(process.env.MAX_UPLOAD_BYTES || 50 * 1024 * 1024);
+const STORAGE = path.resolve(STORAGE_ROOT), STORAGE_PROVIDER = process.env.RILEMANAJER_STORAGE_ROOT ? 'RILEMANAJER' : 'REIC_LOCAL_COMPAT';
+const MAX_UPLOAD = Number(process.env.MAX_UPLOAD_BYTES || 50 * 1024 * 1024);
 const SESSION_HOURS = Number(process.env.SESSION_TTL_HOURS || 168), COOKIE_SECURE = process.env.COOKIE_SECURE !== 'false';
 const origins = new Set((process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -29,7 +33,6 @@ function safeMime(value){return /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|q
 function storagePath(key){const target=path.resolve(STORAGE,key);if(!target.startsWith(STORAGE+path.sep))throw Object.assign(new Error('Storage key tidak valid'),{status:400});return target}
 async function validMediaSignature(target,mime){const h=await open(target,'r');try{const b=Buffer.alloc(16);await h.read(b,0,b.length,0);if(mime==='image/jpeg')return b[0]===0xff&&b[1]===0xd8&&b[2]===0xff;if(mime==='image/png')return b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));if(mime==='image/gif')return b.toString('ascii',0,3)==='GIF';if(mime==='image/webp')return b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP';if(mime==='video/webm')return b.subarray(0,4).equals(Buffer.from([0x1a,0x45,0xdf,0xa3]));if(mime==='video/mp4'||mime==='video/quicktime')return b.toString('ascii',4,8)==='ftyp';return false}finally{await h.close()}}
 async function streamUpload(req,res,{id,userId,kind}) {
- const table=kind==='media'?'galeri.media':'galeri.files';
  const q=kind==='media'
   ? await pool.query('SELECT id,storage_key,size_bytes,mime_type FROM galeri.media WHERE id=$1 AND owner_id=$2',[id,userId])
   : await pool.query('SELECT id,storage_key,size_bytes,mime_type FROM galeri.files WHERE id=$1 AND user_id=$2',[id,userId]);
@@ -44,8 +47,8 @@ async function streamUpload(req,res,{id,userId,kind}) {
   if(!await validMediaSignature(target,file.mime_type)){await unlink(target);return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'})}
   const client=await pool.connect();try{await client.query('BEGIN');const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){await client.query('ROLLBACK');await unlink(target);return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'})}await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);await client.query('UPDATE galeri.media SET uploaded_at=now() WHERE id=$1',[id]);await client.query('COMMIT')}catch(e){await client.query('ROLLBACK');await unlink(target).catch(()=>{});throw e}finally{client.release()}
  }else await pool.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);
- await audit(userId,kind==='media'?'media.uploaded':'file.uploaded',{fileId:id,bytes:expected});
- return json(res,201,{ok:true,fileId:id,bytes:expected});
+ await audit(userId,kind==='media'?'media.uploaded':'file.uploaded',{fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
+ return json(res,201,{ok:true,fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
 }
 async function sendStored(res,file,{inline=false,cache='private, no-store'}={}) {
  const target=storagePath(file.storage_key);const info=await stat(target);
@@ -60,7 +63,7 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('access-control-allow-headers','content-type');res.setHeader('access-control-allow-methods','GET,POST,PUT,DELETE,OPTIONS');
   if(req.method==='OPTIONS'){res.writeHead(204);return res.end()}
   const url=new URL(req.url,'http://localhost'),p=url.pathname;
-  if(req.method==='GET'&&p==='/api/v1/health')return json(res,200,{service:'GALERI',status:'ok',version:'1.1.0',timestamp:new Date().toISOString()});
+  if(req.method==='GET'&&p==='/api/v1/health')return json(res,200,{service:'GALERI',status:'ok',version:'1.2.0',storage:{provider:STORAGE_PROVIDER,configured:true},timestamp:new Date().toISOString()});
 
   // Public API: published records only. Draft, review, archived and incomplete uploads never leave this query.
   if(req.method==='GET'&&p==='/api/v1/public/media'){
@@ -109,7 +112,7 @@ const server=http.createServer(async(req,res)=>{
    if(req.method==='POST'&&p==='/api/v1/admin/media'){
     const b=await readJson(req),title=String(b.title||'').trim().slice(0,120),description=String(b.description||'').trim().slice(0,1000),type=String(b.type||'image'),placement=String(b.placement||'gallery'),status=String(b.status||'draft'),fileName=path.basename(String(b.fileName||'')).slice(0,240),size=Number(b.sizeBytes),mime=String(b.mimeType||'');
     if(!title||!description||!fileName||!Number.isSafeInteger(size)||size<1||size>MAX_UPLOAD||!safeMime(mime)||!['image','video','film','animation','documentary','sport','music','technology','nature','science','other'].includes(type)||!['gallery','featured','hero'].includes(placement)||status!=='draft')return json(res,400,{error:'Metadata konten tidak valid'});
-    const id=randomUUID(),key=`media/${user.id}/${id}`;const q=await pool.query('INSERT INTO galeri.media(id,owner_id,title,description,media_type,placement,status,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,status',[id,user.id,title,description,type,placement,status,fileName,key,mime,size]);await audit(user.id,'media.created',{mediaId:id,status});return json(res,201,{item:q.rows[0],uploadUrl:`/api/v1/admin/media/${id}/content`});
+    const id=randomUUID(),key=`media/${user.id}/${id}`;const q=await pool.query('INSERT INTO galeri.media(id,owner_id,title,description,media_type,placement,status,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,status',[id,user.id,title,description,type,placement,status,fileName,key,mime,size]);await audit(user.id,'media.created',{mediaId:id,status,storageProvider:STORAGE_PROVIDER});return json(res,201,{item:q.rows[0],uploadUrl:`/api/v1/admin/media/${id}/content`});
    }
    const upload=p.match(/^\/api\/v1\/admin\/media\/([0-9a-f-]{36})\/content$/i);
    if(upload&&req.method==='PUT')return await streamUpload(req,res,{id:upload[1],userId:user.id,kind:'media'});
@@ -123,7 +126,7 @@ const server=http.createServer(async(req,res)=>{
     if(action==='unpublish')await pool.query("UPDATE galeri.media SET status='draft',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
     if(action==='archive')await pool.query("UPDATE galeri.media SET status='archived',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
     if(action==='feature'){if(item.status!=='published')return json(res,409,{error:'Hanya konten published yang dapat dijadikan sorotan'});const placement=body.placement==='hero'?'hero':'featured';await pool.query('UPDATE galeri.media SET placement=$2,updated_at=now() WHERE id=$1',[id,placement])}
-    await audit(user.id,'media.'+action,{mediaId:id});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='unpublish'?'draft':'featured'});
+    await audit(user.id,'media.'+action,{mediaId:id,storageProvider:STORAGE_PROVIDER});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='unpublish'?'draft':'featured'});
    }
    if(req.method==='GET'&&p==='/api/v1/admin/activity'){const q=await pool.query('SELECT a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 100');return json(res,200,{items:q.rows})}
    return json(res,404,{error:'Endpoint admin tidak ditemukan'});
@@ -134,7 +137,7 @@ const server=http.createServer(async(req,res)=>{
    const b=await readJson(req),name=path.basename(String(b.name||'')).slice(0,240),size=Number(b.sizeBytes);if(!name||!Number.isSafeInteger(size)||size<0||size>MAX_UPLOAD)return json(res,400,{error:'Metadata file tidak valid'});
    if(b.folderId){const f=await pool.query('SELECT 1 FROM galeri.folders WHERE id=$1 AND user_id=$2',[b.folderId,user.id]);if(!f.rowCount)return json(res,400,{error:'Folder tidak ditemukan pada akun ini'})}
    const q=await pool.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1',[user.id]);if(!q.rowCount||BigInt(q.rows[0].used_bytes)+BigInt(size)>BigInt(q.rows[0].quota_bytes))return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'});
-   const id=randomUUID(),key=`${user.id}/${id}`;const created=await pool.query('INSERT INTO galeri.files(id,user_id,folder_id,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,original_name,size_bytes',[id,user.id,b.folderId||null,name,key,String(b.mimeType||'application/octet-stream').slice(0,120),size]);return json(res,201,{file:created.rows[0],uploadUrl:`/api/v1/files/${id}/content`});
+   const id=randomUUID(),key=`data/${user.id}/${id}`;const created=await pool.query('INSERT INTO galeri.files(id,user_id,folder_id,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,original_name,size_bytes',[id,user.id,b.folderId||null,name,key,String(b.mimeType||'application/octet-stream').slice(0,120),size]);return json(res,201,{file:created.rows[0],uploadUrl:`/api/v1/files/${id}/content`});
   }
   const fileMatch=p.match(/^\/api\/v1\/files\/([0-9a-f-]{36})\/content$/i);
   if(fileMatch&&req.method==='PUT')return await streamUpload(req,res,{id:fileMatch[1],userId:user.id,kind:'file'});
@@ -142,5 +145,8 @@ const server=http.createServer(async(req,res)=>{
   return json(res,404,{error:'Endpoint tidak ditemukan'});
  }catch(error){console.error('[GALERI]',error);if(!res.headersSent)json(res,error.status||500,{error:error.status?error.message:'Terjadi kesalahan server'});else res.destroy(error)}
 });
-await mkdir(STORAGE,{recursive:true});await pool.query('SELECT 1');server.listen(PORT,HOST,()=>console.log(`GALERI API listening on http://${HOST}:${PORT}`));
+await mkdir(path.join(STORAGE,'media'),{recursive:true});
+await mkdir(path.join(STORAGE,'data'),{recursive:true});
+await pool.query('SELECT 1');
+server.listen(PORT,HOST,()=>console.log(`GALERI API listening on http://${HOST}:${PORT}; storage provider=${STORAGE_PROVIDER}`));
 process.on('SIGTERM',()=>server.close(()=>pool.end()));process.on('SIGINT',()=>server.close(()=>pool.end()));
