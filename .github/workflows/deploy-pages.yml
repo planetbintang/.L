@@ -79,6 +79,23 @@ jobs:
           test -s index.html
           test -s api/platform/config.js
 
+      - name: Configure GALERI public API endpoint
+        env:
+          GALERI_API_URL: ${{ secrets.GALERI_API_URL }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          url = os.environ.get("GALERI_API_URL", "").strip().rstrip("/")
+          if url and not url.startswith("https://"):
+              raise SystemExit("GALERI_API_URL must use HTTPS")
+          Path("galeri/api-config.js").write_text(
+              "window.PB_GALERI_API_URL = " + json.dumps(url) + ";\\n",
+              encoding="utf-8"
+          )
+          print("GALERI API endpoint configured:", "yes" if url else "not configured (manual API entry remains available)")
+          PY
+
       - name: Upload complete static site
         uses: actions/upload-pages-artifact@v4
         with:
