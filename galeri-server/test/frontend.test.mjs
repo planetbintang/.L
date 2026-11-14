@@ -73,3 +73,11 @@ test('GALERI admin confirms soft-delete and exposes restore as draft', () => {
   assert.match(adminHtml, /Pulihkan sebagai Draf/);
   assert.match(adminHtml, /data-action==='delete'&&\!confirm/);
 });
+
+
+test('GALERI media viewer has dialog semantics and keyboard focus containment', () => {
+  assert.match(html, /id="mediaViewer" role="dialog" aria-modal="true"/);
+  assert.match(html, /viewer\.querySelectorAll\('button:not\(\[disabled\]\)/);
+  assert.match(html, /e\.shiftKey&&document\.activeElement===first/);
+  assert.match(html, /e\.key==='Escape'/);
+});
