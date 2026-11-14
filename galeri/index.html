@@ -691,8 +691,6 @@ async function loadPublishedMedia(){
   if(videoFeed.querySelectorAll('.tile').length===0)videoFeed.innerHTML='<div class="empty-state">Belum ada video atau film yang dipublikasikan.</div>';
  }catch(error){console.warn('[GALERI public feed]',error)}
 }
-const saveApiButton=$('#saveApiBase');
-if(saveApiButton)saveApiButton.addEventListener('click',()=>{setTimeout(()=>loadPublishedMedia(),0)});
 if(galeriApiBase){loadPublishedMedia();window.addEventListener('focus',loadPublishedMedia);setInterval(loadPublishedMedia,60000);apiRequest('/api/v1/health').then(()=>loadGaleriProfile()).catch(()=>setAccountMessage('API publik dimuat bila tersedia; sesi akun belum login.'))}
 
 // Tiga set glyph kapital dan tiga set glyph kecil; tiap gaya memakai pasangan berbeda.
