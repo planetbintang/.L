@@ -17,13 +17,27 @@ function resolve(id){
  const index=Number(match[2]);
  return index>=0&&index<4096?Object.freeze({id:makeId(match[1],index),family:match[1],index,version:VERSION}):null;
 }
+const COMPONENT_STATUSES=Object.freeze(["stable","experimental","deprecated"]);
 function register(name,definition){
  if(typeof name!=="string"||!/^[a-z][a-z0-9-]{1,63}$/.test(name))throw new TypeError("Nama modul REIC tidak valid.");
  if(!definition||typeof definition!=="object"||Array.isArray(definition))throw new TypeError("Definisi modul REIC wajib berupa objek.");
  if(registry.has(name))throw new Error(`Modul REIC "${name}" sudah terdaftar.`);
- const module=Object.freeze({...definition,name,version:VERSION});
- registry.set(name,module);
- return module;
+ const status=definition.status??"experimental";
+ if(!COMPONENT_STATUSES.includes(status))throw new TypeError("Status komponen REIC tidak valid.");
+ const version=definition.version??VERSION;
+ if(typeof version!=="string"||!version.trim())throw new TypeError("Versi komponen REIC wajib berupa teks.");
+ for(const field of ["props","events","state","dependencies"]){
+  if(definition[field]!==undefined&&!Array.isArray(definition[field]))throw new TypeError(`Kontrak ${field} harus berupa array.`);
+ }
+ const component=Object.freeze({
+  ...definition,name,version,status,
+  props:Object.freeze([...(definition.props??[])]),
+  events:Object.freeze([...(definition.events??[])]),
+  state:Object.freeze([...(definition.state??[])]),
+  dependencies:Object.freeze([...(definition.dependencies??[])])
+ });
+ registry.set(name,component);
+ return component;
 }
 function validateProps(required=[],props={}){
  if(!Array.isArray(required))throw new TypeError("Daftar properti wajib harus berupa array.");
@@ -55,7 +69,7 @@ function activate(){
  document.documentElement.dataset.reicVersion=VERSION;
  document.querySelectorAll("reic-app").forEach(node=>node.dataset.reicMounted="true");
 }
-const REICCore=Object.freeze({version:VERSION,families:FAMILIES,resolve,register,validateProps,list,inspect,activate});
+const REICCore=Object.freeze({version:VERSION,families:FAMILIES,resolve,register,validateProps,list,inspect,activate,componentStatuses:COMPONENT_STATUSES});
 const existingCore=globalThis.REICCore;
 if(existingCore&&existingCore!==REICCore&&existingCore.version!==VERSION){
  console.warn("REICCore global sudah digunakan oleh versi lain; modul ini tetap tersedia melalui ES module export.");
@@ -63,5 +77,5 @@ if(existingCore&&existingCore!==REICCore&&existingCore.version!==VERSION){
  Object.defineProperty(globalThis,"REICCore",{value:REICCore,writable:false,configurable:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",activate,{once:true});else activate();
-export {REICCore,VERSION,FAMILIES,resolve,register,validateProps,list,inspect,activate};
+export {REICCore,VERSION,FAMILIES,resolve,register,validateProps,list,inspect,activate,COMPONENT_STATUSES};
 export default REICCore;
