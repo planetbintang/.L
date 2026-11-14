@@ -15,7 +15,7 @@ Karena itu, REICDB pada tahap ini dibangun sebagai kontrak penyimpanan logis yan
 - Tetapkan unique key untuk identitas akun dan path file dalam lingkup tenant.
 - Pisahkan metadata file dari isi file besar.
 - Tandai field sensitif agar tidak pernah masuk ke log atau snapshot publik.
-- Rancangan awal tersedia di `reicdb/schema.v1.json`.
+- Rancangan awal tersedia di `REICDB-SCHEMA-V1.json`.
 
 ## Prompt 017 — Kontrak REICDB
 
