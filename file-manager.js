@@ -426,15 +426,6 @@ Isi dari panel provider yang dipilih:
         { path: 'cache/recovery', type: 'directory', mode: '040770', function: 'Antrean perintah recovery (update_engine)' },
         { path: 'cache/global.config', type: 'file', mode: '0100644', size: 64, sizeKnown: true, codeContent: 'wipe_on_boot=false\nverbose_log=false' },
       ],
-      system_ext: [
-        { path: 'system_ext/etc', type: 'directory', mode: '040755', function: 'Konfigurasi partisi system_ext kompatibilitas' },
-        { path: 'system_ext/compatibility_matrix.xml', type: 'file', mode: '0100644', size: 210, sizeKnown: true, codeContent: '<compatibility-matrix version="202404" type="framework">\n  <hal format="aidl" optional="false"><name>gatekeeper</name><version>1</version></hal>\n</compatibility-matrix>' },
-      ],
-      systsm_ext: [
-        { path: 'systsm_ext/device-snapshots', type: 'directory', mode: '040700', function: 'Snapshot metadata perangkat yang terdeteksi; simpan metadata minimum, jangan salin rahasia' },
-        { path: 'systsm_ext/system-catalog', type: 'directory', mode: '040700', function: 'Katalog modul staging yang siap divalidasi sebelum masuk sys' },
-        { path: 'systsm_ext/reconstruction-queue.json', type: 'file', mode: '0100600', size: 0, sizeKnown: true, codeContent: '{\n  "schemaVersion": 1,\n  "source": "systsm_ext",\n  "target": "sys",\n  "state": "staging-only",\n  "requiresValidation": true,\n  "neverCopySecrets": true\n}' },
-      ],
       'acct': [
         { path: 'acct/current', type: 'directory', mode: '040755', function: 'Accounting untuk sesi pengguna aktif' },
         { path: 'acct/uid_10123', type: 'directory', mode: '040755', function: 'Metadata namespace UID contoh' },
@@ -571,8 +562,6 @@ Isi dari panel provider yang dipilih:
     if (path === 'media/repositories') return [
       { path: 'media/repositories/README.md', type: 'file', mode: '0100644', function: 'Penjelasan katalog metadata dan batas mirror repo privat', fetchPath: 'media/repositories/README.md' },
     ];
-    if (path === 'systsm_ext') return children.systsm_ext;
-    if (path.startsWith('systsm_ext/')) return [];
     if (path === 'system_ext') return children.system_ext;
     if (path === 'workspace') return localWorkspaceEntries();
     return children[path] || [];
