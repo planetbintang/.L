@@ -41,3 +41,16 @@ test('GALERI admin separates login and registration and exposes core content act
     assert.ok(adminHtml.includes(action), 'missing admin action: ' + action);
   }
 });
+
+
+test('GALERI admin restores and persists the collapsed sidebar preference safely', () => {
+  for (const source of [
+    "const adminSidebarPreferenceKey='planetbintang.galeri.admin.sidebar'",
+    "localStorage.getItem(adminSidebarPreferenceKey)==='collapsed'",
+    "localStorage.setItem(adminSidebarPreferenceKey,collapsed?'collapsed':'expanded')",
+    "try{setAdminSidebarCollapsed(localStorage.getItem",
+    "catch{setAdminSidebarCollapsed(false)}"
+  ]) {
+    assert.ok(adminHtml.includes(source), 'missing sidebar preference behavior: ' + source);
+  }
+});
