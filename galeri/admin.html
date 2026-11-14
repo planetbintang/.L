@@ -89,7 +89,12 @@ table{color:#e7ebf2}th,td{border-color:#303440}
 .view .card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .media-card h3{font-size:14px;line-height:1.35;min-height:2.7em}
 .media-card p{font-size:12px;line-height:1.5}
-#registerForm{padding-top:12px;border-top:1px solid #343945}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5px 12px}
+.side-head .side-title{padding:12px 7px;line-height:1.4}
+.sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #343945;background:#222630;color:#f4f6fb;border-radius:8px;font-size:19px}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 16px}
+.auth-switch .btn{min-height:44px}
+.auth-form{margin-top:0!important}
 #registerForm .field{min-width:0}
 #registerForm .btn{min-height:44px}
 .side button{font-size:12px;line-height:1.35}
@@ -100,17 +105,18 @@ table{color:#e7ebf2}th,td{border-color:#303440}
 </style>
 </head>
 <body>
-<header class="top"><div class="row"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true">☰</button><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a></div><div class="row"><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
+<header class="top"><div class="row"><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a></div><div class="row"><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
 <div id="loginView" class="login-wrap">
  <section class="panel">
-  <p class="eyebrow">GALERI / ADMIN ACCESS</p><h1>Login Pusat Konten</h1><p class="muted">Login atau registrasi untuk mengakses ruang pengelolaan konten GALERI. Hak publikasi tetap mengikuti izin akun di server.</p>
-  <form id="loginForm" class="grid">
+  <p class="eyebrow">GALERI / ADMIN ACCESS</p><h1 id="authTitle">Login Pusat Konten</h1><p class="muted">Masuk atau buat akun GALERI melalui formulir terpisah. Hak publikasi tetap mengikuti izin akun di server.</p>
+  <div class="auth-switch" role="group" aria-label="Pilih formulir autentikasi"><button class="btn primary" id="showLogin" type="button" aria-pressed="true">Login</button><button class="btn" id="showRegister" type="button" aria-pressed="false">Registrasi</button></div>
+  <form id="loginForm" class="grid auth-form">
    <label class="field wide">Alamat API GALERI (HTTPS)<input id="apiBaseInput" type="url" inputmode="url" placeholder="https://api.domain-planetbintang.tld" autocomplete="url"><small class="notice">Isi origin API yang dipasang pada server PlanetBintang. Alamat ini tidak boleh berupa URL GitHub Pages.</small></label>
    <label class="field wide">Email<input name="email" type="email" autocomplete="username" required></label>
    <label class="field wide">Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
    <div class="wide"><button class="btn primary" type="submit">Login dan verifikasi peran</button></div>
   </form>
-  <form id="registerForm" class="grid" style="margin-top:14px">
+  <form id="registerForm" class="grid auth-form hidden" style="margin-top:14px">
    <label class="field wide">Nama tampilan<input name="displayName" maxlength="80" autocomplete="name" required></label>
    <label class="field wide">Email registrasi<input name="email" type="email" autocomplete="email" required></label>
    <label class="field wide">Kata sandi baru<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
@@ -121,7 +127,7 @@ table{color:#e7ebf2}th,td{border-color:#303440}
  </section>
 </div>
 <div id="appView" class="shell hidden">
- <aside><div class="side-title">PUSAT PENGELOLAAN</div><nav class="side" id="sideNav">
+ <aside><div class="side-head"><div class="side-title">PUSAT PENGELOLAAN</div><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" title="Ciutkan atau buka sidebar">☰</button></div><nav class="side" id="sideNav">
   <button class="active" data-view="overview">▦ Ringkasan</button><button data-view="library">▣ Konten Media</button><button data-view="upload" data-media-type="image">⇧ Upload Gambar</button><button data-view="upload" data-media-type="video">▶ Upload Video</button><button data-view="upload" data-media-type="film">▣ Upload Film</button><button data-view="storage">▤ Simpan Media</button><button data-view="posts">▣ Post Media</button><button data-view="featured">★ Konten Sorotan</button><button data-view="activity">◷ Aktivitas</button><button data-view="settings">⚙ Pengaturan</button>
  </nav></aside>
  <main>
@@ -195,7 +201,10 @@ async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encod
 $('#loginForm').addEventListener('submit',login);$('#registerForm').addEventListener('submit',register);
 try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(saved){base=new URL(saved).origin;$('#apiBaseInput').value=base}}catch{base=''}
 $('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.mediaType)$('#contentForm').elements.type.value=b.dataset.mediaType});
-$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Perluas sidebar':'Ciutkan sidebar')});
+$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Buka sidebar':'Ciutkan sidebar');$('#sidebarToggle').title=collapsed?'Buka sidebar':'Ciutkan sidebar'});
+function setAuthMode(mode){const isRegister=mode==='register';$('#loginForm').classList.toggle('hidden',isRegister);$('#registerForm').classList.toggle('hidden',!isRegister);$('#showLogin').classList.toggle('primary',!isRegister);$('#showRegister').classList.toggle('primary',isRegister);$('#showLogin').setAttribute('aria-pressed',String(!isRegister));$('#showRegister').setAttribute('aria-pressed',String(isRegister));$('#authTitle').textContent=isRegister?'Registrasi Akun GALERI':'Login Pusat Konten'}
+$('#showLogin').addEventListener('click',()=>setAuthMode('login'));
+$('#showRegister').addEventListener('click',()=>setAuthMode('register'));
 function show(name){$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name));if(name==='storage')drawStorage();if(name==='posts')drawPosts()}
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
 $('#contentRows').addEventListener('click',async e=>{if(demoMode)return;const b=e.target.closest('[data-action]');if(!b)return;try{await action(b.dataset.id,b.dataset.action,b.dataset.action==='feature'?{placement:'featured'}:{})}catch(err){alert(err.message)}});
