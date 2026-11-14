@@ -29,3 +29,10 @@ test('REICDB backup and restore verifies checksum and preserves data',async t=>{
  const broken=JSON.parse(await readFile(backup,'utf8'));broken.checksum='0'.repeat(64);await writeFile(backup,JSON.stringify(broken));
  await assert.rejects(restoreReicDb(await openReicDb(path.join(dir,'empty'),{schemas:GALERI_SCHEMAS}),backup),/checksum/);
 });
+
+test('REICDB rejects invalid transactions before appending them to the WAL',async t=>{
+ const dir=await fixture(t),db=await openReicDb(dir,{schemas:GALERI_SCHEMAS});
+ await assert.rejects(db.transaction(tx=>tx.put('users','bad',{email:'not-an-email',password_hash:'plain',status:'active',role:'admin'})),/check constraint/);
+ assert.equal(await db.get('users','bad'),undefined);
+ assert.equal((await db.verify()).sequence,0);
+});
