@@ -65,7 +65,8 @@ Workflow manual berada di .github/workflows/galeri-backend-deploy.yml dan hanya 
 - PUT /api/v1/admin/media/:id/content — unggah berkas konten
 - POST /api/v1/admin/media/:id/review — kirim draf ke antrean review
 - POST /api/v1/admin/media/:id/publish — persetujuan Admin dan publikasi
-- POST /api/v1/admin/media/:id/unpublish|archive|feature — kontrol Admin
+- POST /api/v1/admin/media/:id/unpublish|archive|feature|delete|restore — kontrol Admin; delete memakai soft-delete dan restore mengembalikan konten sebagai draft
+- GET /api/v1/admin/media/:id/content — preview privat untuk Admin/Editor
 - GET /api/v1/admin/activity — audit trail
 - GET /api/v1/public/media — hanya media published dengan upload lengkap
 - GET /api/v1/public/media/:id/content — konten publik yang sudah diterbitkan
@@ -84,7 +85,7 @@ Frontend memakai credentials: include. Upload dilakukan dalam dua tahap: buat me
 - Batasi ukuran upload di aplikasi dan reverse proxy; storage harus privat.
 - Gunakan secret manager atau file environment dengan izin terbatas.
 - Pantau log systemd dan rotasi sesi yang kedaluwarsa.
-- Upload awal belum menyediakan folder CRUD, sharing, preview transcoding, maupun sinkronisasi File Manager global.
+- Upload awal belum menyediakan folder CRUD, sharing, preview transcoding, penghapusan permanen, maupun sinkronisasi File Manager global. Konten yang dihapus dari dashboard memakai soft-delete dan dapat dipulihkan sebagai draf.
 
 ## Peran dan alur publikasi
 
