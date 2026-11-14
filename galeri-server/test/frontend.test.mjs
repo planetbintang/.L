@@ -41,3 +41,11 @@ test('GALERI admin separates login and registration and exposes core content act
     assert.ok(adminHtml.includes(action), 'missing admin action: ' + action);
   }
 });
+
+
+test('GALERI public cards and admin uploads support accessible image descriptions', () => {
+  const publicHtml = html;
+  assert.match(publicHtml, /media\.alt=String\(item\.alt_text\|\|item\.title\)/);
+  assert.match(adminHtml, /name="altText" maxlength="300"/);
+  assert.match(adminHtml, /altText:fd\.get\('altText'\)/);
+});
