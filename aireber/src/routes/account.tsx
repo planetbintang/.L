@@ -121,7 +121,8 @@ function AccountPage() {
             <button type="button" className="account-sidebar-toggle" aria-expanded={!sidebarCollapsed} aria-controls="account-sidebar-navigation" onClick={() => setSidebarCollapsed((value) => !value)}>{sidebarCollapsed ? "Tampilkan navigasi" : "Ciutkan navigasi"}</button>
             <div id="account-sidebar-navigation" className="account-sidebar-navigation">
             <div className="account-user"><span className="account-avatar">{user.name.slice(0,1).toUpperCase()}</span><b>{user.name}</b><small>{user.email}</small><span className="account-role">{user.role.toUpperCase()}</span></div>
-            {(["dashboard","profile","settings","files","quota","monitoring",...(user.role === "admin" ? ["members" as const] : [])] as const).map((item) => <button key={item} className={section === item ? "active" : ""} onClick={() => setSection(item)}>{({dashboard:"Dashboard",profile:"Profil",settings:"Pengaturan",files:"File Manager",quota:"Paket & Kuota",monitoring:"Monitoring",members:"Anggota"})[item]}</button>)}
+            <div className="account-nav-group"><small>AKUN & PREFERENSI</small>{(["dashboard","profile","settings","quota"] as const).map((item) => <button key={item} className={section === item ? "active" : ""} onClick={() => setSection(item)}>{({dashboard:"Dashboard",profile:"Profil",settings:"Pengaturan",quota:"Paket & Kuota"})[item]}</button>)}</div>
+            <div className="account-nav-group"><small>WORKSPACE & OPERASI</small>{(["files","monitoring",...(user.role === "admin" ? ["members" as const] : [])] as const).map((item) => <button key={item} className={section === item ? "active" : ""} onClick={() => setSection(item)}>{({files:"File Manager",monitoring:"Monitoring",members:"Anggota"})[item]}</button>)}</div>
             <button className="account-logout" onClick={logout}>Keluar dari akun</button>
             </div>
           </aside>
