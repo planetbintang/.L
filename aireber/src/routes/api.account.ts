@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, randomBytes, timingSafeEqual, pbkdf2 } from "node:crypto";
 import { promisify } from "node:util";
-import { and, desc, eq, gt, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lt } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { aireberAudit, aireberFiles, aireberSessions, aireberSettings, aireberUsers, aireberUsage } from "../../db/schema.js";
 
@@ -93,8 +93,14 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, settings: row?.settings || {} });
         }
         if (action === "audit") {
-          const rows = await db.select().from(aireberAudit).where(eq(aireberAudit.userId, auth.user.id)).orderBy(desc(aireberAudit.createdAt)).limit(100);
-          return json(request, { ok: true, audit: rows });
+          const params = new URL(request.url).searchParams;
+          const requestedLimit = Number(params.get("limit") || 50);
+          const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
+          const beforeValue = Number(params.get("before") || 0);
+          const conditions = [eq(aireberAudit.userId, auth.user.id)];
+          if (Number.isSafeInteger(beforeValue) && beforeValue > 0) conditions.push(lt(aireberAudit.id, beforeValue));
+          const rows = await db.select().from(aireberAudit).where(and(...conditions)).orderBy(desc(aireberAudit.id)).limit(limit);
+          return json(request, { ok: true, audit: rows, nextCursor: rows.length === limit ? rows[rows.length - 1]?.id ?? null : null });
         }
         if (action === "usage") {
           if (auth.user.role === "admin" && !hasPermission(auth.user.role, "members:read")) return fail(request, "Izin members:read diperlukan.", 403);
