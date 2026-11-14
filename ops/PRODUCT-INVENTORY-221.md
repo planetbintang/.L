@@ -119,3 +119,42 @@ Dua temuan di atas adalah hasil pemeriksaan nama/path melalui GitHub Contents AP
 ## 10. Status Prompt 221 setelah perluasan audit
 
 Status: **audit inventaris sumber dan dependensi awal selesai; Prompt 221 keseluruhan belum selesai**. Yang masih kurang: inventaris file penuh di setiap submodul, pemilik layanan, endpoint/backend, pemetaan izin server-side, dan pengujian fungsi serta keamanan. Lanjutkan dengan audit terarah dan tutup temuan path setelah verifikasi runtime.
+
+
+## 11. Audit navigasi dan pengendali rute
+
+Pemeriksaan langsung terhadap `system-navigation.js` dan `navigation-fix.js` pada branch produksi `io` menemukan pola berikut:
+
+- Peta rute mencakup beranda, pencarian (`#cari`), workspace, File Manager, repositori, host, Control Center, Manage/Execute, SNAPS, Air Cloud, platform, dan Enterprise.
+- `routeFromHash()` menerjemahkan hash menjadi rute; `applyRoute()` menyembunyikan/menampilkan elemen `[data-system-page]`, menandai tautan aktif, mengirim event `planetbintang:route-change`, dan mengubah URL dengan History API.
+- Deep-link khusus ditangani untuk `#fileManager/<path>`, `#enterprise/arch/<slug>`, serta `#aircloud/<slug>`.
+- `navigation-fix.js` mengelola dropdown `details`, menutup dropdown lain, memposisikan panel, mendukung ArrowDown/Escape, dan memperbarui atribut `aria-expanded`.
+- Kedua file memusatkan handler dropdown agar tidak terjadi toggle ganda; ini adalah maksud yang tertulis di sumber, belum hasil pengujian browser.
+
+### Risiko / hal yang belum dibuktikan
+
+1. Hash yang tidak dikenal menghasilkan `null`; pada handler `popstate`/ `hashchange`, rute hanya diterapkan bila hasilnya truthy. Perilaku untuk URL hash tak dikenal perlu ditentukan dan diuji agar tidak meninggalkan tampilan lama tanpa penjelasan.
+2. Status `aria-current` pada navigasi utama diperbarui berdasarkan rute, tetapi belum ada pengujian pembaca layar, urutan fokus, navigasi keyboard lengkap, atau kontras dropdown.
+3. Penentuan posisi dropdown memakai koordinat viewport dan batas lebar; perlu uji orientasi ponsel, zoom, menu dekat tepi kanan, serta halaman dengan header berubah tinggi.
+4. Daftar rute terdaftar dalam JavaScript tidak otomatis membuktikan setiap target `data-system-page`, komponen render, atau layanan backend tersedia.
+5. Belum ada browser automation, smoke test deep-link, atau pemeriksaan konsol yang dijalankan. Tidak ada klaim bahwa navigasi sudah lulus uji.
+
+### Kriteria uji navigasi berikutnya
+
+- Uji setiap tautan utama dan submenu terhadap hash tujuan dan elemen halaman yang tampil.
+- Uji buka/tutup dropdown dengan pointer, Enter, Space, ArrowDown, Escape, Tab, dan Shift+Tab.
+- Uji deep-link langsung, refresh, Back/Forward, hash tidak dikenal, dan URL bersarang.
+- Uji viewport 320 px, 360 px, tablet, desktop, zoom 200%, serta orientasi portrait/landscape.
+- Pastikan satu menu saja terbuka, fokus tidak hilang, dan atribut ARIA konsisten dengan status visual.
+
+Status: **temuan kode navigasi terdokumentasi; perilaku runtime belum diverifikasi**.
+
+## 12. Batas audit endpoint dan keamanan
+
+Pencarian kode melalui indeks GitHub tidak mengembalikan hasil yang dapat dipakai untuk memetakan endpoint atau autentikasi secara andal pada pemeriksaan ini. Hasil kosong dari pencarian indeks bukan bukti bahwa endpoint tidak ada. Karena itu:
+- belum ada daftar endpoint/backend yang dapat dinyatakan lengkap;
+- belum ada dasar untuk menyatakan peran admin, login, upload, billing, dan akses data terlindungi server-side;
+- pemeriksaan lanjutan harus membaca sumber modul satu per satu dan menguji kontrak API tanpa mengungkap token atau secret;
+- tidak ada secret, data pengguna, atau konfigurasi produksi yang diubah.
+
+**Gerbang Prompt 221 tetap terbuka.** Inventaris halaman dan audit sumber navigasi bertambah, tetapi audit penuh file, endpoint, pemilik, izin backend, serta tes fungsi/keamanan masih harus diselesaikan.
