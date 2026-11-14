@@ -38,7 +38,7 @@ test('REIC schema contains isolated account and storage tables', () => {
 test('GALERI media stores accessible alt text and exposes it only on published feed', () => {
   assert.match(schema, /alt_text TEXT NOT NULL DEFAULT ''/);
   assert.match(schema, /ADD COLUMN IF NOT EXISTS alt_text TEXT NOT NULL DEFAULT ''/);
-  assert.match(server, /altText=String\(b\.altText\|\|'\'\)\.trim\(\)\.slice\(0,300\)/);
+  assert.ok(server.includes("altText=String(b.altText||'').trim().slice(0,300)"));
   assert.match(server, /description,alt_text,media_type/);
   assert.match(server, /SELECT id,title,description,alt_text,media_type AS type/);
 });
