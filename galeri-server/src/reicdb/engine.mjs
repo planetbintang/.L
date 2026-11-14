@@ -160,6 +160,11 @@ export async function openReicDb(directory, { schemas = {} } = {}) {
         });
         const result = await callback(tx);
         if (!operations.length) return result;
+        // Validate the complete post-transaction state before writing any WAL bytes.
+        // This keeps unique, foreign-key, required-field and check rules atomic.
+        const candidate = new Map([...state.entries()].map(([name, records]) => [name, new Map([...records.entries()].map(([key, value]) => [key, clone(value)]))]));
+        apply(candidate, operations);
+        validateState(candidate, schemas);
         const payload = { version: FORMAT_VERSION, sequence: sequence + 1, transactionId: randomUUID(), operations };
         const line = JSON.stringify({ ...payload, checksum: digest(payload) }) + '\n';
         const handle = await open(walPath, 'a', 0o600);
