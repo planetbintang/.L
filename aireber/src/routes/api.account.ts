@@ -106,7 +106,7 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, quota: { plan: auth.user.plan, limit: auth.user.quotaRequests, used: auth.user.usedRequests, remaining: Math.max(0, auth.user.quotaRequests - auth.user.usedRequests), resetAt: auth.user.quotaResetAt }, usage: rows, members });
         }
         if (action === "members") {
-          if (!hasPermission(auth.user.role, "members:manage")) return fail(request, "Izin members:manage diperlukan.", 403);
+          if (!hasPermission(auth.user.role, "members:read")) return fail(request, "Izin members:read diperlukan.", 403);
           const members = await db.select().from(aireberUsers).orderBy(desc(aireberUsers.createdAt)).limit(250);
           return json(request, { ok: true, members: members.map(publicUser) });
         }
@@ -183,7 +183,7 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, file }, { status: 201 });
         }
         if (action === "update-member") {
-          if (auth.user.role !== "admin") return fail(request, "Akses khusus administrator.", 403);
+          if (!hasPermission(auth.user.role, "members:manage")) return fail(request, "Izin members:manage diperlukan.", 403);
           const id = Number(body.id), plan = clean(body.plan, 24), status = clean(body.status, 24);
           const plans: Record<string, number> = { free: 30, creator: 500, pro: 3000, enterprise: 30000 };
           if (!Number.isSafeInteger(id) || id < 1 || !(plan in plans) || !["active", "suspended"].includes(status)) return fail(request, "Data keanggotaan tidak valid.", 400);
