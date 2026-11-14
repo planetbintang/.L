@@ -127,7 +127,7 @@ const server=http.createServer(async(req,res)=>{
     if(!title||!fileName||!Number.isSafeInteger(size)||size<1||size>MAX_UPLOAD||!safeMime(mime)||!['image','video','film','animation','documentary','sport','music','technology','nature','science','other'].includes(type)||!['gallery','featured','hero'].includes(placement)||status!=='draft')return json(res,400,{error:'Metadata konten tidak valid'});
     const id=randomUUID(),key=`media/${user.id}/${id}`;const q=await pool.query('INSERT INTO galeri.media(id,owner_id,title,description,media_type,placement,status,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,status',[id,user.id,title,description,type,placement,status,fileName,key,mime,size]);await audit(user.id,'media.created',{mediaId:id,status,storageProvider:STORAGE_PROVIDER});return json(res,201,{item:q.rows[0],uploadUrl:`/api/v1/admin/media/${id}/content`});
    }
-   const adminPreview=p.match(/^\\/api\\/v1\\/admin\\/media\\/([0-9a-f-]{36})\\/content$/i);
+   const adminPreview=p.match(/^\/api\/v1\/admin\/media\/([0-9a-f-]{36})\/content$/i);
    if(adminPreview&&req.method==='GET'){
     const media=await pool.query('SELECT storage_key,title,mime_type,size_bytes FROM galeri.media WHERE id=$1',[adminPreview[1]]);
     if(!media.rowCount)return json(res,404,{error:'Konten tidak ditemukan'});
