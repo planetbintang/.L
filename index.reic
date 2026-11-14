@@ -281,6 +281,22 @@
       <p class="sync-hub-note">URL dibentuk dari nama repositori pada snapshot. Isi privat tidak dibuka; halaman ini hanya menampilkan metadata snapshot lokal.</p>
     </dialog>
 
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Navigasi dashboard">
+      <button class="dashboard-sidebar-toggle" id="dashboardSidebarToggle" type="button" aria-expanded="false" aria-controls="dashboardSidebarNav" aria-label="Perluas navigasi dashboard">
+        <span aria-hidden="true">☰</span><span class="dashboard-sidebar-toggle-label">MENU DASHBOARD</span>
+      </button>
+      <nav id="dashboardSidebarNav" aria-label="Navigasi modul dashboard">
+        <a href="#overview" data-system-route="system" aria-label="Beranda"><span aria-hidden="true">⌂</span><b>BERANDA</b></a>
+        <a href="#repositories" data-system-route="repositories" aria-label="Repositori"><span aria-hidden="true">▦</span><b>REPOSITORI</b></a>
+        <a href="#fileManager" data-system-route="file-manager" aria-label="File Manager"><span aria-hidden="true">▤</span><b>FILE MANAGER</b></a>
+        <a href="#hosts" data-system-route="hosts" aria-label="Domain dan DNS"><span aria-hidden="true">⌘</span><b>DOMAIN &amp; DNS</b></a>
+        <a href="#workspace/projects" data-system-route="projects" aria-label="Proyek"><span aria-hidden="true">◇</span><b>PROYEK</b></a>
+        <a href="#workspace/analytics" data-system-route="analytics" aria-label="Analitik"><span aria-hidden="true">▥</span><b>ANALITIK</b></a>
+        <a href="#workspace/ai" data-system-route="ai" aria-label="Asisten AI"><span aria-hidden="true">✦</span><b>ASISTEN AI</b></a>
+        <a href="#workspace/account" data-system-route="workspace-account" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><b>PENGATURAN</b></a>
+      </nav>
+      <p class="dashboard-sidebar-status"><i aria-hidden="true"></i><span>MENU MODUL</span></p>
+    </aside>
     <main class="shell">
       <section id="controlCenterContent" data-system-page="control-center" hidden aria-live="polite"></section>
       <section class="hero panel" id="overview" data-system-page="system" aria-labelledby="heroTitle">
@@ -709,6 +725,25 @@
       })();
     </script>
 
+    <script>
+      (() => {
+        const sidebar = document.getElementById('dashboardSidebar');
+        const toggle = document.getElementById('dashboardSidebarToggle');
+        if (!sidebar || !toggle) return;
+        toggle.addEventListener('click', () => {
+          const expanded = sidebar.classList.toggle('is-expanded');
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.setAttribute('aria-label', expanded ? 'Ciutkan navigasi dashboard' : 'Perluas navigasi dashboard');
+        });
+        sidebar.querySelectorAll('a[data-system-route]').forEach(link => link.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 760px)').matches) {
+            sidebar.classList.remove('is-expanded');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Perluas navigasi dashboard');
+          }
+        }));
+      })();
+    </script>
     <script src="./dashboard.js?v=20261104-total-system-files-v2" defer></script>
     <script src="./search-page.js?v=20261031-search-fast-v9" defer></script>
     <script src="./system-shell.js?v=20261023-system-shell-blue" defer></script>
