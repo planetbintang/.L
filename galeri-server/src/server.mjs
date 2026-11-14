@@ -174,7 +174,7 @@ const server=http.createServer(async(req,res)=>{
     const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit')||50))),cursorRaw=url.searchParams.get('cursor'),beforeRaw=url.searchParams.get('before'),action=String(url.searchParams.get('action')||'').trim().slice(0,80);
     let cursorTime=null,cursorId=null;
     if(cursorRaw){
-     try{const decoded=JSON.parse(Buffer.from(cursorRaw,'base64url').toString('utf8'));cursorTime=new Date(decoded.createdAt);cursorId=String(decoded.id);if(Number.isNaN(cursorTime.getTime())||!/^\\d+$/.test(cursorId))throw new Error('invalid')}catch{return json(res,400,{error:'Cursor audit tidak valid'})}
+     try{const decoded=JSON.parse(Buffer.from(cursorRaw,'base64url').toString('utf8'));cursorTime=new Date(decoded.createdAt);cursorId=String(decoded.id);if(Number.isNaN(cursorTime.getTime())||!/^\d+$/.test(cursorId))throw new Error('invalid')}catch{return json(res,400,{error:'Cursor audit tidak valid'})}
     }else if(beforeRaw){cursorTime=new Date(beforeRaw);if(Number.isNaN(cursorTime.getTime()))return json(res,400,{error:'Parameter before harus berupa tanggal ISO yang valid'});}
     const q=await pool.query(`SELECT a.id,a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id WHERE ($1::timestamptz IS NULL OR (a.created_at,a.id)<($1::timestamptz,COALESCE($2::bigint,9223372036854775807))) AND ($3::text='' OR a.event_type=$3) ORDER BY a.created_at DESC,a.id DESC LIMIT $4`,[cursorTime,cursorId,action,limit+1]);
     const hasMore=q.rows.length>limit,items=q.rows.slice(0,limit),last=items.at(-1);
