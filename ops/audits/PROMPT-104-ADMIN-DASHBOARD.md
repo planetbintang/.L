@@ -1,22 +1,21 @@
 # PROMPT 104 — DASHBOARD ADMIN GALERI
 
 Tanggal: 2026-11-15
+Branch: `work/prompts-101-120-gallery-admin-quality`
 
-## Hasil pemeriksaan
-- Paket `reicadminhub` dan `reicuseradmin` masih merupakan placeholder generik.
-- Tidak ada sumber data media Galeri yang terverifikasi untuk menghitung jumlah media, status publikasi, atau aktivitas admin.
-- Tidak ada autentikasi dan otorisasi server yang terbukti.
-- Direktori backend `galeri-server/` yang dirujuk workflow belum ada pada tree commit yang diperiksa.
+## Temuan awal
+- Paket `reicadminhub` dan `reicuseradmin` sebelumnya berupa placeholder generik.
+- Sumber data media, autentikasi, otorisasi server, dan audit log belum terverifikasi.
 
-## Keputusan
-Dashboard admin operasional tidak dibuat dengan angka, aktivitas, atau tombol palsu. Menampilkan ringkasan statis seolah-olah berasal dari data produksi akan menyesatkan, sedangkan kontrol admin tanpa pemeriksaan izin server tidak aman.
+## Penerapan UI aman
+- `bintang/packages/reicadminhub/index.html` kini menyediakan kerangka dashboard responsif.
+- Kartu ringkasan media, antrean tinjauan, dan pengguna menampilkan “—” karena sumber data belum terhubung.
+- Aktivitas admin secara eksplisit menyatakan log belum tersedia.
+- Tautan mengarah ke paket Galeri dan REIC Auth.
+- README paket menjelaskan bahwa dashboard hanya UI statis.
 
-## Urutan prasyarat
-1. Selesaikan Prompt 103 dan verifikasi autentikasi server.
-2. Tetapkan peran dan izin pada backend.
-3. Tetapkan sumber data media, publikasi, sampah, dan audit log.
-4. Bangun dashboard dengan state loading, empty, error, dan data aktual.
-5. Uji akses langsung URL dan endpoint untuk setiap peran.
+## Batasan
+Ini bukan dashboard operasional. Tidak ada angka palsu, data live, autentikasi, otorisasi server, API, pencarian/filter data, atau audit log. Tidak ada tindakan admin destruktif. Pengujian browser dan aksesibilitas penuh masih diperlukan.
 
 ## Status
-Prompt 104 **tertahan oleh autentikasi, otorisasi, dan sumber data yang belum tersedia**. Tidak ada data produksi yang diubah.
+Prompt 104: kerangka UI diterapkan; integrasi operasional tetap tertahan oleh backend identitas, izin, dan sumber data.
