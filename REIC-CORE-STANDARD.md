@@ -30,6 +30,38 @@ Public API:
 - REICCore.register(name, definition) — register a named module contract.
 - REICCore.activate() — activate the shared root design layer.
 
+
+## Component registry contract (REIC Core 2.1)
+
+A registered component has a stable kebab-case name, an explicit version, and a lifecycle status:
+
+- `stable`: supported public contract.
+- `experimental`: usable but subject to change; this is the default.
+- `deprecated`: retained for compatibility and scheduled for removal only through a documented migration.
+
+The optional contract arrays are `props`, `events`, `state`, and `dependencies`. They are copied and frozen when registered. A name can be registered only once per runtime; duplicate registration throws instead of silently replacing the existing component. Invalid status, version, or contract-array types are rejected.
+
+Example:
+
+```js
+REICCore.register("media-card", {
+  version: "1.0.0",
+  status: "stable",
+  props: ["src", "alt", "title"],
+  events: ["open", "remove"],
+  state: ["loading", "error"],
+  dependencies: []
+});
+
+const check = REICCore.validateProps(["src", "alt"], {
+  src: "/media/example.webp",
+  alt: "Contoh media"
+});
+// check.valid === true
+```
+
+The registry stores metadata and contracts; it does not automatically render a component or load its dependencies. A page must explicitly implement and test the component behavior. Use `REICCore.list({ family, offset, limit })` for bounded catalog pages; the runtime generates only the requested page.
+
 ## Compatibility and migration
 
 This is a compatibility-first foundation, not a blind mass rewrite. Existing HTML/CSS/JS files remain in place until each page/module has been mapped, converted, and tested. Renaming all files or replacing their contents without dependency analysis would break script loading, routes, integrations, and generated GitHub Pages output.
