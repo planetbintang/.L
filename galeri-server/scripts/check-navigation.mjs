@@ -5,8 +5,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(new URL('../../galeri/', import.meta.url).pathname);
 const pages = ['index.html', 'admin.html'];
 const ignored = /^(?:#|https?:|mailto:|tel:|javascript:|data:|blob:)/i;
-const resourceTags = /<(?:a|area|audio|base|embed|form|iframe|img|link|object|script|source|track|video)\\b[^>]*>/gi;
-const resourceAttributes = /\\b(?:href|src|poster|action)\\s*=\\s*["']([^"'<>]+)["']/gi;
+const resourceTags = /<(?:a|area|audio|base|embed|form|iframe|img|link|object|script|source|track|video)\b[^>]*>/gi;
+const resourceAttributes = /\b(?:href|src|poster|action)\s*=\s*["']([^"'<>]+)["']/gi;
 const missing = [];
 
 for (const page of pages) {
@@ -33,7 +33,7 @@ for (const page of pages) {
   }
 }
 if (missing.length) {
-  console.error('GALERI navigation/assets check failed:\\n' + missing.join('\\n'));
+  console.error('GALERI navigation/assets check failed:\n' + missing.join('\n'));
   process.exitCode = 1;
 } else {
   console.log('GALERI local navigation and asset references OK');
