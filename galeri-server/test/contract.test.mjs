@@ -52,3 +52,13 @@ test('GALERI audit trail redacts secret-like fields and supports bounded paginat
   assert.match(server, /nextCursor/);
   assert.match(server, /a\.created_at<\$1/);
 });
+
+
+test('GALERI API requires an allowed origin for state-changing requests', () => {
+  assert.match(server, /!originAllowed\(req\)/);
+  assert.match(server, /\['POST','PUT','PATCH','DELETE'\]\.includes\(req\.method\)&&!req\.headers\.origin/);
+  assert.match(server, /access-control-allow-origin/);
+  assert.match(server, /referrer-policy/);
+  assert.match(server, /x-frame-options/);
+  assert.match(server, /permissions-policy/);
+});
