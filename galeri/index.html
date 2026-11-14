@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b17"><meta name="description" content="Galeri multimedia PlanetBintang — jelajahi foto, video, film, animasi, dokumenter, dan karya digital.">
+<meta name="theme-color" content="#050b17"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="Galeri multimedia PlanetBintang — jelajahi foto, video, film, animasi, dokumenter, dan karya digital.">
 <title>Galeri Multimedia · PlanetBintang</title>
 <script src="./api-config.js"></script>
 <style>
@@ -823,4 +823,6 @@ document.querySelectorAll('#mainNav .gallery-nav-group').forEach(group=>{
 });
 })();
 </script>
+<script id="galeri-pwa-registration">if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(error=>console.warn('[GALERI PWA]',error)))}</script>
+
 </body></html>
