@@ -46,7 +46,20 @@ async function streamUpload(req,res,{id,userId,kind}) {
  if(kind==='media'){
   if(!await validMediaSignature(target,file.mime_type)){await unlink(target);return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'})}
   const client=await pool.connect();try{await client.query('BEGIN');const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){await client.query('ROLLBACK');await unlink(target);return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'})}await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);await client.query('UPDATE galeri.media SET uploaded_at=now() WHERE id=$1',[id]);await client.query('COMMIT')}catch(e){await client.query('ROLLBACK');await unlink(target).catch(()=>{});throw e}finally{client.release()}
- }else await pool.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);
+ }else{
+  const client=await pool.connect();
+  try{
+   await client.query('BEGIN');
+   const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);
+   if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){
+    await client.query('ROLLBACK');await unlink(target).catch(()=>{});
+    return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'});
+   }
+   await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);
+   await client.query('COMMIT');
+  }catch(error){await client.query('ROLLBACK');await unlink(target).catch(()=>{});throw error}
+  finally{client.release()}
+ }
  await audit(userId,kind==='media'?'media.uploaded':'file.uploaded',{fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
  return json(res,201,{ok:true,fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
 }
@@ -130,8 +143,16 @@ const server=http.createServer(async(req,res)=>{
     if(action==='publish'){if(item.status!=='review'||!item.uploaded_at)return json(res,409,{error:'Konten harus berstatus review dan unggahan harus lengkap sebelum publish'});await pool.query("UPDATE galeri.media SET status='published',published_at=now(),updated_at=now() WHERE id=$1",[id])}
     if(action==='unpublish')await pool.query("UPDATE galeri.media SET status='draft',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
     if(action==='archive')await pool.query("UPDATE galeri.media SET status='archived',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
+    if(action==='delete'){
+     if(item.status==='deleted')return json(res,409,{error:'Konten sudah berada di Berkas Dihapus'});
+     await pool.query("UPDATE galeri.media SET status='deleted',published_at=NULL,deleted_at=now(),deleted_by=$2,updated_at=now() WHERE id=$1",[id,user.id]);
+    }
+    if(action==='restore'){
+     if(item.status!=='deleted')return json(res,409,{error:'Hanya berkas yang dihapus yang dapat dipulihkan'});
+     await pool.query("UPDATE galeri.media SET status='draft',published_at=NULL,deleted_at=NULL,deleted_by=NULL,updated_at=now() WHERE id=$1",[id]);
+    }
     if(action==='feature'){if(item.status!=='published')return json(res,409,{error:'Hanya konten published yang dapat dijadikan sorotan'});const placement=body.placement==='hero'?'hero':'featured';await pool.query('UPDATE galeri.media SET placement=$2,updated_at=now() WHERE id=$1',[id,placement])}
-    await audit(user.id,'media.'+action,{mediaId:id,storageProvider:STORAGE_PROVIDER});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='unpublish'?'draft':'featured'});
+    await audit(user.id,'media.'+action,{mediaId:id,storageProvider:STORAGE_PROVIDER});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='delete'?'deleted':action==='restore'||action==='unpublish'?'draft':'featured'});
    }
    if(req.method==='GET'&&p==='/api/v1/admin/activity'){const q=await pool.query('SELECT a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 100');return json(res,200,{items:q.rows})}
    return json(res,404,{error:'Endpoint admin tidak ditemukan'});
@@ -139,7 +160,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='PUT'&&p==='/api/v1/profile'){const b=await readJson(req),name=String(b.displayName||'').trim().slice(0,80),timezone=String(b.timezone||'Asia/Jakarta').slice(0,64);const q=await pool.query('UPDATE galeri.profiles SET display_name=$2,timezone=$3,updated_at=now() WHERE user_id=$1 RETURNING user_id,display_name,timezone',[user.id,name,timezone]);await audit(user.id,'profile.updated');return json(res,200,q.rows[0])}
   if(req.method==='GET'&&p==='/api/v1/files'){const q=await pool.query('SELECT id,folder_id,original_name,mime_type,size_bytes,created_at FROM galeri.files WHERE user_id=$1 ORDER BY created_at DESC LIMIT 500',[user.id]);return json(res,200,{files:q.rows})}
   if(req.method==='POST'&&p==='/api/v1/files'){
-   const b=await readJson(req),name=path.basename(String(b.name||'')).slice(0,240),size=Number(b.sizeBytes);if(!name||!Number.isSafeInteger(size)||size<0||size>MAX_UPLOAD)return json(res,400,{error:'Metadata file tidak valid'});
+   const b=await readJson(req),name=path.basename(String(b.name||'')).slice(0,240),size=Number(b.sizeBytes);if(!name||!Number.isSafeInteger(size)||size<1||size>MAX_UPLOAD)return json(res,400,{error:'Metadata file tidak valid'});
    if(b.folderId){const f=await pool.query('SELECT 1 FROM galeri.folders WHERE id=$1 AND user_id=$2',[b.folderId,user.id]);if(!f.rowCount)return json(res,400,{error:'Folder tidak ditemukan pada akun ini'})}
    const q=await pool.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1',[user.id]);if(!q.rowCount||BigInt(q.rows[0].used_bytes)+BigInt(size)>BigInt(q.rows[0].quota_bytes))return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'});
    const id=randomUUID(),key=`data/${user.id}/${id}`;const created=await pool.query('INSERT INTO galeri.files(id,user_id,folder_id,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,original_name,size_bytes',[id,user.id,b.folderId||null,name,key,String(b.mimeType||'application/octet-stream').slice(0,120),size]);return json(res,201,{file:created.rows[0],uploadUrl:`/api/v1/files/${id}/content`});
