@@ -102,3 +102,10 @@ test('GALERI PWA caches only the public app shell and never caches API or admin 
   assert.match(manifest, /"scope": "\.\/"/);
   assert.match(manifest, /"display": "standalone"/);
 });
+
+
+test('GALERI search and category filters include both photo and video collections', () => {
+  assert.match(html, /function getCards\(\)\{return \$\$\('#feed \.tile,#videoFeed \.tile'\)\}/);
+  assert.match(html, /cards\.filter\(c=>c\.parentElement===videoFeed\)/);
+  assert.match(html, /cards\.filter\(c=>c\.parentElement===feed\)/);
+});
