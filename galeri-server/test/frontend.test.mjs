@@ -49,3 +49,11 @@ test('GALERI public cards and admin uploads support accessible image description
   assert.match(adminHtml, /name="altText" maxlength="300"/);
   assert.match(adminHtml, /altText:fd\.get\('altText'\)/);
 });
+
+
+test('GALERI admin dashboard uses API aggregates instead of loaded-page counts', () => {
+  assert.match(adminHtml, /const stats=data\.stats\|\|\{\}/);
+  assert.match(adminHtml, /stats\.total/);
+  assert.match(adminHtml, /stats\.published/);
+  assert.match(adminHtml, /stats\.draft_review/);
+});
