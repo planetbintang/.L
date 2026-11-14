@@ -81,3 +81,11 @@ test('GALERI media viewer has dialog semantics and keyboard focus containment', 
   assert.match(html, /e\.shiftKey&&document\.activeElement===first/);
   assert.match(html, /e\.key==='Escape'/);
 });
+
+
+test('GALERI public media defers video fetches and asynchronously decodes lazy images', () => {
+  assert.match(html, /media\.preload='none'/);
+  assert.match(html, /media\.decoding='async'/);
+  assert.match(html, /copy\.preload='metadata'/);
+  assert.match(html, /loading="lazy" decoding="async"/);
+});
