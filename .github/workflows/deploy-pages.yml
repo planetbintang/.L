@@ -54,6 +54,16 @@ jobs:
           test -f index.html
           test -f .nojekyll
 
+      - name: Validate GALERI dashboard static integration
+        run: |
+          test -s galeri/index.html
+          test -s galeri/dashboard/index.html
+          test -s galeri/dashboard/dashboard.css
+          test -s galeri/dashboard/dashboard.js
+          grep -q 'href="./dashboard/"' galeri/index.html
+          grep -q 'galeri/dashboard' galeri/dashboard/index.html
+          node --check galeri/dashboard/dashboard.js
+
       - name: Upload complete static site
         uses: actions/upload-pages-artifact@v4
         with:
