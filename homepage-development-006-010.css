@@ -30,13 +30,7 @@
   box-shadow:0 18px 56px rgba(22,73,151,.065);
 }
 .hero:before{content:none!important}
-.hero:after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  opacity:.46;
-  background-image:radial-gradient(circle,rgba(20,93,224,.2) .8px,transparent 1px);
-  background-size:13px 13px;
-  mask-image:linear-gradient(90deg,transparent 25%,#000 100%);
-}
+.hero:after{content:none!important}
 .hero-copy{max-width:760px;z-index:2}
 .hero .eyebrow{margin-bottom:clamp(12px,1.6vw,20px);color:#315f9e}
 .hero h1{
@@ -150,4 +144,41 @@ img{max-width:100%}
   :where(a,button,summary,[role="button"],.repo-card,.metric-card,.host-card,.home-ai-primary,.home-ai-secondary){
     transition:none!important;scroll-behavior:auto!important
   }
+}
+
+/* Prompt 006–010 completion: one quiet hero accent, clear active navigation,
+   predictable section rhythm and accessible control states. */
+#overview.hero{position:relative;overflow:hidden;isolation:isolate}
+#overview .hero-copy,#overview .hero-logo{position:relative;z-index:1}
+#overview .hero-description{max-width:66ch}
+#overview .home-ai-actions>a{display:inline-flex;align-items:center;justify-content:center}
+.topbar>.main-nav>a[aria-current="page"],
+.topbar>.main-nav>a[aria-current="true"],
+.topbar>.main-nav>a[data-active="true"],
+.topbar>.main-nav>details[open]>summary,
+.topbar>.main-nav>details>summary[aria-expanded="true"]{
+  color:#0753c8!important;background:#eaf1ff!important;
+  border-color:rgba(7,83,200,.24)!important;
+}
+.topbar>.main-nav a:hover,
+.topbar>.main-nav summary:hover,
+.topbar>.main-nav a:focus-visible,
+.topbar>.main-nav summary:focus-visible{
+  color:#0753c8;
+}
+.topbar>.main-nav>details>.nav-dropdown-menu a[aria-current="page"],
+.topbar>.main-nav>details>.nav-dropdown-menu a[data-active="true"]{
+  background:#eaf1ff;color:#0753c8;border-left:3px solid #0753c8;
+}
+:where(.hero,.section-block,.provider-matrix,[id]){scroll-margin-top:calc(var(--pb-header-height,126px) + 14px)}
+:where(button,a,[role="button"]):disabled,
+:where(button,a,[role="button"])[aria-disabled="true"]{
+  opacity:.55;cursor:not-allowed;pointer-events:none;
+}
+@media(max-width:650px){
+  #overview .hero-logo{margin-top:2px}
+  #overview .home-ai-actions>a{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
