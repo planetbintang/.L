@@ -37,3 +37,10 @@ test('REICDB rejects invalid transactions before appending them to the WAL',asyn
  assert.equal(await db.get('users','bad'),undefined);
  assert.equal((await db.verify()).sequence,0);
 });
+
+test('REICDB supports recoverable deleted media with actor references',async t=>{
+ const db=await openReicDb(await fixture(t),{schemas:GALERI_SCHEMAS});
+ await db.transaction(tx=>tx.put('users','u1',{email:'media@planetbintang.test',password_hash:PASSWORD_HASH,status:'active',role:'admin'}));
+ await db.transaction(tx=>tx.put('media','m1',{owner_id:'u1',title:'Media uji',status:'deleted',storage_key:'media/u1/m1',size_bytes:1,deleted_at:new Date().toISOString(),deleted_by:'u1'}));
+ assert.equal((await db.get('media','m1')).status,'deleted');
+});
