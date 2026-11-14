@@ -82,7 +82,8 @@ function validateState(state, schemas) {
     }
   }
 }
-\nasync function withLock(lockPath, action) {
+
+async function withLock(lockPath, action) {
   await mkdir(path.dirname(lockPath), { recursive: true, mode: 0o700 });
   try { await mkdir(lockPath, { mode: 0o700 }); }
   catch (error) {
@@ -94,8 +95,8 @@ function validateState(state, schemas) {
 }
 
 /**
- * Experimental append-only REICDB WAL prototype.
- * It intentionally does not claim indexes, snapshots, constraints, or production readiness.
+ * Experimental append-only REICDB WAL engine with schema validation and consistent snapshots.
+ * Not connected to production GALERI API until migration and compatibility gates pass.
  */
 export async function openReicDb(directory, { schemas = {} } = {}) {
   if (typeof directory !== 'string' || !directory.trim()) throw new TypeError('A private REICDB directory is required');
