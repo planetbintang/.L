@@ -1,4 +1,6 @@
-# This workflow will build a docker container, publish it to IBM Container Registry, and deploy it to IKS when there is a push to the "io" branch.
+# Legacy IBM IKS deployment is intentionally disabled for automatic pushes.
+# GALERI production storage/deployment uses the PlanetBintang REIC server and RILEMANAJER.
+# Run this workflow manually only if IBM IKS is explicitly selected in a future change.
 #
 # To configure this workflow:
 #
@@ -9,8 +11,13 @@
 name: Build and Deploy to IKS
 
 on:
-  push:
-    branches: [ "io" ]
+  workflow_dispatch:
+    inputs:
+      confirm_iks:
+        description: "Confirm deployment to IBM Cloud IKS (not used by GALERI RILEMANAJER)"
+        required: true
+        type: boolean
+        default: false
 
 # Environment variables available to all jobs and steps in this workflow
 env:
@@ -26,6 +33,7 @@ env:
 
 jobs:
   setup-build-publish-deploy:
+    if: ${{ inputs.confirm_iks == true }}
     name: Setup, Build, Publish, and Deploy
     runs-on: ubuntu-latest
     environment: production

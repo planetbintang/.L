@@ -23,6 +23,15 @@ body:before{background-image:radial-gradient(circle,rgba(175,222,255,.48) 1px,tr
 h1,.panel h2,.metric strong{ text-shadow:0 0 16px rgba(97,191,255,.5)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b8f1ff;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.matrix-texture i:nth-child(5n):after{animation:rile-glow 4.8s ease-in-out infinite alternate}@keyframes rile-glow{from{filter:brightness(.72)}to{filter:brightness(1.25)}}}
+</style><style id="rile-clean-dotted-background">
+/* Latar RILE: pola titik saja, tanpa kisi garis atau kotak dekoratif. */
+body:before{
+  background-image:radial-gradient(circle,rgba(190,226,255,.58) 1px,transparent 1.45px)!important;
+  background-size:9px 9px!important;
+  background-position:0 0!important;
+  opacity:.48!important;
+}
+.matrix-texture{display:none!important}
 </style></head><body><div class="matrix-texture" id="matrixTexture" aria-hidden="true"></div><main class="shell">
 <header class="top"><a class="brand" href="../">PLANETBINTANG <span class="dot">.</span> RILE</a><div class="status"><i class="lamp" id="lamp"></i><span id="live">MENUNGGU DATA INDEKS</span></div></header>
 <div class="kicker">.L / RILE / PLANETBINTANG GLOBAL DEPLOY PIPELINE</div><h1>RILE<span class="dot"> .</span></h1>

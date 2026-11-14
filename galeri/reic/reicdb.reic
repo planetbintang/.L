@@ -1,0 +1,147 @@
+{
+  "$reic": "planetbintang.reic.database/v1",
+  "system": "GALERI",
+  "database": {
+    "name": "REICDB",
+    "owner": "PlanetBintang",
+    "mode": "embedded-transactional",
+    "contractVersion": "1.0",
+    "productionStatus": "experimental-foundation-not-connected-to-galeri-api",
+    "engineStatus": "not-yet-implemented",
+    "sourceOfTruth": "REIC schema contracts",
+    "runtimeAdapter": "REICDB driver",
+    "storageLocation": "REIC Server private data volume; outside web root",
+    "encoding": "UTF-8",
+    "identifier": "UUID",
+    "timestamps": "UTC ISO-8601",
+    "records": "typed records with schema validation",
+    "prototypeStatus": "wal-schema-constraints-consistent-snapshot-restore"
+  },
+  "capabilities": {
+    "transactions": {
+      "required": true,
+      "isolation": "serializable-or-equivalent",
+      "atomicCommit": true
+    },
+    "wal": {
+      "required": true,
+      "appendOnly": true,
+      "fsyncBeforeCommit": true,
+      "replayOnRecovery": true
+    },
+    "indexes": {
+      "required": true,
+      "types": [
+        "primary",
+        "unique",
+        "composite",
+        "lookup"
+      ],
+      "implemented": "declarative-catalog-only; persistent-index-engine-pending"
+    },
+    "constraints": {
+      "required": true,
+      "types": [
+        "not-null",
+        "unique",
+        "foreign-key",
+        "check"
+      ],
+      "implemented": "experimental-schema-validator"
+    },
+    "concurrency": {
+      "required": true,
+      "multi-processSafe": true,
+      "locking": "documented"
+    },
+    "backup": {
+      "required": true,
+      "consistentSnapshot": true,
+      "restoreVerification": true,
+      "implemented": "consistent-snapshot-export-and-verified-restore"
+    },
+    "integrity": {
+      "required": true,
+      "recordChecksum": "SHA-256",
+      "schemaVersioning": true
+    },
+    "security": {
+      "required": true,
+      "privateByDefault": true,
+      "pathTraversalProtection": true,
+      "permissions": "service-account-only"
+    }
+  },
+  "galeriCollections": [
+    {
+      "name": "users",
+      "purpose": "akun, kredensial hash, status, role"
+    },
+    {
+      "name": "profiles",
+      "purpose": "profil dan preferensi"
+    },
+    {
+      "name": "sessions",
+      "purpose": "token sesi dalam bentuk hash dan masa berlaku"
+    },
+    {
+      "name": "folders",
+      "purpose": "struktur folder privat"
+    },
+    {
+      "name": "files",
+      "purpose": "metadata file dan kepemilikan"
+    },
+    {
+      "name": "storage_quotas",
+      "purpose": "kuota dan pemakaian"
+    },
+    {
+      "name": "media",
+      "purpose": "metadata media dan status publikasi"
+    },
+    {
+      "name": "audit_events",
+      "purpose": "jejak aktivitas yang dapat diaudit"
+    }
+  ],
+  "migration": {
+    "source": "PostgreSQL GALERI saat ini",
+    "strategy": "expand-verify-cutover",
+    "phases": [
+      "freeze-and-backup-source",
+      "export-consistent-snapshot",
+      "transform-to-versioned-reic-records",
+      "import-into-reicdb",
+      "verify-counts-constraints-checksums-and-relations",
+      "run-application-compatibility-tests",
+      "maintenance-window-cutover",
+      "retain-read-only-source-for-rollback",
+      "verify-health-and-user-workflows"
+    ],
+    "noDataDeletionBeforeAcceptance": true,
+    "rollbackRequired": true,
+    "dualWriteProduction": false
+  },
+  "releaseGates": [
+    "schema-constraint-tests-passed",
+    "snapshot-restore-tests-passed",
+    "experimental-wal-tests-passed",
+    "native-engine-implemented",
+    "crash-recovery-tested",
+    "concurrency-tested",
+    "backup-restore-tested",
+    "migration-reconciliation-passed",
+    "all-galeri-api-tests-passed",
+    "security-review-passed",
+    "operator-cutover-approval"
+  ],
+  "prohibitions": [
+    "Do not label PostgreSQL as REICDB.",
+    "Do not silently substitute SQLite or another database engine for native REICDB.",
+    "Do not delete or mutate source data during export.",
+    "Do not switch production traffic while any release gate is failing.",
+    "Do not connect the experimental WAL prototype to production GALERI traffic."
+  ]
+}

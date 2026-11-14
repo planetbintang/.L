@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0755c9">
 <title>GALERI · Pusat Admin Konten</title>
+<script src="./api-config.js"></script>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#10213c;background:#f3f7fc;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
@@ -28,26 +29,106 @@ main{padding:26px;max-width:1600px;width:100%;margin:auto}
 .notice{font-size:11px;color:#75849a;line-height:1.6}.hidden{display:none!important}
 @media(max-width:850px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #dce6f2;padding:8px}.side{display:flex;overflow:auto}.side-title{display:none}.side button{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}main{padding:16px}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.top{padding:0 14px}.heading{flex-direction:column}.heading h1{font-size:24px}.stats{gap:8px}.stat{padding:12px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+/* GALERI media-center layout */
+:root{color-scheme:dark;background:#101116;color:#f3f5fa}
+body{background:#101116;color:#f3f5fa}
+.top{height:64px;background:#15161c;border-color:#292b34;color:#f4f6fb;padding:0 20px}
+.top .brand{color:#f4f6fb;display:flex;align-items:center;gap:10px}
+.top .brand:before{content:"";display:block;width:28px;height:28px;background:url('./PLANETBINTANGREIC.png') center/contain no-repeat}
+.top .brand span{color:#8abfff}
+.top a{color:#a9cfff}
+.shell{grid-template-columns:218px minmax(0,1fr);background:#101116}
+.shell>aside{background:#15161c;border-right:1px solid #292b34;padding:18px 12px;transition:width .22s,padding .22s;min-width:0}
+.side-title{color:#7f8796}
+.side button{color:#b9c0cc;border:0;border-radius:9px;border-left:0;margin:5px 0;padding:12px 13px;gap:9px}
+.side button.active,.side button:hover{background:#292d37;color:#fff;border-left:0}
+.shell>main{max-width:none;padding:24px clamp(16px,2vw,30px);min-width:0}
+.heading h1{color:#f5f7fb}
+.muted,.notice{color:#a4adbc}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat,.panel{background:#1b1d25;border:1px solid #2b2e39;color:#f2f4f8;border-radius:12px}
+.stat small,th,.field{color:#aab2c1}
+.stat strong{color:#fff}
+.grid{gap:14px}
+.field input,.field select,.field textarea{background:#12141a;border-color:#363a46;color:#f5f6fa;border-radius:7px;min-height:46px}
+.btn{border-radius:8px;background:#292d37;border-color:#414654;color:#eef2f8}
+.btn.primary{background:#1479e8;border-color:#1479e8;color:#fff}
+.btn.danger{background:#472827;border-color:#75403c;color:#ffd9d5}
+.status{background:#222a38;color:#cbd9ef;border-color:#2789ef;border-radius:7px}
+.status.ok{background:#163729;color:#b9f2d1;border-color:#26a269}
+.status.error{background:#412523;color:#ffd0ca;border-color:#dc6257}
+table{color:#e7ebf2}th,td{border-color:#303440}
+.pill{background:#303541;color:#dce3ee;border-radius:5px}
+.pill.live{background:#153c2d;color:#a8f0c8}.pill.draft{background:#49391d;color:#ffdf9c}
+.media-card{background:#22252e;border-color:#363a46;border-radius:10px;overflow:hidden}
+.media-card p{color:#aab4c5}
+.view .card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.login-wrap{max-width:460px;margin:5vh auto;padding:0 14px}
+.login-wrap .panel{padding:30px;border-radius:15px;box-shadow:0 24px 70px #0008}
+.login-brand{text-align:center;margin:0 auto 22px}
+.login-brand img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 10px;filter:drop-shadow(0 5px 18px #087dff55)}
+.login-brand strong{display:block;color:#f5f8ff;font-size:22px;letter-spacing:.04em}
+.login-brand small{display:block;color:#9da9ba;margin-top:4px}
+.login-wrap h1{font-size:27px;color:#f5f7fb;margin:5px 0 8px}
+.login-wrap .muted{line-height:1.6}
+.login-wrap .field{font-size:12px;gap:8px}
+.login-wrap .btn.primary{width:100%;min-height:48px}
+.login-wrap .status{line-height:1.65}
+.sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #343945;background:#222630;color:#f4f6fb;border-radius:8px;font-size:19px}
+.shell.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}
+.shell.sidebar-collapsed>aside{padding:18px 8px}
+.shell.sidebar-collapsed .side-title{display:none}
+.shell.sidebar-collapsed .side button{justify-content:center;font-size:0;padding:13px 4px}
+.shell.sidebar-collapsed .side button::first-letter{font-size:17px}
+@media(max-width:1100px){.view .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.shell>aside{padding:8px}.shell .side{display:flex;overflow:auto}.shell .side button{width:auto;white-space:nowrap;font-size:12px}.shell.sidebar-collapsed{grid-template-columns:1fr}.shell.sidebar-collapsed>aside{padding:8px}.shell.sidebar-collapsed .side button{font-size:12px;padding:10px}.shell.sidebar-collapsed .side button::first-letter{font-size:12px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.login-wrap{margin:3vh auto}.login-wrap .panel{padding:22px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 12px}}
+
+/* Consistent admin media grid and registration form */
+.view .card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.media-card h3{font-size:14px;line-height:1.35;min-height:2.7em}
+.media-card p{font-size:12px;line-height:1.5}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5px 12px}
+.side-head .side-title{padding:12px 7px;line-height:1.4}
+.sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #343945;background:#222630;color:#f4f6fb;border-radius:8px;font-size:19px}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 16px}
+.auth-switch .btn{min-height:44px}
+.auth-form{margin-top:0!important}
+#registerForm .field{min-width:0}
+#registerForm .btn{min-height:44px}
+.side button{font-size:12px;line-height:1.35}
+@media(max-width:1250px){.view .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.view .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.side button{flex:0 0 auto}}
+@media(max-width:600px){.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-card h3{font-size:12px}.media-card p{font-size:10px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a><div class="row"><a href="./dashboard/">Dashboard</a><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
+<header class="top"><div class="row"><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a></div><div class="row"><a href="./dashboard/">Dashboard</a><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
 <div id="loginView" class="login-wrap">
  <section class="panel">
-  <p class="eyebrow">GALERI / ADMIN ACCESS</p><h1>Login Pusat Konten</h1><p class="muted">Masuk dengan akun GALERI yang memiliki peran administrator atau editor.</p>
-  <form id="loginForm" class="grid">
-   <label class="field wide">Alamat API GALERI<input id="apiBase" type="url" placeholder="https://api.domain-anda.tld" required></label>
+  <p class="eyebrow">GALERI / ADMIN ACCESS</p><h1 id="authTitle">Login Pusat Konten</h1><p class="muted">Masuk atau buat akun GALERI melalui formulir terpisah. Hak publikasi tetap mengikuti izin akun di server.</p>
+  <div class="auth-switch" role="group" aria-label="Pilih formulir autentikasi"><button class="btn primary" id="showLogin" type="button" aria-pressed="true">Login</button><button class="btn" id="showRegister" type="button" aria-pressed="false">Registrasi</button></div>
+  <form id="loginForm" class="grid auth-form">
+   <label class="field wide">Alamat API GALERI (HTTPS)<input id="apiBaseInput" type="url" inputmode="url" placeholder="https://api.domain-planetbintang.tld" autocomplete="url"><small class="notice">Isi origin API yang dipasang pada server PlanetBintang. Alamat ini tidak boleh berupa URL GitHub Pages.</small></label>
    <label class="field wide">Email<input name="email" type="email" autocomplete="username" required></label>
    <label class="field wide">Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
    <div class="wide"><button class="btn primary" type="submit">Login dan verifikasi peran</button></div>
   </form>
-  <p class="notice">Akses admin diverifikasi oleh server. Halaman ini tidak menyimpan kata sandi dan tidak menganggap login biasa sebagai akses administrator.</p>
-  <div id="loginStatus" class="status" role="status">Masukkan alamat API HTTPS dan kredensial akun.</div>
+  <form id="registerForm" class="grid auth-form hidden" style="margin-top:14px">
+   <label class="field wide">Nama tampilan<input name="displayName" maxlength="80" autocomplete="name" required></label>
+   <label class="field wide">Email registrasi<input name="email" type="email" autocomplete="email" required></label>
+   <label class="field wide">Kata sandi baru<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+   <div class="wide"><button class="btn" type="submit">Registrasi Akun GALERI</button></div>
+  </form>
+  <p class="notice">Akun reguler diverifikasi oleh server. Akun demo hanya membuka simulasi dashboard baca-saja dan tidak memiliki izin mengubah atau menerbitkan konten.</p><div class="status">Akun demo: <strong>demo@planetbintang.rrppbb</strong><br>Kata sandi: <strong>demo000</strong></div>
+  <div id="loginStatus" class="status" role="status">Masukkan email dan kata sandi akun GALERI.</div>
  </section>
 </div>
 <div id="appView" class="shell hidden">
- <aside><div class="side-title">PUSAT PENGELOLAAN</div><nav class="side" id="sideNav">
-  <button class="active" data-view="overview">▦ Ringkasan</button><button data-view="library">▣ Konten Media</button><button data-view="upload">＋ Unggah Konten</button><button data-view="featured">★ Konten Sorotan</button><button data-view="activity">◷ Aktivitas</button><button data-view="settings">⚙ Pengaturan</button>
+ <aside><div class="side-head"><div class="side-title">PUSAT PENGELOLAAN</div><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" title="Ciutkan atau buka sidebar">☰</button></div><nav class="side" id="sideNav">
+  <button class="active" data-view="overview">▦ Ringkasan</button><button data-view="library">▣ Konten Media</button><button data-view="upload" data-media-type="image">⇧ Upload Gambar</button><button data-view="upload" data-media-type="video">▶ Upload Video</button><button data-view="upload" data-media-type="film">▣ Upload Film</button><button data-view="storage">▤ Simpan Media</button><button data-view="posts">▣ Post Media</button><button data-view="featured">★ Konten Sorotan</button><button data-view="activity">◷ Aktivitas</button><button data-view="settings">⚙ Pengaturan</button>
  </nav></aside>
  <main>
   <section class="view active" id="view-overview">
@@ -67,9 +148,17 @@ main{padding:26px;max-width:1600px;width:100%;margin:auto}
     <label class="field">Penempatan<select name="placement"><option value="gallery">Koleksi Galeri</option><option value="featured">Galeri Pilihan</option><option value="hero">Sorotan Utama</option></select></label>
     <label class="field wide">Deskripsi<textarea name="description" maxlength="1000" required></textarea></label>
     <label class="field wide">Berkas media<input name="file" type="file" accept="image/*,video/*" required></label>
-    <label class="field">Status awal<select name="status"><option value="draft">Simpan sebagai draf</option></select></label>
-    <div class="wide row"><button class="btn primary" type="submit">Unggah konten</button><button class="btn" type="reset">Kosongkan</button></div>
+    <label class="field">Status awal<select name="status"><option value="draft">Simpan sebagai draf</option><option value="review">Kirim untuk ditinjau</option></select></label>
+    <div class="wide row"><button class="btn primary" type="submit">Upload & Simpan</button><button class="btn" type="button" id="saveDraft">Simpan Draf</button><button class="btn" type="button" id="postContent">Post / Kirim Review</button><button class="btn" type="reset">Kosongkan</button></div>
    </form><p class="notice">Unggahan menggunakan storage server GALERI. Batas dan tipe file divalidasi oleh backend. Tombol publish hanya tersedia untuk peran yang diizinkan server.</p><div id="uploadStatus" class="status" role="status">Siap menerima konten.</div></section>
+  </section>
+  <section class="view" id="view-storage">
+   <div class="heading"><div><p class="eyebrow">MEDIA STORAGE</p><h1>Simpan Gambar, Video & Film</h1><p class="muted">Daftar berkas yang tersimpan di ruang penyimpanan GALERI.</p></div><button class="btn" id="refreshStorage" type="button">Segarkan</button></div>
+   <section class="panel"><div id="storageList" class="card-grid"><p class="muted">Data penyimpanan dimuat setelah login.</p></div></section>
+  </section>
+  <section class="view" id="view-posts">
+   <div class="heading"><div><p class="eyebrow">PUBLISHING CENTER</p><h1>Post Gambar, Video & Film</h1><p class="muted">Tinjau konten yang siap diposting dan status publikasinya.</p></div><button class="btn" data-goto="upload">＋ Buat Post</button></div>
+   <section class="panel"><div id="postsList" class="card-grid"><p class="muted">Data post dimuat setelah login.</p></div></section>
   </section>
   <section class="view" id="view-featured">
    <div class="heading"><div><p class="eyebrow">EDITORIAL CONTROL</p><h1>Konten Sorotan</h1><p class="muted">Atur konten yang muncul pada banner dan bagian Galeri Pilihan.</p></div></div>
@@ -89,33 +178,42 @@ main{padding:26px;max-width:1600px;width:100%;margin:auto}
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const API_KEY='planetbintang.galeri.api.v1';let base='',admin=null,items=[];
+const DEMO_EMAIL='demo@planetbintang.rrppbb',DEMO_PASSWORD='demo000';let demoMode=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(el,msg,type=''){el.textContent=msg;el.className='status'+(type?' '+type:'')}
-function setBase(value){const u=new URL(value);if(u.protocol!=='https:')throw Error('API produksi wajib menggunakan HTTPS.');base=u.origin;localStorage.setItem(API_KEY,base);$('#apiBase').value=base}
+function setBase(value){if(!value)throw Error('Server GALERI belum dikonfigurasi. Hubungi administrator sistem.');const u=new URL(value,location.href);if(u.protocol!=='https:'&&u.hostname!=='localhost'&&u.hostname!=='127.0.0.1')throw Error('API produksi wajib menggunakan HTTPS.');base=u.origin;localStorage.setItem(API_KEY,base)}
 async function api(path,options={}){if(!base)throw Error('Alamat API belum diatur.');const headers=new Headers(options.headers||{});if(options.body&&typeof options.body==='string')headers.set('content-type','application/json');const r=await fetch(base+path,{...options,headers,credentials:'include'});const type=r.headers.get('content-type')||'';const data=type.includes('json')?await r.json():{};if(!r.ok)throw Error(data.error||'Permintaan gagal ('+r.status+').');return data}
 function allowed(user){const roles=Array.isArray(user.roles)?user.roles:[];return user.is_admin===true||user.role==='admin'||user.role==='editor'||roles.includes('admin')||roles.includes('editor')}
 async function verify(){const data=await api('/api/v1/admin/session');const user=data.user||data;if(!allowed(user))throw Error('Akun berhasil dikenali, tetapi tidak memiliki peran admin/editor.');admin=user;$('#adminIdentity').textContent=(user.display_name||user.email||'Admin')+' · '+(user.role||'admin')+' · akses diverifikasi server';$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');await refreshAll()}
-async function login(e){e.preventDefault();try{setBase($('#apiBase').value.trim());message($('#loginStatus'),'Memeriksa kredensial…');const fd=new FormData($('#loginForm'));await api('/api/v1/login',{method:'POST',body:JSON.stringify({email:fd.get('email'),password:fd.get('password')})});await verify()}catch(err){message($('#loginStatus'),err.message,'error')}}
+function enterDemo(){demoMode=true;admin={email:DEMO_EMAIL,display_name:'DEMO USER',role:'demo',roles:['demo'],is_admin:false};items=[{id:'demo-001',title:"Senja di Pantai",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-01-senja-pantai.png',thumbnail_url:'../rileon/demo/sampel-01-senja-pantai.png'},{id:'demo-002',title:"Danau Pegunungan",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-02-danau-pegunungan.png',thumbnail_url:'../rileon/demo/sampel-02-danau-pegunungan.png'},{id:'demo-003',title:"Hutan Tropis",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-03-hutan-tropis.png',thumbnail_url:'../rileon/demo/sampel-03-hutan-tropis.png'},{id:'demo-004',title:"Kota Malam",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-04-kota-malam.png',thumbnail_url:'../rileon/demo/sampel-04-kota-malam.png'},{id:'demo-005',title:"Teknologi Digital",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-05-teknologi-digital.png',thumbnail_url:'../rileon/demo/sampel-05-teknologi-digital.png'},{id:'demo-006',title:"Galaksi",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-06-galaksi.png',thumbnail_url:'../rileon/demo/sampel-06-galaksi.png'},{id:'demo-007',title:"Bunga Mekar",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-07-bunga-mekar.png',thumbnail_url:'../rileon/demo/sampel-07-bunga-mekar.png'},{id:'demo-008',title:"Arsitektur Modern",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-08-arsitektur.png',thumbnail_url:'../rileon/demo/sampel-08-arsitektur.png'},{id:'demo-009',title:"Ombak Laut",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-09-ombak-laut.png',thumbnail_url:'../rileon/demo/sampel-09-ombak-laut.png'},{id:'demo-010',title:"Media & Pers",type:'image',status:'published',owner_email:DEMO_EMAIL,updated_at:'Demo',public_url:'../rileon/demo/sampel-10-media-pers.png',thumbnail_url:'../rileon/demo/sampel-10-media-pers.png'}];$('#adminIdentity').textContent=DEMO_EMAIL+' · DEMO · akses simulasi hanya-baca';$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#statAll').textContent=items.length;$('#statLive').textContent=items.filter(x=>x.status==='published').length;$('#statDraft').textContent=items.filter(x=>x.status!=='published').length;$('#statStorage').textContent='Simulasi';$('#recentList').innerHTML=items.map(mediaCard).join('');$('#contentRows').innerHTML=items.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.type)+'</td><td>'+statusPill(x.status)+'</td><td>DEMO</td><td>Simulasi</td><td><span class="pill">HANYA LIHAT</span></td></tr>').join('');$('#featuredList').innerHTML=items.map(mediaCard).join('');$('#activityList').textContent='Mode demo: riwayat aktivitas contoh.';$$('[data-goto="upload"],[data-view="upload"]').forEach(x=>x.classList.add('hidden'));$('#contentForm').querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);$('#logout').disabled=false;['refreshOverview','refreshLibrary','refreshFeatured','recheckAccess'].forEach(id=>$('#'+id).disabled=true);message($('#loginStatus'),'Mode demo aktif. 10 gambar contoh dari /rileon/demo; hanya-baca, tidak terhubung ke database server.','ok');}
+async function register(e){e.preventDefault();const fd=new FormData($('#registerForm'));try{const configured=$('#apiBaseInput').value.trim()||window.PB_GALERI_API_URL||localStorage.getItem(API_KEY);if(!configured)throw Error('Isi alamat HTTPS API GALERI terlebih dahulu.');setBase(configured);message($('#loginStatus'),'Mendaftarkan akun GALERI…');await api('/api/v1/register',{method:'POST',body:JSON.stringify({displayName:fd.get('displayName'),email:fd.get('email'),password:fd.get('password')})});message($('#loginStatus'),'Registrasi berhasil. Silakan login. Jika akun belum memiliki peran admin/editor, minta administrator memberikan akses pengelolaan konten.','ok');$('#loginForm').elements.email.value=fd.get('email');$('#registerForm').reset()}catch(err){message($('#loginStatus'),err.message,'error')}}
+async function login(e){e.preventDefault();const fd=new FormData($('#loginForm')),email=String(fd.get('email')||'').trim().toLowerCase(),password=String(fd.get('password')||'');if(email===DEMO_EMAIL&&password===DEMO_PASSWORD){enterDemo();return}try{const configured=$('#apiBaseInput').value.trim()||window.PB_GALERI_API_URL||localStorage.getItem(API_KEY);if(!configured)throw Error('Isi alamat HTTPS API GALERI terlebih dahulu.');setBase(configured);message($('#loginStatus'),'Memeriksa kredensial…');await api('/api/v1/login',{method:'POST',body:JSON.stringify({email,password})});await verify()}catch(err){message($('#loginStatus'),err.message,'error')}}
 function statusPill(s){const label=String(s||'draft').toUpperCase();return '<span class="pill '+(s==='published'?'live':s==='draft'?'draft':'')+'">'+esc(label)+'</span>'}
 function mediaCard(item){const src=item.thumbnail_url||item.public_url||item.url||'';return '<article class="media-card">'+(src?'<img src="'+esc(src)+'" alt="">':'<div style="aspect-ratio:16/9;background:#edf2f8"></div>')+'<div><h3>'+esc(item.title)+'</h3><p>'+esc(item.type||'media')+' · '+esc(item.status||'draft')+'</p></div></article>'}
 async function loadItems(){const data=await api('/api/v1/admin/media');items=Array.isArray(data.items)?data.items:[];drawItems();drawFeatured();drawStats(data)}
-function drawItems(){const filter=$('#statusFilter').value;const list=items.filter(x=>filter==='all'||x.status===filter);const adminRole=admin?.role==='admin';$('#contentRows').innerHTML=list.length?list.map(x=>{let controls='';if(x.status==='draft')controls='<button class="btn primary" data-action="review" data-id="'+esc(x.id)+'">Kirim Review</button>';if(x.status==='review'&&adminRole)controls='<button class="btn primary" data-action="publish" data-id="'+esc(x.id)+'">Setujui & Publish</button>';if(x.status==='published'&&adminRole)controls='<button class="btn" data-action="unpublish" data-id="'+esc(x.id)+'">Tarik</button><button class="btn" data-action="feature" data-id="'+esc(x.id)+'">Sorotan</button>';if(adminRole&&x.status!=='archived')controls+='<button class="btn danger" data-action="archive" data-id="'+esc(x.id)+'">Arsip</button>';return '<tr><td>'+esc(x.title)+'</td><td>'+esc(x.type)+'</td><td>'+statusPill(x.status)+'</td><td>'+esc(x.owner_name||x.owner_email||'—')+'</td><td>'+esc(x.updated_at||'—')+'</td><td><div class="row">'+controls+'</div></td></tr>'}).join(''):'<tr><td colspan="6">Belum ada konten untuk filter ini.</td></tr>'}
+function drawItems(){const filter=$('#statusFilter').value;const list=items.filter(x=>filter==='all'||x.status===filter);const adminRole=admin?.role==='admin';$('#contentRows').innerHTML=list.length?list.map(x=>{let controls='';if(admin?.role==='demo')controls='<span class="pill">HANYA LIHAT</span>';else if(x.status==='draft')controls='<button class="btn primary" data-action="review" data-id="'+esc(x.id)+'">Kirim Review</button>';if(x.status==='review'&&adminRole)controls='<button class="btn primary" data-action="publish" data-id="'+esc(x.id)+'">Setujui & Publish</button>';if(x.status==='published'&&adminRole)controls='<button class="btn" data-action="unpublish" data-id="'+esc(x.id)+'">Tarik</button><button class="btn" data-action="feature" data-id="'+esc(x.id)+'">Sorotan</button>';if(adminRole&&x.status!=='archived')controls+='<button class="btn danger" data-action="archive" data-id="'+esc(x.id)+'">Arsip</button>';return '<tr><td>'+esc(x.title)+'</td><td>'+esc(x.type)+'</td><td>'+statusPill(x.status)+'</td><td>'+esc(x.owner_name||x.owner_email||'—')+'</td><td>'+esc(x.updated_at||'—')+'</td><td><div class="row">'+controls+'</div></td></tr>'}).join(''):'<tr><td colspan="6">Belum ada konten untuk filter ini.</td></tr>'}
+function drawStorage(){const el=$('#storageList');el.innerHTML=items.length?items.map(mediaCard).join(''):'<p class="muted">Belum ada media tersimpan.</p>'}
+function drawPosts(){const el=$('#postsList'),list=items.filter(x=>['review','published','draft'].includes(x.status));el.innerHTML=list.length?list.map(mediaCard).join(''):'<p class="muted">Belum ada post media.</p>'}
 function drawFeatured(){const list=items.filter(x=>x.status==='published');$('#featuredList').innerHTML=list.length?list.map(x=>'<div class="panel"><h3>'+esc(x.title)+'</h3><p class="muted">'+esc(x.placement||'gallery')+'</p><button class="btn" data-action="feature" data-id="'+esc(x.id)+'">Jadikan sorotan</button></div>').join(''):'<p class="muted">Belum ada konten publik.</p>'}
 function drawStats(data={}){$('#statAll').textContent=items.length;$('#statLive').textContent=items.filter(x=>x.status==='published').length;$('#statDraft').textContent=items.filter(x=>['draft','review'].includes(x.status)).length;$('#statStorage').textContent=data.storage_used_label||'—';$('#recentList').innerHTML=items.slice(0,6).map(mediaCard).join('')||'<p class="muted">Belum ada publikasi.</p>'}
 async function refreshAll(){await loadItems();try{const data=await api('/api/v1/admin/activity');const logs=data.items||[];$('#activityList').innerHTML=logs.length?'<table><thead><tr><th>WAKTU</th><th>AKTIVITAS</th><th>AKTOR</th></tr></thead><tbody>'+logs.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.actor||'—')+'</td></tr>').join('')+'</tbody></table>':'Belum ada aktivitas.'}catch{}}
 async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encodeURIComponent(id)+'/'+action,{method:'POST',body:JSON.stringify(extra)});await refreshAll()}
-$('#loginForm').addEventListener('submit',login);
-try{const saved=localStorage.getItem(API_KEY);if(saved){base=saved;$('#apiBase').value=saved}}catch{}
-$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view)});
-function show(name){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name))}
+$('#loginForm').addEventListener('submit',login);$('#registerForm').addEventListener('submit',register);
+try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(saved){base=new URL(saved).origin;$('#apiBaseInput').value=base}}catch{base=''}
+$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.mediaType)$('#contentForm').elements.type.value=b.dataset.mediaType});
+$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Buka sidebar':'Ciutkan sidebar');$('#sidebarToggle').title=collapsed?'Buka sidebar':'Ciutkan sidebar'});
+function setAuthMode(mode){const isRegister=mode==='register';$('#loginForm').classList.toggle('hidden',isRegister);$('#registerForm').classList.toggle('hidden',!isRegister);$('#showLogin').classList.toggle('primary',!isRegister);$('#showRegister').classList.toggle('primary',isRegister);$('#showLogin').setAttribute('aria-pressed',String(!isRegister));$('#showRegister').setAttribute('aria-pressed',String(isRegister));$('#authTitle').textContent=isRegister?'Registrasi Akun GALERI':'Login Pusat Konten'}
+$('#showLogin').addEventListener('click',()=>setAuthMode('login'));
+$('#showRegister').addEventListener('click',()=>setAuthMode('register'));
+function show(name){$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name));if(name==='storage')drawStorage();if(name==='posts')drawPosts()}
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
-$('#contentRows').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;try{await action(b.dataset.id,b.dataset.action,b.dataset.action==='feature'?{placement:'featured'}:{})}catch(err){alert(err.message)}});
-$('#statusFilter').addEventListener('change',drawItems);
+$('#contentRows').addEventListener('click',async e=>{if(demoMode)return;const b=e.target.closest('[data-action]');if(!b)return;try{await action(b.dataset.id,b.dataset.action,b.dataset.action==='feature'?{placement:'featured'}:{})}catch(err){alert(err.message)}});
+$('#statusFilter').addEventListener('change',drawItems);$('#refreshStorage').addEventListener('click',()=>refreshAll().catch(err=>alert(err.message)));
 ['refreshOverview','refreshLibrary','refreshFeatured'].forEach(id=>$('#'+id).addEventListener('click',()=>refreshAll().catch(err=>alert(err.message))));
-$('#contentForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),file=fd.get('file');try{message($('#uploadStatus'),'Mengirim metadata ke server…');const meta=await api('/api/v1/admin/media',{method:'POST',body:JSON.stringify({title:fd.get('title'),type:fd.get('type'),placement:fd.get('placement'),description:fd.get('description'),status:fd.get('status'),fileName:file.name,sizeBytes:file.size,mimeType:file.type})});if(!meta.uploadUrl)throw Error('Server tidak mengembalikan uploadUrl.');message($('#uploadStatus'),'Mengunggah berkas…');const put=await fetch(base+meta.uploadUrl,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file});if(!put.ok)throw Error('Upload berkas gagal ('+put.status+').');message($('#uploadStatus'),'Konten tersimpan. Status: '+(fd.get('status')||'draft'),'ok');f.reset();await refreshAll()}catch(err){message($('#uploadStatus'),err.message,'error')}});
+async function submitContent(statusOverride){const f=$('#contentForm');if(!f.reportValidity())return;const fd=new FormData(f),file=fd.get('file');if(!file||!file.name){message($('#uploadStatus'),'Pilih berkas gambar, video, atau film terlebih dahulu.','error');return}try{message($('#uploadStatus'),'Mengirim metadata draf ke server…');const meta=await api('/api/v1/admin/media',{method:'POST',body:JSON.stringify({title:fd.get('title'),type:fd.get('type'),placement:fd.get('placement'),description:fd.get('description'),status:'draft',fileName:file.name,sizeBytes:file.size,mimeType:file.type})});if(!meta.uploadUrl)throw Error('Server tidak mengembalikan uploadUrl.');message($('#uploadStatus'),'Mengunggah berkas…');const put=await fetch(new URL(meta.uploadUrl,base).href,{method:'PUT',credentials:'include',headers:{'content-type':file.type||'application/octet-stream'},body:file});if(!put.ok){const err=await put.json().catch(()=>({}));throw Error(err.error||'Upload berkas gagal ('+put.status+').')}if(statusOverride==='review'){message($('#uploadStatus'),'Berkas tersimpan. Mengirim draf ke antrean review…');await api('/api/v1/admin/media/'+encodeURIComponent(meta.item?.id||meta.id)+'/review',{method:'POST'})}message($('#uploadStatus'),statusOverride==='review'?'Konten berhasil dikirim untuk ditinjau.':'Konten berhasil disimpan sebagai draf.','ok');f.reset();await refreshAll()}catch(err){message($('#uploadStatus'),err.message,'error')}}$('#contentForm').addEventListener('submit',async e=>{e.preventDefault();await submitContent()});$('#saveDraft').addEventListener('click',()=>submitContent('draft'));$('#postContent').addEventListener('click',()=>submitContent('review'));
 $('#recheckAccess').addEventListener('click',()=>verify().catch(err=>{alert(err.message);location.reload()}));
-$('#logout').addEventListener('click',async()=>{try{await api('/api/v1/logout',{method:'POST'})}catch{}location.href='./'});
-if(base){verify().catch(()=>{})}
+$('#logout').addEventListener('click',async()=>{if(!demoMode){try{await api('/api/v1/logout',{method:'POST'})}catch{}}location.href='./'});
+// Tidak ada pemeriksaan sesi otomatis: halaman statis tidak menghubungi API sampai login reguler diminta.
 })();
 </script>
 </body></html>
