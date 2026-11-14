@@ -9,6 +9,7 @@ const contracts = [
   ['components', 'galeri/reic/components.reic'],
   ['workflow', 'galeri/reic/workflow.reic'],
   ['security', 'galeri/reic/security.reic'],
+  ['reicdb', 'galeri/reic/reicdb.reic'],
 ];
 const parsed = {};
 for (const [name, relative] of contracts) {
@@ -32,4 +33,13 @@ const publish = flow.transitions.find(item => item.action === 'publish');
 if (!publish || publish.allowedRoles.length !== 1 || publish.allowedRoles[0] !== 'admin') throw new Error('Only Admin may publish media');
 if (parsed.security.principals.editor.permissions.includes('publish:reviewed-media')) throw new Error('Editor must not receive publish permission');
 if (parsed.security.productionGates.httpsRequired !== true || parsed.security.productionGates.databaseRequired !== true) throw new Error('Production security gates are incomplete');
-console.log('GALERI REIC contracts valid: modules, components, workflow and security gates.');
+const db = parsed.reicdb.database;
+if (db.name !== 'REICDB' || db.owner !== 'PlanetBintang') throw new Error('REICDB ownership contract is missing');
+if (db.engineStatus !== 'not-yet-implemented') throw new Error('REICDB engine status must reflect implementation truth');
+for (const capability of ['transactions','wal','indexes','constraints','concurrency','backup','integrity','security']) {
+  if (parsed.reicdb.capabilities[capability]?.required !== true) throw new Error(`REICDB capability is not required: ${capability}`);
+}
+if (parsed.reicdb.migration.noDataDeletionBeforeAcceptance !== true || parsed.reicdb.migration.rollbackRequired !== true) {
+  throw new Error('REICDB migration safety requirements are incomplete');
+}
+console.log('GALERI REIC contracts valid: modules, components, workflow, security and REICDB migration gates.');
