@@ -81,7 +81,7 @@ const server=http.createServer(async(req,res)=>{
   // Public API: published records only. Draft, review, archived and incomplete uploads never leave this query.
   if(req.method==='GET'&&p==='/api/v1/public/media'){
    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit')||60)));
-   const q=await pool.query(`SELECT id,title,description,media_type AS type,placement,mime_type,size_bytes,published_at FROM galeri.media WHERE status='published' AND uploaded_at IS NOT NULL ORDER BY CASE WHEN placement IN ('hero','featured') THEN 0 ELSE 1 END,published_at DESC LIMIT $1`,[limit]);
+   const q=await pool.query(`SELECT id,title,description,alt_text,media_type AS type,placement,mime_type,size_bytes,published_at FROM galeri.media WHERE status='published' AND uploaded_at IS NOT NULL ORDER BY CASE WHEN placement IN ('hero','featured') THEN 0 ELSE 1 END,published_at DESC LIMIT $1`,[limit]);
    return json(res,200,{items:q.rows.map(x=>({...x,public_url:`/api/v1/public/media/${x.id}/content`,thumbnail_url:`/api/v1/public/media/${x.id}/content`}))});
   }
   const publicContent=p.match(/^\/api\/v1\/public\/media\/([0-9a-f-]{36})\/content$/i);
@@ -119,13 +119,13 @@ const server=http.createServer(async(req,res)=>{
   if(p.startsWith('/api/v1/admin/')){
    if(!canManage(user))return json(res,403,{error:'Akses Admin/Editor diperlukan'});
    if(req.method==='GET'&&p==='/api/v1/admin/media'){
-    const q=await pool.query(`SELECT m.id,m.title,m.description,m.media_type AS type,m.placement,m.status,m.mime_type,m.size_bytes,m.created_at,m.updated_at,m.published_at,m.uploaded_at,u.email AS owner_email,pr.display_name AS owner_name FROM galeri.media m JOIN galeri.users u ON u.id=m.owner_id LEFT JOIN galeri.profiles pr ON pr.user_id=u.id ORDER BY m.updated_at DESC LIMIT 500`);
+    const q=await pool.query(`SELECT m.id,m.title,m.description,m.alt_text,m.media_type AS type,m.placement,m.status,m.mime_type,m.size_bytes,m.created_at,m.updated_at,m.published_at,m.uploaded_at,u.email AS owner_email,pr.display_name AS owner_name FROM galeri.media m JOIN galeri.users u ON u.id=m.owner_id LEFT JOIN galeri.profiles pr ON pr.user_id=u.id ORDER BY m.updated_at DESC LIMIT 500`);
     const quota=await pool.query("SELECT COALESCE(SUM(used_bytes),0)::text AS used FROM galeri.storage_quotas");return json(res,200,{items:q.rows.map(item=>({...item,preview_url:`/api/v1/admin/media/${item.id}/content`})),storage_used_label:(Number(quota.rows[0].used)/1073741824).toFixed(2)+' GB'});
    }
    if(req.method==='POST'&&p==='/api/v1/admin/media'){
-    const b=await readJson(req),title=String(b.title||'').trim().slice(0,120),description=String(b.description||'').trim().slice(0,1000),type=String(b.type||'image'),placement=String(b.placement||'gallery'),status=String(b.status||'draft'),fileName=path.basename(String(b.fileName||'')).slice(0,240),size=Number(b.sizeBytes),mime=String(b.mimeType||'');
+    const b=await readJson(req),title=String(b.title||'').trim().slice(0,120),description=String(b.description||'').trim().slice(0,1000),altText=String(b.altText||'').trim().slice(0,300),type=String(b.type||'image'),placement=String(b.placement||'gallery'),status=String(b.status||'draft'),fileName=path.basename(String(b.fileName||'')).slice(0,240),size=Number(b.sizeBytes),mime=String(b.mimeType||'');
     if(!title||!fileName||!Number.isSafeInteger(size)||size<1||size>MAX_UPLOAD||!safeMime(mime)||!['image','video','film','animation','documentary','sport','music','technology','nature','science','other'].includes(type)||!['gallery','featured','hero'].includes(placement)||status!=='draft')return json(res,400,{error:'Metadata konten tidak valid'});
-    const id=randomUUID(),key=`media/${user.id}/${id}`;const q=await pool.query('INSERT INTO galeri.media(id,owner_id,title,description,media_type,placement,status,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,status',[id,user.id,title,description,type,placement,status,fileName,key,mime,size]);await audit(user.id,'media.created',{mediaId:id,status,storageProvider:STORAGE_PROVIDER});return json(res,201,{item:q.rows[0],uploadUrl:`/api/v1/admin/media/${id}/content`});
+    const id=randomUUID(),key=`media/${user.id}/${id}`;const q=await pool.query('INSERT INTO galeri.media(id,owner_id,title,description,alt_text,media_type,placement,status,original_name,storage_key,mime_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,status',[id,user.id,title,description,altText,type,placement,status,fileName,key,mime,size]);await audit(user.id,'media.created',{mediaId:id,status,storageProvider:STORAGE_PROVIDER});return json(res,201,{item:q.rows[0],uploadUrl:`/api/v1/admin/media/${id}/content`});
    }
    const adminPreview=p.match(/^\/api\/v1\/admin\/media\/([0-9a-f-]{36})\/content$/i);
    if(adminPreview&&req.method==='GET'){
