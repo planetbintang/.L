@@ -57,3 +57,12 @@ test('GALERI admin dashboard uses API aggregates instead of loaded-page counts',
   assert.match(adminHtml, /stats\.published/);
   assert.match(adminHtml, /stats\.draft_review/);
 });
+
+
+test('GALERI admin loads audit trail incrementally using server cursors', () => {
+  assert.match(adminHtml, /async function loadActivity\(\{append=false\}=\{\}\)/);
+  assert.match(adminHtml, /query\.set\('cursor',activityCursor\)/);
+  assert.match(adminHtml, /id="loadMoreActivity"/);
+  assert.match(adminHtml, /Muat aktivitas berikutnya/);
+  assert.match(adminHtml, /activityRows\.concat\(data\.items\|\|\[\]\)/);
+});
