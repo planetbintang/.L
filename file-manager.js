@@ -1247,21 +1247,30 @@ Isi dari panel provider yang dipilih:
     if (isLRepo() && isLVirtualPath(path)) {
       // Folder sistem virtual: isi statis dari definisi root .L.
       state.requestId += 1; state.loading = false;
+      const requestId = state.requestId;
       state.path = path; state.query = ''; state.selected = null;
       const top = String(path).split('/')[0];
       if ((path === 'workspace/aireber' || path.startsWith('workspace/aireber/')) && window.PBLocalFiles) {
         const localPath = path.slice('workspace/'.length);
         try {
           const rows = await window.PBLocalFiles.list(localPath);
-          state.entries = await Promise.all(rows.map(async (row) => {
+          if (requestId !== state.requestId || state.path !== path) return;
+          const entries = await Promise.all(rows.map(async (row) => {
             const entry = { path: `workspace/${row.path}`, type: row.type === 'directory' ? 'directory' : 'file', mode: row.type === 'directory' ? '040700' : '0100600', size: Number(row.size) || 0, sizeKnown: true, function: 'File Reber lokal · IndexedDB perangkat ini', localWorkspace: true };
             if (row.type !== 'directory' && Number(row.size) <= 1_000_000) {
               try { entry.codeContent = (await window.PBLocalFiles.readFile(row.path)).text; } catch { entry.codeContent = '[Tidak dapat membaca isi file lokal]'; }
             }
             return entry;
           }));
-        } catch (error) { state.entries = []; $('#fileTreeStatus').textContent = `Workspace Reber tidak dapat dibaca: ${error.message}`; }
+          if (requestId !== state.requestId || state.path !== path) return;
+          state.entries = entries;
+        } catch (error) {
+          if (requestId !== state.requestId || state.path !== path) return;
+          state.entries = [];
+          $('#fileTreeStatus').textContent = `Workspace Reber tidak dapat dibaca: ${error.message}`;
+        }
       } else state.entries = path === top ? virtualChildren(top) : lVirtualEntriesFor(path);
+      if (requestId !== state.requestId || state.path !== path) return;
       state.pageIndex = 0; state.pageCount = 0;
       $('#fileSearchInput').value = '';
       renderBreadcrumbs(); renderAssessment(repoNow()); renderTiles();
