@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "system": "PlanetBintang REICDB",
+  "status": "logical-schema-proposal",
+  "collections": {
+    "users": {
+      "primaryKey": "id",
+      "tenantScoped": true,
+      "fields": {
+        "id": "string",
+        "tenantId": "string",
+        "emailNormalized": "string",
+        "displayName": "string",
+        "passwordHash": "string",
+        "role": "enum:member,admin",
+        "status": "enum:pending,active,suspended",
+        "createdAt": "datetime",
+        "updatedAt": "datetime"
+      },
+      "unique": [["tenantId", "emailNormalized"]],
+      "sensitive": ["passwordHash"]
+    },
+    "sessions": {
+      "primaryKey": "id",
+      "tenantScoped": true,
+      "fields": {
+        "id": "string",
+        "tenantId": "string",
+        "userId": "string",
+        "tokenHash": "string",
+        "expiresAt": "datetime",
+        "revokedAt": "datetime|null",
+        "createdAt": "datetime"
+      },
+      "unique": [["tokenHash"]],
+      "sensitive": ["tokenHash"]
+    },
+    "files": {
+      "primaryKey": "id",
+      "tenantScoped": true,
+      "fields": {
+        "id": "string",
+        "tenantId": "string",
+        "ownerId": "string",
+        "path": "string",
+        "name": "string",
+        "mime": "string",
+        "sizeBytes": "integer",
+        "contentRef": "string|null",
+        "createdAt": "datetime",
+        "updatedAt": "datetime"
+      },
+      "unique": [["tenantId", "ownerId", "path"]]
+    },
+    "settings": {
+      "primaryKey": "id",
+      "tenantScoped": true,
+      "fields": {
+        "id": "string",
+        "tenantId": "string",
+        "ownerId": "string",
+        "settings": "object",
+        "updatedAt": "datetime"
+      },
+      "unique": [["tenantId", "ownerId"]]
+    },
+    "auditEvents": {
+      "primaryKey": "id",
+      "tenantScoped": true,
+      "appendOnly": true,
+      "fields": {
+        "id": "string",
+        "tenantId": "string",
+        "actorId": "string|null",
+        "action": "string",
+        "resourceType": "string",
+        "resourceId": "string|null",
+        "outcome": "enum:success,denied,failure",
+        "createdAt": "datetime"
+      }
+    }
+  },
+  "invariants": [
+    "Tenant and actor identity are resolved only by trusted server middleware.",
+    "Every read and write for tenant-scoped collections is constrained by tenantId.",
+    "Passwords are stored only as adaptive password hashes; raw passwords are never persisted.",
+    "Session tokens are stored only as cryptographic hashes.",
+    "File content is stored separately from metadata when object storage is available.",
+    "Audit events are append-only and exclude passwords, tokens, and secret values.",
+    "Schema changes are versioned and applied through reviewed migrations."
+  ]
+}
