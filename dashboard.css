@@ -873,3 +873,22 @@ body:has(.dashboard-sidebar) .shell{padding-left:78px}
  body:has(.dashboard-sidebar) .shell{padding-left:62px;padding-right:6px}
 }
 @media(prefers-reduced-motion:reduce){.dashboard-sidebar{transition:none}}
+
+
+/* Prompt 062 — five-column dashboard card density with responsive fallbacks. */
+@media(min-width:1600px){
+  .common-site-menu-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .repo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:1100px) and (max-width:1599px){
+  .common-site-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .repo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1099px){
+  .common-site-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .common-site-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .repo-grid{grid-template-columns:minmax(0,1fr)}
+}
