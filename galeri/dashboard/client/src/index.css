@@ -85,3 +85,20 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1100px) { .pb-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.pb-upload-card { grid-column: span 2; }.pb-upload-drop { height: 125px; }.pb-recent-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }.pb-folder-card, .pb-media-card { grid-column: span 2; } }
 @media (max-width: 820px) { .pb-public-links { display: none; }.pb-hero { grid-template-columns: 1fr; padding-top: 58px; }.pb-hero-art { min-height: 310px; }.pb-planet { width: 165px; height: 165px; }.pb-feature-strip { grid-template-columns: 1fr; }.pb-feature-strip p { max-width: none; }.pb-footer { flex-direction: column; gap: 8px; }.pb-sidebar { position: fixed; z-index: 20; top: 0; bottom: 0; left: -260px; transition: left .22s ease; box-shadow: 10px 0 30px rgba(36, 88, 132, .18); }.pb-sidebar.is-open { left: 0; }.pb-mobile-menu, .pb-mobile-close { display: inline-flex; }.pb-dashboard-topbar { padding: 0 17px; gap: 12px; }.pb-search { margin-left: 0; }.pb-search kbd { display: none; }.pb-top-profile > div:not(.pb-avatar), .pb-top-profile > svg { display: none; }.pb-dashboard-content { padding: 22px 17px 40px; }.pb-page-heading { align-items: flex-start; flex-direction: column; }.pb-lower-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .pb-public-nav { padding: 0 18px; }.pb-public-actions .pb-button { padding: 0 11px; font-size: 11px; }.pb-hero { padding: 48px 20px 45px; }.pb-hero h1 { font-size: 42px; }.pb-hero-copy > p { font-size: 15px; }.pb-hero-actions { align-items: flex-start; flex-direction: column; gap: 15px; }.pb-floating-card { transform: scale(.85); }.card-top { right: -12px; }.card-bottom { left: -12px; }.pb-overview-grid { grid-template-columns: 1fr; }.pb-upload-card { grid-column: auto; }.pb-recent-grid { grid-template-columns: 1fr; }.pb-folder-card, .pb-media-card { grid-column: auto; }.pb-heading-actions { width: 100%; }.pb-heading-actions .pb-button { flex: 1; }.pb-dashboard-topbar { min-height: 62px; }.pb-breadcrumb { display: none; }.pb-topbar-actions { margin-left: auto; }.pb-dashboard-content { padding: 17px 11px 30px; }.pb-page-heading h1 { font-size: 27px; }.pb-item-meta { display: none; }.pb-item-row { padding-left: 12px; padding-right: 8px; }.pb-item-main small { max-width: 180px; }.pb-section-heading { padding-left: 14px; padding-right: 14px; }.pb-upload-row { padding-left: 14px; padding-right: 14px; } }
+
+/* GALERI authentication refinement */
+.pb-auth-gate{max-width:460px!important;margin:6vh auto!important;padding:32px!important;border:1px solid #303541;border-radius:16px;background:#1b1d25;color:#f4f6fb;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.pb-auth-brand{text-align:center;margin:0 auto 24px;display:grid;justify-items:center;gap:7px}
+.pb-auth-brand img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(20,121,232,.3))}
+.pb-auth-brand strong{font-size:22px;letter-spacing:.06em;color:#fff}
+.pb-auth-brand span{font-size:10px;letter-spacing:.12em;color:#9da9ba}
+.pb-auth-gate .pb-eyebrow{justify-content:center;color:#83baff}
+.pb-auth-gate h1{text-align:center;color:#f6f8fc;font-size:28px;margin:8px 0}
+.pb-auth-gate>.pb-muted{text-align:center;color:#aab3c2;line-height:1.65;margin:0 0 22px}
+.pb-auth-gate .pb-form-field{display:grid;gap:8px;margin:14px 0;color:#c5ccda;font-size:12px;font-weight:700}
+.pb-auth-gate .pb-form-field input{width:100%;min-height:46px;padding:0 13px;border:1px solid #3a3f4c;border-radius:8px;background:#12141a;color:#f5f7fb;outline:none}
+.pb-auth-gate .pb-form-field input:focus{border-color:#2588f2;box-shadow:0 0 0 3px rgba(37,136,242,.15)}
+.pb-auth-gate>.pb-button-primary{width:100%;margin-top:8px;min-height:48px}
+.pb-auth-gate>.pb-text-link{display:flex;justify-content:center;width:100%;margin-top:16px;color:#8dbfff;background:transparent}
+.pb-auth-gate [role=status],.pb-auth-gate [role=alert]{padding:11px 13px;border-radius:8px;background:#242b38;color:#cbd8eb;font-size:12px}
+@media(max-width:560px){.pb-auth-gate{margin:3vh 14px!important;padding:24px!important}.pb-auth-brand img{width:68px;height:68px}}
