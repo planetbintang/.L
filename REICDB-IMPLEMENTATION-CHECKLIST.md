@@ -27,7 +27,7 @@ Pemetaan ini adalah target konseptual, bukan instruksi untuk menggabungkan akun 
 - Pisahkan metadata file dari konten/blob besar.
 - Klasifikasikan password hash, token hash, dan data pribadi sebagai sensitif.
 
-Artefak: `reicdb/schema.v1.json`.
+Artefak: `REICDB-SCHEMA-V1.json`.
 
 ## 3. Prompt 017 — Kontrak provider
 
