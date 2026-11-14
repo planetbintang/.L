@@ -42,3 +42,13 @@ test('GALERI media stores accessible alt text and exposes it only on published f
   assert.match(server, /description,alt_text,media_type/);
   assert.match(server, /SELECT id,title,description,alt_text,media_type AS type/);
 });
+
+
+test('GALERI audit trail redacts secret-like fields and supports bounded pagination', () => {
+  assert.match(server, /password\|token\|secret\|cookie\|authorization\|credential/);
+  assert.match(server, /safeAuditValue\(details\)/);
+  assert.match(server, /url\.searchParams\.get\('limit'\)/);
+  assert.match(server, /url\.searchParams\.get\('before'\)/);
+  assert.match(server, /nextCursor/);
+  assert.match(server, /a\.created_at<\$1/);
+});
