@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0755c9">
 <title>GALERI · Pusat Admin Konten</title>
+<script src="./api-config.js"></script>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#10213c;background:#f3f7fc;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
@@ -105,7 +106,7 @@ function drawStats(data={}){$('#statAll').textContent=items.length;$('#statLive'
 async function refreshAll(){await loadItems();try{const data=await api('/api/v1/admin/activity');const logs=data.items||[];$('#activityList').innerHTML=logs.length?'<table><thead><tr><th>WAKTU</th><th>AKTIVITAS</th><th>AKTOR</th></tr></thead><tbody>'+logs.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.actor||'—')+'</td></tr>').join('')+'</tbody></table>':'Belum ada aktivitas.'}catch{}}
 async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encodeURIComponent(id)+'/'+action,{method:'POST',body:JSON.stringify(extra)});await refreshAll()}
 $('#loginForm').addEventListener('submit',login);
-try{const saved=localStorage.getItem(API_KEY);if(saved){base=saved;$('#apiBase').value=saved}}catch{}
+try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY);if(saved){base=new URL(saved).origin;localStorage.setItem(API_KEY,base);$('#apiBase').value=base}}catch{}
 $('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view)});
 function show(name){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name))}
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
