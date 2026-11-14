@@ -62,3 +62,10 @@ test('GALERI API requires an allowed origin for state-changing requests', () => 
   assert.match(server, /x-frame-options/);
   assert.match(server, /permissions-policy/);
 });
+
+
+test('GALERI admin dashboard metrics come from aggregate database counts', () => {
+  assert.match(server, /COUNT\(\*\) FILTER \(WHERE status='published'\)/);
+  assert.match(server, /COUNT\(\*\) FILTER \(WHERE status IN \('draft','review'\)\)/);
+  assert.match(server, /stats:counts\.rows\[0\]/);
+});
