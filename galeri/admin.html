@@ -29,10 +29,65 @@ main{padding:26px;max-width:1600px;width:100%;margin:auto}
 .notice{font-size:11px;color:#75849a;line-height:1.6}.hidden{display:none!important}
 @media(max-width:850px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #dce6f2;padding:8px}.side{display:flex;overflow:auto}.side-title{display:none}.side button{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}main{padding:16px}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.top{padding:0 14px}.heading{flex-direction:column}.heading h1{font-size:24px}.stats{gap:8px}.stat{padding:12px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+/* GALERI media-center layout */
+:root{color-scheme:dark;background:#101116;color:#f3f5fa}
+body{background:#101116;color:#f3f5fa}
+.top{height:64px;background:#15161c;border-color:#292b34;color:#f4f6fb;padding:0 20px}
+.top .brand{color:#f4f6fb;display:flex;align-items:center;gap:10px}
+.top .brand:before{content:"";display:block;width:28px;height:28px;background:url('./PLANETBINTANGREIC.png') center/contain no-repeat}
+.top .brand span{color:#8abfff}
+.top a{color:#a9cfff}
+.shell{grid-template-columns:218px minmax(0,1fr);background:#101116}
+.shell>aside{background:#15161c;border-right:1px solid #292b34;padding:18px 12px;transition:width .22s,padding .22s;min-width:0}
+.side-title{color:#7f8796}
+.side button{color:#b9c0cc;border:0;border-radius:9px;border-left:0;margin:5px 0;padding:12px 13px;gap:9px}
+.side button.active,.side button:hover{background:#292d37;color:#fff;border-left:0}
+.shell>main{max-width:none;padding:24px clamp(16px,2vw,30px);min-width:0}
+.heading h1{color:#f5f7fb}
+.muted,.notice{color:#a4adbc}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat,.panel{background:#1b1d25;border:1px solid #2b2e39;color:#f2f4f8;border-radius:12px}
+.stat small,th,.field{color:#aab2c1}
+.stat strong{color:#fff}
+.grid{gap:14px}
+.field input,.field select,.field textarea{background:#12141a;border-color:#363a46;color:#f5f6fa;border-radius:7px;min-height:46px}
+.btn{border-radius:8px;background:#292d37;border-color:#414654;color:#eef2f8}
+.btn.primary{background:#1479e8;border-color:#1479e8;color:#fff}
+.btn.danger{background:#472827;border-color:#75403c;color:#ffd9d5}
+.status{background:#222a38;color:#cbd9ef;border-color:#2789ef;border-radius:7px}
+.status.ok{background:#163729;color:#b9f2d1;border-color:#26a269}
+.status.error{background:#412523;color:#ffd0ca;border-color:#dc6257}
+table{color:#e7ebf2}th,td{border-color:#303440}
+.pill{background:#303541;color:#dce3ee;border-radius:5px}
+.pill.live{background:#153c2d;color:#a8f0c8}.pill.draft{background:#49391d;color:#ffdf9c}
+.media-card{background:#22252e;border-color:#363a46;border-radius:10px;overflow:hidden}
+.media-card p{color:#aab4c5}
+.view .card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.login-wrap{max-width:460px;margin:5vh auto;padding:0 14px}
+.login-wrap .panel{padding:30px;border-radius:15px;box-shadow:0 24px 70px #0008}
+.login-brand{text-align:center;margin:0 auto 22px}
+.login-brand img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 10px;filter:drop-shadow(0 5px 18px #087dff55)}
+.login-brand strong{display:block;color:#f5f8ff;font-size:22px;letter-spacing:.04em}
+.login-brand small{display:block;color:#9da9ba;margin-top:4px}
+.login-wrap h1{font-size:27px;color:#f5f7fb;margin:5px 0 8px}
+.login-wrap .muted{line-height:1.6}
+.login-wrap .field{font-size:12px;gap:8px}
+.login-wrap .btn.primary{width:100%;min-height:48px}
+.login-wrap .status{line-height:1.65}
+.sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #343945;background:#222630;color:#f4f6fb;border-radius:8px;font-size:19px}
+.shell.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}
+.shell.sidebar-collapsed>aside{padding:18px 8px}
+.shell.sidebar-collapsed .side-title{display:none}
+.shell.sidebar-collapsed .side button{justify-content:center;font-size:0;padding:13px 4px}
+.shell.sidebar-collapsed .side button::first-letter{font-size:17px}
+@media(max-width:1100px){.view .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.shell>aside{padding:8px}.shell .side{display:flex;overflow:auto}.shell .side button{width:auto;white-space:nowrap;font-size:12px}.shell.sidebar-collapsed{grid-template-columns:1fr}.shell.sidebar-collapsed>aside{padding:8px}.shell.sidebar-collapsed .side button{font-size:12px;padding:10px}.shell.sidebar-collapsed .side button::first-letter{font-size:12px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.login-wrap{margin:3vh auto}.login-wrap .panel{padding:22px}.view .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 12px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a><div class="row"><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
+<header class="top"><div class="row"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true">☰</button><a class="brand" href="./">PLANETBINTANG <span>/ GALERI ADMIN</span></a></div><div class="row"><a href="./">← Tampilan Publik</a><button class="btn" id="logout" type="button">Logout</button></div></header>
 <div id="loginView" class="login-wrap">
  <section class="panel">
   <p class="eyebrow">GALERI / ADMIN ACCESS</p><h1>Login Pusat Konten</h1><p class="muted">Masuk dengan akun GALERI yang memiliki peran administrator atau editor.</p>
@@ -108,7 +163,7 @@ async function refreshAll(){await loadItems();try{const data=await api('/api/v1/
 async function action(id,action,extra={}){await api('/api/v1/admin/media/'+encodeURIComponent(id)+'/'+action,{method:'POST',body:JSON.stringify(extra)});await refreshAll()}
 $('#loginForm').addEventListener('submit',login);
 try{const saved=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||location.origin;base=new URL(saved,location.href).origin;localStorage.setItem(API_KEY,base)}catch{base=location.origin}
-$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view)});
+$('#sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view)});\n$('#sidebarToggle').addEventListener('click',()=>{const shell=$('#appView');const collapsed=shell.classList.toggle('sidebar-collapsed');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed));$('#sidebarToggle').setAttribute('aria-label',collapsed?'Perluas sidebar':'Ciutkan sidebar')});
 function show(name){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('#sideNav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name))}
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
 $('#contentRows').addEventListener('click',async e=>{if(demoMode)return;const b=e.target.closest('[data-action]');if(!b)return;try{await action(b.dataset.id,b.dataset.action,b.dataset.action==='feature'?{placement:'featured'}:{})}catch(err){alert(err.message)}});
