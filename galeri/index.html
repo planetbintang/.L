@@ -678,7 +678,7 @@ async function loadPublishedMedia(){
    const type=String(item.type||'image');card.className='tile';card.dataset.serverMedia='1';
    card.dataset.category=type==='image'?'image':type;card.dataset.title=(item.title+' '+(item.description||'')+' '+type).toLocaleLowerCase('id');
    const media=type==='video'||type==='film'?document.createElement('video'):document.createElement('img');
-   media.src=url;if(media.tagName==='VIDEO'){media.controls=false;media.preload='metadata';media.playsInline=true}else{media.alt=item.title;media.loading='lazy'}
+   media.src=url;if(media.tagName==='VIDEO'){media.controls=false;media.preload='metadata';media.playsInline=true}else{media.alt=String(item.alt_text||item.title);media.loading='lazy'}
    const body=document.createElement('div');body.className='tile-body';
    const title=document.createElement('h3');title.textContent=item.title;
    const desc=document.createElement('p');desc.textContent=item.description||'Konten resmi PlanetBintang GALERI';
