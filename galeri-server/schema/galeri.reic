@@ -29,5 +29,7 @@ ALTER TABLE galeri.media ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
 ALTER TABLE galeri.media ADD COLUMN IF NOT EXISTS deleted_by UUID REFERENCES galeri.users(id) ON DELETE SET NULL;
 ALTER TABLE galeri.media DROP CONSTRAINT IF EXISTS media_status_check;
 ALTER TABLE galeri.media ADD CONSTRAINT media_status_check CHECK(status IN ('draft','review','published','archived','deleted'));
+ALTER TABLE galeri.media DROP CONSTRAINT IF EXISTS media_deleted_metadata_check;
+ALTER TABLE galeri.media ADD CONSTRAINT media_deleted_metadata_check CHECK(status <> 'deleted' OR (deleted_at IS NOT NULL AND deleted_by IS NOT NULL));
 CREATE INDEX IF NOT EXISTS media_public_idx ON galeri.media(status,published_at DESC) WHERE status='published';
 CREATE INDEX IF NOT EXISTS media_owner_idx ON galeri.media(owner_id,updated_at DESC);
