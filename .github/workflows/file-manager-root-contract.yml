@@ -1,0 +1,33 @@
+name: File Manager Root Contract
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "file-manager.js"
+      - "data/system-root-map.json"
+      - "scripts/check-file-manager-roots.mjs"
+      - ".github/workflows/file-manager-root-contract.yml"
+  pull_request:
+    paths:
+      - "file-manager.js"
+      - "data/system-root-map.json"
+      - "scripts/check-file-manager-roots.mjs"
+      - ".github/workflows/file-manager-root-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-roots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate File Manager root contract
+        run: node scripts/check-file-manager-roots.mjs
