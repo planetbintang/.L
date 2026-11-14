@@ -1,0 +1,171 @@
+/* PlanetBintang REICDB — browser IndexedDB foundation
+ * Version: 1.0.0
+ * Scope: same-origin browser storage; not a server database or cross-user sync.
+ */
+const VERSION = "1.0.0";
+const DEFAULT_DB = "planetbintang-reicdb";
+const DEFAULT_STORE = "records";
+const REQUIRED_FIELDS = Object.freeze([
+  "dataId", "schemaVersion", "owner", "sourceSystem", "createdAt",
+  "classification", "retentionPolicy", "integrityHash", "accessPolicy"
+]);
+
+function assertText(value, field) {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new TypeError(`REICDB: ${field} wajib berupa teks non-kosong.`);
+  }
+}
+function validateRecord(record) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) {
+    throw new TypeError("REICDB: record harus berupa objek.");
+  }
+  const missing = REQUIRED_FIELDS.filter((field) =>
+    !Object.prototype.hasOwnProperty.call(record, field) ||
+    record[field] === null || record[field] === undefined
+  );
+  if (missing.length) {
+    return Object.freeze({ valid: false, missing: Object.freeze(missing) });
+  }
+  assertText(record.dataId, "dataId");
+  assertText(record.owner, "owner");
+  assertText(record.sourceSystem, "sourceSystem");
+  assertText(record.createdAt, "createdAt");
+  assertText(record.classification, "classification");
+  assertText(record.retentionPolicy, "retentionPolicy");
+  assertText(record.integrityHash, "integrityHash");
+  assertText(record.accessPolicy, "accessPolicy");
+  if (!Number.isInteger(record.schemaVersion) || record.schemaVersion < 1) {
+    throw new TypeError("REICDB: schemaVersion harus integer positif.");
+  }
+  if (Number.isNaN(Date.parse(record.createdAt))) {
+    throw new TypeError("REICDB: createdAt harus berupa tanggal yang valid.");
+  }
+  return Object.freeze({ valid: true, missing: Object.freeze([]) });
+}
+function requestResult(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("REICDB request gagal."));
+  });
+}
+function transactionDone(transaction) {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = () => reject(transaction.error || new Error("REICDB transaction dibatalkan."));
+    transaction.onerror = () => reject(transaction.error || new Error("REICDB transaction gagal."));
+  });
+}
+function openDatabase({ name = DEFAULT_DB, version = 1, store = DEFAULT_STORE } = {}) {
+  assertText(name, "database name");
+  assertText(store, "object store");
+  if (!Number.isInteger(version) || version < 1) {
+    throw new TypeError("REICDB: versi database harus integer positif.");
+  }
+  if (!globalThis.indexedDB) {
+    return Promise.reject(new Error("IndexedDB tidak tersedia pada browser ini."));
+  }
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, version);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(store)) {
+        db.createObjectStore(store, { keyPath: "dataId" });
+      }
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
+    request.onerror = () => reject(request.error || new Error("REICDB gagal dibuka."));
+    request.onblocked = () => reject(new Error("REICDB upgrade tertahan oleh tab lain yang masih membuka database."));
+  });
+}
+function createREICDB(options = {}) {
+  const config = Object.freeze({
+    name: options.name || DEFAULT_DB,
+    version: options.version || 1,
+    store: options.store || DEFAULT_STORE
+  });
+  let databasePromise;
+  let closed = false;
+  function db() {
+    if (closed) return Promise.reject(new Error("REICDB instance sudah ditutup."));
+    if (!databasePromise) databasePromise = openDatabase(config);
+    return databasePromise;
+  }
+  async function put(record) {
+    const check = validateRecord(record);
+    if (!check.valid) throw new TypeError(`REICDB record tidak lengkap: ${check.missing.join(", ")}`);
+    const database = await db();
+    const tx = database.transaction(config.store, "readwrite");
+    const done = transactionDone(tx);
+    tx.objectStore(config.store).put(structuredCloneSafe(record));
+    await done;
+    return record.dataId;
+  }
+  async function get(dataId) {
+    assertText(dataId, "dataId");
+    const database = await db();
+    const tx = database.transaction(config.store, "readonly");
+    const done = transactionDone(tx);
+    const value = await requestResult(tx.objectStore(config.store).get(dataId));
+    await done;
+    return value === undefined ? null : value;
+  }
+  async function remove(dataId) {
+    assertText(dataId, "dataId");
+    const database = await db();
+    const tx = database.transaction(config.store, "readwrite");
+    const done = transactionDone(tx);
+    tx.objectStore(config.store).delete(dataId);
+    await done;
+    return true;
+  }
+  async function list({ limit = 100, direction = "next" } = {}) {
+    const safeLimit = Number.isInteger(limit) ? Math.min(1000, Math.max(0, limit)) : 100;
+    if (!["next", "prev"].includes(direction)) throw new TypeError("REICDB: direction harus next atau prev.");
+    const database = await db();
+    const tx = database.transaction(config.store, "readonly");
+    const done = transactionDone(tx);
+    const rows = [];
+    await new Promise((resolve, reject) => {
+      const request = tx.objectStore(config.store).openCursor(null, direction);
+      request.onerror = () => reject(request.error || new Error("REICDB cursor gagal."));
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor || rows.length >= safeLimit) return resolve();
+        rows.push(cursor.value);
+        cursor.continue();
+      };
+    });
+    await done;
+    return rows;
+  }
+  async function clear() {
+    const database = await db();
+    const tx = database.transaction(config.store, "readwrite");
+    const done = transactionDone(tx);
+    tx.objectStore(config.store).clear();
+    await done;
+    return true;
+  }
+  async function close() {
+    if (databasePromise) {
+      const database = await databasePromise;
+      database.close();
+    }
+    closed = true;
+  }
+  return Object.freeze({
+    version: VERSION, config, validateRecord, put, get, remove, list, clear, close,
+    inspect: () => Object.freeze({ version: VERSION, ...config, storage: "IndexedDB", scope: "same-origin-browser", serverSync: false })
+  });
+}
+function structuredCloneSafe(value) {
+  if (typeof structuredClone === "function") return structuredClone(value);
+  return JSON.parse(JSON.stringify(value));
+}
+const REICDB = Object.freeze({ version: VERSION, REQUIRED_FIELDS, validateRecord, create: createREICDB });
+export { REICDB, VERSION, REQUIRED_FIELDS, validateRecord, createREICDB };
+export default REICDB;
