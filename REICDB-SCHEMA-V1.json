@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planetbintang.github.io/.L/REICDB-SCHEMA-V1.json",
+  "title": "PlanetBintang REICDB Logical Schema v1",
+  "type": "object",
+  "required": ["schemaVersion", "collections"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "collections": {
+      "type": "object",
+      "required": ["tenants", "users", "sessions", "files", "settings", "auditEvents", "usage"],
+      "properties": {
+        "tenants": { "$ref": "#/$defs/tenant" },
+        "users": { "$ref": "#/$defs/user" },
+        "sessions": { "$ref": "#/$defs/session" },
+        "files": { "$ref": "#/$defs/file" },
+        "settings": { "$ref": "#/$defs/setting" },
+        "auditEvents": { "$ref": "#/$defs/auditEvent" },
+        "usage": { "$ref": "#/$defs/usage" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["id", "tenantId", "schemaVersion", "createdAt", "updatedAt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "schemaVersion": { "const": 1 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "tenant": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["slug", "name", "status"], "properties": { "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" }, "name": { "type": "string", "minLength": 1, "maxLength": 160 }, "status": { "enum": ["active", "suspended", "archived"] } } }] },
+    "user": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["emailNormalized", "displayName", "role", "status"], "properties": { "emailNormalized": { "type": "string", "format": "email", "maxLength": 254 }, "displayName": { "type": "string", "minLength": 1, "maxLength": 120 }, "role": { "enum": ["owner", "admin", "member", "viewer"] }, "status": { "enum": ["pending", "active", "suspended", "deleted"] }, "passwordHash": { "type": "string", "writeOnly": true } } }] },
+    "session": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["userId", "tokenHash", "expiresAt"], "properties": { "userId": { "type": "string" }, "tokenHash": { "type": "string", "writeOnly": true }, "expiresAt": { "type": "string", "format": "date-time" }, "revokedAt": { "type": ["string", "null"], "format": "date-time" } } }] },
+    "file": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["ownerId", "path", "name", "mimeType", "sizeBytes"], "properties": { "ownerId": { "type": "string" }, "path": { "type": "string", "minLength": 1, "maxLength": 1024 }, "name": { "type": "string", "minLength": 1, "maxLength": 255 }, "mimeType": { "type": "string", "maxLength": 160 }, "sizeBytes": { "type": "integer", "minimum": 0 }, "blobRef": { "type": "string" }, "checksumSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } }] },
+    "setting": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["ownerId", "key", "value"], "properties": { "ownerId": { "type": "string" }, "key": { "type": "string", "minLength": 1, "maxLength": 160 }, "value": { "type": "object" } } }] },
+    "auditEvent": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["actorId", "action", "resourceType", "resourceId", "outcome", "occurredAt"], "properties": { "actorId": { "type": "string" }, "action": { "type": "string", "maxLength": 120 }, "resourceType": { "type": "string", "maxLength": 120 }, "resourceId": { "type": "string", "maxLength": 160 }, "outcome": { "enum": ["success", "denied", "failure"] }, "occurredAt": { "type": "string", "format": "date-time" } } }] },
+    "usage": { "allOf": [{ "$ref": "#/$defs/base" }, { "type": "object", "required": ["actorId", "action", "units", "occurredAt"], "properties": { "actorId": { "type": "string" }, "action": { "type": "string", "maxLength": 120 }, "units": { "type": "integer", "minimum": 1 }, "occurredAt": { "type": "string", "format": "date-time" } } }] }
+  },
+  "additionalProperties": false
+}
