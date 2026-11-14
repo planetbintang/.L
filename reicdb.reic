@@ -1,0 +1,38 @@
+{
+  "name": "REICDB",
+  "version": "1.0.0",
+  "kind": "browser-database-adapter",
+  "entry": "reicdb-core.reicjs",
+  "storage": "IndexedDB",
+  "scope": "same-origin-browser",
+  "persistence": "local-browser-profile",
+  "serverSync": false,
+  "recordKey": "dataId",
+  "requiredFields": [
+    "dataId",
+    "schemaVersion",
+    "owner",
+    "sourceSystem",
+    "createdAt",
+    "classification",
+    "retentionPolicy",
+    "integrityHash",
+    "accessPolicy"
+  ],
+  "api": [
+    "REICDB.create(options)",
+    "db.put(record)",
+    "db.get(dataId)",
+    "db.remove(dataId)",
+    "db.list(options)",
+    "db.clear()",
+    "db.close()",
+    "db.inspect()"
+  ],
+  "security": [
+    "Never store passwords, tokens, private keys, or secrets in public/static data.",
+    "Client-side accessPolicy is descriptive metadata, not authorization.",
+    "Cross-user shared storage requires an authenticated backend."
+  ],
+  "compatibility": "No automatic migration or deletion of existing application data."
+}
