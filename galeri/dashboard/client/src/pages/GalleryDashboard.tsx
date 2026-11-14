@@ -56,11 +56,12 @@ export default function GalleryDashboard(){
   if(!user)return <main className="pb-auth-gate" {...reicComponent(register?REIC.register:REIC.login)} style={{maxWidth:520,margin:"8vh auto",padding:28}}>
     <div className="pb-auth-brand"><img src="/.L/galeri/PLANETBINTANGREIC.png" alt="Logo GALERI PlanetBintang"/><strong>GALERI</strong><span>MEDIA CENTER · PLANETBINTANG</span></div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>{register?"Buat akun GALERI":"Masuk ke GALERI"}</h1>
     <p className="pb-muted">Akun dan sesi dikelola langsung oleh REIC Server. Kata sandi minimal 12 karakter.</p>
+    <div className="pb-auth-switch" role="group" aria-label="Pilih formulir autentikasi"><button type="button" className={register?"pb-button pb-button-secondary":"pb-button pb-button-primary"} aria-pressed={!register} onClick={()=>setRegister(false)}>Login</button><button type="button" className={register?"pb-button pb-button-primary":"pb-button pb-button-secondary"} aria-pressed={register} onClick={()=>setRegister(true)}>Registrasi</button></div>
     {register&&<label className="pb-form-field">Nama tampilan<input value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Nama pengguna"/></label>}
     <label className="pb-form-field">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com"/></label>
     <label className="pb-form-field">Kata sandi<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimal 12 karakter"/></label>
     <button className="pb-button pb-button-primary pb-button-large" disabled={busy||!email||password.length<12||(register&&!displayName.trim())} onClick={()=>void authenticate()}>{busy?"Memproses…":register?"Daftar akun":"Masuk"}</button>
-    <button className="pb-text-link" onClick={()=>setRegister(v=>!v)}>{register?"Sudah punya akun? Masuk":"Belum punya akun? Daftar"}</button>
+
     {notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}
     <p><Link href="/home" className="pb-text-link">Kembali ke halaman GALERI</Link></p>
   </main>;
