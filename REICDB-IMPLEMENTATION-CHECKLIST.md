@@ -71,6 +71,8 @@ Artefak: `REICDB-SCHEMA-V1.json`.
 - Log agregat tanpa password, token, isi privat, atau data pribadi yang tidak diperlukan.
 - Audit event append-only memuat aktor, aksi, resource, hasil, dan timestamp.
 
+Artefak uji penerimaan: `REICDB-TEST-CASES.md`.
+
 ## 7. Gerbang sebelum dinyatakan aktif
 
 - [ ] Provider REICDB dipilih dan disetujui.
