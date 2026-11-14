@@ -357,6 +357,112 @@
           "status"
         ],
         "additionalProperties": false
+      },
+      "WorkflowActionRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkflowActionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "pending_review",
+              "rejected",
+              "approved",
+              "published",
+              "unpublished",
+              "deleted"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "version",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "AuditEvent": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "actorId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "fromStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "toStatus": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "eventId",
+          "resourceId",
+          "actorId",
+          "action",
+          "toStatus",
+          "occurredAt"
+        ],
+        "additionalProperties": false
       }
     }
   },
@@ -796,6 +902,356 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{fileId}/submit-review": {
+      "post": {
+        "tags": [
+          "Moderation"
+        ],
+        "operationId": "submitMediaForReview",
+        "summary": "Submit a draft for review",
+        "description": "Uploader or owner may submit an owned draft. Server validates metadata and stores an audit event.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "CSRF token bound to the authenticated session.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Workflow action accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowActionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or CSRF validation failed"
+          },
+          "404": {
+            "description": "Media not found"
+          },
+          "409": {
+            "description": "Invalid state transition or stale version"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{fileId}/review": {
+      "post": {
+        "tags": [
+          "Moderation"
+        ],
+        "operationId": "reviewMedia",
+        "summary": "Approve or reject submitted media",
+        "description": "Reviewer role required. Reviewers must not approve their own submission unless an explicit policy exception is configured. decision is approve or reject.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "CSRF token bound to the authenticated session.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow action accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowActionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or CSRF validation failed"
+          },
+          "404": {
+            "description": "Media not found"
+          },
+          "409": {
+            "description": "Invalid state transition or stale version"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{fileId}/publish": {
+      "post": {
+        "tags": [
+          "Moderation"
+        ],
+        "operationId": "publishMedia",
+        "summary": "Publish approved media",
+        "description": "Publisher or administrator role required. Only approved media can be published. Public listing must expose published records only.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "CSRF token bound to the authenticated session.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow action accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowActionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or CSRF validation failed"
+          },
+          "404": {
+            "description": "Media not found"
+          },
+          "409": {
+            "description": "Invalid state transition or stale version"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{fileId}/unpublish": {
+      "post": {
+        "tags": [
+          "Moderation"
+        ],
+        "operationId": "unpublishMedia",
+        "summary": "Unpublish media",
+        "description": "Publisher or administrator role required. Public access must be revoked before returning success.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "CSRF token bound to the authenticated session.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow action accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowActionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or CSRF validation failed"
+          },
+          "404": {
+            "description": "Media not found"
+          },
+          "409": {
+            "description": "Invalid state transition or stale version"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{fileId}/restore": {
+      "post": {
+        "tags": [
+          "Moderation"
+        ],
+        "operationId": "restoreMedia",
+        "summary": "Restore soft-deleted media",
+        "description": "Administrator or authorized owner role required. Restore only within retention period and re-check all publication gates.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "CSRF token bound to the authenticated session.",
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow action accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowActionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or CSRF validation failed"
+          },
+          "404": {
+            "description": "Media not found"
+          },
+          "409": {
+            "description": "Invalid state transition or stale version"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowActionRequest"
               }
             }
           }
