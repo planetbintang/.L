@@ -872,7 +872,7 @@ Isi dari panel provider yang dipilih:
     bar.append(open);
     const frame = document.createElement('iframe');
     frame.title = `Pratinjau statis ${title}`;
-    frame.sandbox = 'allow-scripts allow-forms allow-popups';
+    frame.sandbox = '';
     frame.referrerPolicy = 'no-referrer';
     frame.style.cssText = 'display:block;width:100%;height:min(70vh,720px);min-height:360px;border:0;background:white;';
     open.addEventListener('click', () => {
@@ -892,46 +892,45 @@ Isi dari panel provider yang dipilih:
     const sourceUrl = rawFileUrl(entry.path);
     if (!sourceUrl) return;
     const block = el('div', undefined, 'fm-candidate-list');
-    block.append(el('span', 'RENDER SITUS STATIS · isi file dan aset relatif dari repositori', 'fm-info-label'));
-    const frame = sitePreviewFrame(block, basename(entry.path));
+    block.append(el('span', 'PRATINJAU AMAN · kode sumber tidak dieksekusi', 'fm-info-label'));
     const note = el('p', undefined, 'fm-inspector-disclaimer');
-    note.textContent = extension === 'php'
-      ? 'Mode statis: kode PHP tidak dieksekusi; bagian HTML di luar tag PHP ditampilkan saja.'
-      : (extension === 'ts' || extension === 'tsx')
-        ? 'TypeScript/TSX ditranspilasi di browser untuk pratinjau. Fitur server, API, dan paket yang tidak tersedia di browser tidak dijalankan.'
-        : 'Pratinjau terisolasi di iframe; navigasi dan aset relatif diarahkan ke file pada repositori.';
+    note.textContent = ['js', 'jsx', 'ts', 'tsx'].includes(extension)
+      ? 'Pratinjau JavaScript/TypeScript hanya menampilkan teks sumber. Kode tidak dijalankan atau ditranspilasi.'
+      : 'Pratinjau HTML dibatasi ke iframe sandbox tanpa skrip, formulir, popup, atau navigasi tingkat atas. Atribut event dan elemen aktif dihapus.';
     block.append(note);
     panel.append(block);
     try {
       const response = await fetch(sourceUrl, { cache: 'no-cache', credentials: 'omit' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      let source = await response.text();
-      const baseUrl = sourceUrl.slice(0, sourceUrl.lastIndexOf('/') + 1);
-      let html = '';
-      if (extension === 'html') {
-        html = source.replace(/<head(\s[^>]*)?>/i, (tag) => `${tag}<base href="${baseUrl}">`);
-        if (!/<head(?:\s[^>]*)?>/i.test(source)) html = `<!doctype html><html><head><meta charset="utf-8"><base href="${baseUrl}"></head><body>${source}</body></html>`;
-      } else if (extension === 'php') {
-        // Tidak ada runtime PHP pada GitHub Pages; keluarkan markup statis di luar blok PHP.
-        source = source.replace(/<\?(?:php|=)?[\s\S]*?\?>/gi, '');
-        html = `<!doctype html><html><head><meta charset="utf-8"><base href="${baseUrl}"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${source}</body></html>`;
-      } else if (extension === 'js') {
-        html = `<!doctype html><html><head><meta charset="utf-8"><base href="${baseUrl}"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="app"></main><script>try{(new Function(${JSON.stringify(source)}))()}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="white-space:pre-wrap;color:#a00"></pre>');document.querySelector('pre').textContent=e.stack||e.message}</script></body></html>`;
-      } else if (extension === 'jsx' || extension === 'tsx') {
-        html = `<!doctype html><html><head><meta charset="utf-8"><base href="${baseUrl}"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script></head><body><main id="app"></main><script type="text/babel" data-presets="env,react,typescript"> ${source.replace(/<\/script/gi, '<\\/script')} </script></body></html>`;
-      } else {
-        // TypeScript tanpa bundler: transpile minimal untuk konstruksi umum, lalu jalankan terisolasi.
-        const js = source.replace(/^\s*import\s+type\b[^;]*;?/gm, '')
-          .replace(/^\s*export\s+type\b[^;]*;?/gm, '')
-          .replace(/^\s*interface\s+\w+[\s\S]*?^}\s*;?/gm, '')
-          .replace(/^\s*type\s+\w+\s*=.*;?\s*$/gm, '')
-          .replace(/:\s*(string|number|boolean|any|unknown|void|never)(\[\])?(?=\s*[,)=;{])/g, '')
-          .replace(/\s+as\s+(string|number|boolean|any|unknown|\w+)(\[\])?/g, '');
-        html = `<!doctype html><html><head><meta charset="utf-8"><base href="${baseUrl}"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="app"></main><script>try{(new Function(${JSON.stringify(js)}))()}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="white-space:pre-wrap;color:#a00"></pre>');document.querySelector('pre').textContent='Pratinjau TS terbatas: '+(e.stack||e.message)}</script></body></html>`;
+      if (!response.ok) {
+        const reason = response.status === 403 ? 'Akses ditolak (HTTP 403).' : response.status === 404 ? 'File tidak ditemukan (HTTP 404).' : `HTTP ${response.status}`;
+        throw new Error(reason);
       }
-      frame.srcdoc = html;
+      let source = await response.text();
+      if (['js', 'jsx', 'ts', 'tsx'].includes(extension)) {
+        const pre = el('pre', source, 'fm-code-preview');
+        pre.setAttribute('aria-label', `Kode sumber ${basename(entry.path)}`);
+        block.append(pre);
+        return;
+      }
+      if (extension === 'php') source = source.replace(/<\\?(?:php|=)?[\\s\\S]*?\\?>/gi, '');
+      const parsed = new DOMParser().parseFromString(source, 'text/html');
+      parsed.querySelectorAll('script, iframe, object, embed, form, base, meta[http-equiv], link[rel="import"]').forEach((node) => node.remove());
+      parsed.querySelectorAll('*').forEach((node) => {
+        [...node.attributes].forEach((attribute) => {
+          const name = attribute.name.toLowerCase();
+          const value = attribute.value.trim();
+          if (name.startsWith('on') || name === 'srcdoc'
+            || ((name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction')
+              && /^\\s*javascript:/i.test(value))) node.removeAttribute(attribute.name);
+        });
+      });
+      const base = parsed.createElement('base');
+      base.href = sourceUrl.slice(0, sourceUrl.lastIndexOf('/') + 1);
+      parsed.head.prepend(base);
+      const frame = sitePreviewFrame(block, basename(entry.path));
+      frame.srcdoc = '<!doctype html>\\n' + parsed.documentElement.outerHTML;
     } catch (error) {
-      frame.srcdoc = `<!doctype html><meta charset="utf-8"><body style="font:16px system-ui;padding:24px"><h2>Pratinjau tidak tersedia</h2><p>${String(error.message).replace(/[&<>"]/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</p><p>Pastikan file dapat dibaca dari repositori publik.</p></body>`;
+      block.append(el('p', `Pratinjau tidak tersedia: ${error.message}`, 'fm-inspector-disclaimer'));
     }
   }
 
@@ -1075,10 +1074,14 @@ Isi dari panel provider yang dipilih:
     container.append(root);
     if (state.path) {
       let prefix = '';
-      for (const part of state.path.split('/')) {
+      const parts = state.path.split('/');
+      for (let index = 0; index < parts.length; index += 1) {
+        const part = parts[index];
         prefix = prefix ? `${prefix}/${part}` : part;
         container.append(el('span', '/', 'fm-crumb-separator'));
         const crumb = el('button', part, 'fm-crumb'); crumb.type = 'button';
+        crumb.setAttribute('aria-label', `Buka folder ${prefix}`);
+        if (index === parts.length - 1) crumb.setAttribute('aria-current', 'location');
         const target = prefix; crumb.addEventListener('click', () => goTo(target)); container.append(crumb);
       }
     }
@@ -1174,7 +1177,11 @@ Isi dari panel provider yang dipilih:
     const items = sortItems(visibleItems.filter((item) => matchesExtension(item) && (!query || item.path.toLocaleLowerCase('id').includes(query))));
     renderShortcuts(visibleItems);
     $('#fileEmpty').hidden = items.length > 0;
-    $('#fileEmpty').textContent = state.extension !== 'all' ? `Tidak ada file .${state.extension} pada folder ini.` : state.query ? 'Tidak ada kecocokan pada halaman folder yang sudah dimuat.' : 'Folder ini kosong atau semua nama sensitif disaring.';
+    $('#fileEmpty').textContent = state.query
+      ? `Tidak ada kecocokan pada ${fmt.format(state.entries.length)} item yang sudah dimuat. Pencarian tidak memindai halaman snapshot yang belum dimuat.`
+      : state.extension !== 'all'
+        ? `Tidak ada item .${state.extension} pada halaman folder yang sudah dimuat.`
+        : 'Folder ini kosong pada snapshot atau belum ada item yang dimuat.';
     for (const item of items) {
       const tile = el('button', undefined, `file-tile${state.selected === item.path ? ' is-selected' : ''}${item.type === 'directory' ? ' is-directory' : ''}${viewSettings.dense ? ' is-dense' : ''}`);
       tile.type = 'button'; tile.setAttribute('role', 'listitem'); tile.title = `/${item.path}${item.type === 'directory' ? '/' : ''}`;
@@ -1261,13 +1268,28 @@ Isi dari panel provider yang dipilih:
       return;
     }
     // Path kosong selalu berarti root repositori; jangan tampilkan pesan 404 untuk `/`.
-    if (path && !isDirectory(path)) { $('#fileTreeStatus').textContent = `Path tidak ditemukan: /${path}`; return; }
+    if (path && !isDirectory(path)) {
+      state.requestId += 1; state.loading = false; state.entries = []; state.selected = null;
+      state.path = path; state.pageIndex = 0; state.pageCount = 0;
+      renderBreadcrumbs(); renderTiles();
+      $('#fileTreeStatus').textContent = `Path tidak ditemukan: /${path} — tidak ada pada indeks repositori yang dipilih.`;
+      $('#fileEmpty').hidden = false;
+      $('#fileEmpty').textContent = 'Path tidak ditemukan. Periksa nama folder atau pilih repositori lain.';
+      return;
+    }
     $('#fileTreeStatus').textContent = '';
     state.requestId += 1; state.loading = false;
     state.path = path; state.query = ''; state.selected = null; state.entries = []; state.pageIndex = 0;
     const directory = currentDirectory(); state.pageCount = directory.pages?.length || 0;
     $('#fileSearchInput').value = '';
     renderBreadcrumbs(); renderAssessment(repoNow()); renderTiles(); syncUrlPath();
+    $('#fileSearchInput').placeholder = 'Cari pada item yang sudah dimuat…';
+    $('#fileTreeStatus').textContent = state.pageCount
+      ? `Memuat isi folder · ${fmt.format(directory.entryCount || 0)} item tersedia dalam snapshot.`
+      : 'Folder kosong pada snapshot.';
+    $('#fileEmpty').textContent = state.pageCount
+      ? 'Belum ada item yang dimuat. Muat halaman berikutnya untuk melihat isi folder.'
+      : 'Folder ini kosong pada snapshot repositori.';
     // Saat File Manager pertama dibuka, root `.L` harus menampilkan seluruh
     // folder dan file langsung di `/`, bukan berhenti pada halaman shard pertama.
     // Folder di bawah root tetap lazy-load agar repositori besar tetap ringan.
