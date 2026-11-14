@@ -11,6 +11,14 @@ test('GALERI API exposes account, profile, and file routes', () => {
   }
 });
 
+test('admin media supports authenticated preview, soft-delete, and restore routes', () => {
+  assert.match(server, /adminPreview&&req\.method==='GET'/);
+  assert.match(server, /publish\|unpublish\|review\|archive\|feature\|delete\|restore/);
+  assert.match(server, /status='deleted',published_at=NULL,deleted_at=now\(\),deleted_by=/);
+  assert.match(server, /status='draft',published_at=NULL,deleted_at=NULL,deleted_by=NULL/);
+  assert.match(schema, /status IN \('draft','review','published','archived','deleted'\)/);
+});
+
 test('passwords are derived with scrypt and session tokens are hashed', () => {
   assert.match(server, /scrypt/);
   assert.match(server, /timingSafeEqual/);
