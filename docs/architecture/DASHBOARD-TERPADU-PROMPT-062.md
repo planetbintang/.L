@@ -13,3 +13,6 @@ Kartu metrik, daftar repositori, dan panel sistem yang sudah ada dipertahankan a
 
 ## Verifikasi
 Perubahan dikomit ke branch `io`. Uji browser lintas perangkat, validasi interaksi seluruh rute, dan status deployment Pages masih perlu diverifikasi secara terpisah.
+
+- Melengkapi grid kartu menu dan repositori: lima kolom pada layar sangat lebar, lalu turun bertahap menjadi empat/tiga/dua/satu kolom sesuai lebar layar.
+- Ringkasan aktivitas commit langsung belum ditambahkan karena snapshot frontend saat ini tidak menyediakan feed aktivitas yang dapat diverifikasi; status snapshot dan inventaris yang tersedia tetap menjadi sumber status yang ditampilkan.
