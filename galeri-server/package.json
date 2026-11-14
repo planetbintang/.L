@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "check": "node --check src/server.mjs && node scripts/check-reic-contract.mjs && node scripts/check-frontend.mjs",
+    "check": "node --check src/server.mjs && node --check src/reicdb/engine.mjs && node scripts/check-reic-contract.mjs && node scripts/check-frontend.mjs",
     "test": "node --test",
     "set-role": "node scripts/set-role.mjs"
   },
