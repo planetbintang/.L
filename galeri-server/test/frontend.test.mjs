@@ -44,9 +44,13 @@ test('GALERI admin separates login and registration and exposes core content act
 
 
 test('GALERI admin restores and persists the collapsed sidebar preference safely', () => {
-  assert.match(adminHtml, /adminSidebarPreferenceKey=['"]planetbintang\\.galeri\\.admin\\.sidebar['"]/);
-  assert.match(adminHtml, /localStorage\\.getItem\\(adminSidebarPreferenceKey\\)/);
-  assert.match(adminHtml, /localStorage\\.setItem\\(adminSidebarPreferenceKey,collapsed\\?'collapsed':'expanded'\\)/);
-  assert.match(adminHtml, /try\\{setAdminSidebarCollapsed\\(localStorage\\.getItem/);
-  assert.match(adminHtml, /catch\\{setAdminSidebarCollapsed\\(false\\)\\}/);
+  for (const source of [
+    "const adminSidebarPreferenceKey='planetbintang.galeri.admin.sidebar'",
+    "localStorage.getItem(adminSidebarPreferenceKey)==='collapsed'",
+    "localStorage.setItem(adminSidebarPreferenceKey,collapsed?'collapsed':'expanded')",
+    "try{setAdminSidebarCollapsed(localStorage.getItem",
+    "catch{setAdminSidebarCollapsed(false)}"
+  ]) {
+    assert.ok(adminHtml.includes(source), 'missing sidebar preference behavior: ' + source);
+  }
 });
