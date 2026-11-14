@@ -27,7 +27,20 @@ const clearCookie = 'galeri_session=; Path=/; HttpOnly; SameSite=None; Max-Age=0
 function getToken(req){const part=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('galeri_session='));return part?decodeURIComponent(part.slice(15)):null}
 async function readJson(req,limit=65536){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Object.assign(new Error('Payload terlalu besar'),{status:413});chunks.push(chunk)}try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw Object.assign(new Error('JSON tidak valid'),{status:400})}}
 async function currentUser(req){const token=getToken(req);if(!token)return null;const q=await pool.query(`SELECT u.id,u.email,u.status,u.role,p.display_name FROM galeri.sessions s JOIN galeri.users u ON u.id=s.user_id LEFT JOIN galeri.profiles p ON p.user_id=u.id WHERE s.token_hash=$1 AND s.expires_at>now()`,[hash(token)]);if(!q.rowCount||q.rows[0].status!=='active')return null;await pool.query('UPDATE galeri.sessions SET last_seen_at=now() WHERE token_hash=$1',[hash(token)]);return q.rows[0]}
-async function audit(userId,event,details={}){await pool.query('INSERT INTO galeri.audit_events(user_id,event_type,details) VALUES($1,$2,$3)',[userId,event,details])}
+function safeAuditValue(value, depth=0){
+ if(depth>3)return '[truncated]';
+ if(value===null||typeof value==='boolean'||typeof value==='number')return value;
+ if(typeof value==='string')return value.slice(0,500);
+ if(Array.isArray(value))return value.slice(0,30).map(item=>safeAuditValue(item,depth+1));
+ if(value&&typeof value==='object'){
+  const safe={};for(const [key,item] of Object.entries(value)){if(/password|token|secret|cookie|authorization|credential/i.test(key))continue;safe[key.slice(0,80)]=safeAuditValue(item,depth+1)}return safe;
+ }
+ return undefined;
+}
+async function audit(userId,event,details={}){
+ const safeDetails=safeAuditValue(details)||{};
+ await pool.query('INSERT INTO galeri.audit_events(user_id,event_type,details) VALUES($1,$2,$3)',[userId,String(event).slice(0,80),safeDetails]);
+}
 function isAdmin(u){return u?.role==='admin'} function isEditor(u){return u?.role==='editor'} function canManage(u){return isAdmin(u)||isEditor(u)}
 function originAllowed(req){const origin=req.headers.origin;return !origin||origins.has(origin)}
 function safeMime(value){return /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/.test(String(value||''))}
@@ -155,7 +168,13 @@ const server=http.createServer(async(req,res)=>{
     if(action==='feature'){if(item.status!=='published')return json(res,409,{error:'Hanya konten published yang dapat dijadikan sorotan'});const placement=body.placement==='hero'?'hero':'featured';await pool.query('UPDATE galeri.media SET placement=$2,updated_at=now() WHERE id=$1',[id,placement])}
     await audit(user.id,'media.'+action,{mediaId:id,storageProvider:STORAGE_PROVIDER});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='delete'?'deleted':action==='restore'||action==='unpublish'?'draft':'featured'});
    }
-   if(req.method==='GET'&&p==='/api/v1/admin/activity'){const q=await pool.query('SELECT a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 100');return json(res,200,{items:q.rows})}
+   if(req.method==='GET'&&p==='/api/v1/admin/activity'){
+    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit')||50))),beforeRaw=url.searchParams.get('before'),action=String(url.searchParams.get('action')||'').trim().slice(0,80);
+    const before=beforeRaw?new Date(beforeRaw):null;if(beforeRaw&&Number.isNaN(before.getTime()))return json(res,400,{error:'Parameter before harus berupa tanggal ISO yang valid'});
+    const q=await pool.query(`SELECT a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id WHERE ($1::timestamptz IS NULL OR a.created_at<$1) AND ($2::text='' OR a.event_type=$2) ORDER BY a.created_at DESC,a.id DESC LIMIT $3`,[before,action,limit+1]);
+    const hasMore=q.rows.length>limit,items=q.rows.slice(0,limit),last=items.at(-1);
+    return json(res,200,{items,nextCursor:hasMore&&last?last.created_at.toISOString():null});
+   }
    return json(res,404,{error:'Endpoint admin tidak ditemukan'});
   }
   if(req.method==='PUT'&&p==='/api/v1/profile'){const b=await readJson(req),name=String(b.displayName||'').trim().slice(0,80),timezone=String(b.timezone||'Asia/Jakarta').slice(0,64);const q=await pool.query('UPDATE galeri.profiles SET display_name=$2,timezone=$3,updated_at=now() WHERE user_id=$1 RETURNING user_id,display_name,timezone',[user.id,name,timezone]);await audit(user.id,'profile.updated');return json(res,200,q.rows[0])}
