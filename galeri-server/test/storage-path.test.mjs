@@ -13,8 +13,8 @@ test('storage resolver rejects traversal, absolute paths, separators and malform
   const root = '/srv/galeri-data';
   for (const key of [
     '', '../outside', 'media/../../etc/passwd', '/etc/passwd',
-    'media\\\\user\\\\file', 'media//file', 'media/./file',
-    'media/../file', 'media/name with spaces', 'media/na\\0me'
+    'media\\user\\file', 'media//file', 'media/./file',
+    'media/../file', 'media/name with spaces', 'media/na\0me'
   ]) {
     assert.throws(() => resolveStoragePath(root, key), /Storage key tidak valid/);
   }
