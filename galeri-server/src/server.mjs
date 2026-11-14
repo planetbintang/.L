@@ -171,11 +171,15 @@ const server=http.createServer(async(req,res)=>{
     await audit(user.id,'media.'+action,{mediaId:id,storageProvider:STORAGE_PROVIDER});return json(res,200,{ok:true,status:action==='publish'?'published':action==='review'?'review':action==='archive'?'archived':action==='delete'?'deleted':action==='restore'||action==='unpublish'?'draft':'featured'});
    }
    if(req.method==='GET'&&p==='/api/v1/admin/activity'){
-    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit')||50))),beforeRaw=url.searchParams.get('before'),action=String(url.searchParams.get('action')||'').trim().slice(0,80);
-    const before=beforeRaw?new Date(beforeRaw):null;if(beforeRaw&&Number.isNaN(before.getTime()))return json(res,400,{error:'Parameter before harus berupa tanggal ISO yang valid'});
-    const q=await pool.query(`SELECT a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id WHERE ($1::timestamptz IS NULL OR a.created_at<$1) AND ($2::text='' OR a.event_type=$2) ORDER BY a.created_at DESC,a.id DESC LIMIT $3`,[before,action,limit+1]);
+    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit')||50))),cursorRaw=url.searchParams.get('cursor'),beforeRaw=url.searchParams.get('before'),action=String(url.searchParams.get('action')||'').trim().slice(0,80);
+    let cursorTime=null,cursorId=null;
+    if(cursorRaw){
+     try{const decoded=JSON.parse(Buffer.from(cursorRaw,'base64url').toString('utf8'));cursorTime=new Date(decoded.createdAt);cursorId=String(decoded.id);if(Number.isNaN(cursorTime.getTime())||!/^\\d+$/.test(cursorId))throw new Error('invalid')}catch{return json(res,400,{error:'Cursor audit tidak valid'})}
+    }else if(beforeRaw){cursorTime=new Date(beforeRaw);if(Number.isNaN(cursorTime.getTime()))return json(res,400,{error:'Parameter before harus berupa tanggal ISO yang valid'});}
+    const q=await pool.query(`SELECT a.id,a.event_type AS action,a.details,a.created_at,u.email AS actor FROM galeri.audit_events a LEFT JOIN galeri.users u ON u.id=a.user_id WHERE ($1::timestamptz IS NULL OR (a.created_at,a.id)<($1::timestamptz,COALESCE($2::bigint,9223372036854775807))) AND ($3::text='' OR a.event_type=$3) ORDER BY a.created_at DESC,a.id DESC LIMIT $4`,[cursorTime,cursorId,action,limit+1]);
     const hasMore=q.rows.length>limit,items=q.rows.slice(0,limit),last=items.at(-1);
-    return json(res,200,{items,nextCursor:hasMore&&last?last.created_at.toISOString():null});
+    const nextCursor=hasMore&&last?Buffer.from(JSON.stringify({createdAt:last.created_at.toISOString(),id:String(last.id)})).toString('base64url'):null;
+    return json(res,200,{items:items.map(({id,...item})=>item),nextCursor});
    }
    return json(res,404,{error:'Endpoint admin tidak ditemukan'});
   }
