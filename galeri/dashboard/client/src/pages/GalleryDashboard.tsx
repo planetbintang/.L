@@ -54,7 +54,7 @@ export default function GalleryDashboard(){
   }
   if(loading)return <main className="pb-auth-loading" {...reicComponent(REIC.loading)}>Memuat sesi GALERI…</main>;
   if(!user)return <main className="pb-auth-gate" {...reicComponent(register?REIC.register:REIC.login)} style={{maxWidth:520,margin:"8vh auto",padding:28}}>
-    <div className="pb-auth-mark">✦</div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>{register?"Buat akun GALERI":"Masuk ke GALERI"}</h1>
+    <div className="pb-auth-brand"><img src="/.L/galeri/PLANETBINTANGREIC.png" alt="Logo GALERI PlanetBintang"/><strong>GALERI</strong><span>MEDIA CENTER · PLANETBINTANG</span></div><p className="pb-eyebrow">PLANETBINTANG / GALERI</p><h1>{register?"Buat akun GALERI":"Masuk ke GALERI"}</h1>
     <p className="pb-muted">Akun dan sesi dikelola langsung oleh REIC Server. Kata sandi minimal 12 karakter.</p>
     {register&&<label className="pb-form-field">Nama tampilan<input value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Nama pengguna"/></label>}
     <label className="pb-form-field">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com"/></label>
