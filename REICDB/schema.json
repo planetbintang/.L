@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planetbintang.github.io/.L/REICDB/schema.json",
+  "title": "PlanetBintang REICDB logical data contract",
+  "description": "Logical contract only; does not provision a database.",
+  "type": "object",
+  "required": ["schemaVersion", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "auditEvents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/auditEvent" },
+      "default": []
+    },
+    "syncState": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/syncState" },
+      "default": []
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "namespace", "recordVersion", "updatedAt", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "namespace": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$" },
+        "ownerRef": { "type": ["string", "null"], "maxLength": 160 },
+        "recordVersion": { "type": "integer", "minimum": 1 },
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "deletedAt": { "type": ["string", "null"], "format": "date-time" },
+        "payload": { "type": "object", "maxProperties": 200 }
+      }
+    },
+    "auditEvent": {
+      "type": "object",
+      "required": ["id", "eventType", "occurredAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "maxLength": 160 },
+        "actorRef": { "type": ["string", "null"], "maxLength": 160 },
+        "eventType": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,79}$" },
+        "resourceRef": { "type": ["string", "null"], "maxLength": 200 },
+        "occurredAt": { "type": "string", "format": "date-time" },
+        "correlationId": { "type": ["string", "null"], "maxLength": 160 }
+      }
+    },
+    "syncState": {
+      "type": "object",
+      "required": ["namespace", "deviceRef", "cursor", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": { "type": "string", "maxLength": 64 },
+        "deviceRef": { "type": "string", "maxLength": 160 },
+        "cursor": { "type": ["string", "null"], "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
