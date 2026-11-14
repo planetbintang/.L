@@ -6,7 +6,7 @@
     "owner": "PlanetBintang",
     "mode": "embedded-transactional",
     "contractVersion": "1.0",
-    "productionStatus": "specification-and-experimental-foundation",
+    "productionStatus": "experimental-foundation-not-connected-to-galeri-api",
     "engineStatus": "not-yet-implemented",
     "sourceOfTruth": "REIC schema contracts",
     "runtimeAdapter": "REICDB driver",
@@ -15,7 +15,7 @@
     "identifier": "UUID",
     "timestamps": "UTC ISO-8601",
     "records": "typed records with schema validation",
-    "prototypeStatus": "experimental-wal-foundation"
+    "prototypeStatus": "wal-schema-constraints-consistent-snapshot-restore"
   },
   "capabilities": {
     "transactions": {
@@ -36,7 +36,8 @@
         "unique",
         "composite",
         "lookup"
-      ]
+      ],
+      "implemented": "declarative-catalog-only; persistent-index-engine-pending"
     },
     "constraints": {
       "required": true,
@@ -45,7 +46,8 @@
         "unique",
         "foreign-key",
         "check"
-      ]
+      ],
+      "implemented": "experimental-schema-validator"
     },
     "concurrency": {
       "required": true,
@@ -55,7 +57,8 @@
     "backup": {
       "required": true,
       "consistentSnapshot": true,
-      "restoreVerification": true
+      "restoreVerification": true,
+      "implemented": "consistent-snapshot-export-and-verified-restore"
     },
     "integrity": {
       "required": true,
@@ -122,6 +125,8 @@
     "dualWriteProduction": false
   },
   "releaseGates": [
+    "schema-constraint-tests-passed",
+    "snapshot-restore-tests-passed",
     "experimental-wal-tests-passed",
     "native-engine-implemented",
     "crash-recovery-tested",
