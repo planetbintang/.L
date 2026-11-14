@@ -37,4 +37,27 @@ assert.ok(spec.paths["/api/v1/files"].post.security?.length, "Media intake must 
 assert.ok(spec.paths["/api/v1/files/{fileId}/content"].delete.security?.length, "Deletion must require a session");
 assert.ok(spec.components.schemas.UploadIntent.properties.expiresAt, "Upload URL must have an expiry");
 
-console.log(`API contract OK: ${actual.length} operations checked.`);
+
+const workflowRoutes = [
+  "POST /api/v1/files/{fileId}/submit-review",
+  "POST /api/v1/files/{fileId}/review",
+  "POST /api/v1/files/{fileId}/publish",
+  "POST /api/v1/files/{fileId}/unpublish",
+  "POST /api/v1/files/{fileId}/restore"
+];
+for (const route of workflowRoutes) assert.ok(actual.includes(route), `Missing workflow route: ${route}`);
+for (const route of workflowRoutes) {
+  const [method, path] = route.split(" ");
+  const operation = spec.paths[path][method.toLowerCase()];
+  assert.ok(operation.security?.length, `Workflow action must require session: ${route}`);
+  assert.ok(operation.parameters?.some(parameter => parameter.name === "X-CSRF-Token" && parameter.required), `Workflow action must require CSRF: ${route}`);
+  assert.ok(operation.responses["403"], `Workflow action must define forbidden response: ${route}`);
+  assert.ok(operation.responses["409"], `Workflow action must define invalid-transition response: ${route}`);
+}
+assert.deepEqual(spec.components.schemas.WorkflowActionRequest.properties.decision.enum, ["approve", "reject"]);
+assert.deepEqual(spec.components.schemas.WorkflowActionResponse.properties.status.enum,
+  ["draft", "pending_review", "rejected", "approved", "published", "unpublished", "deleted"]);
+assert.ok(spec.components.schemas.AuditEvent.required.includes("actorId"), "Audit event must identify the server-authenticated actor");
+assert.ok(spec.components.schemas.AuditEvent.required.includes("occurredAt"), "Audit event must be timestamped");
+
+console.log(`API contract OK: ${actual.length} operations checked, including moderation workflow.`);
