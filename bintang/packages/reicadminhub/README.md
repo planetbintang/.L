@@ -1,9 +1,12 @@
-# PlanetBintang REIC Package
+# REIC Admin Hub — PlanetBintang
 
-Paket modular dalam katalog pusat PlanetBintang.
+Pratinjau dashboard administrasi Galeri.
 
-- Platform integrasi: VMDESKTOPREIC
-- Web preview: `index.html`
-- Source repository: `https://github.com/planetbintang/`
+## Tampilan
+- Ringkasan media, antrean tinjauan, dan pengguna dengan status data belum tersedia.
+- Navigasi menuju paket Galeri dan REIC Auth.
+- Area aktivitas admin dengan keterangan bahwa audit log belum terhubung.
+- Tata letak responsif untuk layar kecil dan besar.
 
-Status implementasi dan ketersediaan repositori mandiri harus diverifikasi secara terpisah.
+## Batas keamanan
+Dashboard ini UI statis. Tidak ada autentikasi, otorisasi server, data live, atau operasi admin. Menyembunyikan tautan bukan kontrol akses. Jangan gunakan untuk mengelola data produksi sebelum backend identitas, izin per peran, API, dan audit log diterapkan.
