@@ -33,6 +33,7 @@ Halaman ini menyediakan fondasi validasi berkas dan pratinjau lokal. Ini bukan l
 GitHub Pages tidak menyimpan unggahan pengguna secara permanen. Integrasi produksi memerlukan API backend, penyimpanan media, otorisasi admin, dan mekanisme publikasi. Jangan menyimpan kredensial atau menaruh rahasia API pada JavaScript publik.
 
 ## Berkas
-- `index.html` — antarmuka galeri.
+- `index.html` — halaman Galeri publik yang sudah ada; dipertahankan tanpa ditimpa.
+- `validasi-media.html` — halaman terpisah untuk validasi dan pratinjau lokal.
 - `gallery.css` — tampilan responsif.
 - `gallery.js` — validasi sisi klien dan pratinjau lokal.
