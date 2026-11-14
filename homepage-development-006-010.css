@@ -170,7 +170,7 @@ img{max-width:100%}
 .topbar>.main-nav>details>.nav-dropdown-menu a[data-active="true"]{
   background:#eaf1ff;color:#0753c8;border-left:3px solid #0753c8;
 }
-:where(.hero,.section-block,.provider-matrix,[id]){scroll-margin-top:calc(var(--pb-header-height,126px) + 14px)}
+:where(.hero,.section-block,[id]){scroll-margin-top:calc(var(--pb-header-height,126px) + 14px)}
 :where(button,a,[role="button"]):disabled,
 :where(button,a,[role="button"])[aria-disabled="true"]{
   opacity:.55;cursor:not-allowed;pointer-events:none;
