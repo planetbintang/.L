@@ -244,6 +244,26 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
  .brandbar .brand{margin-left:44px}
 }
 </style>
+<style id="galeri-quality-refresh">
+:root{--galeri-ink:#10243d;--galeri-blue:#1768c5;--galeri-cyan:#40b7e9}
+#accountPanel{scroll-margin-top:88px}
+#accountPanel .section-head{align-items:flex-start}
+#accountPanel .auth-shell{max-width:760px;margin:18px auto 24px;padding:18px;background:linear-gradient(145deg,#0b2035,#102d49);border:1px solid #315a7c;border-radius:14px;box-shadow:0 18px 44px #00172b55}
+#accountPanel .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#06182a;border:1px solid #31516f;border-radius:10px;margin-bottom:17px}
+#accountPanel .auth-mode{min-height:44px;background:transparent;color:#a9c1d7;border:1px solid transparent;border-radius:7px;font-size:12px;font-weight:850;letter-spacing:.08em}
+#accountPanel .auth-mode.active{background:linear-gradient(120deg,#1476df,#1ba6db);color:white;box-shadow:0 6px 18px #087dff44}
+#accountPanel .auth-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+#accountPanel .auth-form label{display:grid;gap:7px;color:#d6e8f8;font-size:12px;font-weight:750}
+#accountPanel .auth-form input{width:100%;min-height:46px;padding:11px 13px;background:#071a2d;color:#f5faff;border:1px solid #355675;border-radius:7px;outline:none}
+#accountPanel .auth-form input:focus{border-color:#42b7ff;box-shadow:0 0 0 3px #1689df30}
+#accountPanel .auth-actions{display:flex;gap:9px;flex-wrap:wrap}
+#accountPanel .auth-actions .btn{min-height:46px;min-width:150px}
+#accountPanel .auth-form .hint{color:#9db8d0;line-height:1.6;margin:0}
+#accountPanel [hidden]{display:none!important}
+#galeriAccountStatus{display:block;padding:12px 14px;background:#0b2035;border:1px solid #294b6a;border-radius:8px;color:#c4d8eb;line-height:1.6}
+#galeriRemoteFiles:empty:after{content:"Belum ada berkas untuk ditampilkan.";display:block;color:#8fa8bf;font-size:12px;padding:16px}
+@media(max-width:640px){#accountPanel .auth-shell{padding:13px;margin:14px 0}#accountPanel .auth-form{grid-template-columns:1fr}#accountPanel .auth-actions .btn{width:100%}}
+</style>
 </head>
 <body>
 <header class="brandbar">
@@ -319,14 +339,14 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
 <article class="tile" data-category="image" data-title="arsip fotografi 27 oktober 2026 — koleksi 02"><img src="./2610271456346.jpg?v=20261104-gallery-assets-v2" alt="Arsip Fotografi 27 Oktober 2026 — Koleksi 02" loading="lazy"><div class="tile-body"><h3>Arsip Fotografi 27 Oktober 2026 — Koleksi 02</h3><p>Foto · Arsip Galeri PlanetBintang</p></div></article></div></section>
 <section class="panel" id="accountPanel" aria-labelledby="accountTitle">
 <div class="section-head"><div><h2 id="accountTitle">Account & Cloud Storage</h2><p>Login, profil, dan berkas akun tersinkron melalui backend PlanetBintang</p></div><span id="accountState" class="hint">Belum terhubung</span></div>
-<div class="composer">
-<label class="wide">Alamat API GALERI<input id="galeriApiBase" type="url" placeholder="https://api.domain-planetbintang-anda.tld" autocomplete="url"></label>
-<div class="wide"><button class="btn" type="button" id="saveApiBase">Simpan alamat API</button><span class="hint">Gunakan alamat HTTPS API yang dipasang pada server. Jangan masukkan kata sandi atau token di sini.</span></div>
-<form id="galeriAuthForm" class="composer wide">
-<label>Email<input name="email" type="email" autocomplete="username" required></label>
-<label>Kata sandi<input name="password" type="password" minlength="12" autocomplete="current-password" required></label>
-<label class="wide" id="registerNameWrap">Nama tampilan (khusus register)<input name="displayName" maxlength="80" autocomplete="name"></label>
-<div class="wide script-actions"><button class="btn primary" type="submit" id="galeriLogin">Login</button><button class="btn" type="button" id="galeriRegister">Register</button><button class="btn" type="button" id="galeriLogout">Logout</button></div>
+<div class="auth-shell">
+<div class="auth-switch" role="group" aria-label="Pilih formulir akun"><button class="auth-mode active" type="button" id="authModeLogin" aria-pressed="true">LOGIN</button><button class="auth-mode" type="button" id="authModeRegister" aria-pressed="false">REGISTRASI</button></div>
+<form id="galeriAuthForm" class="composer auth-form wide" novalidate>
+<label class="wide" id="registerNameWrap" hidden>Nama tampilan<input name="displayName" maxlength="80" autocomplete="name" placeholder="Nama yang ditampilkan"></label>
+<label class="wide">Alamat Email<input name="email" type="email" autocomplete="username" required placeholder="nama@email.com"></label>
+<label class="wide">Kata Sandi<input name="password" type="password" minlength="12" autocomplete="current-password" required placeholder="Minimal 12 karakter"></label>
+<div class="wide auth-actions"><button class="btn primary" type="submit" id="galeriAuthSubmit">Masuk ke GALERI</button><button class="btn" type="button" id="galeriLogout" hidden>Keluar</button></div>
+<p class="hint wide" id="authModeHint">Masuk untuk mengakses profil dan penyimpanan akun GALERI.</p>
 </form>
 <div class="wide" id="galeriProfile" hidden></div>
 <div class="wide"><div class="section-head"><div><h3>Shared Files · Cloud Storage</h3><p id="galeriFileSummary">Login untuk melihat berkas yang tersimpan di server</p></div><button class="btn" type="button" id="refreshGaleriFiles">Muat ulang</button></div><div id="galeriRemoteFiles" class="library-grid"></div></div>
@@ -538,12 +558,25 @@ filterItems();
 
 const API_KEY='planetbintang.galeri.api.v1';
 let galeriApiBase='',galeriUser=null;
-const apiInput=$('#galeriApiBase'),accountState=$('#accountState'),accountStatus=$('#galeriAccountStatus');
+const accountState=$('#accountState'),accountStatus=$('#galeriAccountStatus');
+let authMode='login';
 try{galeriApiBase=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(galeriApiBase.endsWith('/'))galeriApiBase=galeriApiBase.slice(0,-1);if(galeriApiBase)localStorage.setItem(API_KEY,galeriApiBase)}catch{}
-apiInput.value=galeriApiBase;
 function setAccountMessage(message){accountStatus.textContent=message}
+function setAuthMode(mode){
+ authMode=mode==='register'?'register':'login';
+ const registering=authMode==='register';
+ $('#authModeLogin').classList.toggle('active',!registering);
+ $('#authModeRegister').classList.toggle('active',registering);
+ $('#authModeLogin').setAttribute('aria-pressed',String(!registering));
+ $('#authModeRegister').setAttribute('aria-pressed',String(registering));
+ $('#registerNameWrap').hidden=!registering;
+ $('#registerNameWrap').querySelector('input').required=registering;
+ $('#galeriAuthSubmit').textContent=registering?'Buat Akun GALERI':'Masuk ke GALERI';
+ $('#authModeHint').textContent=registering?'Buat akun untuk mengelola profil dan penyimpanan media.':'Masuk untuk mengakses profil dan penyimpanan akun GALERI.';
+ $('#galeriAuthForm').elements.password.autocomplete=registering?'new-password':'current-password';
+}
 async function apiRequest(route,options={}){
- if(!galeriApiBase)throw new Error('Isi dan simpan alamat API GALERI terlebih dahulu.');
+ if(!galeriApiBase)throw new Error('Layanan akun GALERI belum terhubung. Hubungi administrator untuk mengaktifkan backend autentikasi.');
  const url=route.startsWith('http')?route:galeriApiBase+route;
  const headers=new Headers(options.headers||{});
  if(options.body&&typeof options.body==='string'&&!headers.has('content-type'))headers.set('content-type','application/json');
@@ -555,6 +588,7 @@ async function apiRequest(route,options={}){
 }
 function setGaleriUser(user){
  galeriUser=user||null;
+ $('#galeriLogout').hidden=!user;
  accountState.textContent=user?'LOGIN · '+(user.email||'AKUN AKTIF'):'BELUM LOGIN';
  $('#headerAccountStatus').textContent=user?(user.display_name||user.email):'Login / Register';
  $('#galeriProfile').hidden=!user;
@@ -605,9 +639,13 @@ async function submitGaleriAuth(mode){
   setGaleriUser(data);await loadGaleriProfile();setAccountMessage('Login berhasil. Penyimpanan akun aktif.');
  }catch(error){setAccountMessage(error.message)}
 }
-$('#galeriAuthForm').addEventListener('submit',e=>{e.preventDefault();submitGaleriAuth('login')});
-$('#galeriRegister').addEventListener('click',()=>submitGaleriAuth('register'));
-$('#galeriLogout').addEventListener('click',async()=>{try{await apiRequest('/api/v1/logout',{method:'POST'});setGaleriUser(null);$('#galeriRemoteFiles').replaceChildren();setAccountMessage('Anda telah logout.')}catch(error){setAccountMessage(error.message)}});
+$('#authModeLogin').addEventListener('click',()=>setAuthMode('login'));
+$('#authModeRegister').addEventListener('click',()=>setAuthMode('register'));
+$('#galeriAuthForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;submitGaleriAuth(authMode)});
+$('#galeriLogout').hidden=true;
+setAuthMode('login');
+if(!galeriApiBase)setAccountMessage('Layanan akun belum terhubung. Login dan registrasi tidak akan berpura-pura berhasil; data hanya dapat tersimpan setelah backend aktif.');
+$('#galeriLogout').addEventListener('click',async()=>{try{await apiRequest('/api/v1/logout',{method:'POST'});setGaleriUser(null);$('#galeriRemoteFiles').replaceChildren();$('#galeriLogout').hidden=true;setAccountMessage('Anda telah logout.')}catch(error){setAccountMessage(error.message)}});
 $('#refreshGaleriFiles').addEventListener('click',async()=>{try{await loadGaleriProfile();setAccountMessage('Daftar penyimpanan diperbarui.')}catch(error){setAccountMessage(error.message)}});
 async function loadPublishedMedia(){
  if(!galeriApiBase)return;
