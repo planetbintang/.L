@@ -181,7 +181,7 @@ export const Route = createFileRoute("/api/account")({
           const size = new TextEncoder().encode(content).byteLength;
           if (size > MAX_FILE_BYTES) return fail(request, "Ukuran file maksimal 5 MB.", 413);
           const mimeInput = clean(body.mime, 120) || "text/plain";
-          const mime = /^[a-z0-9][a-z0-9.+-]*\\/[a-z0-9][a-z0-9.+-]*$/i.test(mimeInput) ? mimeInput.toLowerCase() : "application/octet-stream";
+          const mime = /^[a-z0-9][a-z0-9.+-]*\/[a-z0-9][a-z0-9.+-]*$/i.test(mimeInput) ? mimeInput.toLowerCase() : "application/octet-stream";
           const checksum = createHash("sha256").update(content, "utf8").digest("hex");
           const clientMetadata = body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata as Record<string, unknown> : {};
           const metadata = { ...clientMetadata, checksum: { algorithm: "sha256", value: checksum } };
