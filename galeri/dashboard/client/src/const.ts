@@ -1,10 +1,8 @@
-export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+export const API_BASE = (() => {
+  const configured = window.PB_GALERI_API_URL || window.__MANUS_CONFIG__?.apiUrl || "";
+  return configured.replace(/\\/+$/, "");
+})();
 
 export const startLogin = () => {
-  const apiBase = (window.__MANUS_CONFIG__?.apiUrl || "").replace(/\/+$/, "");
-  if (!apiBase) {
-    window.alert("URL API GALERI belum dikonfigurasi. Administrator perlu mengisi secret GALERI_API_URL pada GitHub Actions.");
-    return;
-  }
-  window.location.href = `${apiBase}/api/oauth/start`;
+  window.location.href = "/.L/galeri/dashboard/";
 };
