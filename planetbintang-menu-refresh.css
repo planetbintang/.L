@@ -1,0 +1,60 @@
+/* Main navigation refresh · preserve every existing destination, including IRC. */
+.topbar>.main-nav{
+  align-content:center!important;
+  gap:6px!important;
+  padding:7px 0!important;
+}
+.topbar>.main-nav .main-nav-link,
+.topbar>.main-nav>details>summary{
+  text-transform:uppercase!important;
+  letter-spacing:.045em!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+  font-weight:850!important;
+  border-radius:2px!important;
+}
+.topbar>.main-nav>details{position:relative!important}
+.topbar>.main-nav>details>summary{list-style:none!important;cursor:pointer!important}
+.topbar>.main-nav>details>summary::-webkit-details-marker{display:none!important}
+.topbar>.main-nav>details>summary:after{content:"⌄";margin-left:7px;color:#6d91b8;font-size:11px}
+.topbar>.main-nav .nav-dropdown-menu{
+  min-width:245px!important;max-width:min(360px,calc(100vw - 24px))!important;
+  max-height:min(72vh,620px)!important;overflow:auto!important;
+  padding:8px!important;border-radius:2px!important;
+}
+.topbar>.main-nav .nav-dropdown-menu>a,
+.topbar>.main-nav .nav-dropdown-menu>button{
+  display:flex!important;flex-direction:column!important;gap:3px!important;
+  min-height:48px!important;padding:10px 12px!important;
+  text-decoration:none!important;text-transform:none!important;
+  border:0!important;border-bottom:1px solid #e4edf8!important;
+  border-radius:0!important;background:#fff!important;box-shadow:none!important;
+}
+.topbar>.main-nav .nav-dropdown-menu>a:hover,
+.topbar>.main-nav .nav-dropdown-menu>button:hover{
+  background:#edf5ff!important;color:#064eaa!important;
+}
+.topbar>.main-nav .nav-dropdown-menu b{font-size:12px!important;font-weight:800!important;color:#174a7c!important}
+.topbar>.main-nav .nav-dropdown-menu small{font-size:10px!important;line-height:1.45!important;color:#66809a!important}
+.topbar>.main-nav .nav-dropdown-section{padding:7px 3px 2px!important}
+.topbar>.main-nav .nav-dropdown-section-title{
+  margin:6px 8px!important;color:#0753c8!important;font-size:9px!important;
+  font-weight:900!important;letter-spacing:.14em!important;
+}
+.topbar>.main-nav .nav-dropdown-menu .nav-dropdown-section>a,
+.topbar>.main-nav .nav-dropdown-menu .nav-dropdown-section>button{border-bottom:1px solid #edf2f8!important}
+.topbar>.main-nav a[href="./irc/"]{
+  color:#064eaa!important;background:linear-gradient(135deg,#e9f3ff,#fff)!important;
+  border-color:#8fb8e8!important;box-shadow:inset 3px 0 #0753c8,0 2px 8px rgba(7,83,200,.08)!important;
+}
+.topbar>.main-nav a[href="./irc/"]:hover{background:#dcecff!important}
+.topbar>.main-nav .main-nav-link:focus-visible,
+.topbar>.main-nav summary:focus-visible{outline:2px solid #2677d3!important;outline-offset:2px!important}
+@media(min-width:761px){
+ .topbar>.main-nav{flex:1 1 100%!important}
+ .topbar>.main-nav>*+*{margin-left:0!important}
+}
+@media(max-width:760px){
+ .topbar>.main-nav{gap:5px!important}
+ .topbar>.main-nav .nav-dropdown-menu{position:fixed!important;top:auto!important;left:10px!important;right:10px!important;min-width:0!important;max-width:none!important}
+}
