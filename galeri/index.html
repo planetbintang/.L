@@ -231,6 +231,18 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
 @media(max-width:680px){.brandbar{padding-left:12px!important;padding-right:12px!important}.right-rail{display:none!important}main{margin-right:0!important}}
 @media(min-width:951px){.gallery-sidebar-toggle[aria-expanded=true] .toggle-open{display:inline}.gallery-sidebar-toggle[aria-expanded=true] .toggle-closed{display:none}}
 </style>
+
+<style id="galeri-sidebar-mobile-trigger">
+.gallery-mobile-trigger{display:none}
+.gallery-sidebar-backdrop{display:none}
+@media(max-width:950px){
+ .gallery-mobile-trigger{position:fixed;display:grid;place-items:center;top:12px;left:12px;z-index:55;width:38px;height:38px;border:1px solid #c9deef;border-radius:9px;background:#fff;color:#24598d;font-size:19px;box-shadow:0 4px 15px #173b5b20;cursor:pointer}
+ body.gallery-sidebar-open .gallery-mobile-trigger{opacity:0;pointer-events:none}
+ .gallery-sidebar-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:58;background:rgba(10,25,42,.42);backdrop-filter:blur(2px)}
+ .nav#mainNav{z-index:60!important}
+ .brandbar .brand{margin-left:44px}
+}
+</style>
 </head>
 <body>
 <header class="brandbar">
@@ -258,6 +270,8 @@ body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padd
   </div>
   <div class="gallery-sidebar-foot"><span class="gallery-sidebar-status"></span><span class="gallery-sidebar-label">MEDIA CENTER</span></div>
 </nav>
+<button class="gallery-mobile-trigger" id="galleryMobileTrigger" type="button" aria-label="Buka sidebar" aria-expanded="false" aria-controls="mainNav">☰</button>
+<div class="gallery-sidebar-backdrop" id="gallerySidebarBackdrop" hidden></div>
 <main>
 <section class="hero" aria-label="Sorotan galeri">
 <div class="hero-main"><div class="hero-bg" id="heroBackground"></div><div class="hero-copy"><span class="eyebrow">PLANETBINTANG / GALERI MULTIMEDIA</span><h1 id="heroTitle">Eksplorasi Tanpa Batas<span>Foto, Video &amp; Film</span></h1><p id="heroDescription">Nikmati koleksi galeri berkualitas tinggi dari seluruh dunia—foto menakjubkan, video inspiratif, dan film pilihan terbaik.</p><div class="hero-actions"><a class="btn primary" href="#koleksi">▶ Mulai Menjelajah</a><a class="btn" href="#kategori">▦ Lihat Kategori</a></div></div><button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Sorotan sebelumnya">‹</button><button class="hero-arrow next" id="heroNext" type="button" aria-label="Sorotan berikutnya">›</button><div class="hero-dots" id="heroDots"><button type="button" aria-label="Sorotan 1" aria-current="true"></button><button type="button" aria-label="Sorotan 2" aria-current="false"></button><button type="button" aria-label="Sorotan 3" aria-current="false"></button></div></div>
@@ -709,6 +723,8 @@ scriptInput.addEventListener('input',updateScript);
 (()=>{'use strict';
 const sidebar=document.getElementById('mainNav');
 const toggle=document.getElementById('gallerySidebarToggle');
+const mobileTrigger=document.getElementById('galleryMobileTrigger');
+const backdrop=document.getElementById('gallerySidebarBackdrop');
 if(!sidebar||!toggle)return;
 const mobile=()=>window.matchMedia('(max-width: 950px)').matches;
 const saved=(()=>{try{return localStorage.getItem('planetbintang.galeri.sidebar')==='collapsed'}catch(_){return false}})();
@@ -721,16 +737,24 @@ function render(){
  toggle.setAttribute('aria-label',isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar'));
  toggle.title=isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar');
 }
+function setMobileOpen(open){
+ sidebar.classList.toggle('gallery-sidebar-mobile-open',open);
+ document.body.classList.toggle('gallery-sidebar-open',open);
+ if(backdrop)backdrop.hidden=!open;
+ if(mobileTrigger){mobileTrigger.setAttribute('aria-expanded',String(open));mobileTrigger.setAttribute('aria-label',open?'Sidebar terbuka':'Buka sidebar');mobileTrigger.textContent=open?'×':'☰'}
+}
+if(mobileTrigger)mobileTrigger.addEventListener('click',()=>setMobileOpen(true));
+if(backdrop)backdrop.addEventListener('click',()=>setMobileOpen(false));
 toggle.addEventListener('click',()=>{
- if(mobile()){sidebar.classList.toggle('gallery-sidebar-mobile-open')}
+ if(mobile()){setMobileOpen(false)}
  else{
   document.body.classList.toggle('gallery-sidebar-collapsed');
   try{localStorage.setItem('planetbintang.galeri.sidebar',document.body.classList.contains('gallery-sidebar-collapsed')?'collapsed':'expanded')}catch(_){}
  }
  render();
 });
-sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile()){sidebar.classList.remove('gallery-sidebar-mobile-open');render()}}));
-window.addEventListener('resize',()=>{if(!mobile())sidebar.classList.remove('gallery-sidebar-mobile-open');render()});
+sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile()){setMobileOpen(false);render()}}));
+window.addEventListener('resize',()=>{if(!mobile())setMobileOpen(false);render()});
 render();
 })();
 </script>
