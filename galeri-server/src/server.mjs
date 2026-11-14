@@ -134,7 +134,7 @@ const server=http.createServer(async(req,res)=>{
     return await sendStored(res,media.rows[0],{inline:true,cache:'private, no-store'});
    }
    if(adminPreview&&req.method==='PUT')return await streamUpload(req,res,{id:adminPreview[1],userId:user.id,kind:'media'});
-   const act=p.match(/^\/api\/v1\/admin\/media\/([0-9a-f-]{36})\/(publish|unpublish|review|archive|feature)$/i);
+   const act=p.match(/^\/api\/v1\/admin\/media\/([0-9a-f-]{36})\/(publish|unpublish|review|archive|feature|delete|restore)$/i);
    if(act&&req.method==='POST'){
     const [,id,action]=act;if(action!=='review'&&!isAdmin(user))return json(res,403,{error:'Hanya Admin yang dapat publish, menarik publikasi, mengarsipkan, atau mengatur sorotan'});
     const body=action==='feature'?await readJson(req):{};
