@@ -17,6 +17,7 @@ test('admin media supports authenticated preview, soft-delete, and restore route
   assert.match(server, /status='deleted',published_at=NULL,deleted_at=now\(\),deleted_by=/);
   assert.match(server, /status='draft',published_at=NULL,deleted_at=NULL,deleted_by=NULL/);
   assert.match(schema, /status IN \('draft','review','published','archived','deleted'\)/);
+  assert.match(schema, /status <> 'deleted' OR \(deleted_at IS NOT NULL AND deleted_by IS NOT NULL\)/);
 });
 
 test('passwords are derived with scrypt and session tokens are hashed', () => {
