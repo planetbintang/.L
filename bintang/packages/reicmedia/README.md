@@ -1,9 +1,13 @@
-# PlanetBintang REIC Package
+# REIC Media — PlanetBintang
 
-Paket modular dalam katalog pusat PlanetBintang.
+Pratinjau persiapan unggah dan pemeriksaan media lokal.
 
-- Platform integrasi: VMDESKTOPREIC
-- Web preview: `index.html`
-- Source repository: `https://github.com/planetbintang/`
+## Fitur UI
+- Pemilihan gambar JPEG, PNG, dan WebP.
+- Batas ukuran sisi klien 10 MB.
+- Pratinjau lokal menggunakan object URL yang dibersihkan setelah digunakan.
+- Metadata judul, deskripsi, dan teks alternatif.
+- Pesan validasi dan status yang dapat dibaca teknologi bantu.
 
-Status implementasi dan ketersediaan repositori mandiri harus diverifikasi secara terpisah.
+## Batas keamanan dan penyimpanan
+Validasi browser tidak menggantikan pemeriksaan server. Paket ini belum mengunggah atau menyimpan berkas. Backend wajib memeriksa MIME dan isi berkas, ukuran, nama objek, otorisasi peran, malware policy, idempotensi, dan audit log sebelum media dapat dipublikasikan. Jangan anggap berkas yang lolos validasi klien aman untuk produksi.
