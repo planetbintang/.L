@@ -6,14 +6,14 @@
 
   // Pemetaan root OS MEDIA VM pada File Manager. Folder ini adalah namespace filesystem aplikasi;
   // bukan akses langsung ke partisi OS Android atau penyimpanan server.
-  // /acct /sys /systsm_ext /cache /config /media /data memiliki peran sesuai system-root-map.
+  // /acct /sys /system_ext /cache /config /media /data memiliki peran sesuai system-root-map.
   const VIRTUAL_REPO = 'planetbintang/.SYSTEM';
   const L_REPO = 'planetbintang/.L';
   const VIRTUAL_INDEX_URL = 'data/trees/0000000000000000/index.json';
   // Folder tingkat root yang dikelola pada ROOT .L — termasuk folder sistem
   // virtual (/proc /sys /media /acct /pro /config /cache /system_ext) yang
   // selalu ditampilkan di samping folder nyata repositori (.github data scripts).
-  const VIRTUAL_SHORTCUTS = ['data', 'proc', 'sys', 'media', 'acct', 'pro', 'config', 'cache', 'systsm_ext', 'system_ext', '0.1', 'workspace', 'planetbintang.com'];
+  const VIRTUAL_SHORTCUTS = ['data', 'proc', 'sys', 'media', 'acct', 'pro', 'config', 'cache', 'system_ext', '0.1', 'workspace', 'planetbintang.com'];
   const VIRTUAL_ROOT_META = {
     proc: { desc: 'Snapshot proses dan diagnostik; data contoh, bukan /proc perangkat langsung', items: 3 },
     sys: { desc: 'Sistem inti permanen: registry, status, dan rekonstruksi modul yang telah divalidasi', items: 6 },
@@ -22,8 +22,7 @@
     pro: { desc: 'Profil kebijakan sistem kompatibilitas lama', items: 2 },
     config: { desc: 'Konfigurasi internal permanen yang hanya dapat diubah pemilik sistem', items: 2 },
     cache: { desc: 'Area sementara untuk rekonstruksi system_ext sebelum promosi ke sys; tunduk pada kebijakan hemat baterai', items: 3 },
-    systsm_ext: { desc: 'Staging dan penyimpanan sementara seluruh sistem/perangkat terdeteksi; sumber rekonstruksi untuk sys', items: 5 },
-    system_ext: { desc: 'Alias kompatibilitas untuk systsm_ext dan katalog modul virtual terdahulu', items: 20692 },
+    system_ext: { desc: 'Staging dan penyimpanan sementara sistem/perangkat yang terdeteksi; sumber rekonstruksi tervalidasi untuk sys', items: 20692 },
     '0.1': { desc: 'Katalog seluruh repositori GitHub planetbintang; setiap entri menunjuk ke sumber asli tanpa menyalin isi repositori privat', items: 47 },
     workspace: { desc: 'Penyimpanan workspace lokal dari menu Manage', items: 0 },
   };
