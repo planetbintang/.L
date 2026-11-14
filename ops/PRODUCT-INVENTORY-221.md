@@ -67,3 +67,28 @@ Prompt 221 belum dinyatakan selesai. Selesaikan setelah:
 - File runtime tidak diubah.
 - Tidak ada data pengguna, konfigurasi produksi, DNS, pembayaran, atau kredensial yang diubah.
 - Artefak ini adalah hasil audit awal Prompt 221 dan perlu dilengkapi sebelum gerbang penerimaan.
+
+
+## 8. Perluasan inventaris halaman pada pemeriksaan lanjutan
+
+Pemeriksaan keberadaan file HTML pada branch `io` mengonfirmasi halaman sumber berikut tersedia. Keberadaan file tidak membuktikan seluruh interaksi atau layanan di dalamnya berfungsi.
+
+| Modul | File sumber | Status bukti |
+|---|---|---|
+| VendorDomain | `vendordomain/index.html` | Halaman sumber tersedia; backend domain/DNS/billing belum diuji |
+| VMDESKTOPREIC | `vmdesktopreic/index.html` | Halaman sumber tersedia; desktop runtime dan aplikasi belum diuji |
+| OS MEDIA | `osmedia/index.html` | Halaman sumber tersedia; operasi aplikasi belum diuji |
+| AIREBER | `aireber/index.html` | Halaman sumber tersedia; integrasi AI/layanan eksternal belum diuji |
+| Hosting | `hosting/index.html` | Halaman sumber tersedia; provisioning/hosting belum diuji |
+| BINTANG | `bintang/index.html` | Halaman sumber tersedia; alur katalog belum diuji |
+| Monitoring | `monitoring/index.html` | Halaman sumber tersedia; telemetri real-time belum diverifikasi |
+| RILE | `rile/index.html` | Halaman sumber tersedia; deployment pipeline belum diuji |
+| IRC | `irc/index.html` | Halaman sumber tersedia; komunikasi real-time belum diuji |
+| Perpustakaan / Leksikon | `leksikon/index.html` | Halaman sumber tersedia; sumber data dan pencarian belum diuji |
+| REIC Dokumen | `dokumen/index.html` | Halaman sumber tersedia; alur dokumen belum diuji |
+| Perusahaan | `perusahaan/index.html` | Halaman sumber tersedia; konten organisasi tersedia sebagai halaman |
+| Dashboard Galeri | `galeri/dashboard/index.html` | Halaman sumber tersedia; otorisasi server-side belum diverifikasi |
+| Admin Galeri | `galeri/admin.html` | Halaman sumber tersedia; otorisasi server-side belum diverifikasi |
+
+### Keputusan status Prompt 221
+Inventaris sumber HTML kini mencakup beranda, Galeri, Dashboard/Admin Galeri, VendorDomain, VMDESKTOPREIC, OS MEDIA, AIREBER, Hosting, BINTANG, Monitoring, RILE, IRC, Leksikon, REIC Dokumen, dan Perusahaan. Namun audit penuh atas semua berkas, endpoint, pemilik, dependensi, dan uji perilaku belum selesai. Karena itu Prompt 221 tetap **dalam audit**, bukan dinyatakan selesai.
