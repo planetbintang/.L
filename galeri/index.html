@@ -288,12 +288,12 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
     <button class="gallery-sidebar-toggle" id="gallerySidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="mainNav" title="Ciutkan sidebar"><span class="toggle-open" aria-hidden="true">‹</span><span class="toggle-closed" aria-hidden="true">☰</span></button>
   </div>
   <div class="gallery-sidebar-section"><span class="gallery-sidebar-label">MENU UTAMA</span>
-    <a href="./" class="active" title="Home"><span class="gallery-nav-icon">⌂</span><span class="gallery-nav-label">Home</span></a>
-    <a href="#videoSection" data-quick="video" title="Videos"><span class="gallery-nav-icon">▷</span><span class="gallery-nav-label">Videos</span></a>
-    <a href="#videoSection" data-quick="film" title="Movies"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Movies</span></a>
-    <a href="#koleksi" data-quick="image" title="Images"><span class="gallery-nav-icon">▧</span><span class="gallery-nav-label">Images</span></a>
-    <a href="#accountPanel" title="Shared Files"><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Shared Files</span></a>
-    <a href="#pilihan" title="Favorites"><span class="gallery-nav-icon">☆</span><span class="gallery-nav-label">Favorites</span></a>
+    <a href="./" class="active" title="Beranda"><span class="gallery-nav-icon">⌂</span><span class="gallery-nav-label">Beranda</span></a>
+    <a href="#videoSection" data-quick="video" title="Video"><span class="gallery-nav-icon">▷</span><span class="gallery-nav-label">Video</span></a>
+    <a href="#videoSection" data-quick="film" title="Film"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Film</span></a>
+    <a href="#koleksi" data-quick="image" title="Foto"><span class="gallery-nav-icon">▧</span><span class="gallery-nav-label">Foto</span></a>
+    <a href="#accountPanel" title="Berkas Bersama"><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Berkas Bersama</span></a>
+    <a href="#pilihan" title="Favorit"><span class="gallery-nav-icon">☆</span><span class="gallery-nav-label">Favorit</span></a>
   </div>
   <div class="gallery-sidebar-section">
     <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">▦</span><span class="gallery-nav-label">Kategori Media</span><span class="gallery-nav-chevron">⌄</span></summary>
@@ -307,9 +307,9 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
     </details>
   </div>
   <div class="gallery-sidebar-section gallery-sidebar-bottom"><span class="gallery-sidebar-label">LAINNYA</span>
-    <a href="#accountPanel" title="Settings"><span class="gallery-nav-icon">⚙</span><span class="gallery-nav-label">Settings</span></a>
-    <a href="#accountPanel" title="Help"><span class="gallery-nav-icon">?</span><span class="gallery-nav-label">Help</span></a>
-    <a href="./dashboard/">DASHBOARD</a><a href="./admin.html" title="Admin"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Admin</span></a>
+    <a href="#accountPanel" title="Pengaturan"><span class="gallery-nav-icon">⚙</span><span class="gallery-nav-label">Pengaturan</span></a>
+    <a href="#accountPanel" title="Bantuan"><span class="gallery-nav-icon">?</span><span class="gallery-nav-label">Bantuan</span></a>
+    <a href="./dashboard/">DASHBOARD</a><a href="./admin.html" title="Pusat Admin"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Admin</span></a>
   </div>
   <div class="gallery-sidebar-foot"><span class="gallery-sidebar-status"></span><span class="gallery-sidebar-label">MEDIA CENTER</span></div>
 </nav>
@@ -360,7 +360,7 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
 <article class="tile" data-category="image science" data-title="sains dan teknologi"><img src="./d482119cdabc9232339169.png?v=20261104-gallery-assets-v2" alt="Sains dan teknologi" loading="lazy"><div class="tile-body"><h3>Sains dan Teknologi</h3><p>Foto · Sains</p></div></article>
 <article class="tile" data-category="image" data-title="arsip fotografi 27 oktober 2026 — koleksi 02"><img src="./2610271456346.jpg?v=20261104-gallery-assets-v2" alt="Arsip Fotografi 27 Oktober 2026 — Koleksi 02" loading="lazy"><div class="tile-body"><h3>Arsip Fotografi 27 Oktober 2026 — Koleksi 02</h3><p>Foto · Arsip Galeri PlanetBintang</p></div></article></div></section>
 <section class="panel" id="accountPanel" aria-labelledby="accountTitle">
-<div class="section-head"><div><h2 id="accountTitle">Account & Cloud Storage</h2><p>Login, profil, dan berkas akun tersinkron melalui backend PlanetBintang</p></div><span id="accountState" class="hint">Belum terhubung</span></div>
+<div class="section-head"><div><h2 id="accountTitle">Akun & Penyimpanan</h2><p>Login, profil, dan berkas akun tersinkron melalui backend PlanetBintang</p></div><span id="accountState" class="hint">Belum terhubung</span></div>
 <div class="auth-shell">
 <div class="auth-switch" role="group" aria-label="Pilih formulir akun"><button class="auth-mode active" type="button" id="authModeLogin" aria-pressed="true">LOGIN</button><button class="auth-mode" type="button" id="authModeRegister" aria-pressed="false">REGISTRASI</button></div>
 <form id="galeriAuthForm" class="composer auth-form wide" novalidate>
@@ -371,13 +371,13 @@ body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!import
 <p class="hint wide" id="authModeHint">Masuk untuk mengakses profil dan penyimpanan akun GALERI.</p>
 </form>
 <div class="wide" id="galeriProfile" hidden></div>
-<div class="wide"><div class="section-head"><div><h3>Shared Files · Cloud Storage</h3><p id="galeriFileSummary">Login untuk melihat berkas yang tersimpan di server</p></div><button class="btn" type="button" id="refreshGaleriFiles">Muat ulang</button></div><div id="galeriRemoteFiles" class="library-grid"></div></div>
+<div class="wide"><div class="section-head"><div><h3>Berkas Bersama · Penyimpanan</h3><p id="galeriFileSummary">Login untuk melihat berkas yang tersimpan di server</p></div><button class="btn" type="button" id="refreshGaleriFiles">Muat ulang</button></div><div id="galeriRemoteFiles" class="library-grid"></div></div>
 <p class="hint wide" id="galeriAccountStatus" role="status">Akun dan berkas tidak disimpan ke GitHub Pages. Setelah API siap, data dikelola di server GALERI.</p>
 </div>
 </section>
 <section class="panel hidden" id="composerPanel"><div class="section-head"><div><h2>＋ Tambahkan Media</h2><p>Unggah media ke penyimpanan akun GALERI</p></div><button class="viewer-close" id="closeComposer" type="button">Tutup ✕</button></div><form id="postForm" class="composer"><label>Judul media<input name="title" maxlength="100" required placeholder="Contoh: Pemandangan Danau"></label><label>Kategori<select name="type"><option value="image">Foto</option><option value="video">Video</option><option value="film">Film</option><option value="animation">Animasi</option><option value="documentary">Dokumenter</option><option value="sport">Sport</option><option value="music">Musik</option><option value="technology">Teknologi</option><option value="nature">Alam</option><option value="science">Sains</option><option value="other">Lainnya</option></select></label><label class="wide">Deskripsi<textarea name="description" maxlength="600" placeholder="Tuliskan keterangan media"></textarea></label><label class="wide">Pilih berkas<input name="file" type="file" required accept="image/*,video/*"></label><div class="wide"><button class="btn primary" type="submit">Unggah ke GALERI</button><p class="hint">Berkas dikirim ke API GALERI dan disimpan pada storage privat server. Login dan alamat API aktif diperlukan.</p><p class="upload-status" id="uploadStatus" role="status"></p></div></form></section>
 </main>
-<aside class="right-rail" aria-label="Ringkasan akun dan penyimpanan"><section class="rail-card"><div class="storage-head"><span class="storage-ring">◉</span><div><h3>Storage</h3><p id="railStorageText">Menunggu koneksi akun</p></div></div><div class="rail-separator"></div><p>Recent Activity</p><strong id="railRecentActivity">Belum ada aktivitas terbaru</strong></section><section class="rail-card"><h3>User Profile & Storage Overview</h3><p>Storage Used</p><strong id="railStorageUsage">— / —</strong><div class="progress"><span id="railStorageProgress"></span></div><strong id="railStoragePercent">0%</strong><div class="rail-separator"></div><a class="btn primary" href="#accountPanel">Manage Account</a><div class="rail-separator"></div><p>Recent Activity</p><div class="activity-item" id="railActivityItem">GALERI siap menerima konten yang dipublikasikan.</div></section></aside><div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-card"><div class="viewer-media" id="viewerMedia"></div><div class="viewer-info"><div><h2 id="viewerTitle">Detail media</h2><p id="viewerDescription">Informasi media</p></div><button class="viewer-close" id="viewerClose" type="button">Tutup ✕</button></div></div></div>
+<aside class="right-rail" aria-label="Ringkasan akun dan penyimpanan"><section class="rail-card"><div class="storage-head"><span class="storage-ring">◉</span><div><h3>Penyimpanan</h3><p id="railStorageText">Menunggu koneksi akun</p></div></div><div class="rail-separator"></div><p>Aktivitas Terbaru</p><strong id="railRecentActivity">Belum ada aktivitas terbaru</strong></section><section class="rail-card"><h3>Profil Pengguna & Ringkasan Penyimpanan</h3><p>Penyimpanan Terpakai</p><strong id="railStorageUsage">— / —</strong><div class="progress"><span id="railStorageProgress"></span></div><strong id="railStoragePercent">0%</strong><div class="rail-separator"></div><a class="btn primary" href="#accountPanel">Kelola Akun</a><div class="rail-separator"></div><p>Recent Activity</p><div class="activity-item" id="railActivityItem">GALERI siap menerima konten yang dipublikasikan.</div></section></aside><div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-card"><div class="viewer-media" id="viewerMedia"></div><div class="viewer-info"><div><h2 id="viewerTitle">Detail media</h2><p id="viewerDescription">Informasi media</p></div><button class="viewer-close" id="viewerClose" type="button">Tutup ✕</button></div></div></div>
 <section class="script-studio" id="aksara" aria-labelledby="scriptTitle">
   <div class="script-heading">
     <div><span class="script-kicker">SISTEM AKSARA GEOMETRIS · PB-03</span><h2 id="scriptTitle">Aksara Titik &amp; Garis PlanetBintang</h2>
