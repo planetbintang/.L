@@ -21,6 +21,12 @@ Pemetaan ini menjadi kontrak namespace root pada File Manager. Root sistem merup
 5. Build publik yang telah disetujui dipublikasikan ke `/media`.
 6. Data bersama lintas modul mengikuti kontrak identitas dan tata kelola pada `/data`.
 
+## Kompatibilitas nama
+
+- Nama kanonis: `system_ext`.
+- Alias salah eja lama `systsm_ext` hanya dikenali sebagai metadata kompatibilitas; jangan gunakan untuk path, folder, route, atau nama properti baru.
+- `sys/system_ext` adalah mirror kompatibilitas di dalam namespace `/sys`, bukan pengganti root staging `/system_ext`.
+
 ## Batasan runtime
 
 GitHub Pages hanya menyajikan berkas statis. Folder virtual dan file map mendefinisikan perilaku File Manager di browser; sinkronisasi lintas pengguna, akses perangkat sungguhan, penyimpanan permanen server, dan kontrol pemilik memerlukan backend terautentikasi. Jangan menyimpan rahasia atau data pribadi sensitif dalam repositori publik.
