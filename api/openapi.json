@@ -140,6 +140,9 @@
           },
           "placement": {
             "type": "string"
+          },
+          "alt_text": {
+            "type": "string"
           }
         },
         "required": [
@@ -182,6 +185,176 @@
         "required": [
           "email",
           "password"
+        ],
+        "additionalProperties": false
+      },
+      "MediaIntake": {
+        "type": "object",
+        "properties": {
+          "originalName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "altText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "film",
+              "animation",
+              "documentary",
+              "sport",
+              "music",
+              "technology",
+              "nature",
+              "science",
+              "other"
+            ]
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/gif",
+              "video/mp4",
+              "video/webm"
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52428800
+          },
+          "checksumSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft"
+            ]
+          }
+        },
+        "required": [
+          "originalName",
+          "title",
+          "description",
+          "altText",
+          "type",
+          "mimeType",
+          "sizeBytes",
+          "checksumSha256",
+          "width",
+          "height",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "UploadIntent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uploadMethod": {
+            "type": "string",
+            "enum": [
+              "PUT"
+            ]
+          },
+          "uploadHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "duplicate"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "uploadUrl",
+          "uploadMethod",
+          "expiresAt",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "DeletionRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "DeletionAccepted": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_deletion",
+              "deleted"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
         ],
         "additionalProperties": false
       }
@@ -416,6 +589,77 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "createMediaUploadIntent",
+        "summary": "Validate media metadata and create a short-lived private upload intent",
+        "description": "The server must inspect the actual file signature after upload, enforce the same MIME/size rules, compute or verify SHA-256, deduplicate by owner and checksum, generate safe thumbnails, and write an audit event. Client preflight is not a security boundary.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaIntake"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Draft upload intent created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadIntent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Metadata or file policy rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate checksum or conflicting upload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File exceeds server upload limit"
+          },
+          "415": {
+            "description": "Unsupported or mismatched media signature"
+          }
+        }
       }
     },
     "/api/v1/files/{fileId}/content": {
@@ -454,6 +698,60 @@
           },
           "401": {
             "description": "Authentication required"
+          },
+          "404": {
+            "description": "File not found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "requestFileDeletion",
+        "summary": "Request controlled deletion of an owned media object",
+        "description": "Deletion is soft/queued first, ownership and role are checked server-side, and an audit event is recorded. Physical object purge follows the configured retention policy; never trust a client-supplied owner ID.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Deletion queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionAccepted"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           },
           "404": {
             "description": "File not found"
