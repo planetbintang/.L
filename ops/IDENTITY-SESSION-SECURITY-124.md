@@ -5,7 +5,7 @@
 - Origin API harus URL absolut, tanpa username/password, query, fragment, atau path tambahan. HTTPS diwajibkan; HTTP hanya diizinkan untuk localhost loopback saat pengembangan.
 - Klien hanya menerima rute API internal berawalan `/api/v1/`, menolak redirect fetch, dan tidak mengirim referrer.
 - Respons 401/403 mengosongkan state admin lokal, menampilkan layar login, dan meminta autentikasi ulang.
-- URL upload wajib HTTPS (kecuali localhost) dan origin-nya harus sama dengan origin API yang telah dikonfigurasi. Cookie tetap dikirim untuk API lintas-origin yang sah; server wajib mengatur CORS secara ketat.
+- URL upload wajib HTTPS (kecuali localhost), origin-nya harus sama dengan origin API yang telah dikonfigurasi, dan request upload tidak mengirim cookie sesi (`credentials: omit`).
 
 ## Kontrak keamanan backend yang wajib dipenuhi
 Backend belum ditemukan/terkonfirmasi dalam audit repo; karena itu perubahan ini tidak mengarang endpoint atau mekanisme autentikasi server.
