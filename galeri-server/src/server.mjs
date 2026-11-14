@@ -139,10 +139,10 @@ const server=http.createServer(async(req,res)=>{
     const [,id,action]=act;if(action!=='review'&&!isAdmin(user))return json(res,403,{error:'Hanya Admin yang dapat publish, menarik publikasi, mengarsipkan, atau mengatur sorotan'});
     const body=action==='feature'?await readJson(req):{};
     const q=await pool.query('SELECT id,status,uploaded_at FROM galeri.media WHERE id=$1',[id]);if(!q.rowCount)return json(res,404,{error:'Konten tidak ditemukan'});const item=q.rows[0];
-    if(action==='review'){if(!['draft'].includes(item.status))return json(res,409,{error:'Hanya draf yang dapat dikirim ke review'});await pool.query("UPDATE galeri.media SET status='review',updated_at=now() WHERE id=$1",[id])}
+    if(action==='review'){if(item.status!=='draft'||!item.uploaded_at)return json(res,409,{error:'Hanya draf dengan unggahan lengkap yang dapat dikirim ke review'});await pool.query("UPDATE galeri.media SET status='review',updated_at=now() WHERE id=$1",[id])}
     if(action==='publish'){if(item.status!=='review'||!item.uploaded_at)return json(res,409,{error:'Konten harus berstatus review dan unggahan harus lengkap sebelum publish'});await pool.query("UPDATE galeri.media SET status='published',published_at=now(),updated_at=now() WHERE id=$1",[id])}
-    if(action==='unpublish')await pool.query("UPDATE galeri.media SET status='draft',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
-    if(action==='archive')await pool.query("UPDATE galeri.media SET status='archived',published_at=NULL,updated_at=now() WHERE id=$1",[id]);
+    if(action==='unpublish'){if(item.status!=='published')return json(res,409,{error:'Hanya konten published yang dapat ditarik'});await pool.query("UPDATE galeri.media SET status='draft',published_at=NULL,updated_at=now() WHERE id=$1",[id])}
+    if(action==='archive'){if(item.status==='deleted')return json(res,409,{error:'Berkas terhapus harus dipulihkan sebelum diarsipkan'});await pool.query("UPDATE galeri.media SET status='archived',published_at=NULL,updated_at=now() WHERE id=$1",[id])}
     if(action==='delete'){
      if(item.status==='deleted')return json(res,409,{error:'Konten sudah berada di Berkas Dihapus'});
      await pool.query("UPDATE galeri.media SET status='deleted',published_at=NULL,deleted_at=now(),deleted_by=$2,updated_at=now() WHERE id=$1",[id,user.id]);
