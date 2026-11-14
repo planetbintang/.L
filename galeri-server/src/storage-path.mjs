@@ -9,7 +9,7 @@ const SEGMENT = /^[A-Za-z0-9._-]{1,180}$/;
  */
 export function resolveStoragePath(root, key) {
   if (typeof root !== 'string' || !root.trim()) throw new TypeError('Storage root must be configured');
-  if (typeof key !== 'string' || !key || key.includes('\\\\') || key.includes('\\0') || path.isAbsolute(key)) {
+  if (typeof key !== 'string' || !key || key.includes('\\') || key.includes('\0') || path.isAbsolute(key)) {
     throw Object.assign(new Error('Storage key tidak valid'), { status: 400 });
   }
   const segments = key.split('/');
