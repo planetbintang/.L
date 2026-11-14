@@ -48,9 +48,10 @@ test('GALERI audit trail redacts secret-like fields and supports bounded paginat
   assert.match(server, /password\|token\|secret\|cookie\|authorization\|credential/);
   assert.match(server, /safeAuditValue\(details\)/);
   assert.match(server, /url\.searchParams\.get\('limit'\)/);
-  assert.match(server, /url\.searchParams\.get\('before'\)/);
+  assert.match(server, /url\.searchParams\.get\('cursor'\)/);
+  assert.match(server, /base64url/);
+  assert.match(server, /\(a\.created_at,a\.id\)<\(\$1::timestamptz,COALESCE\(\$2::bigint/);
   assert.match(server, /nextCursor/);
-  assert.match(server, /a\.created_at<\$1/);
 });
 
 
