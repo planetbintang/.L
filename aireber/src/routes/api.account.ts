@@ -10,6 +10,14 @@ const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const clean = (value: unknown, max = 120) => String(value ?? "").trim().slice(0, max);
+
+type AccountPermission = "members:read" | "members:manage";
+const ROLE_PERMISSIONS: Record<string, readonly AccountPermission[]> = {
+  admin: ["members:read", "members:manage"],
+  member: [],
+};
+const hasPermission = (role: string, permission: AccountPermission) =>
+  ROLE_PERMISSIONS[role]?.includes(permission) ?? false;
 const allowedOrigins = () => new Set((process.env.REIC_ALLOWED_ORIGINS || "https://planetbintang.github.io").split(",").map((v) => v.trim()).filter(Boolean));
 const cors = (request: Request, response: Response) => {
   const origin = request.headers.get("origin") || "";
@@ -98,7 +106,7 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, quota: { plan: auth.user.plan, limit: auth.user.quotaRequests, used: auth.user.usedRequests, remaining: Math.max(0, auth.user.quotaRequests - auth.user.usedRequests), resetAt: auth.user.quotaResetAt }, usage: rows, members });
         }
         if (action === "members") {
-          if (auth.user.role !== "admin") return fail(request, "Akses khusus administrator.", 403);
+          if (!hasPermission(auth.user.role, "members:manage")) return fail(request, "Izin members:manage diperlukan.", 403);
           const members = await db.select().from(aireberUsers).orderBy(desc(aireberUsers.createdAt)).limit(250);
           return json(request, { ok: true, members: members.map(publicUser) });
         }
