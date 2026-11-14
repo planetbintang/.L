@@ -25,8 +25,8 @@
 ## Status integrasi dan deployment
 - `galeri/api-config.js` tetap kosong secara default. Workflow Pages dapat mengisi endpoint dari secret `GALERI_API_URL`; jangan mengisi URL palsu atau memasukkan secret ke berkas publik.
 - Backend belum dapat dinyatakan online hanya dari kode repo. Node.js, PostgreSQL, HTTPS API, dan direktori storage RILEMANAJER perlu dipasang pada server.
-- CI sebelumnya gagal karena false positive pemeriksa navigasi. CI ulang berjalan setelah perbaikan; hasil final harus diperiksa sebelum menyatakan Prompt 063 lulus.
-- Pages build berhasil membuat artifact pada commit `de37f400...`, tetapi langkah deploy saat itu ditolak GitHub karena deployment lain masih berjalan. Itu konflik deployment bersamaan, bukan kegagalan build konten. Periksa workflow terbaru sebelum menyatakan Pages sudah terbit.
+- CI pada commit `2a4dee3218d8147009fa907ef4ba112a13c234bb` berhasil (`GALERI Backend CI`, run `43638148345`): syntax check lulus dan seluruh 38 tes lulus. Dua tes frontend diselaraskan dengan handler `dataset.action` dan selector DOM yang benar setelah memastikan perilaku soft-delete/restore dan filter foto/video tetap diuji.
+- Pages build dan deploy berhasil pada commit `800094f430e4d4e3b234764a62dd796f40fff827` (run `43637615098`). Commit berikutnya memiliki beberapa percobaan deployment yang dibatalkan saat workflow baru masuk; verifikasi publikasi commit terbaru masih diperlukan.
 - Uji manual login, registrasi, upload besar, review, publish, soft-delete, restore, dan akses mobile tetap memerlukan backend staging/produksi aktif.
 
 ## Keputusan audit
