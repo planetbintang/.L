@@ -1,0 +1,2 @@
+/** REIC Code Generator: safe planning adapter; never executes commands by itself. */
+export function prepare13Work(input = {}) { const required = ["specification","template","targetPath","overwritePolicy"]; const missing = required.filter((key) => input[key] === undefined || input[key] === null); return { systemId:13, system:"REIC Code Generator", ready:missing.length===0, missing }; }
