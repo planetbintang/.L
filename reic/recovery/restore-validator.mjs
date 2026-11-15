@@ -1,0 +1,1 @@
+export function validateRecoverySnapshot(snapshot){const errors=[];if(!snapshot||snapshot.version!==1)errors.push("unsupported_snapshot_version");if(!snapshot?.state||typeof snapshot.state!=="object")errors.push("snapshot_state_missing");if(!snapshot?.id)errors.push("snapshot_id_missing");return {valid:errors.length===0,errors}}
