@@ -1,0 +1,393 @@
+{
+  "schema": "planetbintang.reicdb.v1",
+  "components": [
+    {
+      "id": "REIC-CORE",
+      "name": "REIC Core Runtime",
+      "kind": "runtime",
+      "description": "Memuat manifest, stylesheet, database komponen, dan profil generator."
+    },
+    {
+      "id": "REIC-UI",
+      "name": "REIC UI System",
+      "kind": "interface",
+      "description": "Kerangka dashboard, kartu sistem, navigasi, dan kontrol."
+    },
+    {
+      "id": "REIC-REGISTRY",
+      "name": "REIC Component Registry",
+      "kind": "registry",
+      "description": "Registri tahap dan sistem terhubung."
+    },
+    {
+      "id": "REIC-GENERATOR",
+      "name": "REIC Generator",
+      "kind": "generator",
+      "description": "Profil pembuatan komponen dan artefak."
+    },
+    {
+      "id": "REIC-STORAGE",
+      "name": "REIC Local Storage",
+      "kind": "storage",
+      "description": "Penyimpanan preferensi lokal pada browser."
+    },
+    {
+      "id": "REIC-PAGES",
+      "name": "REIC Pages Adapter",
+      "kind": "deployment",
+      "description": "Rute relatif yang kompatibel dengan GitHub Pages."
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "name": "Kerangka visual aplikasi",
+      "group": "foundation",
+      "description": "Satukan grid, ukuran, jarak, dan panel.",
+      "status": "registered"
+    },
+    {
+      "id": 2,
+      "name": "Header responsif",
+      "group": "foundation",
+      "description": "Identitas, aksi, dan navigasi adaptif.",
+      "status": "registered"
+    },
+    {
+      "id": 3,
+      "name": "Navigasi utama",
+      "group": "foundation",
+      "description": "Menu dan penanda halaman aktif.",
+      "status": "registered"
+    },
+    {
+      "id": 4,
+      "name": "Sidebar adaptif",
+      "group": "foundation",
+      "description": "Navigasi samping yang menyesuaikan layar.",
+      "status": "registered"
+    },
+    {
+      "id": 5,
+      "name": "Sistem tipografi",
+      "group": "foundation",
+      "description": "Skala font, bobot, dan keterbacaan.",
+      "status": "registered"
+    },
+    {
+      "id": 6,
+      "name": "Pembersihan typo",
+      "group": "foundation",
+      "description": "Konsistensi ejaan dan tanda baca.",
+      "status": "registered"
+    },
+    {
+      "id": 7,
+      "name": "Konsistensi bahasa Indonesia",
+      "group": "foundation",
+      "description": "Istilah menu, status, dan instruksi.",
+      "status": "registered"
+    },
+    {
+      "id": 8,
+      "name": "Deskripsi halaman",
+      "group": "foundation",
+      "description": "Tujuan, masukan, keluaran, dan batasan.",
+      "status": "registered"
+    },
+    {
+      "id": 9,
+      "name": "Tekstur permukaan aplikasi",
+      "group": "foundation",
+      "description": "Tekstur ringan dan kontras.",
+      "status": "registered"
+    },
+    {
+      "id": 10,
+      "name": "Aksen putih dan biru laut",
+      "group": "foundation",
+      "description": "Palet visual PlanetBintang.",
+      "status": "registered"
+    },
+    {
+      "id": 11,
+      "name": "Kontras aksesibilitas",
+      "group": "quality",
+      "description": "Kontras, fokus keyboard, dan ikon.",
+      "status": "registered"
+    },
+    {
+      "id": 12,
+      "name": "Konsistensi panel",
+      "group": "quality",
+      "description": "Bentuk panel, kartu, input, dan tombol.",
+      "status": "registered"
+    },
+    {
+      "id": 13,
+      "name": "Hierarki judul",
+      "group": "quality",
+      "description": "Judul, subjudul, label, dan keterangan.",
+      "status": "registered"
+    },
+    {
+      "id": 14,
+      "name": "Kejelasan tombol",
+      "group": "quality",
+      "description": "Tindakan dan hasil yang eksplisit.",
+      "status": "registered"
+    },
+    {
+      "id": 15,
+      "name": "Status operasional",
+      "group": "quality",
+      "description": "Status aktual dan sumber verifikasi.",
+      "status": "registered"
+    },
+    {
+      "id": 16,
+      "name": "Pencarian sistem",
+      "group": "quality",
+      "description": "Pencarian halaman dan data.",
+      "status": "registered"
+    },
+    {
+      "id": 17,
+      "name": "Filter repositori",
+      "group": "quality",
+      "description": "Filter cabang dan visibilitas.",
+      "status": "registered"
+    },
+    {
+      "id": 18,
+      "name": "Pohon berkas",
+      "group": "quality",
+      "description": "Navigasi folder dan path.",
+      "status": "registered"
+    },
+    {
+      "id": 19,
+      "name": "Pratinjau berkas",
+      "group": "quality",
+      "description": "Pembacaan isi dan tipe berkas.",
+      "status": "registered"
+    },
+    {
+      "id": 20,
+      "name": "Editor kode dan simpan",
+      "group": "quality",
+      "description": "Editor, validasi, dan konfirmasi simpan.",
+      "status": "registered"
+    },
+    {
+      "id": 21,
+      "name": "Penyimpanan lokal",
+      "group": "runtime",
+      "description": "Penyimpanan perangkat dan batas browser.",
+      "status": "registered"
+    },
+    {
+      "id": 22,
+      "name": "Sinkronisasi server",
+      "group": "runtime",
+      "description": "Sinkronisasi dengan respons layanan.",
+      "status": "registered"
+    },
+    {
+      "id": 23,
+      "name": "Riwayat aktivitas",
+      "group": "runtime",
+      "description": "Jejak tindakan dan waktu.",
+      "status": "registered"
+    },
+    {
+      "id": 24,
+      "name": "Validasi formulir",
+      "group": "runtime",
+      "description": "Validasi nilai dan kolom wajib.",
+      "status": "registered"
+    },
+    {
+      "id": 25,
+      "name": "Notifikasi operasional",
+      "group": "runtime",
+      "description": "Pemberitahuan sukses, info, peringatan, gagal.",
+      "status": "registered"
+    },
+    {
+      "id": 26,
+      "name": "Penanganan kesalahan",
+      "group": "runtime",
+      "description": "Diagnostik dan pemulihan.",
+      "status": "registered"
+    },
+    {
+      "id": 27,
+      "name": "Dashboard metrik aktual",
+      "group": "runtime",
+      "description": "Metrik bersumber nyata.",
+      "status": "registered"
+    },
+    {
+      "id": 28,
+      "name": "Katalog komponen REIC",
+      "group": "runtime",
+      "description": "Registri komponen, kategori, versi, dependensi.",
+      "status": "registered"
+    },
+    {
+      "id": 29,
+      "name": "Generator REIC",
+      "group": "runtime",
+      "description": "Pembuatan artefak REIC tervalidasi.",
+      "status": "registered"
+    },
+    {
+      "id": 30,
+      "name": "Development Orchestrator",
+      "group": "runtime",
+      "description": "Prioritas, dependensi, dan antrean.",
+      "status": "registered"
+    },
+    {
+      "id": 31,
+      "name": "Antrean pekerjaan",
+      "group": "operations",
+      "description": "Status pekerjaan dan prioritas.",
+      "status": "registered"
+    },
+    {
+      "id": 32,
+      "name": "Log pembangunan",
+      "group": "operations",
+      "description": "Log tahap, waktu, dan keluaran.",
+      "status": "registered"
+    },
+    {
+      "id": 33,
+      "name": "Pemeriksaan integritas",
+      "group": "operations",
+      "description": "Struktur, aset, dan referensi.",
+      "status": "registered"
+    },
+    {
+      "id": 34,
+      "name": "Pengujian antarmuka",
+      "group": "operations",
+      "description": "Navigasi, tombol, modal, dan layout.",
+      "status": "registered"
+    },
+    {
+      "id": 35,
+      "name": "Pemeriksaan aksesibilitas",
+      "group": "operations",
+      "description": "Keyboard, label, fokus, dan alt.",
+      "status": "registered"
+    },
+    {
+      "id": 36,
+      "name": "Keamanan input",
+      "group": "operations",
+      "description": "Validasi, sanitasi, dan URL.",
+      "status": "registered"
+    },
+    {
+      "id": 37,
+      "name": "Manajemen hak akses",
+      "group": "operations",
+      "description": "Izin pengguna dan administrator.",
+      "status": "registered"
+    },
+    {
+      "id": 38,
+      "name": "Integrasi GitHub",
+      "group": "operations",
+      "description": "Repositori, branch, commit, dan berkas.",
+      "status": "registered"
+    },
+    {
+      "id": 39,
+      "name": "Publikasi GitHub Pages",
+      "group": "operations",
+      "description": "Workflow dan URL publik.",
+      "status": "registered"
+    },
+    {
+      "id": 40,
+      "name": "Pemeriksaan tautan",
+      "group": "operations",
+      "description": "Rute internal, tautan, dan aset.",
+      "status": "registered"
+    },
+    {
+      "id": 41,
+      "name": "Integrasi Galeri Media",
+      "group": "release",
+      "description": "Indeks gambar, animasi, dan metadata.",
+      "status": "registered"
+    },
+    {
+      "id": 42,
+      "name": "Manajemen tema",
+      "group": "release",
+      "description": "Preferensi tema lintas komponen.",
+      "status": "registered"
+    },
+    {
+      "id": 43,
+      "name": "Optimasi tampilan mobile",
+      "group": "release",
+      "description": "Tampilan ponsel tanpa terpotong.",
+      "status": "registered"
+    },
+    {
+      "id": 44,
+      "name": "Optimasi tampilan desktop",
+      "group": "release",
+      "description": "Ruang layar dan panel desktop.",
+      "status": "registered"
+    },
+    {
+      "id": 45,
+      "name": "Optimasi kinerja halaman",
+      "group": "release",
+      "description": "Aset, kode, dan waktu muat.",
+      "status": "registered"
+    },
+    {
+      "id": 46,
+      "name": "Dokumentasi modul",
+      "group": "release",
+      "description": "Penggunaan, konfigurasi, dependensi.",
+      "status": "registered"
+    },
+    {
+      "id": 47,
+      "name": "Backup dan pemulihan",
+      "group": "release",
+      "description": "Ekspor, pemeriksaan, dan pemulihan.",
+      "status": "registered"
+    },
+    {
+      "id": 48,
+      "name": "Observabilitas sistem",
+      "group": "release",
+      "description": "Log dan indikator layanan.",
+      "status": "registered"
+    },
+    {
+      "id": 49,
+      "name": "Pemeriksaan produksi",
+      "group": "release",
+      "description": "Uji situs publik dan fungsi inti.",
+      "status": "registered"
+    },
+    {
+      "id": 50,
+      "name": "Penyelesaian pembangunan bertahap",
+      "group": "release",
+      "description": "Bukti perubahan dan hasil pengujian.",
+      "status": "registered"
+    }
+  ]
+}
