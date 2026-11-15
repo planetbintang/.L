@@ -1,0 +1,12 @@
+# RILE IRC System
+SYSTEM_ID: 03
+VERSION: 1.0.0
+STATUS: scaffolded
+PURPOSE: Kanal dan pesan real-time, akses, presence, moderasi, delivery, audit.
+
+CONTRACT:
+- Validate before writes.
+- Emit versioned events.
+- Preserve successful state.
+- Expose health and diagnostics.
+- Use injected adapters for external I/O.
