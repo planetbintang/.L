@@ -89,6 +89,25 @@ export async function deleteObject({ namespace, key }) {
   }
   return { namespace: ns, key: segments.join('/'), deleted: true };
 }
+
+export async function listObjects({ namespace, prefix = '' } = {}) {
+  const ns = namespaceName(namespace);
+  const normalizedPrefix = prefix ? safeSegments(prefix).join('/') : '';
+  const indexDir = path.join(ROOT, '.index', ns);
+  const records = [];
+  for (const entry of await fs.readdir(indexDir, { withFileTypes: true }).catch(() => [])) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+    try {
+      const record = JSON.parse(await fs.readFile(path.join(indexDir, entry.name), 'utf8'));
+      if (record.namespace !== ns || (normalizedPrefix && !record.key.startsWith(normalizedPrefix))) continue;
+      const target = withinRoot(path.join(ROOT, ns, ...safeSegments(record.key)));
+      const stat = await fs.stat(target);
+      if (stat.isFile()) records.push({ ...record, bytes: stat.size });
+    } catch { /* Ignore stale or malformed index entries; preserve for audit. */ }
+  }
+  return records.sort((a, b) => b.storedAt.localeCompare(a.storedAt));
+}
+
 export async function listNamespaces() {
   const result = [];
   for (const namespace of NAMESPACES) result.push(await inspectCapacity(namespace));
