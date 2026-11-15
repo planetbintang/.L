@@ -1,0 +1,1 @@
+export function validateDependencyGraph(graph){const ids=new Set(graph.list().map(x=>x.id)),errors=[];for(const row of graph.list())for(const dep of row.dependencies)if(!ids.has(dep))errors.push({node:row.id,missing:dep});return {valid:errors.length===0,errors,nodeCount:ids.size}}
