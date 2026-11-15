@@ -1,0 +1,14 @@
+/* Stage 04 — adaptive sidebar; existing open/close behavior remains in control. */
+:where(.sidebar,.app-sidebar,.fm-sidebar){
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  overscroll-behavior:contain;
+}
+:where(.sidebar,.app-sidebar,.fm-sidebar) :where(a,button,[role="button"]){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+  :where(.sidebar,.app-sidebar,.fm-sidebar){max-width:min(88vw,340px);}
+}
