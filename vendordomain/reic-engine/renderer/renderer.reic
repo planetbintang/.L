@@ -1,0 +1,16 @@
+{
+  "schema": "planetbintang.vendordomain.renderer.v1",
+  "id": "vd-renderer",
+  "purpose": "Render validated domain catalog and pricing views.",
+  "inputs": [
+    "domain-catalog.reicdb",
+    "price-ranges.reicdb"
+  ],
+  "outputs": [
+    "extension-cards",
+    "pricing-table",
+    "detail-view"
+  ],
+  "escaping": "text-content-by-default",
+  "status": "frontend-ready"
+}
