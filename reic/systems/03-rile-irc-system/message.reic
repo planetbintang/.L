@@ -1,0 +1,9 @@
+# RILE IRC System — operational policy
+SYSTEM: 03
+RULES:
+1. Reject malformed identifiers and unsupported operations.
+2. Apply bounded resource limits and deterministic ordering.
+3. Record audit metadata for mutations.
+4. Never execute untrusted text as code.
+5. Make recovery idempotent and report partial failures.
+ACCEPTANCE: unit tests cover success, invalid input, and failure paths.
