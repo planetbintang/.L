@@ -1,0 +1,26 @@
+{
+  "schema": "planetbintang.reicg.v1",
+  "name": "REIC Component Generator Profile",
+  "version": "1.0.0",
+  "output": {
+    "extension": ".reic",
+    "format": "JSON"
+  },
+  "required": [
+    "id",
+    "name",
+    "kind"
+  ],
+  "validation": {
+    "id": "^[a-z0-9][a-z0-9._-]{1,63}$",
+    "name": "non-empty"
+  },
+  "capabilities": [
+    "manifest",
+    "component-definition",
+    "module-metadata"
+  ],
+  "limitations": [
+    "GitHub Pages adalah hosting statis; penulisan langsung ke repositori memerlukan layanan backend berizin."
+  ]
+}
