@@ -1,0 +1,15 @@
+# REIC Autonomous Engine
+ID: 01
+ROLE: Mesin pembangunan mandiri bertahap
+VERSION: 1.0.0
+STATUS: scaffolded
+
+PURPOSE:
+Sesi, antrean tugas, anggaran langkah, pause/resume, progres, event log, dan token pemulihan.
+
+CONTRACT:
+- Validate inputs before mutation.
+- Emit structured events for state transitions.
+- Preserve prior successful state on failure.
+- Expose health and diagnostics.
+- Require explicit adapters for external I/O.
