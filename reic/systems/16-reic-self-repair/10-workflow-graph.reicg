@@ -1,0 +1,13 @@
+{
+  "id": "workflow-16",
+  "trigger": "repair.proposed",
+  "steps": [
+    "diagnose",
+    "create-checkpoint",
+    "request-approval",
+    "apply-scoped-patch",
+    "run-validation",
+    "rollback-on-failure"
+  ],
+  "onFailure": "rollback-and-report"
+}
