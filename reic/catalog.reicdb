@@ -44,350 +44,400 @@
       "name": "Kerangka visual aplikasi",
       "group": "foundation",
       "description": "Satukan grid, ukuran, jarak, dan panel.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/01-layout/runtime.js"
     },
     {
       "id": 2,
       "name": "Header responsif",
       "group": "foundation",
       "description": "Identitas, aksi, dan navigasi adaptif.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/02-header/runtime.js"
     },
     {
       "id": 3,
       "name": "Navigasi utama",
       "group": "foundation",
       "description": "Menu dan penanda halaman aktif.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/03-navigation/runtime.js"
     },
     {
       "id": 4,
       "name": "Sidebar adaptif",
       "group": "foundation",
       "description": "Navigasi samping yang menyesuaikan layar.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/04-sidebar/runtime.js"
     },
     {
       "id": 5,
       "name": "Sistem tipografi",
       "group": "foundation",
       "description": "Skala font, bobot, dan keterbacaan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/05-typography/runtime.js"
     },
     {
       "id": 6,
       "name": "Pembersihan typo",
       "group": "foundation",
       "description": "Konsistensi ejaan dan tanda baca.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/06-copy-audit/runtime.js"
     },
     {
       "id": 7,
       "name": "Konsistensi bahasa Indonesia",
       "group": "foundation",
       "description": "Istilah menu, status, dan instruksi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/07-language/runtime.js"
     },
     {
       "id": 8,
       "name": "Deskripsi halaman",
       "group": "foundation",
       "description": "Tujuan, masukan, keluaran, dan batasan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/08-page-description/runtime.js"
     },
     {
       "id": 9,
       "name": "Tekstur permukaan aplikasi",
       "group": "foundation",
       "description": "Tekstur ringan dan kontras.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/09-surfaces/runtime.js"
     },
     {
       "id": 10,
       "name": "Aksen putih dan biru laut",
       "group": "foundation",
       "description": "Palet visual PlanetBintang.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/10-palette/runtime.js"
     },
     {
       "id": 11,
       "name": "Kontras aksesibilitas",
       "group": "quality",
       "description": "Kontras, fokus keyboard, dan ikon.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/11-accessibility/runtime.js"
     },
     {
       "id": 12,
       "name": "Konsistensi panel",
       "group": "quality",
       "description": "Bentuk panel, kartu, input, dan tombol.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/12-panel-consistency/runtime.js"
     },
     {
       "id": 13,
       "name": "Hierarki judul",
       "group": "quality",
       "description": "Judul, subjudul, label, dan keterangan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/13-heading-hierarchy/runtime.js"
     },
     {
       "id": 14,
       "name": "Kejelasan tombol",
       "group": "quality",
       "description": "Tindakan dan hasil yang eksplisit.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/14-button-clarity/runtime.js"
     },
     {
       "id": 15,
       "name": "Status operasional",
       "group": "quality",
       "description": "Status aktual dan sumber verifikasi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/15-operational-status/runtime.js"
     },
     {
       "id": 16,
       "name": "Pencarian sistem",
       "group": "quality",
       "description": "Pencarian halaman dan data.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/16-system-search/runtime.js"
     },
     {
       "id": 17,
       "name": "Filter repositori",
       "group": "quality",
       "description": "Filter cabang dan visibilitas.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/17-repository-filter/runtime.js"
     },
     {
       "id": 18,
       "name": "Pohon berkas",
       "group": "quality",
       "description": "Navigasi folder dan path.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/18-file-tree/runtime.js"
     },
     {
       "id": 19,
       "name": "Pratinjau berkas",
       "group": "quality",
       "description": "Pembacaan isi dan tipe berkas.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/19-file-preview/runtime.js"
     },
     {
       "id": 20,
       "name": "Editor kode dan simpan",
       "group": "quality",
       "description": "Editor, validasi, dan konfirmasi simpan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/20-editor-save/runtime.js"
     },
     {
       "id": 21,
       "name": "Penyimpanan lokal",
       "group": "runtime",
       "description": "Penyimpanan perangkat dan batas browser.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/21-local-storage/runtime.js"
     },
     {
       "id": 22,
       "name": "Sinkronisasi server",
       "group": "runtime",
       "description": "Sinkronisasi dengan respons layanan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/22-server-sync/runtime.js"
     },
     {
       "id": 23,
       "name": "Riwayat aktivitas",
       "group": "runtime",
       "description": "Jejak tindakan dan waktu.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/23-activity-history/runtime.js"
     },
     {
       "id": 24,
       "name": "Validasi formulir",
       "group": "runtime",
       "description": "Validasi nilai dan kolom wajib.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/24-form-validation/runtime.js"
     },
     {
       "id": 25,
       "name": "Notifikasi operasional",
       "group": "runtime",
       "description": "Pemberitahuan sukses, info, peringatan, gagal.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/25-operational-notifications/runtime.js"
     },
     {
       "id": 26,
       "name": "Penanganan kesalahan",
       "group": "runtime",
       "description": "Diagnostik dan pemulihan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/26-error-handling/runtime.js"
     },
     {
       "id": 27,
       "name": "Dashboard metrik aktual",
       "group": "runtime",
       "description": "Metrik bersumber nyata.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/27-live-metrics-dashboard/runtime.js"
     },
     {
       "id": 28,
       "name": "Katalog komponen REIC",
       "group": "runtime",
       "description": "Registri komponen, kategori, versi, dependensi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/28-reic-component-catalog/runtime.js"
     },
     {
       "id": 29,
       "name": "Generator REIC",
       "group": "runtime",
       "description": "Pembuatan artefak REIC tervalidasi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/29-reic-generator/runtime.js"
     },
     {
       "id": 30,
       "name": "Development Orchestrator",
       "group": "runtime",
       "description": "Prioritas, dependensi, dan antrean.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/30-development-orchestrator/runtime.js"
     },
     {
       "id": 31,
       "name": "Antrean pekerjaan",
       "group": "operations",
       "description": "Status pekerjaan dan prioritas.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/31-job-queue-monitor/runtime.js"
     },
     {
       "id": 32,
       "name": "Log pembangunan",
       "group": "operations",
       "description": "Log tahap, waktu, dan keluaran.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/32-build-logs/runtime.js"
     },
     {
       "id": 33,
       "name": "Pemeriksaan integritas",
       "group": "operations",
       "description": "Struktur, aset, dan referensi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/33-integrity-checks/runtime.js"
     },
     {
       "id": 34,
       "name": "Pengujian antarmuka",
       "group": "operations",
       "description": "Navigasi, tombol, modal, dan layout.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/34-ui-testing/runtime.js"
     },
     {
       "id": 35,
       "name": "Pemeriksaan aksesibilitas",
       "group": "operations",
       "description": "Keyboard, label, fokus, dan alt.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/35-accessibility-audit/runtime.js"
     },
     {
       "id": 36,
       "name": "Keamanan input",
       "group": "operations",
       "description": "Validasi, sanitasi, dan URL.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/36-input-security/runtime.js"
     },
     {
       "id": 37,
       "name": "Manajemen hak akses",
       "group": "operations",
       "description": "Izin pengguna dan administrator.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/37-access-management/runtime.js"
     },
     {
       "id": 38,
       "name": "Integrasi GitHub",
       "group": "operations",
       "description": "Repositori, branch, commit, dan berkas.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/38-github-integration/runtime.js"
     },
     {
       "id": 39,
       "name": "Publikasi GitHub Pages",
       "group": "operations",
       "description": "Workflow dan URL publik.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/39-pages-publishing/runtime.js"
     },
     {
       "id": 40,
       "name": "Pemeriksaan tautan",
       "group": "operations",
       "description": "Rute internal, tautan, dan aset.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/40-link-checker/runtime.js"
     },
     {
       "id": 41,
       "name": "Integrasi Galeri Media",
       "group": "release",
       "description": "Indeks gambar, animasi, dan metadata.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/41-media-gallery-integration/runtime.js"
     },
     {
       "id": 42,
       "name": "Manajemen tema",
       "group": "release",
       "description": "Preferensi tema lintas komponen.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/42-theme-management/runtime.js"
     },
     {
       "id": 43,
       "name": "Optimasi tampilan mobile",
       "group": "release",
       "description": "Tampilan ponsel tanpa terpotong.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/43-mobile-optimization/runtime.js"
     },
     {
       "id": 44,
       "name": "Optimasi tampilan desktop",
       "group": "release",
       "description": "Ruang layar dan panel desktop.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/44-desktop-optimization/runtime.js"
     },
     {
       "id": 45,
       "name": "Optimasi kinerja halaman",
       "group": "release",
       "description": "Aset, kode, dan waktu muat.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/45-module-documentation/runtime.js"
     },
     {
       "id": 46,
       "name": "Dokumentasi modul",
       "group": "release",
       "description": "Penggunaan, konfigurasi, dependensi.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/46-backup-restore/runtime.js"
     },
     {
       "id": 47,
       "name": "Backup dan pemulihan",
       "group": "release",
       "description": "Ekspor, pemeriksaan, dan pemulihan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/47-system-observability/runtime.js"
     },
     {
       "id": 48,
       "name": "Observabilitas sistem",
       "group": "release",
       "description": "Log dan indikator layanan.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/48-production-readiness/runtime.js"
     },
     {
       "id": 49,
       "name": "Pemeriksaan produksi",
       "group": "release",
       "description": "Uji situs publik dan fungsi inti.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/49-staged-build-completion/runtime.js"
     },
     {
       "id": 50,
       "name": "Penyelesaian pembangunan bertahap",
       "group": "release",
       "description": "Bukti perubahan dan hasil pengujian.",
-      "status": "registered"
+      "status": "registered",
+      "runtimePath": "development/continuation/stages/50-release-governance/runtime.js"
     }
   ]
 }
