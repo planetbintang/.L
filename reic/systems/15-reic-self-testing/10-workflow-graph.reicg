@@ -1,0 +1,12 @@
+{
+  "id": "workflow-15",
+  "trigger": "test.requested",
+  "steps": [
+    "validate-manifest",
+    "check-command-allowlist",
+    "run-with-timeout",
+    "redact-output",
+    "persist-report"
+  ],
+  "onFailure": "record-and-stop"
+}
