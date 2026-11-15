@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.validators??={};a.validators[40]=()=>{const f=[];document.querySelectorAll('a[href]').forEach((e,i)=>{if(!e.getAttribute('href')?.trim())f.push('Tautan '+(i+1)+' kosong')});return f}})();
