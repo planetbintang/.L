@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network Endpoint",
+  "type": "object",
+  "required": [
+    "endpoint",
+    "protocol",
+    "policy",
+    "health"
+  ],
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "protocol": {
+      "enum": [
+        "https",
+        "wss",
+        "ssh"
+      ]
+    },
+    "policy": {
+      "type": "string"
+    },
+    "health": {
+      "enum": [
+        "unknown",
+        "online",
+        "degraded",
+        "offline"
+      ]
+    },
+    "lastChecked": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
