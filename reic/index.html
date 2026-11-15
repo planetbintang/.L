@@ -29,6 +29,20 @@
 <div class="systems" id="systems"></div>
 </section>
 <section class="panel">
+<div class="section-head"><div><h2>Generator komponen REIC</h2><p>Buat definisi komponen tervalidasi dari runtime generator tahap 29.</p></div><span class="eyebrow">REICG</span></div>
+<form id="reicGenerator" class="filters">
+<input name="id" required minlength="2" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]+" placeholder="ID komponen (contoh: reic-panel)" aria-label="ID komponen">
+<input name="name" required placeholder="Nama komponen" aria-label="Nama komponen">
+<select name="kind" aria-label="Jenis komponen"><option value="component">KOMPONEN</option><option value="layout">LAYOUT</option><option value="module">MODUL</option><option value="runtime">RUNTIME</option></select>
+<textarea name="description" placeholder="Deskripsi komponen" aria-label="Deskripsi komponen" rows="2"></textarea>
+<button class="btn primary" type="submit">BUAT FILE .REIC</button>
+</form><p id="generatorStatus" class="notice" role="status">Generator siap setelah runtime tahap 29 dimuat.</p><pre id="generatorOutput" class="output" aria-live="polite"></pre><div id="generatorDownload"></div>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>Antrean pembangunan</h2><p>Tambahkan tugas ke antrean runtime Development Orchestrator tahap 30. Antrean ini berjalan dalam sesi browser.</p></div><span class="eyebrow">ORCHESTRATOR</span></div>
+<form id="reicQueue" class="filters"><input name="id" required minlength="2" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]+" placeholder="ID pekerjaan" aria-label="ID pekerjaan"><input name="title" required placeholder="Nama pekerjaan" aria-label="Nama pekerjaan"><input name="priority" type="number" value="0" aria-label="Prioritas pekerjaan"><button class="btn primary" type="submit">TAMBAH ANTREAN</button></form><p id="queueStatus" class="notice" role="status">Antrean belum memiliki pekerjaan pada sesi ini.</p><ul id="queueList" class="queue-list"></ul>
+</section>
+<section class="panel">
 <div class="section-head"><div><h2>Registri pembangunan REIC · 01–50</h2><p>Daftar tahap dan ruang lingkup integrasi yang tercatat pada manifest.</p></div><span class="eyebrow">REICDB</span></div>
 <div class="filters"><input id="reicSearch" type="search" placeholder="Cari tahap, fitur, atau kata kunci…" aria-label="Cari tahap REIC"><select id="reicGroup" aria-label="Filter kelompok"><option value="">SEMUA KELOMPOK</option><option value="foundation">FONDASI TAMPILAN</option><option value="quality">KUALITAS & UX</option><option value="runtime">RUNTIME & DATA</option><option value="operations">OPERASIONAL</option><option value="release">MEDIA & RILIS</option></select><button class="btn" id="resetSearch" type="button">RESET</button></div>
 <p id="stageResult" class="eyebrow">Memuat registri…</p><div class="stages" id="stages" aria-live="polite"></div>
