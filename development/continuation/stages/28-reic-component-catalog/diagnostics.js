@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:28,part:'diagnostics'});a.diagnostics??={};a.diagnostics[28]=()=>({matched:document.querySelectorAll("[data-reic-component],.reic-component,[data-component-id]").length,backendVerified:false})})();
