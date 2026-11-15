@@ -1,0 +1,6 @@
+/* REIC Security Engine — Component Surface; scoped light presentation tokens. */
+[data-reic-system="41"]{--reic-41-surface:#fff;--reic-41-surface-soft:#f4f9fc;--reic-41-text:#183247;--reic-41-muted:#5e7484;--reic-41-line:#d8e5ec;--reic-41-accent:#1686b8;--reic-41-focus:#075f91;color:var(--reic-41-text);background:var(--reic-41-surface);min-width:0}
+[data-reic-system="41"] .reic-41-panel{border:1px solid var(--reic-41-line);border-radius:0;background:var(--reic-41-surface-soft);min-width:0}
+[data-reic-system="41"] :focus-visible{outline:2px solid var(--reic-41-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="41"] .reic-41-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){[data-reic-system="41"] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
