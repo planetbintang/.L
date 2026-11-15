@@ -1,0 +1,6 @@
+/** PlanetBintang Service Engine: pure task-preparation adapter; no external side effects. */
+export function prepare40Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:40, system:"PlanetBintang Service Engine", ready:missing.length===0, missing, requiresRuntime:true };
+}

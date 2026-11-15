@@ -1,0 +1,6 @@
+/** REIC Application Engine: pure task-preparation adapter; no external side effects. */
+export function prepare32Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:32, system:"REIC Application Engine", ready:missing.length===0, missing, requiresRuntime:true };
+}

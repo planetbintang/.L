@@ -1,0 +1,6 @@
+/** REIC Document Engine: pure task-preparation adapter; no external side effects. */
+export function prepare38Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:38, system:"REIC Document Engine", ready:missing.length===0, missing, requiresRuntime:true };
+}

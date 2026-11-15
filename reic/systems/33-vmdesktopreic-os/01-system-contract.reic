@@ -1,0 +1,19 @@
+# VMDESKTOPREIC OS
+
+Menyediakan lingkungan desktop terintegrasi untuk aplikasi, berkas, dan pekerjaan.
+
+## Scope and boundary
+This system operates only on PlanetBintang projects, assets, accounts, and services explicitly granted to its runtime. It must not assume deployment, device, browser, network, or external-provider access without a configured connector and authorization.
+
+## Core invariants
+- Validate input, ownership, scope, and permissions before work.
+- Preserve existing public interfaces unless a change is approved.
+- Record provenance, versions, and audit events for changes.
+- Use RILEMANAGER for source artifacts, manifests, and checkpoints.
+- Verify outputs before publication or user delivery.
+- Fail closed on integrity, authorization, or dependency errors.
+
+## Lifecycle
+proposed -> validated -> ready -> active -> paused/failed -> recovered
+
+Status: scaffolded; runtime integration and tests are required before activation.

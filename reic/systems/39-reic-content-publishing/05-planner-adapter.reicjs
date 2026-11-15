@@ -1,0 +1,6 @@
+/** REIC Content Publishing: pure task-preparation adapter; no external side effects. */
+export function prepare39Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:39, system:"REIC Content Publishing", ready:missing.length===0, missing, requiresRuntime:true };
+}

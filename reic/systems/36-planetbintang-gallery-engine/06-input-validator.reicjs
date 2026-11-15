@@ -1,0 +1,8 @@
+/** Validate PlanetBintang Gallery Engine request without performing I/O. */
+export function validate36Input(input = {}) {
+  const errors=[];
+  if(!input || typeof input!=="object" || Array.isArray(input)) return {valid:false,errors:["input-must-be-object"]};
+  for(const key of ["requestId","project","operation","authorization"]) if(typeof input[key]!=="string" || !input[key].trim()) errors.push(key+"-required");
+  if(typeof input.project==="string" && (input.project.includes("..") || input.project.startsWith("/"))) errors.push("project-scope-invalid");
+  return {valid:errors.length===0,errors};
+}

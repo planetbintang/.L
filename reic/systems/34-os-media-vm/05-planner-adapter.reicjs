@@ -1,0 +1,6 @@
+/** OS MEDIA VM: pure task-preparation adapter; no external side effects. */
+export function prepare34Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:34, system:"OS MEDIA VM", ready:missing.length===0, missing, requiresRuntime:true };
+}

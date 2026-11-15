@@ -1,0 +1,45 @@
+{
+  "id": "reic-34",
+  "name": "OS MEDIA VM",
+  "nodes": [
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "domain-service",
+      "kind": "service"
+    },
+    {
+      "id": "preview-verification",
+      "kind": "verification"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "request-validation",
+      "authorization"
+    ],
+    [
+      "authorization",
+      "domain-service"
+    ],
+    [
+      "domain-service",
+      "preview-verification"
+    ],
+    [
+      "preview-verification",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}

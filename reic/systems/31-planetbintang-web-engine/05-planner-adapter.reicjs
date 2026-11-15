@@ -1,0 +1,6 @@
+/** PlanetBintang Web Engine: pure task-preparation adapter; no external side effects. */
+export function prepare31Work(input = {}) {
+  const required = ["requestId", "project", "operation", "authorization"];
+  const missing = required.filter((key) => input[key] === undefined || input[key] === null || input[key] === "");
+  return { systemId:31, system:"PlanetBintang Web Engine", ready:missing.length===0, missing, requiresRuntime:true };
+}

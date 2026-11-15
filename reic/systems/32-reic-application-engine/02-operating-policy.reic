@@ -1,0 +1,10 @@
+# Operating Policy — REIC Application Engine
+
+- Use explicit project and resource scopes; reject path traversal and unknown targets.
+- Separate draft, preview, approval, and production publication states.
+- Apply least privilege, bounded resource use, and safe timeouts.
+- Keep credentials and private data out of logs and generated artifacts.
+- Make operations idempotent where possible; retain revision history.
+- Persist artifacts and reports through RILEMANAGER.
+- Require explicit approval for externally visible, destructive, billing, or DNS changes.
+- Provide rollback or recovery instructions for every mutating workflow.

@@ -1,0 +1,14 @@
+{
+  "id": "workflow-32",
+  "trigger": "product-work.requested",
+  "steps": [
+    "validate-request-and-scope",
+    "authorize-capabilities",
+    "resolve-dependencies",
+    "prepare-draft-or-preview",
+    "verify-output-and-integrity",
+    "persist-artifacts-and-audit",
+    "request-publication-approval-if-needed"
+  ],
+  "onFailure": "stop-and-report"
+}
