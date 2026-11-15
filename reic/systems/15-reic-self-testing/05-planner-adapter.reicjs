@@ -1,0 +1,2 @@
+/** REIC Self Testing: safe test planning adapter; no shell execution. */
+export function prepare15Work(input = {}) { const required=["suite","cases","failures","durationMs"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:15,system:"REIC Self Testing",ready:missing.length===0,missing}; }
