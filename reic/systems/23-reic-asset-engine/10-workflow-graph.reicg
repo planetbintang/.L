@@ -1,0 +1,13 @@
+{
+  "id": "workflow-23",
+  "trigger": "asset.received",
+  "steps": [
+    "validate-mime-and-size",
+    "scan-content",
+    "calculate-checksum",
+    "create-version",
+    "index-metadata",
+    "persist-asset"
+  ],
+  "onFailure": "quarantine-and-report"
+}
