@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:13,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[13]?.()||[];return {stage:13,name:"Hierarki judul dan subjudul",detail:a.diagnostics?.[13]?.(),findings,passed:!findings.length}})})();
