@@ -1,0 +1,29 @@
+{
+  "id": "reic-25",
+  "nodes": [
+    "snapshot-planner",
+    "encryptor",
+    "copy-provider",
+    "checksum-verifier",
+    "restore-tester"
+  ],
+  "edges": [
+    [
+      "snapshot-planner",
+      "encryptor"
+    ],
+    [
+      "encryptor",
+      "copy-provider"
+    ],
+    [
+      "copy-provider",
+      "checksum-verifier"
+    ],
+    [
+      "checksum-verifier",
+      "restore-tester"
+    ]
+  ],
+  "failClosed": true
+}
