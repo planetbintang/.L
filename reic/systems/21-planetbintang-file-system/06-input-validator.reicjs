@@ -1,0 +1,1 @@
+export function validate21Input(input={}){const required=["root","path","operation","actor"];const errors=required.filter(k=>input[k]===undefined||input[k]===null);if(input.path&&input.path.split(/[\\/]+/).includes(".."))errors.push("path-traversal");return{valid:errors.length===0,errors};}
