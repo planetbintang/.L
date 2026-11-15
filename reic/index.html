@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0753c8">
+<meta name="description" content="REIC — pusat integrasi sistem, komponen, modul, dan tahapan pembangunan PlanetBintang.">
+<title>REIC System · PlanetBintang</title>
+<link rel="icon" href="../media/brand/planetbintang-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="reic-app" data-reic-app>
+<header class="top">
+<a class="brand" href="../"><span class="brand-mark">R</span><span><b>PLANETBINTANG · REIC</b><small>UNIFIED COMPONENT SYSTEM</small></span></a>
+<nav class="top-actions" aria-label="Navigasi cepat"><a href="../">ROOT SYSTEM</a><a href="../vmdesktopreic/">VMDESKTOPREIC</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-main"><span class="eyebrow">REIC · INTEGRATED WEB APPLICATION</span><h1>Satu pusat untuk seluruh sistem.</h1><p>REIC menyatukan peta modul, registri komponen, runtime browser, dan 50 tahap pembangunan PlanetBintang. Setiap kartu sistem membuka aplikasi sumbernya; katalog membedakan komponen yang terdaftar dari layanan yang sudah diverifikasi.</p><div class="notice" id="reicStatus" role="status">Memuat manifest REIC…</div></div>
+<div class="hero-side" aria-label="Ringkasan sistem">
+<div class="metric"><strong id="systemCount">—</strong><span>SISTEM TERHUBUNG</span></div>
+<div class="metric"><strong id="stageCount">—</strong><span>TAHAP PEMBANGUNAN</span></div>
+<div class="metric"><strong id="componentCount">—</strong><span>KOMPONEN TERDAFTAR</span></div>
+<div class="metric"><strong id="groupCount">—</strong><span>KELOMPOK SISTEM</span></div>
+</div>
+</section>
+<section>
+<div class="section-head"><div><h2>Ekosistem PlanetBintang</h2><p>Pintasan ke aplikasi yang sudah tersedia di repositori utama.</p></div></div>
+<div class="systems" id="systems"></div>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>Registri pembangunan REIC · 01–50</h2><p>Daftar tahap dan ruang lingkup integrasi yang tercatat pada manifest.</p></div><span class="eyebrow">REICDB</span></div>
+<div class="filters"><input id="reicSearch" type="search" placeholder="Cari tahap, fitur, atau kata kunci…" aria-label="Cari tahap REIC"><select id="reicGroup" aria-label="Filter kelompok"><option value="">SEMUA KELOMPOK</option><option value="foundation">FONDASI TAMPILAN</option><option value="quality">KUALITAS & UX</option><option value="runtime">RUNTIME & DATA</option><option value="operations">OPERASIONAL</option><option value="release">MEDIA & RILIS</option></select><button class="btn" id="resetSearch" type="button">RESET</button></div>
+<p id="stageResult" class="eyebrow">Memuat registri…</p><div class="stages" id="stages" aria-live="polite"></div>
+</section>
+<footer class="foot">PlanetBintang REIC · GitHub Pages · Sumber sistem: <a href="https://github.com/planetbintang/.L/tree/io/reic">reic/ pada branch io</a>. Status deployment dan backend hanya dinyatakan terverifikasi setelah pemeriksaan terpisah.</footer>
+</main>
+</div>
+<script type="module">
+try{const response=await fetch('./runtime.reicjs',{cache:'no-cache'});if(!response.ok)throw new Error('runtime.reicjs · HTTP '+response.status);const code=await response.text();const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));try{await import(url)}finally{URL.revokeObjectURL(url)}}catch(error){const status=document.getElementById('reicStatus');status.textContent='Loader REIC gagal: '+error.message;status.setAttribute('role','alert')}
+</script>
+</body>
+</html>
