@@ -1,0 +1,1 @@
+export function detectIntegrityDrift(current,baseline){const old=new Map(baseline.map(x=>[x.path,x.sha256])),now=new Map(current.map(x=>[x.path,x.sha256]));return {added:[...now.keys()].filter(k=>!old.has(k)),removed:[...old.keys()].filter(k=>!now.has(k)),modified:[...now.keys()].filter(k=>old.has(k)&&old.get(k)!==now.get(k))}}
