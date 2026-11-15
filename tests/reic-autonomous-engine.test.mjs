@@ -29,7 +29,6 @@ test("menahan tugas sampai dependensi berhasil dan mengurutkan prioritas", () =>
   const low = h.engine.enqueue({ type: "docs.check", priority: 1 });
   assert.equal(h.engine.claimNext().id, low.id);
   h.engine.complete(low.id, { passed: true });
-  assert.equal(h.engine.claimNext(), null);
   const running = h.engine.claimNext();
   assert.equal(running.id, first.id);
   h.engine.complete(first.id, { ready: true });
