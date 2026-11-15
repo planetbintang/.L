@@ -1,0 +1,1 @@
+export const SYSTEM_ID="10";export function createAdapter({emit=()=>{}}={}){let revision=0;return Object.freeze({record(type,payload={}){const event={system:SYSTEM_ID,type,revision:++revision,at:new Date().toISOString(),payload:structuredClone(payload)};emit(event);return event},health:()=>({id:SYSTEM_ID,status:"ready",revision})})}
