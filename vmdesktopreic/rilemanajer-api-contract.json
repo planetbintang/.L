@@ -1,0 +1,62 @@
+{
+  "name": "RILEMANAJER Storage API",
+  "version": "1.0.0",
+  "status": "contract-only",
+  "baseUrl": "Configure window.REIC_API_BASE or meta[name=reic-api-base] on the trusted deployment.",
+  "authentication": {
+    "required": true,
+    "browserCredentials": "same-origin",
+    "rules": [
+      "Authenticate users on the server; never trust ownerId supplied by a browser.",
+      "Use secure, HttpOnly, SameSite cookies or a server-managed session.",
+      "Apply CSRF protection to every state-changing endpoint.",
+      "Do not place GitHub tokens, API keys, or storage credentials in HTML, JavaScript, or localStorage."
+    ]
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/capacity",
+      "response": {
+        "totalBytes": "number",
+        "freeBytes": "number",
+        "usedBytes": "number",
+        "source": "physical-volume-statfs"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/namespaces",
+      "response": {
+        "namespaces": [
+          {
+            "name": "galeri",
+            "quotaBytes": "number|null",
+            "usedBytes": "number",
+            "objectCount": "number"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/objects?namespace=galeri&limit=50",
+      "notes": "Paginated metadata only; enforce namespace authorization on the server."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/storage/upload",
+      "notes": "Multipart upload; authenticate owner server-side, enforce size and MIME allowlists, scan files, rate-limit, and record audit events."
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/storage/objects/{key}",
+      "notes": "Require owner or administrator authorization and CSRF validation."
+    }
+  ],
+  "capacitySemantics": {
+    "physical": "Measured from the mounted storage volume; never infer from logical quotas.",
+    "logical": "Namespace quotas are policy limits and do not reserve physical disk space.",
+    "failure": "If no backend is configured or reachable, the desktop must show unavailable state and must not pretend local persistence exists."
+  }
+}
