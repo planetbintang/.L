@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Permission Engine Preferences Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "systemId": {
+      "const": 42
+    },
+    "surface": {
+      "const": "policy-preview"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "status": {
+      "enum": [
+        "idle",
+        "loading",
+        "ready",
+        "empty",
+        "error",
+        "blocked"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "systemId",
+    "surface",
+    "status"
+  ]
+}
