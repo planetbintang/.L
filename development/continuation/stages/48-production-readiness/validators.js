@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.validators??={};a.validators[48]=()=>{const f=[];if(document.querySelectorAll('img:not([alt])').length)f.push('Gambar tanpa alt');if(document.querySelectorAll('a[href=""],a[href="#"]').length)f.push('Tautan placeholder');return f}})();
