@@ -1,0 +1,1 @@
+export function prepare28Work(input={}){const required=["endpoint","protocol","policy","health"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:28,system:"REIC Network Engine",ready:missing.length===0,missing};}
