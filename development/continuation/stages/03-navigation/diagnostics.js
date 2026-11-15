@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:3,part:'diagnostics'});a.diagnostics??={};a.diagnostics[3]=()=>({navs:document.querySelectorAll(".main-nav,.primary-nav,.topbar>.main-nav").length,links:document.querySelectorAll('.main-nav a,.primary-nav a').length})})();
