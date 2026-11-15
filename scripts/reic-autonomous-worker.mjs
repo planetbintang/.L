@@ -93,7 +93,8 @@ for (const task of tasks) {
       }
     }
     git(['add', '--', ...changed]);
-    git(['diff', '--cached', '--quiet']) || git(['commit', '-m', `reic: ${task.id} - ${String(result.summary || task.title).slice(0, 60)}`]);
+    const stagedTask = spawnSync('git', ['diff', '--cached', '--quiet'], { cwd: root });
+    if (stagedTask.status !== 0) git(['commit', '-m', `reic: ${task.id} - ${String(result.summary || task.title).slice(0, 60)}`]);
     checkpoint.completed = [...new Set([...(checkpoint.completed || []), task.id])];
     completed.add(task.id);
     checkpoint.lastTaskId = task.id;
