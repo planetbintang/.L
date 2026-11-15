@@ -12,7 +12,7 @@ function namespaceName(value) {
   return name;
 }
 function safeSegments(value) {
-  const parts = String(value || '').replaceAll('\\\\','/').split('/');
+  const parts = String(value || '').replaceAll('\\','/').split('/');
   if (!value || path.isAbsolute(String(value)) || parts.some(p => !p || p === '.' || p === '..' || !/^[a-zA-Z0-9._-]+$/.test(p))) {
     throw new Error('Path objek tidak valid.');
   }
@@ -64,7 +64,7 @@ export async function putObject({ namespace, key, data, contentType = 'applicati
   const record = { schemaVersion: 1, id: randomUUID(), namespace: ns, key: segments.join('/'), bytes: buffer.length, sha256: createHash('sha256').update(buffer).digest('hex'), contentType, metadata, storedAt: new Date().toISOString() };
   const indexDir = path.join(ROOT, '.index', ns);
   await fs.mkdir(indexDir, { recursive: true });
-  await fs.writeFile(path.join(indexDir, `${record.id}.json`), JSON.stringify(record, null, 2) + '\\n', { mode: 0o600, flag: 'wx' });
+  await fs.writeFile(path.join(indexDir, `${record.id}.json`), JSON.stringify(record, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
   return record;
 }
 export async function getObject({ namespace, key }) {
