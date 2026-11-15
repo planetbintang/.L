@@ -1,0 +1,14 @@
+# REIC Autonomous Engine — operational policy
+SYSTEM: 01
+
+RULES:
+1. Reject malformed identifiers and unsupported operations.
+2. Apply bounded resource limits and deterministic ordering.
+3. Record audit metadata for every mutation.
+4. Never execute untrusted text as code.
+5. Make recovery idempotent and report partial failures.
+
+ACCEPTANCE:
+- Unit tests cover success, invalid input, and failure paths.
+- State can be inspected after restart through the persistence adapter.
+- Integration events carry system ID and revision.
