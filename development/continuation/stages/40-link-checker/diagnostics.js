@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.diagnostics??={};a.diagnostics[40]=()=>({matched:document.querySelectorAll('a[href]').length,updatedAt:new Date().toISOString(),deploymentVerified:false})})();
