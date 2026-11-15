@@ -1,0 +1,30 @@
+/* REIC Application Engine — Component Surface
+ * Surface: feature-panel
+ * Bright, clean, responsive design tokens; square geometry; no navy-heavy defaults.
+ * Keep selectors scoped to [data-reic-system="32"] and do not override global styles.
+ */
+[data-reic-system="32"] {
+  --reic-32-surface: #ffffff;
+  --reic-32-surface-soft: #f4f9fc;
+  --reic-32-text: #183247;
+  --reic-32-muted: #5e7484;
+  --reic-32-line: #d8e5ec;
+  --reic-32-accent: #1686b8;
+  --reic-32-focus: #075f91;
+  color: var(--reic-32-text);
+  background: var(--reic-32-surface);
+  min-width: 0;
+}
+[data-reic-system="32"] .reic-32-panel {
+  border: 1px solid var(--reic-32-line);
+  border-radius: 0;
+  background: var(--reic-32-surface-soft);
+  min-width: 0;
+}
+[data-reic-system="32"] :focus-visible {
+  outline: 2px solid var(--reic-32-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  [data-reic-system="32"] .reic-32-layout { grid-template-columns: minmax(0, 1fr); }
+}
