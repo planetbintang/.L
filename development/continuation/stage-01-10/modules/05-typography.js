@@ -1,0 +1,2 @@
+/* Stage 05: text hierarchy diagnostics. */
+(()=>{'use strict';const run=()=>{const issues=[];document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h,i)=>{if(!h.textContent.trim())issues.push('Heading kosong pada elemen ke-'+(i+1)+'.');});if(!document.documentElement.lang)issues.push('Atribut bahasa dokumen belum ditentukan.');return {stage:5,name:'Sistem tipografi',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
