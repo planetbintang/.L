@@ -1,0 +1,221 @@
+{
+  "schema": "planetbintang.media-assets.catalog.v1",
+  "title": "PLANETBINTANG · KATALOG 500.000 ASET VISUAL",
+  "principle": "Semakin data bertambah maka penyimpanan semakin banyak dan semakin luas.",
+  "totalVirtualAssets": 500000,
+  "generation": "on-demand",
+  "storage": {
+    "primary": "RILEMANAJER / FILEMANAJER",
+    "database": "IndexedDB",
+    "databaseName": "PlanetBintangRILEMedia",
+    "store": "assets",
+    "fallback": "localStorage metadata",
+    "virtualRoot": "/data/rilemanajer/media-assets/"
+  },
+  "categories": [
+    {
+      "id": "wallpaper",
+      "label": "Wallpaper & Desktop",
+      "count": 60000,
+      "extensions": [
+        ".svg",
+        ".png",
+        ".webp",
+        ".avif",
+        ".jpg",
+        ".jpeg",
+        ".heic",
+        ".tif",
+        ".tiff"
+      ]
+    },
+    {
+      "id": "illustration",
+      "label": "Ilustrasi & Vector",
+      "count": 50000,
+      "extensions": [
+        ".svg",
+        ".eps",
+        ".ai",
+        ".pdf",
+        ".png"
+      ]
+    },
+    {
+      "id": "graphic",
+      "label": "Desain Grafis & Poster",
+      "count": 50000,
+      "extensions": [
+        ".svg",
+        ".png",
+        ".jpg",
+        ".webp",
+        ".pdf",
+        ".psd"
+      ]
+    },
+    {
+      "id": "texture",
+      "label": "Tekstur & Background",
+      "count": 45000,
+      "extensions": [
+        ".svg",
+        ".png",
+        ".webp",
+        ".avif",
+        ".jpg"
+      ]
+    },
+    {
+      "id": "photo",
+      "label": "Fotografi & Produk",
+      "count": 45000,
+      "extensions": [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp",
+        ".avif",
+        ".heic",
+        ".raw",
+        ".tif"
+      ]
+    },
+    {
+      "id": "logo-icon",
+      "label": "Logo & Ikon",
+      "count": 35000,
+      "extensions": [
+        ".svg",
+        ".png",
+        ".ico",
+        ".icns",
+        ".eps",
+        ".ai"
+      ]
+    },
+    {
+      "id": "3d",
+      "label": "Objek & Render 3D",
+      "count": 35000,
+      "extensions": [
+        ".glb",
+        ".gltf",
+        ".fbx",
+        ".obj",
+        ".stl",
+        ".blend",
+        ".usd",
+        ".usdz"
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "Motion Graphics",
+      "count": 45000,
+      "extensions": [
+        ".svg",
+        ".svgz",
+        ".json",
+        ".css",
+        ".js",
+        ".html",
+        ".webm",
+        ".mp4"
+      ]
+    },
+    {
+      "id": "character",
+      "label": "Karakter & Kartun",
+      "count": 40000,
+      "extensions": [
+        ".svg",
+        ".png",
+        ".gif",
+        ".apng",
+        ".webp",
+        ".psd",
+        ".aseprite"
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "UI / UX & Interaksi",
+      "count": 45000,
+      "extensions": [
+        ".svg",
+        ".json",
+        ".css",
+        ".js",
+        ".html",
+        ".riv",
+        ".lottie.json"
+      ]
+    }
+  ],
+  "extensionFamilies": {
+    "raster": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp",
+      ".avif",
+      ".gif",
+      ".apng",
+      ".bmp",
+      ".tif",
+      ".tiff",
+      ".heic",
+      ".heif",
+      ".raw",
+      ".dng"
+    ],
+    "vector": [
+      ".svg",
+      ".svgz",
+      ".eps",
+      ".ai",
+      ".pdf"
+    ],
+    "animation": [
+      ".gif",
+      ".apng",
+      ".webp",
+      ".svg",
+      ".svgz",
+      ".lottie.json",
+      ".riv",
+      ".json",
+      ".css",
+      ".js",
+      ".html"
+    ],
+    "video": [
+      ".mp4",
+      ".webm",
+      ".mov",
+      ".m4v"
+    ],
+    "threeD": [
+      ".glb",
+      ".gltf",
+      ".fbx",
+      ".obj",
+      ".stl",
+      ".blend",
+      ".usd",
+      ".usdz"
+    ],
+    "source": [
+      ".psd",
+      ".xcf",
+      ".kra",
+      ".afdesign",
+      ".afphoto",
+      ".aseprite",
+      ".fig",
+      ".sketch"
+    ]
+  },
+  "note": "Katalog virtual 500.000 nomor aset; file biner hanya tersedia setelah dibuat, diimpor, atau diekspor. Format sumber memerlukan aplikasi yang sesuai."
+}
