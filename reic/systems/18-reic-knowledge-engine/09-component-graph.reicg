@@ -1,0 +1,45 @@
+{
+  "id": "reic-18",
+  "name": "REIC Knowledge Engine",
+  "nodes": [
+    {
+      "id": "validate",
+      "kind": "guard"
+    },
+    {
+      "id": "deduplicate",
+      "kind": "service"
+    },
+    {
+      "id": "revision",
+      "kind": "versioning"
+    },
+    {
+      "id": "index",
+      "kind": "search"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "validate",
+      "deduplicate"
+    ],
+    [
+      "deduplicate",
+      "revision"
+    ],
+    [
+      "revision",
+      "index"
+    ],
+    [
+      "index",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}
