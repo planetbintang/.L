@@ -1,0 +1,15 @@
+# REIC Development Orchestrator
+ID: 02
+ROLE: Pengatur prioritas, dependensi, distribusi pekerjaan
+VERSION: 1.0.0
+STATUS: scaffolded
+
+PURPOSE:
+Validasi rencana, DAG dependensi, priority queue, worker pool, assignment, status ledger, dan metrik.
+
+CONTRACT:
+- Validate inputs before mutation.
+- Emit structured events for state transitions.
+- Preserve prior successful state on failure.
+- Expose health and diagnostics.
+- Require explicit adapters for external I/O.
