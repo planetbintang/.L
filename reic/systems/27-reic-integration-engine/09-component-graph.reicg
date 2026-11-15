@@ -1,0 +1,34 @@
+{
+  "id": "reic-27",
+  "nodes": [
+    "consent-gate",
+    "credential-vault",
+    "provider-adapter",
+    "webhook-verifier",
+    "sync-queue",
+    "audit"
+  ],
+  "edges": [
+    [
+      "consent-gate",
+      "credential-vault"
+    ],
+    [
+      "credential-vault",
+      "provider-adapter"
+    ],
+    [
+      "provider-adapter",
+      "webhook-verifier"
+    ],
+    [
+      "webhook-verifier",
+      "sync-queue"
+    ],
+    [
+      "sync-queue",
+      "audit"
+    ]
+  ],
+  "failClosed": true
+}
