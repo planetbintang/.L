@@ -2,10 +2,10 @@
   "name": "PlanetBintang Continuation Systems",
   "version": "1.0.0",
   "branch": "io",
-  "range": "01-10",
+  "range": "01-20",
   "physicalFilesPerSystem": 10,
-  "totalSystems": 10,
-  "totalPhysicalFiles": 100,
+  "totalSystems": 20,
+  "totalPhysicalFiles": 200,
   "systems": [
     {
       "id": 1,
@@ -186,13 +186,195 @@
         "acceptance.md",
         "runtime.js"
       ]
+    },
+    {
+      "id": 11,
+      "directory": "11-accessibility",
+      "name": "Kontras aksesibilitas",
+      "path": "development/continuation/stages/11-accessibility/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 12,
+      "directory": "12-panel-consistency",
+      "name": "Konsistensi sudut dan garis panel",
+      "path": "development/continuation/stages/12-panel-consistency/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 13,
+      "directory": "13-heading-hierarchy",
+      "name": "Hierarki judul dan subjudul",
+      "path": "development/continuation/stages/13-heading-hierarchy/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 14,
+      "directory": "14-button-clarity",
+      "name": "Tombol dengan fungsi yang jelas",
+      "path": "development/continuation/stages/14-button-clarity/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 15,
+      "directory": "15-operational-status",
+      "name": "Status operasional yang akurat",
+      "path": "development/continuation/stages/15-operational-status/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 16,
+      "directory": "16-system-search",
+      "name": "Pencarian sistem",
+      "path": "development/continuation/stages/16-system-search/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 17,
+      "directory": "17-repository-filter",
+      "name": "Filter repositori",
+      "path": "development/continuation/stages/17-repository-filter/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 18,
+      "directory": "18-file-tree",
+      "name": "Pohon berkas",
+      "path": "development/continuation/stages/18-file-tree/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 19,
+      "directory": "19-file-preview",
+      "name": "Pratinjau isi berkas",
+      "path": "development/continuation/stages/19-file-preview/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 20,
+      "directory": "20-editor-save",
+      "name": "Editor kode dengan penyimpanan",
+      "path": "development/continuation/stages/20-editor-save/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
     }
   ],
   "integration": {
     "entry": "index.html",
     "runner": "development/continuation/stages/continuation-runner.js",
     "css": "10 stylesheets",
-    "scripts": "40 stage modules plus runner",
-    "nonDestructive": true
+    "scripts": "80 stage modules plus runner",
+    "nonDestructive": true,
+    "range": "01-20",
+    "stylesheets": "20 stylesheets"
   }
 }
