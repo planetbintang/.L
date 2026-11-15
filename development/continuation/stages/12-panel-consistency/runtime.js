@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:12,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[12]?.()||[];return {stage:12,name:"Konsistensi sudut dan garis panel",detail:a.diagnostics?.[12]?.(),findings,passed:findings.length===0}})})();
