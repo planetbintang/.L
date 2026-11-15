@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createIRCRateLimiter } from "../reic/irc/rate-limiter.mjs";
+import { createIRCCommandRouter } from "../reic/irc/command-router.mjs";
+import { createIRCModeration } from "../reic/irc/moderation.mjs";
+import { createIRCTopicRegistry } from "../reic/irc/topic-registry.mjs";
+import { createIRCPresence } from "../reic/irc/presence.mjs";
+test("rate limiter menolak burst dan pulih setelah jendela",()=>{let now=0;const r=createIRCRateLimiter({limit:2,windowMs:1000,clock:()=>now});assert.equal(r.consume("A").allowed,true);r.consume("A");assert.equal(r.consume("A").allowed,false);now=1100;assert.equal(r.consume("A").allowed,true);});
+test("router hanya menjalankan perintah terdaftar dan berizin",async()=>{const r=createIRCCommandRouter({canRun:(_,name)=>name!=="ban"});r.register("help",(_,args)=>args.join(" "));assert.equal((await r.dispatch({},"/help reic")).result,"reic");assert.equal((await r.dispatch({},"/ban x")).ok,false);assert.equal((await r.dispatch({},"/missing")).ok,false);});
+test("moderation mendukung mute temporer",()=>{let now=0;const m=createIRCModeration({clock:()=>now});m.mute("#a","B","mod","spam",100);assert.equal(m.isMuted("#a","b"),true);now=101;assert.equal(m.isMuted("#a","B"),false);});
+test("topic registry memvalidasi panjang",()=>{const t=createIRCTopicRegistry({maxLength:20});t.set("#a","Topik REIC","mod");assert.equal(t.get("#a").topic,"Topik REIC");assert.throws(()=>t.set("#a","x".repeat(21),"mod"));});
+test("presence heartbeat kedaluwarsa",()=>{let now=0;const p=createIRCPresence({clock:()=>now,ttlMs:5000});p.heartbeat("Bintang");assert.equal(p.online("bintang"),true);now=6000;assert.equal(p.sweep(),1);});

@@ -1,0 +1,6 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRILEIRC } from "../reic/irc/rile-irc-core.mjs";
+import { createRILEIRCService } from "../reic/irc/service.mjs";
+test("service mengintegrasikan core, filter, limit, moderasi, history, dan audit",()=>{let id=0;const core=createRILEIRC({idFactory:()=>String(++id),clock:()=>0});const service=createRILEIRCService({core,rateLimit:{limit:2,windowMs:10000,clock:()=>0}});service.join("#umum","Bintang");service.send({channel:"#umum",sender:"Bintang",text:"Halo REIC"});assert.equal(service.history("#umum").length,2);assert.ok(service.audit().some(x=>x.type==="message.sent"));service.mute("#umum","Bintang","admin","uji");assert.throws(()=>service.send({channel:"#umum",sender:"Bintang",text:"uji"}),/dibisukan/);service.close();});
+test("service menolak spam dan pesan terfilter",()=>{const core=createRILEIRC({clock:()=>0});const service=createRILEIRCService({core,rateLimit:{limit:1,windowMs:10000,clock:()=>0},filterOptions:{blockedTerms:["terlarang"]}});service.join("#umum","Akun");assert.throws(()=>service.send({channel:"#umum",sender:"Akun",text:"kata terlarang"}),/terlarang/);service.send({channel:"#umum",sender:"Akun",text:"aman"});assert.throws(()=>service.send({channel:"#umum",sender:"Akun",text:"kedua"}),/Terlalu banyak/);service.close();});
