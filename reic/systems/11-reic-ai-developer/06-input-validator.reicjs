@@ -1,0 +1,2 @@
+/** Validate REIC AI Developer input. */
+export function validate11Input(input = {}) { const required = ["instruction","repositoryContext","constraints","acceptanceCriteria"]; const errors = required.filter((key) => input[key] === undefined || input[key] === null); return { valid: errors.length === 0, errors }; }
