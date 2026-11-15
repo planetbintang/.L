@@ -1,0 +1,1 @@
+export function prepare27Work(input={}){const required=["integrationId","provider","scopes","health"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:27,system:"REIC Integration Engine",ready:missing.length===0,missing};}
