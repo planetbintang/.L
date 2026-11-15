@@ -5,16 +5,20 @@ on:
     branches: [io]
     paths:
       - "rilemanajer/**"
+      - "vmdesktopreic/reic-local-host/**"
       - "tests/rilemanajer-*.test.mjs"
       - "tests/galeri-rilemanajer-adapter.test.mjs"
-      - "tests/snaps-rilemanajer-capacity.test.mjs"
+      - "tests/snaps-rilemanajer-capacity.test.mjs tests/reic-local-host-storage-api.test.mjs"
+      - "tests/reic-local-host-storage-api.test.mjs"
       - ".github/workflows/rilemanajer-storage-tests.yml"
   pull_request:
     paths:
       - "rilemanajer/**"
+      - "vmdesktopreic/reic-local-host/**"
       - "tests/rilemanajer-*.test.mjs"
       - "tests/galeri-rilemanajer-adapter.test.mjs"
       - "tests/snaps-rilemanajer-capacity.test.mjs"
+      - "tests/reic-local-host-storage-api.test.mjs"
   workflow_dispatch:
 
 permissions:
@@ -31,5 +35,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run RILEMANAJER, GALERI and SNAPS storage tests
+      - name: Run RILEMANAJER, GALERI, SNAPS and local-host storage tests
         run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs tests/snaps-rilemanajer-capacity.test.mjs
