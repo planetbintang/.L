@@ -1,0 +1,1 @@
+export function prepare21Work(input={}){const required=["root","path","operation","actor"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:21,system:"PlanetBintang File System",ready:missing.length===0,missing};}
