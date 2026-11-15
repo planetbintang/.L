@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlanetBintang File Record",
+  "type": "object",
+  "required": [
+    "path",
+    "kind",
+    "revision"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "file",
+        "directory"
+      ]
+    },
+    "revision": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checksum": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
