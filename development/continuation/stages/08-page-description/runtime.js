@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:8,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[8]?.()||[];return {stage:8,name:'Deskripsi setiap halaman',detail:a.diagnostics?.[8]?.(),findings:f,passed:!f.length,manualReviewRequired:true}})})();
