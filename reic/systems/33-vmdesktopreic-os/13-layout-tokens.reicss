@@ -1,0 +1,5 @@
+/* VMDESKTOPREIC OS — Layout Tokens; surface: window-state; scoped bright theme */
+[data-reic-system="33"]{--reic-33-surface:#fff;--reic-33-surface-soft:#f4f9fc;--reic-33-text:#183247;--reic-33-muted:#5e7484;--reic-33-line:#d8e5ec;--reic-33-accent:#1686b8;--reic-33-focus:#075f91;color:var(--reic-33-text);background:var(--reic-33-surface);min-width:0}
+[data-reic-system="33"] .reic-33-panel{border:1px solid var(--reic-33-line);border-radius:0;background:var(--reic-33-surface-soft);min-width:0}
+[data-reic-system="33"] :focus-visible{outline:2px solid var(--reic-33-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="33"] .reic-33-layout{grid-template-columns:minmax(0,1fr)}}
