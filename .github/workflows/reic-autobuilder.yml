@@ -29,6 +29,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate AutoBuilder syntax and whitespace
+        run: |
+          node --check scripts/reic-autobuilder.mjs
+          git diff --check
       - name: Generate REIC manifest and queue
         run: node scripts/reic-autobuilder.mjs
       - name: Upload persistent build report
