@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlanetBintang Search Engine View Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "systemId": {
+      "const": 35
+    },
+    "surface": {
+      "const": "provider-boundary"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "status": {
+      "enum": [
+        "idle",
+        "loading",
+        "ready",
+        "empty",
+        "error",
+        "blocked"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "systemId",
+    "surface",
+    "status"
+  ]
+}
