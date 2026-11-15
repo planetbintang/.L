@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:7,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[7]?.()||[];return {stage:7,name:'Konsistensi bahasa Indonesia',detail:a.diagnostics?.[7]?.(),findings:f,passed:!f.length,manualReviewRequired:true}})})();
