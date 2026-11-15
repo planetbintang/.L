@@ -1,9 +1,9 @@
 {
   "schema": "planetbintang.media-assets.catalog.v1",
-  "title": "PLANETBINTANG · KAPASITAS 1.000.000.000 ASET VISUAL",
+  "title": "PLANETBINTANG · KAPASITAS 1.000.000.000.000 ASET VISUAL",
   "principle": "Semakin data bertambah maka penyimpanan semakin banyak dan semakin luas.",
-  "totalVirtualAssets": 1000000000,
-  "generation": "on-demand physical file generation across 1,000,000,000 stable asset IDs; no placeholder catalog entry is counted as a saved physical file",
+  "totalVirtualAssets": 1000000000000,
+  "generation": "on-demand physical file generation across 1,000,000,000,000 stable asset IDs; no placeholder catalog entry is counted as a saved physical file",
   "storage": {
     "primary": "Origin Private File System (OPFS): actual files on the browser's origin-private disk storage",
     "index": "IndexedDB database PlanetBintangRILEMedia",
@@ -15,7 +15,7 @@
     {
       "id": "wallpaper",
       "label": "Wallpaper & Desktop",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".png",
@@ -31,7 +31,7 @@
     {
       "id": "illustration",
       "label": "Ilustrasi & Vector",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".eps",
@@ -43,7 +43,7 @@
     {
       "id": "graphic",
       "label": "Desain Grafis & Poster",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".png",
@@ -56,7 +56,7 @@
     {
       "id": "texture",
       "label": "Tekstur & Background",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".png",
@@ -68,7 +68,7 @@
     {
       "id": "photo",
       "label": "Fotografi & Produk",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".jpg",
         ".jpeg",
@@ -83,7 +83,7 @@
     {
       "id": "logo-icon",
       "label": "Logo & Ikon",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".png",
@@ -96,7 +96,7 @@
     {
       "id": "3d",
       "label": "Objek & Render 3D",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".glb",
         ".gltf",
@@ -111,7 +111,7 @@
     {
       "id": "motion",
       "label": "Motion Graphics",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".svgz",
@@ -126,7 +126,7 @@
     {
       "id": "character",
       "label": "Karakter & Kartun",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".png",
@@ -140,7 +140,7 @@
     {
       "id": "ui",
       "label": "UI / UX & Interaksi",
-      "count": 100000000,
+      "count": 100000000000,
       "extensions": [
         ".svg",
         ".json",
@@ -216,5 +216,5 @@
       ".sketch"
     ]
   },
-  "note": "1,000,000,000 is a logical generation capacity split evenly across 10 categories (100,000,000 IDs each). It is not a claim that one billion physical files already exist. Only assets generated and successfully written to OPFS count as physical files; browser quota applies and files remain tied to the same browser profile and site origin."
+  "note": "1.000.000.000.000 adalah kapasitas ID logis yang dibagi rata ke 10 kategori (100.000.000.000 ID per kategori), bukan klaim bahwa satu triliun file fisik telah ada. Hanya aset yang berhasil dibuat dan ditulis ke OPFS dihitung sebagai file fisik; kuota browser berlaku dan file terikat pada profil browser serta origin situs yang sama."
 }
