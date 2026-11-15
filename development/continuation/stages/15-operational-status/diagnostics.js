@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:15,part:'diagnostics'});a.diagnostics??={};a.diagnostics[15]=()=>({statusNodes:document.querySelectorAll("[data-status],.status,.system-status,[role=status]").length,liveRegions:document.querySelectorAll('[aria-live],[role=status]').length})})();
