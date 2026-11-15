@@ -1,27 +1,43 @@
 {
   "id": "reic-23",
+  "name": "REIC Asset Engine",
   "nodes": [
-    "upload-gate",
-    "media-validator",
-    "checksum",
-    "asset-index",
-    "rilemanager"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "upload-gate",
-      "media-validator"
+      "request-validation",
+      "authorization"
     ],
     [
-      "media-validator",
-      "checksum"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "checksum",
-      "asset-index"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "asset-index",
+      "audit-event",
       "rilemanager"
     ]
   ],

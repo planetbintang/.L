@@ -1,35 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "File System Event",
+  "title": "PlanetBintang File System Event",
   "type": "object",
   "required": [
     "eventId",
-    "operation",
-    "path",
-    "timestamp"
+    "type",
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
-    "operation": {
-      "enum": [
-        "create",
-        "read",
-        "update",
-        "delete",
-        "move"
-      ]
-    },
-    "path": {
+    "type": {
       "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "actor": {
+    "systemId": {
+      "const": 21
+    },
+    "requestId": {
       "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

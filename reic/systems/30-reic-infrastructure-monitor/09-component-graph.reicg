@@ -1,33 +1,44 @@
 {
   "id": "reic-30",
+  "name": "REIC Infrastructure Monitor",
   "nodes": [
-    "telemetry-adapters",
-    "normalizer",
-    "threshold-engine",
-    "health-state",
-    "alert-router",
-    "history-store"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "telemetry-adapters",
-      "normalizer"
+      "request-validation",
+      "authorization"
     ],
     [
-      "normalizer",
-      "threshold-engine"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "threshold-engine",
-      "health-state"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "health-state",
-      "alert-router"
-    ],
-    [
-      "alert-router",
-      "history-store"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

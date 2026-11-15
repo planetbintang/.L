@@ -1,1 +1,2 @@
-export function prepare21Work(input={}){const required=["root","path","operation","actor"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:21,system:"PlanetBintang File System",ready:missing.length===0,missing};}
+/** PlanetBintang File System: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare21Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:21,system:"PlanetBintang File System",ready:missing.length===0,missing,requiresRuntime:true}; }

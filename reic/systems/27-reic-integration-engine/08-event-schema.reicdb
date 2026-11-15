@@ -1,33 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Integration Event",
+  "title": "REIC Integration Engine Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "integration.connected",
-        "integration.revoked",
-        "webhook.received",
-        "sync.failed"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "integrationId": {
+    "systemId": {
+      "const": 27
+    },
+    "requestId": {
       "type": "string"
     },
-    "provider": {
+    "scope": {
       "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

@@ -1,13 +1,13 @@
 {
   "id": "workflow-25",
-  "trigger": "backup.requested",
+  "trigger": "operation.requested",
   "steps": [
-    "validate-source-target",
-    "create-snapshot",
-    "encrypt-and-copy",
-    "verify-checksum",
-    "record-retention",
-    "schedule-restore-test"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "mark-backup-failed"
+  "onFailure": "stop-and-report"
 }

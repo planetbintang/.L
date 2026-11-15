@@ -1,28 +1,44 @@
 {
   "id": "reic-25",
+  "name": "REIC Backup Engine",
   "nodes": [
-    "snapshot-planner",
-    "encryptor",
-    "copy-provider",
-    "checksum-verifier",
-    "restore-tester"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "snapshot-planner",
-      "encryptor"
+      "request-validation",
+      "authorization"
     ],
     [
-      "encryptor",
-      "copy-provider"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "copy-provider",
-      "checksum-verifier"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "checksum-verifier",
-      "restore-tester"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

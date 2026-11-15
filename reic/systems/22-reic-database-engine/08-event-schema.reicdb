@@ -1,34 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Database Event",
+  "title": "REIC Database Engine Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "insert",
-        "update",
-        "delete",
-        "commit",
-        "rollback"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "transactionId": {
+    "systemId": {
+      "const": 22
+    },
+    "requestId": {
       "type": "string"
     },
-    "actor": {
+    "scope": {
       "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

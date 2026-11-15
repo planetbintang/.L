@@ -1,1 +1,2 @@
-export function prepare29Work(input={}){const required=["deviceId","capabilities","session","consent"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:29,system:"REIC Device Connectivity",ready:missing.length===0,missing};}
+/** REIC Device Connectivity: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare29Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:29,system:"REIC Device Connectivity",ready:missing.length===0,missing,requiresRuntime:true}; }

@@ -1,39 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Backup Snapshot",
+  "title": "REIC Backup Engine Operation",
   "type": "object",
   "required": [
-    "snapshotId",
-    "source",
-    "createdAt",
-    "checksum",
-    "status"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "snapshotId": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "source": {
+    "scope": {
       "type": "string"
     },
-    "destination": {
-      "type": "string"
+    "status": {
+      "enum": [
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
     },
     "createdAt": {
       "type": "string",
       "format": "date-time"
     },
-    "checksum": {
-      "type": "string"
+    "metadata": {
+      "type": "object"
     },
-    "status": {
-      "enum": [
-        "queued",
-        "running",
-        "verified",
-        "failed",
-        "restored"
-      ]
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

@@ -1,7 +1,9 @@
-# Device Connectivity Policy
+# Operating Policy — REIC Device Connectivity
 
-- Require explicit user consent before accessing device capabilities.
-- Respect browser permissions and sandbox boundaries.
-- Grant only requested capabilities for a bounded session.
-- Provide immediate revoke and disconnect controls.
-- Do not collect device identifiers beyond operational need.
+- Validate inputs against paired .reicdb schemas.
+- Enforce bounded resource use, timeouts, and explicit scopes.
+- Never expose credentials, tokens, private user data, or secrets in logs.
+- Make operations idempotent where possible and preserve audit history.
+- Use checkpoint/rollback for mutations and recovery-sensitive operations.
+- Persist manifests, reports, and artifacts through RILEMANAGER.
+- Require explicit authorization for destructive or externally visible actions.

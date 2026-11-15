@@ -1,31 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Revision Record",
+  "title": "REIC Version Control Operation",
   "type": "object",
   "required": [
-    "revision",
-    "parentRevision",
+    "id",
+    "operation",
+    "scope",
+    "status",
     "createdAt"
   ],
   "properties": {
-    "revision": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "parentRevision": {
+    "scope": {
       "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
     },
     "createdAt": {
       "type": "string",
       "format": "date-time"
     },
-    "author": {
-      "type": "string"
+    "metadata": {
+      "type": "object"
     },
-    "message": {
-      "type": "string"
-    },
-    "treeHash": {
-      "type": "string"
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

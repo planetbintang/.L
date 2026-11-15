@@ -1,1 +1,2 @@
-export function prepare24Work(input={}){const required=["repository","revision","parentRevision","changeSet"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:24,system:"REIC Version Control",ready:missing.length===0,missing};}
+/** REIC Version Control: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare24Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:24,system:"REIC Version Control",ready:missing.length===0,missing,requiresRuntime:true}; }

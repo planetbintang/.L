@@ -1,31 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PlanetBintang File Record",
+  "title": "PlanetBintang File System Operation",
   "type": "object",
   "required": [
-    "path",
-    "kind",
-    "revision"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "path": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "kind": {
+    "scope": {
+      "type": "string"
+    },
+    "status": {
       "enum": [
-        "file",
-        "directory"
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
       ]
     },
-    "revision": {
-      "type": "string"
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
     },
-    "size": {
-      "type": "integer",
-      "minimum": 0
+    "metadata": {
+      "type": "object"
     },
-    "checksum": {
-      "type": "string"
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

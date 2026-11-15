@@ -1,39 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Network Endpoint",
+  "title": "REIC Network Engine Operation",
   "type": "object",
   "required": [
-    "endpoint",
-    "protocol",
-    "policy",
-    "health"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "endpoint": {
+    "id": {
       "type": "string",
-      "format": "uri"
+      "minLength": 1
     },
-    "protocol": {
-      "enum": [
-        "https",
-        "wss",
-        "ssh"
-      ]
-    },
-    "policy": {
+    "operation": {
       "type": "string"
     },
-    "health": {
+    "scope": {
+      "type": "string"
+    },
+    "status": {
       "enum": [
-        "unknown",
-        "online",
-        "degraded",
-        "offline"
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
       ]
     },
-    "lastChecked": {
+    "createdAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

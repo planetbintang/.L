@@ -1,13 +1,13 @@
 {
   "id": "workflow-23",
-  "trigger": "asset.received",
+  "trigger": "operation.requested",
   "steps": [
-    "validate-mime-and-size",
-    "scan-content",
-    "calculate-checksum",
-    "create-version",
-    "index-metadata",
-    "persist-asset"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "quarantine-and-report"
+  "onFailure": "stop-and-report"
 }

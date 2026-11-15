@@ -1,13 +1,13 @@
 {
   "id": "workflow-24",
-  "trigger": "revision.proposed",
+  "trigger": "operation.requested",
   "steps": [
-    "capture-change-set",
-    "validate-parent",
-    "create-immutable-revision",
-    "verify-diff",
-    "update-ref-with-lease",
-    "audit"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "leave-ref-unchanged"
+  "onFailure": "stop-and-report"
 }

@@ -1,7 +1,9 @@
-# Infrastructure Monitoring Policy
+# Operating Policy — REIC Infrastructure Monitor
 
-- Collect only metrics exposed by authorized telemetry sources.
-- Make thresholds configurable and versioned.
-- Distinguish warning, critical, and unknown states.
-- Redact secrets and unnecessary identifiers.
-- Do not claim measurements without collected observations.
+- Validate inputs against paired .reicdb schemas.
+- Enforce bounded resource use, timeouts, and explicit scopes.
+- Never expose credentials, tokens, private user data, or secrets in logs.
+- Make operations idempotent where possible and preserve audit history.
+- Use checkpoint/rollback for mutations and recovery-sensitive operations.
+- Persist manifests, reports, and artifacts through RILEMANAGER.
+- Require explicit authorization for destructive or externally visible actions.

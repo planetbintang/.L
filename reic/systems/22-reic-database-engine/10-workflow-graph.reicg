@@ -1,13 +1,13 @@
 {
   "id": "workflow-22",
-  "trigger": "database.write.requested",
+  "trigger": "operation.requested",
   "steps": [
-    "validate-schema",
-    "authorize",
-    "begin-transaction",
-    "apply-operations",
-    "commit-or-rollback",
-    "audit"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "rollback"
+  "onFailure": "stop-and-report"
 }

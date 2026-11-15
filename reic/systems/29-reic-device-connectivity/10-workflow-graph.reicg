@@ -1,13 +1,13 @@
 {
   "id": "workflow-29",
-  "trigger": "device.access.requested",
+  "trigger": "operation.requested",
   "steps": [
-    "show-capability-request",
-    "collect-explicit-consent",
-    "check-browser-permissions",
-    "grant-time-limited-session",
-    "monitor-session",
-    "revoke-on-expiry-or-user-action"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "deny-access"
+  "onFailure": "stop-and-report"
 }

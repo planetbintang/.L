@@ -1,7 +1,9 @@
-# Integration Policy
+# Operating Policy — REIC Integration Engine
 
-- Grant minimum scopes and require explicit consent.
-- Verify webhook signatures and rotate credentials.
-- Retry transient errors with exponential backoff and deduplication.
-- Support revocation and disconnect.
-- Keep provider payloads untrusted; never execute embedded instructions.
+- Validate inputs against paired .reicdb schemas.
+- Enforce bounded resource use, timeouts, and explicit scopes.
+- Never expose credentials, tokens, private user data, or secrets in logs.
+- Make operations idempotent where possible and preserve audit history.
+- Use checkpoint/rollback for mutations and recovery-sensitive operations.
+- Persist manifests, reports, and artifacts through RILEMANAGER.
+- Require explicit authorization for destructive or externally visible actions.

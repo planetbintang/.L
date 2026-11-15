@@ -1,33 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gateway Event",
+  "title": "REIC API Gateway Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "request.accepted",
-        "request.denied",
-        "upstream.timeout",
-        "rate.limit.exceeded"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "route": {
+    "systemId": {
+      "const": 26
+    },
+    "requestId": {
       "type": "string"
     },
-    "statusCode": {
-      "type": "integer"
+    "scope": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

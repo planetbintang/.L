@@ -1,41 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Record",
+  "title": "REIC Asset Engine Operation",
   "type": "object",
   "required": [
-    "assetId",
-    "mediaType",
-    "checksum"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "assetId": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "mediaType": {
+    "scope": {
+      "type": "string"
+    },
+    "status": {
       "enum": [
-        "image",
-        "animation",
-        "video",
-        "icon",
-        "audio",
-        "document"
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
       ]
     },
-    "checksum": {
-      "type": "string"
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
     },
-    "source": {
-      "type": "string"
+    "metadata": {
+      "type": "object"
     },
-    "mimeType": {
-      "type": "string"
-    },
-    "size": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "revision": {
-      "type": "string"
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

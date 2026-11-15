@@ -1,1 +1,2 @@
-export function prepare25Work(input={}){const required=["source","destination","snapshotId","verification"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:25,system:"REIC Backup Engine",ready:missing.length===0,missing};}
+/** REIC Backup Engine: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare25Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:25,system:"REIC Backup Engine",ready:missing.length===0,missing,requiresRuntime:true}; }

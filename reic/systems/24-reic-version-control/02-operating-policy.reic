@@ -1,7 +1,9 @@
-# Version Control Policy
+# Operating Policy — REIC Version Control
 
-- Treat commits as immutable snapshots.
-- Verify expected parent before updating refs.
-- Preserve diffs, authorship, and timestamps.
-- Deny force updates unless explicitly authorized.
-- Tag releases and maintain rollback references.
+- Validate inputs against paired .reicdb schemas.
+- Enforce bounded resource use, timeouts, and explicit scopes.
+- Never expose credentials, tokens, private user data, or secrets in logs.
+- Make operations idempotent where possible and preserve audit history.
+- Use checkpoint/rollback for mutations and recovery-sensitive operations.
+- Persist manifests, reports, and artifacts through RILEMANAGER.
+- Require explicit authorization for destructive or externally visible actions.

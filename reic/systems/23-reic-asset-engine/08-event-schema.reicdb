@@ -1,33 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Event",
+  "title": "REIC Asset Engine Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "asset.uploaded",
-        "asset.scanned",
-        "asset.indexed",
-        "asset.archived"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "assetId": {
+    "systemId": {
+      "const": 23
+    },
+    "requestId": {
       "type": "string"
     },
-    "checksum": {
+    "scope": {
       "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

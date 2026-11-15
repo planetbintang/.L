@@ -1,13 +1,13 @@
 {
   "id": "workflow-28",
-  "trigger": "network.connection.requested",
+  "trigger": "operation.requested",
   "steps": [
-    "validate-endpoint",
-    "check-egress-policy",
-    "negotiate-secure-transport",
-    "enforce-timeout",
-    "monitor-health",
-    "audit-metadata"
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
   ],
-  "onFailure": "deny-and-report"
+  "onFailure": "stop-and-report"
 }

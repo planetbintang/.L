@@ -1,33 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Device Event",
+  "title": "REIC Device Connectivity Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "device.permission.requested",
-        "device.connected",
-        "device.disconnected",
-        "device.permission.revoked"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "deviceId": {
+    "systemId": {
+      "const": 29
+    },
+    "requestId": {
       "type": "string"
     },
-    "capability": {
+    "scope": {
       "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

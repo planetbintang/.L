@@ -1,28 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Database Record",
+  "title": "REIC Database Engine Operation",
   "type": "object",
   "required": [
     "id",
-    "table",
-    "schemaVersion"
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
     "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "table": {
+    "scope": {
       "type": "string"
     },
-    "schemaVersion": {
-      "type": "string"
-    },
-    "data": {
-      "type": "object"
+    "status": {
+      "enum": [
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
     },
     "createdAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

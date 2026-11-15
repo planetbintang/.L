@@ -1,40 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "API Route",
+  "title": "REIC API Gateway Operation",
   "type": "object",
   "required": [
-    "route",
-    "method",
-    "authPolicy",
-    "upstream"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "route": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "method": {
+    "scope": {
+      "type": "string"
+    },
+    "status": {
       "enum": [
-        "GET",
-        "POST",
-        "PUT",
-        "PATCH",
-        "DELETE"
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
       ]
     },
-    "authPolicy": {
-      "type": "string"
-    },
-    "upstream": {
+    "createdAt": {
       "type": "string",
-      "format": "uri"
+      "format": "date-time"
     },
-    "timeoutMs": {
-      "type": "integer",
-      "minimum": 1
+    "metadata": {
+      "type": "object"
     },
-    "rateLimit": {
-      "type": "integer",
-      "minimum": 1
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

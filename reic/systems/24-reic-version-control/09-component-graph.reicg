@@ -1,28 +1,44 @@
 {
   "id": "reic-24",
+  "name": "REIC Version Control",
   "nodes": [
-    "change-capture",
-    "diff-engine",
-    "revision-store",
-    "ref-guard",
-    "audit"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "change-capture",
-      "diff-engine"
+      "request-validation",
+      "authorization"
     ],
     [
-      "diff-engine",
-      "revision-store"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "revision-store",
-      "ref-guard"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "ref-guard",
-      "audit"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

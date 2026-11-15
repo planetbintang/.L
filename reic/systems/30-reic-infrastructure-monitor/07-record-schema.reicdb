@@ -1,40 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Infrastructure Metric",
+  "title": "REIC Infrastructure Monitor Operation",
   "type": "object",
   "required": [
-    "resource",
-    "metric",
-    "value",
-    "observedAt"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "resource": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "metric": {
+    "scope": {
       "type": "string"
     },
-    "value": {
-      "type": "number"
+    "status": {
+      "enum": [
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
     },
-    "unit": {
-      "type": "string"
-    },
-    "threshold": {
-      "type": "number"
-    },
-    "observedAt": {
+    "createdAt": {
       "type": "string",
       "format": "date-time"
     },
-    "state": {
-      "enum": [
-        "ok",
-        "warning",
-        "critical",
-        "unknown"
-      ]
+    "metadata": {
+      "type": "object"
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

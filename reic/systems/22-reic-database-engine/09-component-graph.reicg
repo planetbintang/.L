@@ -1,23 +1,44 @@
 {
   "id": "reic-22",
+  "name": "REIC Database Engine",
   "nodes": [
-    "schema-validator",
-    "transaction-manager",
-    "storage-adapter",
-    "audit-log"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "schema-validator",
-      "transaction-manager"
+      "request-validation",
+      "authorization"
     ],
     [
-      "transaction-manager",
-      "storage-adapter"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "storage-adapter",
-      "audit-log"
+      "service-adapter",
+      "audit-event"
+    ],
+    [
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

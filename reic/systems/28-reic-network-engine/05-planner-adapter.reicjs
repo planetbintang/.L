@@ -1,1 +1,2 @@
-export function prepare28Work(input={}){const required=["endpoint","protocol","policy","health"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:28,system:"REIC Network Engine",ready:missing.length===0,missing};}
+/** REIC Network Engine: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare28Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:28,system:"REIC Network Engine",ready:missing.length===0,missing,requiresRuntime:true}; }

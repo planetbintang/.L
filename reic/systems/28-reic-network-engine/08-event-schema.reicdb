@@ -1,33 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Network Event",
+  "title": "REIC Network Engine Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "connection.opened",
-        "connection.closed",
-        "connection.denied",
-        "health.changed"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "endpoint": {
+    "systemId": {
+      "const": 28
+    },
+    "requestId": {
       "type": "string"
     },
-    "reason": {
+    "scope": {
       "type": "string"
+    },
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

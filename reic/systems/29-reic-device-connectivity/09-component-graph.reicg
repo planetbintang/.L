@@ -1,33 +1,44 @@
 {
   "id": "reic-29",
+  "name": "REIC Device Connectivity",
   "nodes": [
-    "consent-ui",
-    "permission-check",
-    "capability-broker",
-    "session-manager",
-    "revoke-control",
-    "audit"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "consent-ui",
-      "permission-check"
+      "request-validation",
+      "authorization"
     ],
     [
-      "permission-check",
-      "capability-broker"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "capability-broker",
-      "session-manager"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "session-manager",
-      "revoke-control"
-    ],
-    [
-      "revoke-control",
-      "audit"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

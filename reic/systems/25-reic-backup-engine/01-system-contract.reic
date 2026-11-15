@@ -1,7 +1,18 @@
 # REIC Backup Engine
 
-Membuat dan memverifikasi pencadangan.
+Membuat, memverifikasi, merestorasi, dan mengaudit pencadangan.
 
-Inputs: source, destination, snapshotId, verification.
+## Boundary
+This component manages only resources explicitly granted to the REIC runtime. It does not assume host, browser, filesystem, network, or cloud access that has not been configured.
 
-Status: scaffolded; backup provider and restore tests required.
+## Safety invariants
+- Validate all paths, identities, payloads, and permissions.
+- Apply least privilege and reject unknown operations.
+- Record immutable audit events for state-changing operations.
+- Use RILEMANAGER as the canonical artifact and checkpoint store.
+- Fail closed when integrity, authorization, or dependency checks fail.
+
+## Lifecycle
+proposed -> validated -> ready -> active -> paused/failed -> recovered
+
+Status: scaffolded; runtime adapters and tests are required before activation.

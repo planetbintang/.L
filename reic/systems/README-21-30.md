@@ -1,16 +1,16 @@
 # REIC Systems 21–30 — Infrastructure & Storage
 
-| ID | System | Responsibility |
-|---|---|---|
-| 21 | PlanetBintang File System | Repository directories, files, path boundaries, metadata and audit |
-| 22 | REIC Database Engine | Operational records, schema validation and transactions |
-| 23 | REIC Asset Engine | Images, animation, video, icons and digital asset metadata |
-| 24 | REIC Version Control | Immutable revisions, diffs, refs and rollback references |
-| 25 | REIC Backup Engine | Snapshots, checksum verification and restore testing |
-| 26 | REIC API Gateway | Authenticated, rate-limited and allowlisted API routing |
-| 27 | REIC Integration Engine | Scoped provider connections, webhooks and synchronization |
-| 28 | REIC Network Engine | Secure endpoint policies, connectivity and health |
-| 29 | REIC Device Connectivity | Consent-based browser/device capability sessions |
-| 30 | REIC Infrastructure Monitor | Authorized telemetry, thresholds, health state and alerts |
+- **21 PlanetBintang File System** — Mengelola seluruh direktori dan berkas .L/ dengan path aman, metadata, dan indeks.
+- **22 REIC Database Engine** — Menyimpan data operasional dan transaksi dengan skema, validasi, dan konsistensi.
+- **23 REIC Asset Engine** — Mengelola gambar, animasi, video, ikon, metadata, dan aset digital.
+- **24 REIC Version Control** — Menyimpan riwayat perubahan, snapshot, perbandingan, dan versi pekerjaan.
+- **25 REIC Backup Engine** — Membuat, memverifikasi, merestorasi, dan mengaudit pencadangan.
+- **26 REIC API Gateway** — Menghubungkan aplikasi internal dan layanan eksternal melalui autentikasi, validasi, dan kebijakan.
+- **27 REIC Integration Engine** — Menghubungkan sistem, perangkat, aplikasi, dan layanan yang diizinkan.
+- **28 REIC Network Engine** — Mengatur komunikasi, konektivitas, kebijakan jaringan, dan observabilitas.
+- **29 REIC Device Connectivity** — Mengelola koneksi perangkat dan browser melalui antarmuka serta izin yang tersedia.
+- **30 REIC Infrastructure Monitor** — Memantau kesehatan, penggunaan, kapasitas, dan kondisi infrastruktur.
 
-Each system has ten physical artifacts: two `.reic`, two `.reicss`, two `.reicjs`, two `.reicdb`, and two `.reicg`. Each `.reicjs` adapter currently validates and prepares work only. These are scaffolds, not active privileged services. The custom file extensions require a registered parser/loader; runtime I/O must use authorized adapters, least privilege, audit trails, and tests.
+Each system contains ten physical artifacts: two `.reic` contracts/policies, two `.reicss` UI styles, two `.reicjs` pure planning/validation adapters, two `.reicdb` JSON Schemas, and two `.reicg` component/workflow graphs.
+
+Adapters do not perform filesystem, database, network, device, backup, or API I/O by themselves. Such effects must be implemented behind explicitly authorized runtime adapters, scoped credentials, audit events, checkpoints, and tests. Custom `.reic*` extensions require a loader/parser; Node.js does not execute them automatically. Status remains scaffolded until integration is verified.

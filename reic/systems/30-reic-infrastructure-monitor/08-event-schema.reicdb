@@ -1,36 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Monitor Event",
+  "title": "REIC Infrastructure Monitor Event",
   "type": "object",
   "required": [
     "eventId",
     "type",
-    "timestamp"
+    "timestamp",
+    "systemId"
   ],
   "properties": {
     "eventId": {
       "type": "string"
     },
     "type": {
-      "enum": [
-        "metric.received",
-        "threshold.warning",
-        "threshold.critical",
-        "resource.unavailable"
-      ]
+      "type": "string"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time"
     },
-    "resource": {
+    "systemId": {
+      "const": 30
+    },
+    "requestId": {
       "type": "string"
     },
-    "metric": {
+    "scope": {
       "type": "string"
     },
-    "value": {
-      "type": "number"
+    "details": {
+      "type": "object"
     }
   },
   "additionalProperties": false

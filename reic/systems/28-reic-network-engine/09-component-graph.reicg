@@ -1,33 +1,44 @@
 {
   "id": "reic-28",
+  "name": "REIC Network Engine",
   "nodes": [
-    "egress-policy",
-    "endpoint-allowlist",
-    "tls-manager",
-    "connection-pool",
-    "health-monitor",
-    "audit"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "egress-policy",
-      "endpoint-allowlist"
+      "request-validation",
+      "authorization"
     ],
     [
-      "endpoint-allowlist",
-      "tls-manager"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "tls-manager",
-      "connection-pool"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "connection-pool",
-      "health-monitor"
-    ],
-    [
-      "health-monitor",
-      "audit"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true

@@ -1,41 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Device Session",
+  "title": "REIC Device Connectivity Operation",
   "type": "object",
   "required": [
-    "deviceId",
-    "capabilities",
-    "session",
-    "consent"
+    "id",
+    "operation",
+    "scope",
+    "status",
+    "createdAt"
   ],
   "properties": {
-    "deviceId": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
       "type": "string"
     },
-    "capabilities": {
+    "scope": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "validated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "artifactRefs": {
       "type": "array",
       "items": {
         "type": "string"
       }
-    },
-    "session": {
-      "type": "string"
-    },
-    "consent": {
-      "type": "boolean"
-    },
-    "expiresAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "status": {
-      "enum": [
-        "requested",
-        "authorized",
-        "active",
-        "revoked",
-        "expired"
-      ]
     }
   },
   "additionalProperties": false

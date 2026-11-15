@@ -1,33 +1,44 @@
 {
   "id": "reic-27",
+  "name": "REIC Integration Engine",
   "nodes": [
-    "consent-gate",
-    "credential-vault",
-    "provider-adapter",
-    "webhook-verifier",
-    "sync-queue",
-    "audit"
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
   ],
   "edges": [
     [
-      "consent-gate",
-      "credential-vault"
+      "request-validation",
+      "authorization"
     ],
     [
-      "credential-vault",
-      "provider-adapter"
+      "authorization",
+      "service-adapter"
     ],
     [
-      "provider-adapter",
-      "webhook-verifier"
+      "service-adapter",
+      "audit-event"
     ],
     [
-      "webhook-verifier",
-      "sync-queue"
-    ],
-    [
-      "sync-queue",
-      "audit"
+      "audit-event",
+      "rilemanager"
     ]
   ],
   "failClosed": true
