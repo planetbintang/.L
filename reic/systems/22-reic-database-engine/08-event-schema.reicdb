@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Database Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "insert",
+        "update",
+        "delete",
+        "commit",
+        "rollback"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transactionId": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
