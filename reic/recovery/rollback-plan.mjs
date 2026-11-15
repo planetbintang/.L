@@ -1,0 +1,1 @@
+export function createRollbackPlan(steps){if(!Array.isArray(steps))throw TypeError("steps must be an array");return steps.slice().reverse().map((step,index)=>({sequence:index+1,action:step.compensation??"restore-checkpoint",target:step.id}))}
