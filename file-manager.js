@@ -389,7 +389,7 @@ Isi dari panel provider yang dipilih:
     if (generated.length) return generated;
     const children = {
       proc: [
-        { path: 'proc/README.md', type: 'file', mode: '0100444', size: 260, sizeKnown: true, function: 'Batas akses namespace proses', codeContent: '# proc/\\n\\nNamespace /proc pada File Manager ini hanya pemetaan dokumentasi. GitHub Pages tidak dapat membaca proses, statistik CPU, waktu boot, atau versi kernel perangkat. Tidak ada data perangkat aktif yang disimulasikan.' },
+        { path: 'proc/README.md', type: 'file', mode: '0100444', size: 260, sizeKnown: true, function: 'Batas akses namespace proses', codeContent: '# proc/\n\nNamespace /proc pada File Manager ini hanya pemetaan dokumentasi. GitHub Pages tidak dapat membaca proses, statistik CPU, waktu boot, atau versi kernel perangkat. Tidak ada data perangkat aktif yang disimulasikan.' },
         { path: 'proc/self-example', type: 'directory', mode: '040555', function: 'Contoh struktur proses; bukan proses perangkat yang sedang berjalan' },
       ],
       sys: [
