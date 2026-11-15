@@ -1,0 +1,1 @@
+export function validate23Input(input={}){const required=["assetId","mediaType","source","metadata"];const errors=required.filter(k=>input[k]===undefined||input[k]===null);if(input.mediaType&&!["image","animation","video","icon","audio","document"].includes(input.mediaType))errors.push("unsupported-mediaType");return{valid:errors.length===0,errors};}
