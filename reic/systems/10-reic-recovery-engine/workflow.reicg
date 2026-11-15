@@ -1,0 +1,17 @@
+{
+  "graphVersion": 1,
+  "systemId": "10",
+  "steps": [
+    "load-checkpoint",
+    "validate-snapshot",
+    "restore-state",
+    "verify-state",
+    "record-recovery"
+  ],
+  "failureRoutes": [
+    {
+      "from": "validate-snapshot",
+      "to": "abort-without-overwrite"
+    }
+  ]
+}
