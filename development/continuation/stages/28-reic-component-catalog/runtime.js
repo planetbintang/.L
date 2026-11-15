@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:28,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[28]?.()||[];return {stage:28,name:"Katalog komponen REIC",detail:a.diagnostics?.[28]?.(),findings,passed:!findings.length,backendVerified:false}})})();
