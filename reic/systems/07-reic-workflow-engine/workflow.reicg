@@ -1,0 +1,19 @@
+{
+  "graphVersion": 1,
+  "systemId": "07",
+  "steps": [
+    "accept-request",
+    "validate",
+    "resolve",
+    "schedule",
+    "execute",
+    "persist-result",
+    "notify"
+  ],
+  "failureRoutes": [
+    {
+      "from": "execute",
+      "to": "retry-or-compensate"
+    }
+  ]
+}
