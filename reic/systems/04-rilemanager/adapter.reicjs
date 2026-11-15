@@ -1,0 +1,1 @@
+export const SYSTEM_ID="04";export function createAdapter(storage){if(!storage?.read||!storage?.write)throw TypeError("Storage adapter required");return Object.freeze({read:key=>storage.read(key),write:(key,value)=>storage.write(key,value),remove:key=>storage.remove(key),list:path=>storage.list(path)})}
