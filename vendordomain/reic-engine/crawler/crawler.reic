@@ -1,0 +1,14 @@
+{
+  "schema": "planetbintang.vendordomain.crawler.v1",
+  "id": "vd-crawler",
+  "mode": "authorized-source-ingestion",
+  "purpose": "Collect domain extension and registrar metadata from configured and permitted endpoints.",
+  "policies": {
+    "allowlistRequired": true,
+    "robotsAndTermsRequired": true,
+    "rateLimitRequired": true,
+    "personalData": false,
+    "credentialStorage": "server-side-only"
+  },
+  "status": "integration-required"
+}
