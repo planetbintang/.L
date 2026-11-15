@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:8,part:'validator'});a.validators??={};a.validators[8]=()=>{const f=[];if(!document.title.trim())f.push('Judul dokumen kosong');const m=document.querySelector('meta[name="description"]');if(!m||!m.content.trim())f.push('Meta description kosong');return f}})();
