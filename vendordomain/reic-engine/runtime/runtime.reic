@@ -1,0 +1,22 @@
+{
+  "schema": "planetbintang.vendordomain.runtime.v1",
+  "id": "vd-runtime",
+  "loads": [
+    "presentation",
+    "crawler",
+    "renderer",
+    "converter"
+  ],
+  "startupOrder": [
+    "validate-config",
+    "load-catalog",
+    "mount-presentation",
+    "register-connectors"
+  ],
+  "security": {
+    "denyByDefault": true,
+    "secretsInBrowser": false,
+    "externalWrites": false
+  },
+  "status": "static-runtime-scaffold"
+}
