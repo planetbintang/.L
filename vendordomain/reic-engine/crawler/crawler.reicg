@@ -1,0 +1,19 @@
+{
+  "schema": "planetbintang.reicg.v1",
+  "name": "VendorDomain Crawler Profile",
+  "inputs": [
+    "approved-source-url",
+    "source-type"
+  ],
+  "outputs": [
+    "normalized-extension-records",
+    "source-metadata"
+  ],
+  "gates": [
+    "https-only",
+    "source-allowlist",
+    "rate-limit",
+    "terms-review"
+  ],
+  "execution": "backend-adapter-required"
+}
