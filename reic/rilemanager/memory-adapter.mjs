@@ -1,0 +1,1 @@
+export function createRILEMemoryAdapter(){const map=new Map();return Object.freeze({async read(k){return map.has(k)?map.get(k):null},async write(k,v){map.set(k,String(v));return true},async remove(k){return map.delete(k)},async list(prefix=""){return [...map.keys()].filter(k=>k.startsWith(prefix)).sort()},async exists(k){return map.has(k)},clear(){map.clear()}})}
