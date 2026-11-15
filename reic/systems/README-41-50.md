@@ -5,14 +5,23 @@
 - **43 REIC Audit Engine** — Mencatat tindakan, perubahan, dan aktivitas sistem secara terlacak.
 - **44 REIC Quality Assurance** — Memastikan kualitas, konsistensi, dan keamanan sebelum perubahan diterbitkan.
 - **45 REIC Deployment Engine** — Menerbitkan hasil pembangunan ke lingkungan yang disetujui dengan verifikasi dan rollback.
+- **46 Dicadangkan** — Tidak ditetapkan; tetap tidak terdaftar sebagai sistem aktif.
 - **47 REIC Monitoring & Alert** — Memberikan pemberitahuan atas kondisi, anomali, dan kegagalan sistem.
 - **48 REIC Resource Management** — Mengatur penggunaan CPU, memori, penyimpanan, dan kapasitas layanan.
 - **49 PlanetBintang Administration Engine** — Mengendalikan konfigurasi, operasional, dan administrasi ekosistem.
 - **50 PlanetBintang Evolution Engine** — Mengembangkan sistem berkelanjutan berdasarkan evaluasi, metrik, dan persetujuan.
 
-Each supplied system contains ten physical component artifacts: two `.reic`, two `.reicss`, two `.reicjs`, two `.reicdb`, and two `.reicg` files. System 46 was not specified in the request and is intentionally left unassigned; no name or purpose is invented.
+## Physical artifacts
 
-All components are scaffolds. Authentication, authorization, deployment, alert delivery, resource telemetry, administration, and evolution require configured runtime adapters, secrets management, explicit permissions, test coverage, and approval gates. The JavaScript adapters here only validate request shape and prepare work; they do not grant access or execute privileged actions. Custom `.reic*` extensions require a loader/parser.
+Each of the nine specified systems (41–45 and 47–50) now contains **20 physical artifacts**: ten original component artifacts plus ten additional presentation components. The new set includes two .reic, two .reicss, two .reicjs, two .reicdb, and two .reicg files per system. System 46 remains reserved; no files or invented purpose were assigned to it.
+
+## Presentation
+
+Open the [searchable REIC Systems 41–50 Dashboard](../presentation/41-50/index.html). It reads the nine active system entries from the existing central registry and displays system 46 as reserved. The dashboard is a local catalog and does not claim that services are live.
+
+## Runtime boundaries
+
+All newly added components are contracts, styles, schemas, graphs, and pure presentation adapters. They do not authenticate users, grant permissions, persist audit records, send alerts, inspect host resources, change administration settings, deploy releases, or modify production systems by themselves. Such operations require concrete adapters, configured secrets, explicit policy grants, tests, durable RILEMANAGER checkpoints, and approval gates. Custom REIC extensions require an explicit loader/parser.
 
 ## Integration order
 
