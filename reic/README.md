@@ -74,7 +74,7 @@ Each system has ten physical component files in `reic/systems/`: contracts, styl
 - 39 REIC Content Publishing — content review and publishing lifecycle.
 - 40 PlanetBintang Service Engine — user-facing digital service workflows.
 
-Each system has ten physical component artifacts. See [Systems 31–40](systems/README-31-40.md). These are scaffolds until runtime integrations, permissions, and tests are completed.
+Each system now has twenty physical component artifacts (ten original system artifacts plus ten additional presentation components). See [Systems 31–40](systems/README-31-40.md) and the [searchable REIC Systems 31–40 Dashboard](presentation/31-40/index.html). The dashboard is a local catalog; it does not imply that external services are live. These are scaffolds until runtime integrations, permissions, and tests are completed.
 
 
 ## REIC systems catalog 41–50 — Control, Security & Growth
