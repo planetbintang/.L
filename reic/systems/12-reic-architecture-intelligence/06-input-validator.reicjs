@@ -1,0 +1,2 @@
+/** Validate REIC Architecture Intelligence input. */
+export function validate12Input(input = {}) { const required = ["modules","dependencies","goals","constraints"]; const errors = required.filter((key) => input[key] === undefined || input[key] === null); return { valid: errors.length === 0, errors }; }
