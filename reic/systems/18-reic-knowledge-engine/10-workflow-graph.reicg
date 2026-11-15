@@ -1,0 +1,12 @@
+{
+  "id": "workflow-18",
+  "trigger": "knowledge.submitted",
+  "steps": [
+    "validate-provenance",
+    "resolve-stable-key",
+    "create-revision",
+    "update-search-index",
+    "persist-via-rilemanager"
+  ],
+  "onFailure": "retain-previous-revision"
+}
