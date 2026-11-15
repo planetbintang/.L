@@ -1,0 +1,2 @@
+import path from "node:path";
+export function createRILEPathPolicy({root="/" }={}) { const base=path.resolve(root); return Object.freeze({ resolve(input){ if(typeof input!=="string"||!input||input.includes("\0")) throw TypeError("Path tidak valid."); const p=path.resolve(base,input); if(p!==base&&!p.startsWith(base+path.sep)) throw Error("Path traversal ditolak."); return p; }, isAllowed(input){try{this.resolve(input);return true;}catch{return false;}} }); }
