@@ -1,0 +1,1 @@
+export function prepare26Work(input={}){const required=["route","method","authPolicy","upstream"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:26,system:"REIC API Gateway",ready:missing.length===0,missing};}
