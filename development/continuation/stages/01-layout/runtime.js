@@ -1,0 +1,2 @@
+/* Stage 1: register executable check with shared continuation runner. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:1,part:'runtime',name:"Kerangka visual aplikasi"});api.checks.push(()=>{const detail=api.diagnostics?.[1]?.()||{};const findings=api.validators?.[1]?.(document)||[];return {stage:1,name:"Kerangka visual aplikasi",detail,findings,passed:findings.length===0};});})();
