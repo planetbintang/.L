@@ -8,8 +8,8 @@ const PORT = Number(process.env.REIC_PORT || 8787);
 const OWNER = process.env.GITHUB_OWNER || "planetbintang";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const BING_KEY = process.env.BING_SEARCH_KEY || "";
-const ROOT = path.resolve(process.env.REIC_STORAGE_ROOT || "./data");
-process.env.RILEMANAJER_STORAGE_ROOT ||= process.env.REIC_STORAGE_ROOT || "./data";
+const ROOT = path.resolve(process.env.RILEMANAJER_STORAGE_ROOT || process.env.REIC_STORAGE_ROOT || "./data");
+process.env.RILEMANAJER_STORAGE_ROOT = ROOT;
 const { listNamespaces, listObjects } = await import("../../rilemanajer/core/storage-engine.mjs");
 
 const SEARCH_ROOTS = (process.env.REIC_SEARCH_ROOTS || [path.resolve(process.cwd(), "../.."), ROOT].join(","))
