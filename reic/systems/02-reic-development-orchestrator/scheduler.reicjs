@@ -1,0 +1,2 @@
+import {createSystemAdapter} from "./plan.reicjs";
+export function create02Diagnostics(options={}){const adapter=createSystemAdapter(options);return Object.freeze({inspect:()=>adapter.health(),report:detail=>adapter.record("diagnostic.reported",detail)})}
