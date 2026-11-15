@@ -1,0 +1,5 @@
+/* PlanetBintang Gallery Engine — Layout Tokens; surface: media-grid; scoped bright theme */
+[data-reic-system="36"]{--reic-36-surface:#fff;--reic-36-surface-soft:#f4f9fc;--reic-36-text:#183247;--reic-36-muted:#5e7484;--reic-36-line:#d8e5ec;--reic-36-accent:#1686b8;--reic-36-focus:#075f91;color:var(--reic-36-text);background:var(--reic-36-surface);min-width:0}
+[data-reic-system="36"] .reic-36-panel{border:1px solid var(--reic-36-line);border-radius:0;background:var(--reic-36-surface-soft);min-width:0}
+[data-reic-system="36"] :focus-visible{outline:2px solid var(--reic-36-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="36"] .reic-36-layout{grid-template-columns:minmax(0,1fr)}}
