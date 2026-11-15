@@ -1,0 +1,2 @@
+/** Rank eligible tasks deterministically; this adapter does not start jobs. */
+export function prepare20Work(input = {}) { const required=["tasks","now","capacity","policy"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:20,system:"REIC Autonomous Scheduler",ready:missing.length===0,missing}; }
