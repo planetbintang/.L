@@ -1,0 +1,48 @@
+{
+  "id": "reic-42-permission-audit",
+  "systemId": 42,
+  "name": "Review Workflow",
+  "nodes": [
+    {
+      "id": "request",
+      "type": "validated-input"
+    },
+    {
+      "id": "policy",
+      "type": "authorization-check"
+    },
+    {
+      "id": "view",
+      "type": "presentation-surface"
+    },
+    {
+      "id": "audit",
+      "type": "audit-metadata"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "policy",
+      "condition": "schema-valid"
+    },
+    {
+      "from": "policy",
+      "to": "view",
+      "condition": "authorized"
+    },
+    {
+      "from": "view",
+      "to": "audit",
+      "condition": "state-transition"
+    }
+  ],
+  "constraints": [
+    "deny-by-default",
+    "no-implicit-network-access",
+    "no-implicit-deployment",
+    "no-secret-exposure",
+    "human-approval-for-production",
+    "preserve-existing-ui"
+  ]
+}
