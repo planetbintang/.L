@@ -1,0 +1,1 @@
+export function createIntegrityAudit({limit=1000}={}){const rows=[];return Object.freeze({record(type,detail={}){const item={id:rows.length+1,type,at:new Date().toISOString(),detail:structuredClone(detail)};rows.push(item);if(rows.length>limit)rows.shift();return structuredClone(item)},list:()=>rows.map(x=>structuredClone(x))})}
