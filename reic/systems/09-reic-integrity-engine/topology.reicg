@@ -1,0 +1,44 @@
+{
+  "graphVersion": 1,
+  "systemId": "09",
+  "nodes": [
+    {
+      "id": "09.core",
+      "kind": "component"
+    },
+    {
+      "id": "09.validator",
+      "kind": "component"
+    },
+    {
+      "id": "09.store",
+      "kind": "component"
+    },
+    {
+      "id": "09.audit",
+      "kind": "component"
+    },
+    {
+      "id": "09.events",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "09.core",
+      "to": "09.validator"
+    },
+    {
+      "from": "09.core",
+      "to": "09.store"
+    },
+    {
+      "from": "09.core",
+      "to": "09.audit"
+    },
+    {
+      "from": "09.core",
+      "to": "09.events"
+    }
+  ]
+}
