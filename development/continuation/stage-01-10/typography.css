@@ -1,0 +1,14 @@
+/* Stage 05 — consistent text hierarchy and readable line lengths. */
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(h1,h2,h3,h4){
+  color:var(--pb-stage-ink,#17324d);
+  line-height:1.25;
+  text-wrap:balance;
+}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(p,li,label,small){
+  line-height:1.6;
+  text-wrap:pretty;
+}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(.description,.intro,.help-text){
+  max-width:72ch;
+  color:var(--pb-stage-muted,#5d7690);
+}
