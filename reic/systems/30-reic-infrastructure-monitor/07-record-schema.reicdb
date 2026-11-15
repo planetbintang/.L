@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Infrastructure Metric",
+  "type": "object",
+  "required": [
+    "resource",
+    "metric",
+    "value",
+    "observedAt"
+  ],
+  "properties": {
+    "resource": {
+      "type": "string"
+    },
+    "metric": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "ok",
+        "warning",
+        "critical",
+        "unknown"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
