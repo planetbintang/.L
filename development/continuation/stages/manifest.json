@@ -1,0 +1,198 @@
+{
+  "name": "PlanetBintang Continuation Systems",
+  "version": "1.0.0",
+  "branch": "io",
+  "range": "01-10",
+  "physicalFilesPerSystem": 10,
+  "totalSystems": 10,
+  "totalPhysicalFiles": 100,
+  "systems": [
+    {
+      "id": 1,
+      "directory": "01-layout",
+      "name": "Kerangka visual aplikasi",
+      "path": "development/continuation/stages/01-layout/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 2,
+      "directory": "02-header",
+      "name": "Header responsif",
+      "path": "development/continuation/stages/02-header/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 3,
+      "directory": "03-navigation",
+      "name": "Navigasi utama",
+      "path": "development/continuation/stages/03-navigation/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 4,
+      "directory": "04-sidebar",
+      "name": "Sidebar adaptif",
+      "path": "development/continuation/stages/04-sidebar/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 5,
+      "directory": "05-typography",
+      "name": "Sistem tipografi",
+      "path": "development/continuation/stages/05-typography/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 6,
+      "directory": "06-copy-audit",
+      "name": "Pembersihan typo",
+      "path": "development/continuation/stages/06-copy-audit/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 7,
+      "directory": "07-language",
+      "name": "Konsistensi bahasa Indonesia",
+      "path": "development/continuation/stages/07-language/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 8,
+      "directory": "08-page-description",
+      "name": "Deskripsi setiap halaman",
+      "path": "development/continuation/stages/08-page-description/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 9,
+      "directory": "09-surfaces",
+      "name": "Tekstur permukaan aplikasi",
+      "path": "development/continuation/stages/09-surfaces/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 10,
+      "directory": "10-palette",
+      "name": "Aksen putih dan biru laut",
+      "path": "development/continuation/stages/10-palette/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    }
+  ],
+  "integration": {
+    "entry": "index.html",
+    "runner": "development/continuation/stages/continuation-runner.js",
+    "css": "10 stylesheets",
+    "scripts": "40 stage modules plus runner",
+    "nonDestructive": true
+  }
+}
