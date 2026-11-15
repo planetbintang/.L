@@ -1,0 +1,22 @@
+{
+  "graphVersion": 1,
+  "systemId": "06",
+  "steps": [
+    "validate",
+    "authorize",
+    "execute",
+    "persist",
+    "verify",
+    "complete"
+  ],
+  "failureRoutes": [
+    {
+      "from": "execute",
+      "to": "recover"
+    },
+    {
+      "from": "persist",
+      "to": "recover"
+    }
+  ]
+}
