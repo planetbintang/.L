@@ -1,0 +1,2 @@
+/* Stage 1: diagnostic snapshot. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:1,part:'diagnostics',name:"Kerangka visual aplikasi"});api.diagnostics??={};api.diagnostics[1]=()=>({stage:1,name:"Kerangka visual aplikasi",selector:"main,.main-content,.dashboard-content,.workspace-content",matches:document.querySelectorAll("main,.main-content,.dashboard-content,.workspace-content").length,viewport:{width:innerWidth,height:innerHeight}});})();
