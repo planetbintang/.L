@@ -1,0 +1,37 @@
+{
+  "id": "reic-19",
+  "name": "REIC Task Intelligence",
+  "nodes": [
+    {
+      "id": "goal-parser",
+      "kind": "service"
+    },
+    {
+      "id": "task-splitter",
+      "kind": "service"
+    },
+    {
+      "id": "dependency-check",
+      "kind": "guard"
+    },
+    {
+      "id": "orchestrator",
+      "kind": "integration"
+    }
+  ],
+  "edges": [
+    [
+      "goal-parser",
+      "task-splitter"
+    ],
+    [
+      "task-splitter",
+      "dependency-check"
+    ],
+    [
+      "dependency-check",
+      "orchestrator"
+    ]
+  ],
+  "failClosed": true
+}
