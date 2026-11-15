@@ -1,0 +1,17 @@
+# REIC Self Repair
+
+Mendiagnosis kegagalan dan mengusulkan perbaikan yang divalidasi.
+
+Inputs:
+- diagnostic
+- patch
+- validation
+- checkpoint
+
+Guardrails:
+- Jangan ubah file di luar cakupan.
+- Buat checkpoint sebelum patch.
+- Patch wajib melewati test relevan.
+- Rollback jika validasi gagal.
+
+Status: scaffolded; repair application requires explicit approval and verified tests.
