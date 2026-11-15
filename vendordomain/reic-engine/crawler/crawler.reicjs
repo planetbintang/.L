@@ -1,0 +1,1 @@
+(()=>{'use strict';const allowedProtocols=new Set(['https:']);window.VDCrawler={validateSource(value){try{const url=new URL(value);return allowedProtocols.has(url.protocol)&&!url.username&&!url.password}catch{return false}},describe(){return{mode:'authorized-source-ingestion',networkEnabled:false,reason:'A backend connector and approved source allowlist are required.'}}}})();
