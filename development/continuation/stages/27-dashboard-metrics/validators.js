@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:27,part:'validator'});a.validators??={};a.validators[27]=()=>{const f=[];document.querySelectorAll("[data-metric],.metric-card,.dashboard-metric").forEach((e,i)=>{if(!e.textContent.trim())f.push('Item '+(i+1)+' belum memiliki keterangan')});return f}})();
