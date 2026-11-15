@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:6,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[6]?.()||[];return {stage:6,name:'Pembersihan typo',detail:a.diagnostics?.[6]?.(),findings:f,passed:!f.length,manualReviewRequired:true}})})();
