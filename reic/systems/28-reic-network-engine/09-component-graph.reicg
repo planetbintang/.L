@@ -1,0 +1,34 @@
+{
+  "id": "reic-28",
+  "nodes": [
+    "egress-policy",
+    "endpoint-allowlist",
+    "tls-manager",
+    "connection-pool",
+    "health-monitor",
+    "audit"
+  ],
+  "edges": [
+    [
+      "egress-policy",
+      "endpoint-allowlist"
+    ],
+    [
+      "endpoint-allowlist",
+      "tls-manager"
+    ],
+    [
+      "tls-manager",
+      "connection-pool"
+    ],
+    [
+      "connection-pool",
+      "health-monitor"
+    ],
+    [
+      "health-monitor",
+      "audit"
+    ]
+  ],
+  "failClosed": true
+}
