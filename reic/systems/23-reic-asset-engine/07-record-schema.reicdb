@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Record",
+  "type": "object",
+  "required": [
+    "assetId",
+    "mediaType",
+    "checksum"
+  ],
+  "properties": {
+    "assetId": {
+      "type": "string"
+    },
+    "mediaType": {
+      "enum": [
+        "image",
+        "animation",
+        "video",
+        "icon",
+        "audio",
+        "document"
+      ]
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "mimeType": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "revision": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
