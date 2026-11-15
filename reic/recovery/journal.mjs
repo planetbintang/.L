@@ -1,0 +1,1 @@
+export function createRecoveryJournal({limit=2000}={}){const events=[];return Object.freeze({append(type,detail={}){const row={sequence:(events.at(-1)?.sequence??0)+1,type,at:new Date().toISOString(),detail:structuredClone(detail)};events.push(row);if(events.length>limit)events.shift();return structuredClone(row)},list:()=>events.map(x=>structuredClone(x))})}
