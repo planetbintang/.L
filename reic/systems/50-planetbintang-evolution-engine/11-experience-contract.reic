@@ -1,0 +1,19 @@
+# PlanetBintang Evolution Engine — Experience Contract
+
+System ID: 50
+Surface: evolution-overview
+Scope: Evaluasi metrik, usulan perbaikan, eksperimen terkontrol, dan persetujuan
+
+## Contract
+- Reuse the existing REIC 31–50 hub, registry, policy engine, audit ledger, and resource budget.
+- Present measured findings and proposals; do not silently modify production systems.
+- Preserve evidence, provenance, and before/after checkpoints for each proposal.
+
+## Safety
+- Deny by default; require explicit actor, role, action, scope, and authorization.
+- Keep secrets out of proposals, artifacts, and logs.
+- Experiments run only in isolated, approved environments with bounded resources.
+- Production changes require human approval, quality gates, and rollback checkpoints.
+- Fail closed when metrics, policy, integrity, or dependencies are missing.
+
+Status: scaffold; runtime activation requires configured adapters and tests.
