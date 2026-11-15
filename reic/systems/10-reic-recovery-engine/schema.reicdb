@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "systemId": "10",
+  "entity": "recovery_checkpoint",
+  "fields": {
+    "id": "string",
+    "version": "integer",
+    "createdAt": "datetime",
+    "payload": "object",
+    "status": "enum"
+  },
+  "indexes": [
+    "id",
+    "createdAt",
+    "status"
+  ],
+  "constraints": [
+    "id unique"
+  ]
+}
