@@ -423,9 +423,9 @@
     },
     {
       "id": "media-assets-1b",
-      "title": "ASET GAMBAR & ANIMASI 1.000.000.000",
+      "title": "ASET GAMBAR & ANIMASI 1.000.000.000.000",
       "theme": "GALERI POST / MEDIA ASSET STORAGE",
-      "description": "Kapasitas 1 miliar ID lintas kategori; file fisik dibuat satu per satu dan disimpan pada OPFS RILEMANAJER, metadata diindeks melalui IndexedDB.",
+      "description": "Kapasitas 1 triliun ID logis pada 10 kategori; file fisik dibuat satu per satu dan disimpan di OPFS RILEMANAJER. Hanya file yang berhasil disimpan dihitung sebagai fisik.",
       "folders": [
         {
           "name": "Media Assets Engine",
@@ -433,14 +433,14 @@
           "description": "Engine katalog, generator, dan format aset."
         },
         {
-          "name": "Kapasitas 1 Miliar ID",
+          "name": "Kapasitas 1 Triliun ID",
           "path": "vmdesktopreic/media-assets/catalog.reicg",
-          "description": "Manifest kategori, ekstensi, dan kapasitas virtual."
+          "description": "Manifest 10 kategori dan kapasitas 1.000.000.000.000 ID logis."
         },
         {
           "name": "RILEMANAJER Media Assets",
           "path": "/PlanetBintang/RILEMANAJER/media-assets/",
-          "description": "File fisik OPFS pada /PlanetBintang/RILEMANAJER/media-assets/; satu file ditambahkan setiap kali proses simpan dijalankan."
+          "description": "File gambar dan animasi fisik OPFS pada /PlanetBintang/RILEMANAJER/media-assets/; satu file ditambahkan setiap kali proses simpan dijalankan."
         }
       ],
       "files": [
