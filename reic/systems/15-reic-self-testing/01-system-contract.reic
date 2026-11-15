@@ -1,0 +1,17 @@
+# REIC Self Testing
+
+Menjalankan pemeriksaan otomatis yang dibatasi pada perintah dan lingkungan tepercaya.
+
+Inputs:
+- suite
+- cases
+- failures
+- durationMs
+
+Guardrails:
+- Hanya jalankan perintah allowlist.
+- Batasi durasi dan sumber daya.
+- Pisahkan kegagalan test dari infrastruktur.
+- Redaksi secret dari log.
+
+Status: scaffolded; runtime integration and tests are required before activation.
