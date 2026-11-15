@@ -1,0 +1,37 @@
+{
+  "id": "reic-15",
+  "name": "REIC Self Testing",
+  "nodes": [
+    {
+      "id": "manifest-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "allowlist",
+      "kind": "policy"
+    },
+    {
+      "id": "test-runner",
+      "kind": "service"
+    },
+    {
+      "id": "report-store",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "manifest-validation",
+      "allowlist"
+    ],
+    [
+      "allowlist",
+      "test-runner"
+    ],
+    [
+      "test-runner",
+      "report-store"
+    ]
+  ],
+  "failClosed": true
+}
