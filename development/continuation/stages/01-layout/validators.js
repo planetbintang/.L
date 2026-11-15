@@ -1,0 +1,2 @@
+/* Stage 1: validator registry. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:1,part:'validator',name:"Kerangka visual aplikasi"});api.validators??={};api.validators[1]=(root=document)=>{const issues=[];const el=root.querySelector('main')||root.body;if(el&&el.scrollWidth>el.clientWidth+2)issues.push('Konten utama mengalami overflow horizontal.');return issues;};})();
