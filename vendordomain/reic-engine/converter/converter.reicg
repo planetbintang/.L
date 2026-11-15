@@ -1,0 +1,9 @@
+{
+  "schema": "planetbintang.reicg.v1",
+  "name": "VendorDomain Convert Profile",
+  "input": "raw-domain-record",
+  "mapping": "converter/formats.reicdb",
+  "runtime": "converter/converter.reicjs",
+  "output": "canonical-domain-record",
+  "preserveSource": true
+}
