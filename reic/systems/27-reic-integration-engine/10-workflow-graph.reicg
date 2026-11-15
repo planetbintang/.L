@@ -1,0 +1,14 @@
+{
+  "id": "workflow-27",
+  "trigger": "integration.connect.requested",
+  "steps": [
+    "verify-consent",
+    "grant-minimum-scopes",
+    "store-credential-securely",
+    "validate-provider",
+    "enable-signed-webhooks",
+    "health-check",
+    "audit"
+  ],
+  "onFailure": "revoke-partial-connection"
+}
