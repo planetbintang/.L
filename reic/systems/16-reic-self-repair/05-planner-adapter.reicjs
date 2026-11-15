@@ -1,0 +1,2 @@
+/** REIC Self Repair: evaluate a repair proposal without applying it. */
+export function prepare16Work(input = {}) { const required=["diagnostic","patch","validation","checkpoint"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:16,system:"REIC Self Repair",ready:missing.length===0,missing,requiresApproval:true}; }
