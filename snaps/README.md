@@ -45,3 +45,14 @@ SNAPS hanya boleh menawarkan instalasi pengganti OS setelah seluruh bukti beriku
 8. Pengujian boot, jaringan, panggilan darurat, pengisian daya, suhu, dan stabilitas lulus.
 
 **Jangan jalankan perintah fastboot flash/erase, format, repartition, atau unlock berdasarkan asumsi model.** Profil vivo 1904 saat ini adalah target pemeriksaan, bukan bukti bahwa image OS sudah kompatibel.
+
+## Kapasitas penyimpanan RILEMANAJER
+
+SNAPS menyediakan laporan kapasitas terukur melalui adapter backend:
+
+- `rilemanajer/integrations/snaps-capacity-provider.mjs` — membaca kapasitas volume aktual dan penggunaan tiap namespace.
+- `getSnapsStorageCapacity()` — ringkasan kapasitas fisik serta kuota logis namespace.
+- `getSnapsNamespaceCapacity(namespace)` — laporan audit untuk satu namespace.
+- `auditSnapsStorageNamespaces()` — daftar penggunaan seluruh namespace terdaftar.
+
+Angka kapasitas fisik berasal dari volume tempat `RILEMANAJER_STORAGE_ROOT` terpasang. Kuota namespace adalah batas logis yang dikonfigurasi, bukan ruang disk yang dicadangkan. Adapter ini belum menyediakan API HTTP atau dashboard; deployment tetap harus memasang volume persisten dan mengatur kuota di lingkungan server.
