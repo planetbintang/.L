@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.validators??={};a.validators[41]=()=>{const findings=[];document.querySelectorAll('[data-gallery-item],.gallery-item').forEach((e,i)=>{if(!e.querySelector('img')&&!e.textContent.trim())findings.push('Item galeri '+(i+1)+' kosong')});return findings}})();
