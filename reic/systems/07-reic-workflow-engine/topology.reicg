@@ -1,0 +1,44 @@
+{
+  "graphVersion": 1,
+  "systemId": "07",
+  "nodes": [
+    {
+      "id": "07.core",
+      "kind": "component"
+    },
+    {
+      "id": "07.validator",
+      "kind": "component"
+    },
+    {
+      "id": "07.scheduler",
+      "kind": "component"
+    },
+    {
+      "id": "07.store",
+      "kind": "component"
+    },
+    {
+      "id": "07.events",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "07.core",
+      "to": "07.validator"
+    },
+    {
+      "from": "07.core",
+      "to": "07.scheduler"
+    },
+    {
+      "from": "07.core",
+      "to": "07.store"
+    },
+    {
+      "from": "07.core",
+      "to": "07.events"
+    }
+  ]
+}
