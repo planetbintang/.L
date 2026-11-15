@@ -53,7 +53,8 @@ export async function listGaleriMedia({ requesterId, includePublic = true, isAdm
     const meta = record.metadata || {};
     return isAdmin || (requesterId && meta.ownerId === requesterId) || (includePublic && meta.visibility === 'public');
   }).slice(0, boundedLimit).map(record => ({
-    id: record.id,
+    // Preserve the stable media ID; fall back for records created before this metadata field existed.
+    id: record.metadata?.mediaId || record.id,
     key: record.key,
     originalName: record.metadata?.originalName || 'media',
     title: record.metadata?.title || '',
