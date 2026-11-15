@@ -1,0 +1,2 @@
+/** REIC Deployment Engine: pure policy/work preparation adapter; performs no I/O. */
+export function prepare45Work(input = {}) { const required=["requestId","actor","action","scope"]; const missing=required.filter((key)=>typeof input[key]!=="string"||!input[key].trim()); return {systemId:45,system:"REIC Deployment Engine",ready:missing.length===0,missing,requiresAuthorizedRuntime:true}; }

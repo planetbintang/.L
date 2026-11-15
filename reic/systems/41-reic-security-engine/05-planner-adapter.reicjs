@@ -1,0 +1,2 @@
+/** REIC Security Engine: pure policy/work preparation adapter; performs no I/O. */
+export function prepare41Work(input = {}) { const required=["requestId","actor","action","scope"]; const missing=required.filter((key)=>typeof input[key]!=="string"||!input[key].trim()); return {systemId:41,system:"REIC Security Engine",ready:missing.length===0,missing,requiresAuthorizedRuntime:true}; }

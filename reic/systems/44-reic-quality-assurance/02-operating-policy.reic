@@ -1,0 +1,9 @@
+# Operating Policy — REIC Quality Assurance
+
+- Authenticate actors using a configured trusted identity provider; never implement password storage in this scaffold.
+- Enforce explicit scopes, roles, and policy decisions.
+- Bound resource use, retries, and execution time.
+- Separate preview/staging from production.
+- Protect audit trails against accidental mutation.
+- Test both allowed and denied paths.
+- Provide a documented incident, rollback, and recovery procedure.

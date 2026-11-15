@@ -1,0 +1,14 @@
+{
+  "id": "workflow-50",
+  "trigger": "control.requested",
+  "steps": [
+    "validate-request",
+    "resolve-actor-and-scope",
+    "evaluate-policy",
+    "require-approval-if-needed",
+    "perform-bounded-operation",
+    "verify-result",
+    "persist-audit-and-checkpoint"
+  ],
+  "onFailure": "deny-or-stop-and-report"
+}

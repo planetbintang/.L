@@ -1,0 +1,17 @@
+# REIC Security Engine
+
+Mengatur keamanan, autentikasi, sesi, dan perlindungan akses.
+
+## Scope
+Operate only on resources, accounts, and environments explicitly authorized for this runtime. Never infer identity, permissions, production access, or provider credentials.
+
+## Safety invariants
+- Apply least privilege and deny by default.
+- Validate every request and verify authorization at the point of use.
+- Keep secrets out of source files, artifacts, and logs.
+- Record immutable audit metadata for privileged state changes.
+- Require approvals for destructive, externally visible, or production operations.
+- Preserve rollback/checkpoint data through RILEMANAGER.
+- Fail closed when policy, integrity, or dependency checks fail.
+
+Status: scaffolded; runtime adapters and tests are required before activation.

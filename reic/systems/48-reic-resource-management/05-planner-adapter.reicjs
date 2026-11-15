@@ -1,0 +1,2 @@
+/** REIC Resource Management: pure policy/work preparation adapter; performs no I/O. */
+export function prepare48Work(input = {}) { const required=["requestId","actor","action","scope"]; const missing=required.filter((key)=>typeof input[key]!=="string"||!input[key].trim()); return {systemId:48,system:"REIC Resource Management",ready:missing.length===0,missing,requiresAuthorizedRuntime:true}; }

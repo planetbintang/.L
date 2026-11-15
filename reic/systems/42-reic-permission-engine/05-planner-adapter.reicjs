@@ -1,0 +1,2 @@
+/** REIC Permission Engine: pure policy/work preparation adapter; performs no I/O. */
+export function prepare42Work(input = {}) { const required=["requestId","actor","action","scope"]; const missing=required.filter((key)=>typeof input[key]!=="string"||!input[key].trim()); return {systemId:42,system:"REIC Permission Engine",ready:missing.length===0,missing,requiresAuthorizedRuntime:true}; }

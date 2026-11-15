@@ -1,0 +1,45 @@
+{
+  "id": "reic-43",
+  "name": "REIC Audit Engine",
+  "nodes": [
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "policy-check",
+      "kind": "policy"
+    },
+    {
+      "id": "approval-gate",
+      "kind": "approval"
+    },
+    {
+      "id": "controlled-operation",
+      "kind": "service"
+    },
+    {
+      "id": "audit-and-checkpoint",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "request-validation",
+      "policy-check"
+    ],
+    [
+      "policy-check",
+      "approval-gate"
+    ],
+    [
+      "approval-gate",
+      "controlled-operation"
+    ],
+    [
+      "controlled-operation",
+      "audit-and-checkpoint"
+    ]
+  ],
+  "failClosed": true
+}

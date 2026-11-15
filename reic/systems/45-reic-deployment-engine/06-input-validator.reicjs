@@ -1,0 +1,2 @@
+/** Validate REIC Deployment Engine request shape; this does not grant permission. */
+export function validate45Input(input = {}) { const errors=[]; if(!input||typeof input!=="object"||Array.isArray(input)) return {valid:false,errors:["input-must-be-object"]}; for(const key of ["requestId","actor","action","scope"]) if(typeof input[key]!=="string"||!input[key].trim()) errors.push(key+"-required"); if(typeof input.scope==="string"&&(input.scope.includes("..")||input.scope.startsWith("/"))) errors.push("scope-invalid"); return {valid:errors.length===0,errors}; }
