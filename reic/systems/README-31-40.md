@@ -11,9 +11,17 @@
 - **39 REIC Content Publishing** — Mengelola siklus pembuatan, pemeriksaan, persetujuan, dan publikasi konten.
 - **40 PlanetBintang Service Engine** — Menyediakan layanan digital, katalog layanan, permintaan, dan status layanan pengguna.
 
-Each system has ten physical artifacts: two `.reic` contracts/policies, two `.reicss` UI styles, two `.reicjs` pure planning/validation adapters, two `.reicdb` JSON Schemas, and two `.reicg` component/workflow graphs.
+## Physical artifacts
 
-These are structured component scaffolds, not a claim that the product services are live. Web/app deployment, desktop execution, media processing, search crawling, gallery publication, DNS/SSL/hosting changes, document publishing, content publication, and user-facing service operations require explicit runtime adapters, provider credentials, permissions, test coverage, and approval gates. Custom `.reic*` extensions require a loader/parser; Node.js does not execute them automatically. RILEMANAGER is the intended artifact/checkpoint store.
+Each system now contains **20 physical artifacts**: ten original contract/style/adapter/schema/graph artifacts and ten additional presentation components (two each of .reic, .reicss, .mjs, .reicdb, and .reicg). The additional artifacts define experience contracts, accessibility policies, layout tokens, component surfaces, pure view-model/interaction adapters, view and preference schemas, component maps, and review workflows.
+
+## Presentation
+
+Open [REIC Systems 31–40 Dashboard](../presentation/31-40/index.html) for the searchable, responsive system catalog. The dashboard reports the catalog and artifact inventory; it does not claim external services are live.
+
+## Runtime boundaries
+
+These are structured component and presentation scaffolds, not a claim that product services are live. Web/app deployment, desktop execution, media processing, search crawling, gallery publication, DNS/SSL/hosting changes, document publishing, content publication, and user-facing service operations require explicit runtime adapters, provider credentials, permissions, test coverage, and approval gates. Custom REIC extensions require a loader/parser; Node.js does not execute them automatically. RILEMANAGER is the intended artifact/checkpoint store.
 
 ## Integration sequence
 
