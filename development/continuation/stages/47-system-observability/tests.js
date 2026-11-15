@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.tests??={};a.tests[47]=()=>({passed:!(a.validators?.[47]?.()||[]).length,findings:a.validators?.[47]?.()||[]})})();
