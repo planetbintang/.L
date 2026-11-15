@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Integration Record",
+  "type": "object",
+  "required": [
+    "integrationId",
+    "provider",
+    "scopes",
+    "health"
+  ],
+  "properties": {
+    "integrationId": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "health": {
+      "enum": [
+        "unknown",
+        "healthy",
+        "degraded",
+        "disconnected"
+      ]
+    },
+    "connectedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
