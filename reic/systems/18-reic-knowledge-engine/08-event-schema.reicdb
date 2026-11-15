@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Knowledge Engine Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp",
+    "systemId"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "knowledge.created",
+        "knowledge.updated",
+        "knowledge.reviewed",
+        "knowledge.stale"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "systemId": {
+      "const": 18
+    },
+    "recordId": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
