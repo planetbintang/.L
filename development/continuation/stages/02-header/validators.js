@@ -1,0 +1,2 @@
+/* Stage 2: validator registry. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:2,part:'validator',name:"Header responsif"});api.validators??={};api.validators[2]=(root=document)=>{const issues=[];root.querySelectorAll('.topbar,.site-header,.app-header').forEach((el,i)=>{if(el.scrollWidth>el.clientWidth+2)issues.push('Header '+(i+1)+' overflow.');});return issues;};})();
