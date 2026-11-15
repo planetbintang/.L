@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gateway Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "request.accepted",
+        "request.denied",
+        "upstream.timeout",
+        "rate.limit.exceeded"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "route": {
+      "type": "string"
+    },
+    "statusCode": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}
