@@ -40,7 +40,12 @@ test('GALERI public media can be listed without an account and deleted by its ow
     title: 'Media publik'
   });
   const publicList = await adapter.listGaleriMedia({ includePublic: true });
-  assert.ok(publicList.some(item => item.id === saved.id));
+  const listed = publicList.find(item => item.id === saved.id);
+  assert.ok(listed, 'listing must expose the same stable media ID returned by storeGaleriMedia');
+  assert.equal(listed.key, saved.key);
+  const publicRead = await adapter.readGaleriMedia({ key: saved.key });
+  assert.equal(publicRead.data.toString(), 'public-media');
+  assert.equal(publicRead.record.metadata.mediaId, saved.id);
   await assert.rejects(
     () => adapter.removeGaleriMedia({ key: saved.key, requesterId: 'account-1' }),
     /Hanya pemilik atau admin/
