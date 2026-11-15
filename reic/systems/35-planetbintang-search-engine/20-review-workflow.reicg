@@ -1,0 +1,37 @@
+{
+  "id": "reic-35-index-health",
+  "system": 35,
+  "name": "Review Workflow",
+  "nodes": [
+    {
+      "id": "input",
+      "type": "validated-input"
+    },
+    {
+      "id": "view",
+      "type": "presentation-surface"
+    },
+    {
+      "id": "audit",
+      "type": "audit-metadata"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "view",
+      "condition": "schema-valid"
+    },
+    {
+      "from": "view",
+      "to": "audit",
+      "condition": "state-transition"
+    }
+  ],
+  "constraints": [
+    "no-implicit-network-access",
+    "no-implicit-deployment",
+    "preserve-existing-ui",
+    "authorization-required-for-write"
+  ]
+}
