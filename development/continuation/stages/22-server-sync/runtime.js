@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:22,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[22]?.()||[];return {stage:22,name:"Sinkronisasi server",detail:a.diagnostics?.[22]?.(),findings,passed:findings.length===0,backendVerified:false}})})();
