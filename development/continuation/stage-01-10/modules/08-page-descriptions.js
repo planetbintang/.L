@@ -1,0 +1,2 @@
+/* Stage 08: page-description audit; never invents descriptions. */
+(()=>{'use strict';const run=()=>{const issues=[];const meta=document.querySelector('meta[name="description"]');if(!meta||!meta.content.trim())issues.push('Meta description halaman belum tersedia.');const title=document.title.trim();if(!title)issues.push('Judul dokumen belum tersedia.');return {stage:8,name:'Deskripsi halaman',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
