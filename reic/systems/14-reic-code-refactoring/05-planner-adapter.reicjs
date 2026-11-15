@@ -1,0 +1,2 @@
+/** REIC Code Refactoring: safe planning adapter; never executes commands by itself. */
+export function prepare14Work(input = {}) { const required = ["sourceFiles","testCommand","target","compatibility"]; const missing = required.filter((key) => input[key] === undefined || input[key] === null); return { systemId:14, system:"REIC Code Refactoring", ready:missing.length===0, missing }; }
