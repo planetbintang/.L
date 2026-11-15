@@ -1,0 +1,5 @@
+/* REIC Autonomous Engine — REICSS tokens */
+:root{--reic-autonomous-engine-surface:#f7fbff;--reic-autonomous-engine-ink:#183247;--reic-autonomous-engine-accent:#36a6a0;--reic-autonomous-engine-line:#d8e6ed;--reic-autonomous-engine-radius:8px}
+.reic-01{color:var(--reic-autonomous-engine-ink);background:var(--reic-autonomous-engine-surface);border:1px solid var(--reic-autonomous-engine-line);border-radius:var(--reic-autonomous-engine-radius);font:400 14px/1.5 system-ui,sans-serif}
+.reic-01 [data-state="error"]{border-inline-start:3px solid #bd554d}
+.reic-01 [data-state="ready"]{border-inline-start:3px solid #329b78}
