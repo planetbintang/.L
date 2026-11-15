@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:14,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[14]?.()||[];return {stage:14,name:"Tombol dengan fungsi yang jelas",detail:a.diagnostics?.[14]?.(),findings,passed:!findings.length}})})();
