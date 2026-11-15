@@ -389,9 +389,8 @@ Isi dari panel provider yang dipilih:
     if (generated.length) return generated;
     const children = {
       proc: [
-        { path: 'proc/self', type: 'directory', mode: '041777', function: 'Symlink proses saat ini' },
-        { path: 'proc/stat', type: 'file', mode: '0100444', size: 0, sizeKnown: false, codeContent: 'cpu  864210 21930 152110 5210480 30210 4180 2990 0 0 0\ncpu0 108210 2710 19010 651310 3790 520 370 0 0 0\nintr 184122330 42 0 0 ...\nctxt 92114832\nbtime 1761200000\nprocesses 31245\nprocs_running 3\nprocs_blocked 0' },
-        { path: 'proc/version', type: 'file', mode: '0100444', size: 84, sizeKnown: true, codeContent: 'Linux version 5.15.149-android13-8-00001 (build@android-build) #1 SMP PREEMPT' },
+        { path: 'proc/README.md', type: 'file', mode: '0100444', size: 260, sizeKnown: true, function: 'Batas akses namespace proses', codeContent: '# proc/\\n\\nNamespace /proc pada File Manager ini hanya pemetaan dokumentasi. GitHub Pages tidak dapat membaca proses, statistik CPU, waktu boot, atau versi kernel perangkat. Tidak ada data perangkat aktif yang disimulasikan.' },
+        { path: 'proc/self-example', type: 'directory', mode: '040555', function: 'Contoh struktur proses; bukan proses perangkat yang sedang berjalan' },
       ],
       sys: [
         { path: 'sys/class', type: 'directory', mode: '040755', function: 'Kelas perangkat (net, power_supply, usb)' },
@@ -449,6 +448,9 @@ Isi dari panel provider yang dipilih:
         { path: 'sys/kernel/mm', type: 'directory', mode: '040755', function: 'Metadata pengelolaan memori virtual' },
         { path: 'sys/kernel/sched', type: 'directory', mode: '040755', function: 'Metadata penjadwalan virtual' },
         { path: 'sys/kernel/README.md', type: 'file', mode: '0100644', size: 180, sizeKnown: true, codeContent: 'Parameter kernel ilustratif; tidak terhubung ke kernel perangkat.' },
+      ],
+      'proc/self-example': [
+        { path: 'proc/self-example/README.md', type: 'file', mode: '0100444', size: 190, sizeKnown: true, codeContent: 'Contoh struktur direktori proses. Tidak memetakan PID atau proses aktif pada perangkat.' },
       ],
       'system_ext': [
         { path: 'system_ext/etc', type: 'directory', mode: '040755', function: 'Konfigurasi partisi system_ext kompatibilitas' },
