@@ -1,0 +1,30 @@
+{
+  "graphVersion": 1,
+  "systemId": "01",
+  "nodes": [
+    {
+      "id": "01.core",
+      "kind": "service"
+    },
+    {
+      "id": "01.storage",
+      "kind": "storage"
+    },
+    {
+      "id": "01.events",
+      "kind": "event"
+    }
+  ],
+  "edges": [
+    {
+      "from": "01.core",
+      "to": "01.storage",
+      "type": "reads-writes"
+    },
+    {
+      "from": "01.core",
+      "to": "01.events",
+      "type": "publishes"
+    }
+  ]
+}
