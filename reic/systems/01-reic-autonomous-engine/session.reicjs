@@ -1,0 +1,4 @@
+/** REIC Autonomous Engine: contract adapter. No eval or arbitrary shell execution. */
+export const SYSTEM_ID="01";
+export const SYSTEM_NAME="REIC Autonomous Engine";
+export function createSystemAdapter({clock=()=>new Date().toISOString(),emit=()=>{}}={}){let revision=0;return Object.freeze({describe(){return {id:SYSTEM_ID,name:SYSTEM_NAME,revision}},record(type,payload={}){if(typeof type!=="string"||!type)throw TypeError("Event type wajib diisi");const event={system:SYSTEM_ID,type,revision:++revision,at:clock(),payload:structuredClone(payload)};emit(event);return event},health(){return {id:SYSTEM_ID,status:"ready",revision}}})}
