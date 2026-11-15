@@ -1,0 +1,34 @@
+{
+  "id": "reic-29",
+  "nodes": [
+    "consent-ui",
+    "permission-check",
+    "capability-broker",
+    "session-manager",
+    "revoke-control",
+    "audit"
+  ],
+  "edges": [
+    [
+      "consent-ui",
+      "permission-check"
+    ],
+    [
+      "permission-check",
+      "capability-broker"
+    ],
+    [
+      "capability-broker",
+      "session-manager"
+    ],
+    [
+      "session-manager",
+      "revoke-control"
+    ],
+    [
+      "revoke-control",
+      "audit"
+    ]
+  ],
+  "failClosed": true
+}
