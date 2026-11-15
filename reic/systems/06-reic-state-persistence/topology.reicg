@@ -1,0 +1,36 @@
+{
+  "graphVersion": 1,
+  "systemId": "06",
+  "nodes": [
+    {
+      "id": "06.core",
+      "kind": "component"
+    },
+    {
+      "id": "06.adapter",
+      "kind": "component"
+    },
+    {
+      "id": "06.storage",
+      "kind": "component"
+    },
+    {
+      "id": "06.audit",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "06.core",
+      "to": "06.adapter"
+    },
+    {
+      "from": "06.core",
+      "to": "06.storage"
+    },
+    {
+      "from": "06.core",
+      "to": "06.audit"
+    }
+  ]
+}
