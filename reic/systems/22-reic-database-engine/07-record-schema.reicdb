@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Database Record",
+  "type": "object",
+  "required": [
+    "id",
+    "table",
+    "schemaVersion"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "table": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
