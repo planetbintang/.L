@@ -1,0 +1,19 @@
+# REIC Document Engine — Experience Contract
+
+System: 38
+Scope: Document workspace, editor presentation, version metadata, and export workflow
+Surface: document-shell
+
+## Responsibilities
+- Defines route regions, responsive behavior, loading/error/empty states, and navigation boundaries.
+- Integrate through the existing REIC 31–50 hub and registered adapters only.
+- Preserve existing routes, components, and stored artifacts.
+
+## Safety
+- Validate input, ownership, scope, and authorization before changes.
+- Keep rendering separate from privileged I/O and external providers.
+- Record provenance and audit metadata for consequential transitions.
+- Fail closed when validation or dependencies are missing.
+
+Lifecycle: proposed -> validated -> preview -> approved -> active -> paused/failed -> recovered.
+Status: presentation scaffold; activation requires adapter and regression tests.
