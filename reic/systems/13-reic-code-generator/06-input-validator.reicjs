@@ -1,0 +1,2 @@
+/** Validate REIC Code Generator input. */
+export function validate13Input(input = {}) { const required=["specification","template","targetPath","overwritePolicy"]; const errors=required.filter((key)=>input[key]===undefined||input[key]===null); return {valid:errors.length===0,errors}; }
