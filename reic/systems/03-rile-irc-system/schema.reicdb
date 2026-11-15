@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "systemId": "03",
+  "records": [
+    {
+      "id": "default",
+      "status": "ready",
+      "revision": 1
+    }
+  ],
+  "indexes": [
+    "id",
+    "status",
+    "revision"
+  ],
+  "constraints": [
+    "id unique",
+    "revision >= 0"
+  ]
+}
