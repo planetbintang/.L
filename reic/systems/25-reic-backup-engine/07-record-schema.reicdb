@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Backup Snapshot",
+  "type": "object",
+  "required": [
+    "snapshotId",
+    "source",
+    "createdAt",
+    "checksum",
+    "status"
+  ],
+  "properties": {
+    "snapshotId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "verified",
+        "failed",
+        "restored"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
