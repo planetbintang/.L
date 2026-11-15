@@ -1,0 +1,19 @@
+# OS MEDIA VM — Accessibility Policy
+
+System: 34
+Scope: Media library presentation, asset inspection, metadata, and safe distribution
+Surface: media-library
+
+## Responsibilities
+- Requires semantic structure, keyboard operation, visible focus, contrast, reduced motion, and readable status.
+- Integrate through the existing REIC 31–50 hub and registered adapters only.
+- Preserve current PlanetBintang routes, UI components, and stored artifacts.
+
+## Safety
+- Validate inputs and authorization before state changes.
+- Separate presentation from privileged I/O.
+- Emit audit metadata for consequential transitions.
+- Fail closed when dependencies or validation are missing.
+
+Lifecycle: proposed -> validated -> preview -> approved -> active -> paused/failed -> recovered.
+Status: presentation scaffold; activation requires runtime adapter and regression tests.
