@@ -43,3 +43,19 @@ The platform is organized as 20 bounded systems. Physical component contracts an
 Systems 11–20 each contain ten typed component artifacts: two `.reic`, two `.reicss`, two `.reicjs`, two `.reicdb`, and two `.reicg` files. These artifacts define contracts, UI tokens, planning/validation adapters, schemas, and graphs. Custom extensions require an explicit loader; they are not automatically executable by Node.js. Current adapters are safe planning/validation scaffolds, not autonomous code writers or shell runners.
 
 See [REIC Systems 01–10](systems/README.md) and [REIC Systems 11–20](systems/README-11-20.md).
+
+
+## REIC systems catalog 21–30 — Infrastructure & Storage
+
+- 21 PlanetBintang File System — directory and file operations in `.L/`.
+- 22 REIC Database Engine — operational data and transaction schemas.
+- 23 REIC Asset Engine — image, animation, video, icon, and digital asset metadata.
+- 24 REIC Version Control — history, snapshots, diffs, and work versions.
+- 25 REIC Backup Engine — backup, verification, and restore workflows.
+- 26 REIC API Gateway — authenticated and policy-governed API access.
+- 27 REIC Integration Engine — authorized application and service connectors.
+- 28 REIC Network Engine — network policy and connectivity observability.
+- 29 REIC Device Connectivity — permitted browser/device interfaces.
+- 30 REIC Infrastructure Monitor — health, capacity, and utilization monitoring.
+
+Each system has ten physical component files in `reic/systems/`: contracts, styles, JavaScript planning/validation adapters, JSON Schemas, and component/workflow graphs. See [Systems 21–30](systems/README-21-30.md). Adapters are scaffolds and do not perform I/O until authorized runtime integrations are implemented and tested.
