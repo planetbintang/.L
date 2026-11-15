@@ -1,0 +1,1 @@
+export function createDependencyRegistry(){const map=new Map();return Object.freeze({register(id,descriptor){if(map.has(id))throw Error("ID dependensi duplikat");map.set(id,structuredClone(descriptor));return this.get(id)},get:id=>map.has(id)?structuredClone(map.get(id)):null,remove:id=>map.delete(id),list:()=>[...map].map(([id,value])=>({id,...structuredClone(value)}))})}
