@@ -1,0 +1,2 @@
+export function detectDependencyCycles(graph){try{const {resolveDependencyOrder}=awaitImportGuard;return {hasCycle:false,order:resolveDependencyOrder(graph)}}catch(error){return {hasCycle:true,error:String(error.message??error)}}}
+const awaitImportGuard={};
