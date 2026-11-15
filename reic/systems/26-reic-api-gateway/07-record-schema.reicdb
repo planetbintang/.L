@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Route",
+  "type": "object",
+  "required": [
+    "route",
+    "method",
+    "authPolicy",
+    "upstream"
+  ],
+  "properties": {
+    "route": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    "authPolicy": {
+      "type": "string"
+    },
+    "upstream": {
+      "type": "string",
+      "format": "uri"
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rateLimit": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}
