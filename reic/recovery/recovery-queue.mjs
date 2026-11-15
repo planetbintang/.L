@@ -1,0 +1,1 @@
+export function createRecoveryQueue({limit=500}={}){const queue=[];return Object.freeze({push(item){if(queue.length>=limit)throw RangeError("Recovery queue full");if(!item?.id)throw TypeError("Recovery item ID required");queue.push(structuredClone(item));return queue.length},take:()=>queue.shift()??null,list:()=>queue.map(x=>structuredClone(x)),size:()=>queue.length})}
