@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "File System Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "operation",
+    "path",
+    "timestamp"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "move"
+      ]
+    },
+    "path": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
