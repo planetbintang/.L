@@ -1,0 +1,2 @@
+/** Prepare a knowledge entry; persistence is delegated to RILEMANAGER. */
+export function prepare18Work(input = {}) { const required=["id","title","content","sources","version"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:18,system:"REIC Knowledge Engine",ready:missing.length===0,missing}; }
