@@ -7,6 +7,7 @@ on:
       - "rilemanajer/**"
       - "tests/rilemanajer-*.test.mjs"
       - "tests/galeri-rilemanajer-adapter.test.mjs"
+      - "tests/snaps-rilemanajer-capacity.test.mjs"
       - ".github/workflows/rilemanajer-storage-tests.yml"
   pull_request:
     paths:
@@ -30,4 +31,4 @@ jobs:
         with:
           node-version: "20"
       - name: Run RILEMANAJER and GALERI storage tests
-        run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs
+        run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs tests/snaps-rilemanajer-capacity.test.mjs
