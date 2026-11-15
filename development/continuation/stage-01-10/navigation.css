@@ -1,0 +1,19 @@
+/* Stage 03 — readable, wrap-safe primary navigation. */
+:where(.topbar>.main-nav,.main-nav,.primary-nav){
+  min-width:0;
+  max-width:100%;
+  align-items:center;
+  flex-wrap:wrap;
+  row-gap:5px;
+}
+:where(.topbar>.main-nav,.main-nav,.primary-nav) :where(a,summary,button){
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+:where(.topbar>.main-nav,.main-nav,.primary-nav) a[aria-current="page"],
+:where(.topbar>.main-nav,.main-nav,.primary-nav) a.is-active{
+  color:var(--pb-stage-blue,#0753c8);
+  text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
