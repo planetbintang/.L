@@ -1,0 +1,2 @@
+/* Stage 1: lightweight non-mutating acceptance tests. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:1,part:'tests',name:"Kerangka visual aplikasi"});api.tests??={};api.tests[1]=()=>{const result=api.validators?.[1]?.(document)||['Validator belum dimuat.'];return {stage:1,passed:result.length===0,findings:result};};})();
