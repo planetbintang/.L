@@ -1,0 +1,13 @@
+{
+  "id": "workflow-17",
+  "trigger": "research.requested",
+  "steps": [
+    "validate-question",
+    "retrieve-authorized-sources",
+    "capture-provenance",
+    "classify-claims",
+    "summarize-with-citations",
+    "store-findings"
+  ],
+  "onFailure": "report-source-gap"
+}
