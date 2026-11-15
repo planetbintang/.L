@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.diagnostics??={};a.diagnostics[38]=()=>({matched:document.querySelectorAll('[data-github-repo],[data-repository]').length,updatedAt:new Date().toISOString()})})();
