@@ -2,9 +2,8 @@
   "id": 21,
   "key": "local-storage",
   "name": "Penyimpanan lokal",
-  "description": "Mengelola preferensi dan draft lokal dengan namespace, kuota, versi skema, serta pemulihan yang aman.",
-  "selector": "[data-local-storage],.local-storage,[data-storage-status]",
+  "selector": "[data-local-storage],.local-storage",
+  "description": "Audit penyimpanan preferensi/draft lokal, namespace, kuota, dan ketersediaan browser.",
   "nonDestructive": true,
-  "backendVerified": false,
-  "automaticDataMutation": false
+  "backendVerified": false
 }
