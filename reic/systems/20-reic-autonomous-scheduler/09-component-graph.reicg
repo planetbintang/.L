@@ -1,0 +1,45 @@
+{
+  "id": "reic-20",
+  "name": "REIC Autonomous Scheduler",
+  "nodes": [
+    {
+      "id": "queue-reader",
+      "kind": "service"
+    },
+    {
+      "id": "dependency-gate",
+      "kind": "guard"
+    },
+    {
+      "id": "priority-ranker",
+      "kind": "service"
+    },
+    {
+      "id": "capacity-planner",
+      "kind": "service"
+    },
+    {
+      "id": "workflow-dispatch",
+      "kind": "integration"
+    }
+  ],
+  "edges": [
+    [
+      "queue-reader",
+      "dependency-gate"
+    ],
+    [
+      "dependency-gate",
+      "priority-ranker"
+    ],
+    [
+      "priority-ranker",
+      "capacity-planner"
+    ],
+    [
+      "capacity-planner",
+      "workflow-dispatch"
+    ]
+  ],
+  "failClosed": true
+}
