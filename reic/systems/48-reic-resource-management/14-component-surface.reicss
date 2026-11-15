@@ -1,0 +1,5 @@
+/* REIC Resource Management — Component Surface; scoped bright tokens */
+[data-reic-system="48"]{--reic-48-surface:#fff;--reic-48-surface-soft:#f4f9fc;--reic-48-text:#183247;--reic-48-muted:#5e7484;--reic-48-line:#d8e5ec;--reic-48-accent:#1686b8;--reic-48-focus:#075f91;color:var(--reic-48-text);background:var(--reic-48-surface);min-width:0}
+[data-reic-system="48"] .reic-48-panel{border:1px solid var(--reic-48-line);border-radius:0;background:var(--reic-48-surface-soft);min-width:0}
+[data-reic-system="48"] :focus-visible{outline:2px solid var(--reic-48-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="48"] .reic-48-layout{grid-template-columns:minmax(0,1fr)}}
