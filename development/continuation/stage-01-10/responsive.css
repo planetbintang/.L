@@ -1,0 +1,10 @@
+/* Responsive safeguards shared by stages 01–10. */
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(img,video,iframe,canvas){max-width:100%;}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(input,select,textarea,button){max-width:100%;}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(.table-wrap,.table-responsive){max-width:100%;overflow-x:auto;}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--pb-stage-focus,rgba(22,136,232,.48));outline-offset:2px;}
+@media(max-width:640px){
+  :where(main,.main-content,.dashboard-content,.workspace-content){overflow-wrap:anywhere;}
+  :where(main,.main-content,.dashboard-content,.workspace-content) :where(.panel,.section-block){min-width:0;}
+}
+@media(prefers-reduced-motion:reduce){:where(html,body){scroll-behavior:auto!important;}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
