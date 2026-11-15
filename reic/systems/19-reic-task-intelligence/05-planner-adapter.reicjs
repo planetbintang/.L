@@ -1,0 +1,2 @@
+/** Decompose a goal proposal into a bounded task plan; does not dispatch tasks. */
+export function prepare19Work(input = {}) { const required=["goal","acceptanceCriteria","capacity","dependencies"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:19,system:"REIC Task Intelligence",ready:missing.length===0,missing}; }
