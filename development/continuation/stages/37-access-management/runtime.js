@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.modules.push({stage:37,part:'runtime'});a.accessControl??={};a.accessControl[37]={has(list,cap){return Array.isArray(list)&&list.includes(cap)},describe(){return {mode:'client-capability-check',serverAuthorizationRequired:true}}}; })();
