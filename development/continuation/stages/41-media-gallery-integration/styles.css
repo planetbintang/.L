@@ -1,0 +1,4 @@
+/* PlanetBintang 41: Integrasi Galeri Media */
+:where([data-gallery-item],.gallery-item){min-width:0;max-width:100%;overflow-wrap:anywhere}
+:where([data-gallery-item],.gallery-item):focus-visible{outline:2px solid #168aad;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){:where([data-gallery-item],.gallery-item){scroll-behavior:auto;animation:none;transition:none}}
