@@ -1,0 +1,12 @@
+{
+  "id": "workflow-19",
+  "trigger": "goal.accepted",
+  "steps": [
+    "extract-acceptance-criteria",
+    "decompose-into-tasks",
+    "validate-task-graph",
+    "estimate-and-prioritize",
+    "submit-to-orchestrator"
+  ],
+  "onFailure": "return-decomposition-errors"
+}
