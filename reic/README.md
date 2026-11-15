@@ -91,3 +91,8 @@ Each system has ten physical component artifacts. See [Systems 31–40](systems/
 - 50 PlanetBintang Evolution Engine — evaluation-led continuous improvement.
 
 Each supplied system has ten physical component artifacts. See [Systems 41–50](systems/README-41-50.md). These are scaffolds until privileged runtime adapters, security controls, and tests are integrated.
+
+
+## Runtime integration 31–50
+
+The executable integration layer is in [reic/integration/31-50](integration/31-50/README.md). It provides deny-by-default authorization, hash-chained audit events, safe artifact parsing, quality and deployment gates, a service registry, resource budgets, and an integration hub. External services remain disconnected until explicit adapters and credentials are configured and tested.

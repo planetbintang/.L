@@ -1,0 +1,4 @@
+export function createREICEventRouter({audit=async()=>{},maxListeners=100}={}) {
+ const routes=new Map();return Object.freeze({subscribe(type,handler){if(typeof type!=="string"||!type||typeof handler!=="function")throw TypeError("Rute event tidak valid.");const set=routes.get(type)??new Set();if(set.size>=maxListeners)throw RangeError("Batas listener tercapai.");set.add(handler);routes.set(type,set);return()=>set.delete(handler);},
+ async publish(type,payload={}){const handlers=[...(routes.get(type)??[])];await audit({type:"event.published",details:{eventType:type,listenerCount:handlers.length}});const results=await Promise.allSettled(handlers.map(fn=>fn(Object.freeze({...payload}))));return {type,delivered:results.filter(x=>x.status==="fulfilled").length,failed:results.filter(x=>x.status==="rejected").length,results};}});
+}

@@ -14,3 +14,4 @@ export {createREICHealthMonitor} from "./health.mjs";
 export {createREICRuntimeConfig} from "./runtime-config.mjs";
 export {createREICBrowserStorage} from "./browser-storage.mjs";
 export {getREICSystemCatalog,REIC_SYSTEMS_01_10} from "./plan-catalog.mjs";
+export {createREIC3150Hub,REIC_SYSTEMS_31_50} from "../integration/31-50/index.mjs";

@@ -1,0 +1,7 @@
+export const REIC_SYSTEMS_31_50=Object.freeze([[31,"PlanetBintang Web Engine"],[32,"REIC Application Engine"],[33,"VMDESKTOPREIC OS"],[34,"OS MEDIA VM"],[35,"PlanetBintang Search Engine"],[36,"PlanetBintang Gallery Engine"],[37,"VendorDomain Engine"],[38,"REIC Document Engine"],[39,"REIC Content Publishing"],[40,"PlanetBintang Service Engine"],[41,"REIC Security Engine"],[42,"REIC Permission Engine"],[43,"REIC Audit Engine"],[44,"REIC Quality Assurance"],[45,"REIC Deployment Engine"],[47,"REIC Monitoring & Alert"],[48,"REIC Resource Management"],[49,"PlanetBintang Administration Engine"],[50,"PlanetBintang Evolution Engine"]].map(([id,name])=>Object.freeze({id,name,status:"scaffolded",requiresAdapter:true})));
+export function createREICServiceRegistry({audit=async()=>{}}={}) {
+ const systems=new Map(REIC_SYSTEMS_31_50.map(x=>[x.id,{...x,handler:null}]));
+ return Object.freeze({list:()=>[...systems.values()].map(({handler,...x})=>({...x,connected:Boolean(handler)})),
+ connect(id,handler){const item=systems.get(Number(id));if(!item)throw Error("Sistem tidak terdaftar; ID 46 dicadangkan.");if(typeof handler!=="function")throw TypeError("Adapter harus fungsi.");if(item.handler)throw Error("Adapter sudah terhubung.");item.handler=handler;return()=>{item.handler=null;};},
+ async invoke(id,request,context){const item=systems.get(Number(id));if(!item?.handler)throw Error("Sistem belum terhubung.");await audit({type:"system.invoked",systemId:item.id,requestId:request?.requestId??null});return item.handler(request,context);}});
+}
