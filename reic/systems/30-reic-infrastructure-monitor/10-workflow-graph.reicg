@@ -1,0 +1,13 @@
+{
+  "id": "workflow-30",
+  "trigger": "telemetry.sample.received",
+  "steps": [
+    "validate-source",
+    "normalize-metric",
+    "evaluate-threshold",
+    "update-health-state",
+    "route-alert-if-needed",
+    "persist-observation"
+  ],
+  "onFailure": "mark-state-unknown"
+}
