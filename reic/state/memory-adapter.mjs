@@ -1,0 +1,1 @@
+export function createStateMemoryAdapter(){const m=new Map();return Object.freeze({async get(k){return m.has(k)?m.get(k):null},async set(k,v){m.set(k,String(v));return true},async delete(k){return m.delete(k)},keys:()=>[...m.keys()],clear:()=>m.clear()})}
