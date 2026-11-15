@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Autonomous Scheduler Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp",
+    "systemId"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "schedule.created",
+        "schedule.paused",
+        "schedule.resumed",
+        "schedule.cancelled",
+        "schedule.started"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "systemId": {
+      "const": 20
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
