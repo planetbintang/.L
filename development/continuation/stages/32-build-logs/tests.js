@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.tests??={};a.tests[32]=()=>{const findings=a.validators?.[32]?.()||[];return {stage:32,passed:!findings.length,findings,backendVerified:false}}})();
