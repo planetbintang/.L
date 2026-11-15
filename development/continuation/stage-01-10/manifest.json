@@ -1,6 +1,6 @@
 {
   "name": "PlanetBintang Visual Foundation",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stages": [
     {
       "id": 1,
@@ -68,9 +68,10 @@
   ],
   "integration": {
     "entry": "../../index.html",
-    "mode": "stylesheet-links",
+    "mode": "additive-css-and-diagnostic-scripts",
     "nonDestructive": true,
-    "scripts": "index.html defer scripts; diagnostic only; no silent content rewriting"
+    "scripts": "index.html defer scripts; diagnostic only; no silent content rewriting",
+    "masterManifest": "../stages/manifest.json"
   },
   "auditModules": [
     "modules/01-layout.js",
@@ -84,5 +85,8 @@
     "modules/09-surfaces.js",
     "modules/10-palette.js",
     "modules/audit-runner.js"
-  ]
+  ],
+  "expandedSystemManifest": "../stages/manifest.json",
+  "expandedSystemsPath": "../stages/",
+  "expandedPhysicalFiles": 100
 }
