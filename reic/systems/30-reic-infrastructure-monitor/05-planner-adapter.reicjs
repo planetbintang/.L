@@ -1,0 +1,1 @@
+export function prepare30Work(input={}){const required=["resource","metric","threshold","observedAt"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:30,system:"REIC Infrastructure Monitor",ready:missing.length===0,missing};}
