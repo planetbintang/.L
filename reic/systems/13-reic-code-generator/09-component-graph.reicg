@@ -1,0 +1,37 @@
+{
+  "id": "reic-13",
+  "name": "REIC Code Generator",
+  "nodes": [
+    {
+      "id": "validate",
+      "kind": "guard"
+    },
+    {
+      "id": "planner",
+      "kind": "service"
+    },
+    {
+      "id": "audit",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "validate",
+      "planner"
+    ],
+    [
+      "planner",
+      "audit"
+    ],
+    [
+      "audit",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}
