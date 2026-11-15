@@ -1,0 +1,2 @@
+export const SYSTEM_ID="03";
+export function createAdapter({emit=()=>{},clock=()=>new Date().toISOString()}={}){let revision=0;return Object.freeze({health:()=>({id:SYSTEM_ID,status:"ready",revision}),record(type,payload={}){if(typeof type!=="string"||!type)throw TypeError("Event type required");const event={system:SYSTEM_ID,type,revision:++revision,at:clock(),payload:structuredClone(payload)};emit(event);return event}})}
