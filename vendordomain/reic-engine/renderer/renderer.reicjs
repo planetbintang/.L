@@ -1,0 +1,1 @@
+(()=>{'use strict';window.VDRenderer={currency(value){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(value)||0)},text(value){return String(value??'')},sortByExtension(rows){return [...rows].sort((a,b)=>String(a.extension).localeCompare(String(b.extension)))}}})();
