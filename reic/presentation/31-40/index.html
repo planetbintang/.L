@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f9fc">
+<title>REIC — Sistem 31–40 | PlanetBintang</title>
+<link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+<main class="reic-board" data-reic-system="31-40">
+<header class="topbar"><div><p class="eyebrow">PLANETBINTANG / REIC PLATFORM</p><h1>Digital Products &amp; Services</h1><p class="lead">Panel katalog dan kesiapan integrasi sistem 31–40.</p></div><span class="state" id="runtime-state">KATALOG LOKAL</span></header>
+<section class="summary" aria-label="Ringkasan sistem"><article><strong>10</strong><span>SISTEM</span></article><article><strong>200</strong><span>FILE FISIK</span></article><article><strong>20</strong><span>FILE / SISTEM</span></article><article><strong>5</strong><span>FORMAT KOMPONEN</span></article></section>
+<section class="toolbar"><label for="system-filter">Cari sistem</label><input id="system-filter" type="search" placeholder="Nama atau nomor sistem…" autocomplete="off"><label for="status-filter">Status</label><select id="status-filter"><option value="all">Semua status</option><option value="scaffolded">Scaffold</option><option value="integrated">Runtime terhubung</option></select></section>
+<section id="system-grid" class="system-grid" aria-live="polite"></section>
+<footer><p>Artefak UI dan kontrak tersedia di <code>reic/systems/</code>. Katalog ini tidak menyatakan layanan eksternal aktif. Aktivasi memerlukan adapter terotorisasi, pengujian, dan persetujuan.</p><a href="../../README.md">Dokumentasi REIC</a></footer>
+</main>
+<script type="module" src="./dashboard.mjs"></script>
+</body></html>
