@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:27,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[27]?.()||[];return {stage:27,name:"Dashboard metrik aktual",detail:a.diagnostics?.[27]?.(),findings,passed:!findings.length,backendVerified:false}})})();
