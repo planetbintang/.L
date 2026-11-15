@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "systemId": "02",
+  "entity": "scheduler",
+  "fields": {
+    "id": "string",
+    "status": "enum",
+    "revision": "integer",
+    "createdAt": "datetime",
+    "updatedAt": "datetime"
+  },
+  "constraints": [
+    "id unique",
+    "revision >= 0"
+  ],
+  "migrationPolicy": "forward-compatible"
+}
