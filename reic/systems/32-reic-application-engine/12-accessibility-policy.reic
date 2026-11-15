@@ -1,0 +1,19 @@
+# REIC Application Engine — Accessibility Policy
+
+System: 32
+Scope: Application workspace composition, feature configuration, and application lifecycle
+Surface: app-shell
+
+## Responsibilities
+- Requires semantic structure, keyboard operation, visible focus, contrast checks, reduced-motion support, and readable status announcements.
+- Integrate through the existing REIC 31–50 hub and registered adapters only.
+- Preserve current PlanetBintang routes, UI components, and stored artifacts.
+
+## Safety and lifecycle
+- Validate inputs and authorization before state changes.
+- Keep rendering and planning separate from privileged I/O.
+- Emit structured audit metadata for consequential transitions.
+- Fail closed when dependencies or validation are missing.
+
+Lifecycle: proposed -> validated -> preview -> approved -> active -> paused/failed -> recovered.
+Status: presentation scaffold; activation requires runtime adapter and regression tests.
