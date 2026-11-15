@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Device Session",
+  "type": "object",
+  "required": [
+    "deviceId",
+    "capabilities",
+    "session",
+    "consent"
+  ],
+  "properties": {
+    "deviceId": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session": {
+      "type": "string"
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "requested",
+        "authorized",
+        "active",
+        "revoked",
+        "expired"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
