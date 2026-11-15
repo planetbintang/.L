@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.validators??={};a.validators[42]=()=>{const findings=[];if(!document.documentElement)findings.push('Dokumen belum siap');return findings}})();
