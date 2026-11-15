@@ -1,0 +1,12 @@
+{
+  "id": "workflow-14",
+  "trigger": "task.accepted",
+  "steps": [
+    "validate-input",
+    "prepare-work",
+    "run-allowlisted-adapter",
+    "verify-output",
+    "persist-via-rilemanager"
+  ],
+  "onFailure": "pause-and-report"
+}
