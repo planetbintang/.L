@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:23,part:'runtime'});a.checks.push(()=>{const findings=a.validators?.[23]?.()||[];return {stage:23,name:"Riwayat aktivitas",detail:a.diagnostics?.[23]?.(),findings,passed:!findings.length,backendVerified:false}})})();
