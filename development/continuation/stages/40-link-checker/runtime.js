@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.modules.push({stage:40,part:'runtime'});a.linkChecker??={};a.linkChecker[40]=()=>Array.from(document.querySelectorAll('a[href]')).map(e=>({href:e.getAttribute('href'),text:e.textContent.trim().slice(0,100)})).filter(x=>!x.href||x.href==='#'); })();
