@@ -1,0 +1,23 @@
+{
+  "graphVersion": 1,
+  "systemId": "04",
+  "steps": [
+    "normalize-path",
+    "authorize",
+    "quota-check",
+    "write-temp",
+    "atomic-rename",
+    "index",
+    "audit"
+  ],
+  "failureRoutes": [
+    {
+      "from": "write-temp",
+      "to": "cleanup-temp"
+    },
+    {
+      "from": "atomic-rename",
+      "to": "restore-checkpoint"
+    }
+  ]
+}
