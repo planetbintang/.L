@@ -1,0 +1,29 @@
+{
+  "id": "reic-24",
+  "nodes": [
+    "change-capture",
+    "diff-engine",
+    "revision-store",
+    "ref-guard",
+    "audit"
+  ],
+  "edges": [
+    [
+      "change-capture",
+      "diff-engine"
+    ],
+    [
+      "diff-engine",
+      "revision-store"
+    ],
+    [
+      "revision-store",
+      "ref-guard"
+    ],
+    [
+      "ref-guard",
+      "audit"
+    ]
+  ],
+  "failClosed": true
+}
