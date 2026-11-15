@@ -1,0 +1,2 @@
+/** REIC AI Developer: deterministic planning adapter; no repository writes or code execution. */
+export function prepare11Work(input = {}) { const required = ["instruction","repositoryContext","constraints","acceptanceCriteria"]; const missing = required.filter((key) => input[key] === undefined || input[key] === null); return { systemId: 11, system: "REIC AI Developer", ready: missing.length === 0, missing }; }
