@@ -1,0 +1,17 @@
+# REIC Code Generator
+
+Menghasilkan kode sumber yang dapat diuji dan diintegrasikan.
+
+Inputs:
+- specification
+- template
+- targetPath
+- overwritePolicy
+
+Guardrails:
+- Hasilkan kode deterministik.
+- Validasi nama berkas dan cegah path traversal.
+- Jangan menimpa tanpa kebijakan eksplisit.
+- Sertakan test atau contoh penggunaan.
+
+Status: scaffolded; runtime integration and tests are required before activation.
