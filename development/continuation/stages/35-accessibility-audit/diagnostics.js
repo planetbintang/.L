@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.diagnostics??={};a.diagnostics[35]=()=>({count:document.querySelectorAll('img,button,input,select,textarea').length,updatedAt:new Date().toISOString()})})();
