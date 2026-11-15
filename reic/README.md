@@ -75,3 +75,19 @@ Each system has ten physical component files in `reic/systems/`: contracts, styl
 - 40 PlanetBintang Service Engine — user-facing digital service workflows.
 
 Each system has ten physical component artifacts. See [Systems 31–40](systems/README-31-40.md). These are scaffolds until runtime integrations, permissions, and tests are completed.
+
+
+## REIC systems catalog 41–50 — Control, Security & Growth
+
+- 41 REIC Security Engine — authentication and access protection.
+- 42 REIC Permission Engine — user and application authorization.
+- 43 REIC Audit Engine — traceable action and change records.
+- 44 REIC Quality Assurance — quality gates before release.
+- 45 REIC Deployment Engine — controlled production promotion and rollback.
+- 46 Reserved — not specified; intentionally unassigned.
+- 47 REIC Monitoring & Alert — health and failure notifications.
+- 48 REIC Resource Management — CPU, memory, storage, and service capacity.
+- 49 PlanetBintang Administration Engine — ecosystem configuration and operations.
+- 50 PlanetBintang Evolution Engine — evaluation-led continuous improvement.
+
+Each supplied system has ten physical component artifacts. See [Systems 41–50](systems/README-41-50.md). These are scaffolds until privileged runtime adapters, security controls, and tests are integrated.
