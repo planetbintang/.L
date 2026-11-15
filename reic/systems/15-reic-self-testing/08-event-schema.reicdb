@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Self Testing Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp",
+    "systemId"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "systemId": {
+      "const": 15
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
