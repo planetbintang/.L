@@ -1,0 +1,1 @@
+export function prepare25Work(input={}){const required=["source","destination","snapshotId","verification"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:25,system:"REIC Backup Engine",ready:missing.length===0,missing};}
