@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="deployment-revision" content="2026-11-08-home-system-alignment-v1" />
+    <meta name="description" content="Planetbintang Root System — workspace lintas repositori dengan logo brand standar, RILE MANAJER, dan empat animasi cahaya." />
+    <link rel="icon" href="./media/brand/planetbintang-logo.svg" type="image/png" />
+    <link rel="apple-touch-icon" href="./media/brand/planetbintang-logo.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./dashboard.css?v=20261027-home-ai-gallery-v2" />
+    <link rel="stylesheet" href="./code-workspace-theme.css?v=20261104-code-dashboard-v2" />
+    <link rel="stylesheet" href="./control-center.css?v=20261026-control-center-v2" />
+    <link rel="stylesheet" href="./workspace.css?v=20261023-ice-platform-v1" />
+    <link rel="stylesheet" href="./workspace-library-theme.css?v=20261030-library-texture-v2" />
+    <link rel="stylesheet" href="./platform-ui.css?v=20261026-header-harmony-v2" />
+    <link rel="stylesheet" href="./reic-theme.css?v=20261026-header-harmony-v2" />
+    <link rel="stylesheet" href="./enterprise-map.css?v=20261026-enterprise-pages-v1" />
+    <link rel="stylesheet" href="./network-map-modern.css?v=20261030-network-map-v1" />
+    <link rel="stylesheet" href="./modern-layout.css?v=20261026-modern-2026-v1" />
+    <link rel="stylesheet" href="./snaps.css?v=20261026-snaps-content-fix-v2" />
+    <link rel="stylesheet" href="./air-cloud.css?v=20261026-aircloud-console-v1" />
+    <link rel="stylesheet" href="./air-cloud-enterprise.css?v=20261104-bigcloud-aircloud-v1" />
+    <link rel="stylesheet" href="./planetbintang-themes.css?v=20261026-header-fix-v3" />
+    <link rel="stylesheet" href="./navigation-fix.css?v=20261030-dropdown-position-v2" />
+    <link rel="stylesheet" href="./common-site-menu.css?v=20261028-common-menu-v1" />
+    <link rel="stylesheet" href="./homepage-text-4px.css?v=20261027-text-10px" />
+    <link rel="stylesheet" href="./content-side-spacing.css?v=20261027-side-5px" />
+    <link rel="stylesheet" href="./desktop-os-menus.css?v=20261028-desktop-os-v1" />
+    <link rel="stylesheet" href="./shared-osmedia-theme.css?v=20261030-logo-filemanager-v2" />
+    <link rel="stylesheet" href="./homepage-osmedia-theme.css?v=20261112-osmedia-home-v1" />
+    <link rel="stylesheet" href="./white-blue-accent.css?v=20261110-white-blue-v1" />
+    <link rel="stylesheet" href="./rile-global-theme.css?v=20261112-rile-global-r-mode-v3" />
+    <style id="vm-home-showcase-styles">
+
+      /* SOURCE VIEW menjadi ruang kerja layar penuh tepat di bawah menu utama */
+      #searchPage[data-system-page="search"]:not([hidden]){position:fixed;top:78px;right:0;bottom:0;left:0;z-index:8;width:100vw;height:calc(100dvh - 78px);margin:0;padding:0;overflow:hidden;background:#fff;display:block}
+      #searchPage .search-source-view{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;background:#fff;overflow:hidden}
+      #searchPage .search-source-heading{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-start;gap:0;padding:.4rem .75rem;background:#071222;color:#eaf4ff}
+      #searchPage .search-source-heading>div:first-child{display:none}
+      #searchPage .search-source-actions{display:flex;width:100%;gap:0;flex-wrap:nowrap;align-items:stretch;overflow-x:auto}
+      #searchPage .search-source-choice,#searchPage #searchSourceOpen{flex:1 0 auto;min-height:38px;padding:.55rem .85rem;border:1px solid rgba(119,174,225,.25);color:#dceeff;text-align:center;white-space:nowrap}
+      #searchPage .search-source-choice.is-active{background:#174b6d;border-color:#73ddff;color:#fff}
+      #searchPage .search-source-frame-wrap{flex:1 1 auto;min-height:0;width:100%;height:auto;margin:0;border:0;background:#fff}
+      #searchPage #searchSourceFrame{display:block;width:100%;height:100%;min-height:0;border:0;background:#fff}
+      #searchPage .search-source-note{flex:0 0 auto;margin:0;padding:.35rem .75rem;background:#071222;color:#b8cbe0;font-size:.72rem}
+      @media(max-width:650px){#searchPage[data-system-page="search"]:not([hidden]){top:74px;height:calc(100dvh - 74px)}#searchPage .search-source-heading{padding:.25rem}.search-source-actions{overflow-x:auto}#searchPage .search-source-choice,#searchPage #searchSourceOpen{padding:.5rem .65rem;font-size:.75rem}}
+
+
+      /* Remove outer border around the homepage animation block. */
+      .vm-home-showcase{border:0!important;}
+      .vm-home-showcase{margin:1.25rem 0 2rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(119,174,225,.22);border-radius:1.25rem;background:linear-gradient(135deg,rgba(13,30,53,.92),rgba(5,12,25,.96));color:#eaf4ff;overflow:hidden}.vm-home-heading{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:1.5rem;align-items:end;margin-bottom:1.3rem}.vm-home-kicker{font-size:.72rem;letter-spacing:.18em;color:#70d7ff;font-weight:800}.vm-home-showcase h2{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.1;margin:.55rem 0}.vm-home-showcase p{color:#b7cbe0;line-height:1.7;margin:.45rem 0}.vm-home-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}.vm-home-tags span{font-size:.75rem;border:1px solid rgba(130,190,238,.25);padding:.35rem .65rem;border-radius:99px;color:#cce8ff}.vm-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.vm-home-card{min-width:0;overflow:hidden;border:1px solid rgba(139,190,235,.2);border-radius:1rem;background:rgba(7,18,34,.76)}.vm-home-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091321}.vm-home-card-body{padding:1rem}.vm-home-card h3{margin:0 0 .45rem;font-size:1.05rem}.vm-home-card p{font-size:.9rem;margin:0}.vm-home-card-foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-top:.9rem;color:#81dfff;font-size:.76rem}.vm-home-note{font-size:.8rem!important;margin-top:1rem!important;color:#8fa9c5!important}.vm-home-showcase a{color:inherit;text-decoration:none}.vm-home-showcase a:focus-visible{outline:2px solid #73ddff;outline-offset:4px}@media(max-width:960px){.vm-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.vm-home-heading{grid-template-columns:1fr}.vm-home-grid{grid-template-columns:1fr}.vm-home-card img{aspect-ratio:16/9}}
+
+      /* Penyelarasan ringkasan metrik dengan lebar konten utama */
+      #metricsOverview.metrics{display:grid;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-left:0!important;margin-right:0!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+      #metricsOverview .metric-card{box-sizing:border-box;min-width:0;width:100%;height:100%;overflow:hidden}
+      #metricsOverview .metric-card strong{min-width:0;max-width:100%;overflow-wrap:anywhere}
+      #metricsOverview .metric-card .hash-value{display:block;overflow-wrap:anywhere;word-break:break-word}
+      @media(max-width:900px){#metricsOverview.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+      @media(max-width:650px){#metricsOverview.metrics{width:100%;gap:8px;margin-top:10px!important;margin-bottom:48px!important}#metricsOverview .metric-card{padding:13px;min-height:102px}#metricsOverview .metric-card strong{font-size:clamp(20px,6vw,26px)}#metricsOverview .metric-label{line-height:1.45;overflow-wrap:anywhere}}
+
+      /* Unified single-entry homepage: consistent spacing, text hierarchy and cards */
+      #overview.hero{margin-bottom:1rem;gap:clamp(1.25rem,3vw,2.5rem);align-items:center}
+      #overview .hero-copy{max-width:760px}
+      #overview .hero-description{max-width:68ch;line-height:1.75;text-wrap:pretty}
+      #overview .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+      #overview .home-ai-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;margin-top:1.15rem}
+      .home-ai-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 1.25rem;align-items:stretch}
+      .home-ai-gallery .home-ai-card{min-width:0;overflow:hidden;border:1px solid rgba(119,174,225,.22);border-radius:1rem;background:linear-gradient(145deg,rgba(13,30,53,.9),rgba(5,12,25,.96));}
+      .home-ai-gallery .home-ai-card>a{height:100%;display:flex;flex-direction:column}
+      .home-ai-gallery .home-ai-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+      .home-ai-gallery .home-ai-card-label{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start;padding:1rem;min-height:76px}
+      .home-ai-gallery .home-ai-card-label b{letter-spacing:.06em;font-size:.83rem}
+      .home-ai-gallery .home-ai-card-label small{line-height:1.5;color:#b7cbe0}
+      .vm-home-showcase{margin:0 0 1.5rem;padding:clamp(1rem,2.8vw,1.7rem);border-radius:1.15rem}
+      .vm-home-heading{grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);gap:clamp(1rem,2.5vw,2rem);align-items:start}
+      .vm-home-heading>div,.vm-home-heading>p{min-width:0}
+      .vm-home-heading>p{padding:1rem;border:1px solid rgba(119,174,225,.16);border-radius:.8rem;background:rgba(7,18,34,.45);font-size:.9rem}
+      .vm-home-showcase h2{max-width:22ch;text-wrap:balance}
+      .vm-home-showcase p{max-width:75ch;text-wrap:pretty}
+      .vm-home-tags{gap:.45rem}
+      .vm-home-tags span{line-height:1.4}
+      .vm-home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+      .vm-home-card{height:100%;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+      .vm-home-card:hover{transform:translateY(-3px);border-color:rgba(115,221,255,.55)}
+      .vm-home-card>a{display:flex;height:100%;flex-direction:column}
+      .vm-home-card img{aspect-ratio:16/9;object-fit:cover}
+      .vm-home-card-body{display:flex;flex:1;flex-direction:column;align-items:stretch}
+      .vm-home-card h3{line-height:1.35;text-wrap:balance}
+      .vm-home-card-body>p{font-size:.88rem;line-height:1.65}
+      .vm-home-card-foot{margin-top:auto;padding-top:1rem;flex-wrap:wrap;line-height:1.4}
+      @media(max-width:960px){.home-ai-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.vm-home-heading{grid-template-columns:1fr}.vm-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:640px){#overview.hero{margin-bottom:.8rem}.home-ai-gallery{grid-template-columns:1fr;gap:.75rem}.home-ai-gallery .home-ai-card img{aspect-ratio:16/8}.home-ai-gallery .home-ai-card-label{min-height:0;padding:.8rem 1rem}.vm-home-showcase{padding:1rem}.vm-home-grid{grid-template-columns:1fr;gap:.8rem}.vm-home-card-body{padding:.9rem}.vm-home-heading>p{padding:.8rem}}
+      @media(prefers-reduced-motion:reduce){.vm-home-card{transition:none}.vm-home-card:hover{transform:none}}
+
+
+      /* Tata letak OS VM: judul ringkas, deskripsi mudah dibaca, dan sudut siku di seluruh antarmuka */
+      body *{border-radius:0!important}
+      .vm-home-showcase{padding:clamp(1rem,2.5vw,1.6rem);border-radius:0!important}
+      .vm-home-heading{grid-template-columns:minmax(0,1.35fr) minmax(240px,.8fr);gap:clamp(1rem,2.5vw,2rem);align-items:start}
+      .vm-home-showcase h2{max-width:24ch;font-size:clamp(1.65rem,3.1vw,2.35rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;margin:.65rem 0 .8rem}
+      .vm-home-showcase .vm-home-intro{max-width:62ch;font-size:1rem;line-height:1.75;margin:0}
+      .vm-home-heading>p{max-width:48ch;padding:1rem;border:1px solid rgba(119,174,225,.2);background:rgba(7,18,34,.45);font-size:.9rem;line-height:1.7;margin:0}
+      .vm-home-tags span{padding:.4rem .6rem;line-height:1.45}
+      .vm-home-grid{align-items:stretch}
+      .vm-home-card{border-radius:0!important;min-width:0}
+      .vm-home-card-body{padding:1rem}
+      .vm-home-card h3{font-size:1.02rem;line-height:1.4;overflow-wrap:anywhere;text-wrap:pretty}
+      .vm-home-card-body>p{font-size:.9rem;line-height:1.7;overflow-wrap:anywhere}
+      .vm-home-card-foot{gap:.5rem;align-items:flex-start}
+      .home-ai-gallery .home-ai-card{border-radius:0!important}
+      @media(max-width:960px){.vm-home-heading{grid-template-columns:1fr}.vm-home-showcase h2{max-width:30ch}.vm-home-heading>p{max-width:75ch}}
+      @media(max-width:640px){.vm-home-showcase{padding:1rem}.vm-home-showcase h2{font-size:clamp(1.55rem,7vw,2rem);line-height:1.16}.vm-home-showcase .vm-home-intro{font-size:.94rem;line-height:1.7}.vm-home-heading>p{padding:.85rem}.vm-home-card-body{padding:.9rem}}
+    </style>
+    <title>Planetbintang · Root System</title>
+
+    <style id="primary-nav-visibility-fix">
+      /* Keep the requested destinations in the first visible part of the primary navigation. */
+      .topbar > .main-nav > [data-menu="library"],
+      .topbar > .main-nav > a[href="./vendordomain/"] { flex: 0 0 auto !important; visibility: visible !important; opacity: 1 !important; }
+      .topbar > .main-nav { scroll-padding-inline: 8px; }
+      .topbar > .main-nav > a[href="./galeri/"] { order: -22 !important; }
+      .topbar > .main-nav > a[href="./vmdesktopreic/"] { order: -21 !important; }
+      .topbar > .main-nav > [data-menu="library"] { order: -20 !important; }
+      .topbar > .main-nav > a[href="./vendordomain/"] { order: -19 !important; }
+      .topbar > .main-nav > a[href="./osmedia/"] { order: -18 !important; }
+      .topbar > .main-nav > [data-menu="portal"] { order: -17 !important; }
+      @media (max-width: 760px) {
+        .topbar > .main-nav { gap: 5px !important; }
+        .topbar > .main-nav > [data-menu="library"] > summary,
+        .topbar > .main-nav > a[href="./vendordomain/"] { min-height: 38px !important; padding: 7px 9px !important; }
+      }
+      .topbar > .main-nav > a[href="./vmdesktopreic/"] { order: -21 !important; display: inline-flex !important; flex: 0 0 auto !important; min-width: max-content !important; visibility: visible !important; opacity: 1 !important; position: relative; z-index: 2; }
+      .topbar > .main-nav > a[href="./vmdesktopreic/"]::before,
+      .topbar > .main-nav > a[href="./vmdesktopreic/"]::after { display: none !important; content: none !important; }
+      @media (max-width: 760px) { .topbar > .main-nav > a[href="./vmdesktopreic/"] { min-height: 38px !important; padding: 7px 9px !important; } }
+
+      /* Pemisah visual "|" untuk setiap item menu utama, termasuk dropdown. */
+      .topbar > .main-nav > * { display: inline-flex; align-items: center; }
+      .topbar > .main-nav > * + *::before {
+        content: "|";
+        display: inline-block;
+        flex: 0 0 auto;
+        margin: 0 9px 0 0;
+        color: rgba(166, 205, 238, .72);
+        font-weight: 500;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .topbar > .main-nav > * + * > summary { display: inline-flex; align-items: center; }
+      .topbar > .main-nav > a[href="./galeri/"] { order: -22 !important; }
+      .topbar > .main-nav > a[href="./vmdesktopreic/"] {
+        order: -21 !important;
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+      }
+      @media (max-width: 760px) {
+        .topbar > .main-nav > * + *::before { margin-right: 6px; }
+      }
+      .topbar > .main-nav { text-transform: uppercase; }
+      .topbar > .main-nav .nav-dropdown-menu { text-transform: none; }
+      .common-site-menu-card .common-site-menu-copy b { text-transform: uppercase; }
+      /* Semua menu tingkat utama ditampilkan langsung; tidak ada wadah "Lainnya". */
+      .topbar > .main-nav { display:flex !important; flex-wrap:wrap !important; align-items:center; justify-content:flex-start; overflow:visible !important; white-space:normal !important; max-height:none !important; }
+      .topbar > .main-nav > * { display:inline-flex !important; flex:0 0 auto !important; visibility:visible !important; opacity:1 !important; }
+      .topbar > .main-nav > details > summary { cursor:pointer; }
+      .topbar > .main-nav > details[ data-menu="lainnya" ] { display:none !important; }
+    .topbar>.main-nav>a[href="./bintang/"]{order:-16!important;display:inline-flex!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important}.topbar>.main-nav>a[href="./bintang/"]{min-width:max-content!important}
+    </style>
+
+  
+<style id="all-main-menu-cards">
+.common-site-menu-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;align-items:stretch}
+.common-site-menu-card{min-height:116px}
+.common-site-menu-card .common-site-menu-copy b{text-transform:uppercase;letter-spacing:.035em}
+.common-site-menu-heading h2{text-transform:uppercase;letter-spacing:.035em}
+@media(min-width:1200px){.common-site-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:640px){.common-site-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}.common-site-menu-card{min-height:110px;padding:12px}.common-site-menu-card .common-site-menu-copy small{font-size:11px;line-height:1.45}}
+</style>
+    <link rel="stylesheet" href="./homepage-elegance.css?v=20261104-premium-home-v1" />
+    <link rel="stylesheet" href="./homepage-final-polish.css?v=20261108-home-polish-v2" />
+    <link rel="stylesheet" href="./homepage-system-alignment.css?v=20261108-system-alignment-v1" />
+    <link rel="stylesheet" href="./ocean-blue-system.css?v=20261109-ocean-blue-v1" />
+    <link rel="stylesheet" href="./live-tv.css?v=20261110-dashboard-v3" />
+  
+</style>
+      <link rel="stylesheet" href="./system-abstract-dark.css?v=20261112-accent-global-v2" />
+    <link rel="stylesheet" href="./square-rectangular-ui.css?v=20261112-square-ui-v1" />
+    <link rel="stylesheet" href="./rile-global-theme.css?v=20261112-native-r-font-v5" />
+    <link rel="stylesheet" href="./rpb-rrppbb-global-theme.css?v=20261113-rpb-rrppbb-global-v2" />
+    <link rel="stylesheet" href="./planetbintang-latest-alignment.css?v=20261115-unified-white-blue-v1" />
+    <link rel="stylesheet" href="./planetbintang-menu-refresh.css?v=20261115-menu-refresh-v1" />
+    <link rel="stylesheet" href="./planetbintang-menu-layout.css?v=20261115-no-overlap-v1" />
+  
+    <style id="planetbintang-rpb-identity">
+      :root{--pb-white:#fff; /* identitas tampilan putih: PPPPPP */--pb-blue:#0753C8;--pb-blue-bright:#0878DF;--pb-blue-light:#A9C4FF;--pb-reic-gradient:linear-gradient(112deg,#fff 0%,#EAF1FF 34%,#A9C4FF 67%,#0753C8 100%)}
+      .rpb-identity{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:clamp(14px,2vw,24px);align-items:stretch;margin:0 0 22px;padding:clamp(16px,2.5vw,24px);border:1px solid rgba(169,196,255,.45);background:linear-gradient(145deg,rgba(3,17,62,.96),rgba(5,35,96,.9));color:#f4fbff;box-shadow:0 0 24px rgba(7,83,200,.2),inset 0 1px rgba(255,255,255,.12)}
+      .rpb-identity h2{margin:.25rem 0 .55rem;font-size:clamp(1.15rem,2.4vw,1.7rem);letter-spacing:.04em}.rpb-identity p{margin:.35rem 0;color:#dce7ff;line-height:1.65}.rpb-identity .rpb-kicker{font-size:.7rem;letter-spacing:.18em;color:#A9C4FF;font-weight:800}.rpb-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.rpb-swatch{min-height:66px;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;border:1px solid rgba(255,255,255,.35);font-size:.72rem;font-weight:800}.rpb-swatch small{font-weight:600;opacity:.9}.rpb-white{background:#fff;color:#10234a}.rpb-blue{background:#0753C8;color:#fff}.rpb-light{background:#A9C4FF;color:#10234a}.rpb-glow{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px;border:1px solid rgba(255,255,255,.28);background:rgba(1,12,44,.45)}.rpb-glow-bar{height:62px;background:var(--pb-reic-gradient);box-shadow:0 0 24px rgba(169,196,255,.3),0 0 42px rgba(7,83,200,.18)}.rpb-code{display:flex;flex-wrap:wrap;gap:7px}.rpb-code span{padding:6px 8px;border:1px solid rgba(169,196,255,.38);background:rgba(7,83,200,.18);font:600 .72rem ui-monospace,monospace;color:#fff}.rpb-note{font-size:.82rem!important;color:#c2e0fa!important}
+      @media(max-width:700px){.rpb-identity{grid-template-columns:1fr}.rpb-swatches{gap:6px}.rpb-swatch{padding:7px;min-height:60px}}
+    </style>
+      <link rel="stylesheet" href="./planetbintang-reic-grid-theme.css?v=20261113-grid-blue-v1" />
+    <link rel="stylesheet" href="./planetbintang-application-polish.css?v=20261115-app-polish-v1" />
+
+    <!-- PlanetBintang visual foundation: stages 01–10; additive integration -->
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/tokens.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/layout.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/header.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/navigation.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/sidebar.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/typography.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/surfaces.css?v=20261115-stage-01-10-v1" />
+    <link rel="stylesheet" href="./development/continuation/stage-01-10/responsive.css?v=20261115-stage-01-10-v1" />
+    <!-- PlanetBintang: 10 system visual foundations -->
+    <link rel="stylesheet" href="./development/continuation/stages/01-layout/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/02-header/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/03-navigation/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/04-sidebar/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/05-typography/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/06-copy-audit/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/07-language/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/08-page-description/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/09-surfaces/styles.css?v=20261115-01-10-x10" />
+    <link rel="stylesheet" href="./development/continuation/stages/10-palette/styles.css?v=20261115-01-10-x10" />
+    <!-- PlanetBintang continuation stages 11–20 -->
+    <link rel="stylesheet" href="./development/continuation/stages/11-accessibility/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/12-panel-consistency/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/13-heading-hierarchy/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/14-button-clarity/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/15-operational-status/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/16-system-search/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/17-repository-filter/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/18-file-tree/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/19-file-preview/styles.css?v=20261115-11-20" />
+    <link rel="stylesheet" href="./development/continuation/stages/20-editor-save/styles.css?v=20261115-11-20" />
+    <!-- PlanetBintang continuation stages 21–30 -->
+    <link rel="stylesheet" href="./development/continuation/stages/21-local-storage/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/22-server-sync/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/23-activity-history/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/24-form-validation/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/25-operational-notifications/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/26-error-handling/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/27-live-metrics-dashboard/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/28-reic-component-catalog/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/29-reic-generator/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/30-development-orchestrator/styles.css?v=20261115-21-30" />
+    <link rel="stylesheet" href="./development/continuation/stages/31-job-queue-monitor/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/32-build-logs/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/33-integrity-checks/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/34-ui-testing/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/35-accessibility-audit/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/36-input-security/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/37-access-management/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/38-github-integration/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/39-pages-publishing/styles.css?v=20261116" />
+    <link rel="stylesheet" href="./development/continuation/stages/40-link-checker/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/41-media-gallery-integration/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/42-theme-management/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/43-mobile-optimization/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/44-desktop-optimization/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/45-module-documentation/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/46-backup-restore/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/47-system-observability/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/48-production-readiness/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/49-staged-build-completion/styles.css?v=20261116" />
+  <link rel="stylesheet" href="./development/continuation/stages/50-release-governance/styles.css?v=20261116" />
+</head>
+  <body>
+    <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
+    <header class="topbar" id="top">
+      <a class="brand" href="#overview" aria-label="Kembali ke halaman utama Planetbintang" data-system-route="system">
+        <span class="brand-icon-frame"><img src="./media/brand/planetbintang-logo.svg" alt="Logo sistem Planetbintang" /></span>
+        <span class="brand-wordmark"><strong>PLANETBINTANG</strong><small>ROOT SYSTEM <b>.</b></small></span>
+      </a>
+      <nav class="main-nav" aria-label="Menu utama platform">
+        <a class="main-nav-link" href="./galeri/" aria-label="Buka Galeri gambar">GALERI</a>
+        <a class="main-nav-link" href="./reic/" aria-label="Buka pusat integrasi sistem REIC">REIC</a>
+        <a class="main-nav-link" href="./vmdesktopreic/" aria-label="Buka VMDESKTOPREIC">VMDESKTOPREIC</a>
+        <details class="nav-dropdown" data-menu="library"><summary>Perpustakaan</summary><div class="nav-dropdown-menu" aria-label="Menu Perpustakaan"><a href="./leksikon/" aria-label="Buka Portal Perpustakaan Digital PlanetBintang"><b>Perpustakaan Digital</b><small>Kamus, koleksi pengetahuan, referensi, dan arsip visual</small></a><a href="./leksikon/#kamus" aria-label="Buka Kamus Digital"><b>Kamus Digital</b><small>Bahasa Indonesia, Inggris, angka, simbol, dan komponen</small></a><a href="./leksikon/#referensi" aria-label="Buka Referensi Ilmiah"><b>Referensi &amp; Ensiklopedia</b><small>KBBI, Perpusnas, dan sumber pengetahuan</small></a></div></details>
+        <a class="main-nav-link" href="./vendordomain/" aria-label="Buka dashboard Vendor Domain">Vendor Domain</a>
+        <a class="main-nav-link" href="./hosting/" aria-label="Buka dashboard Hosting">HOSTING</a>
+        <a class="main-nav-link" href="./osmedia/" aria-label="Buka desktop OSMEDIA">OSMEDIA</a>
+        <a class="main-nav-link" href="./bintang/" aria-label="Buka indeks 500 blok BINTANG">BINTANG</a>
+        <a class="main-nav-link" href="./rile/" aria-label="Buka RILE Deploy Pipeline">RILE</a>
+        <a class="main-nav-link" href="./irc/" aria-label="Buka RILE IRC — Internasional Rile Chat">RILE IRC</a>
+        <a class="main-nav-link" href="#workspace/ai" data-system-route="ai" aria-label="Buka REIC AI AutoBuilder">AI</a>
+        <a class="main-nav-link" href="./monitoring/" aria-label="Buka monitoring route sistem">STATUS</a>
+        <details class="nav-dropdown" data-menu="perusahaan"><summary>PERUSAHAAN</summary><div class="nav-dropdown-menu" aria-label="Menu Perusahaan">
+          <a href="./perusahaan/" aria-label="Buka halaman Perusahaan"><b>Jajaran Eksekutif / Direksi</b><small>Struktur organisasi dan pimpinan perusahaan</small></a>
+          <a href="./perusahaan/#direksi"><b>Direksi</b><small>JAE DIR AL · KOL IN EL · KAPE TE EN</small></a>
+          <a href="./perusahaan/#developer"><b>Developer dan Pengembang Luar</b><small>Kolaborator dan pengembang eksternal</small></a>
+        </div></details>
+        
+        <details class="nav-dropdown common-portal-dropdown" data-menu="portal"><summary>Portal</summary><div class="nav-dropdown-menu" aria-label="Menu umum situs">
+          <a href="#overview" data-system-route="system"><b>Beranda</b><small>Kembali ke dashboard utama</small></a>
+          <a href="#cari" data-system-route="search"><b>Pencarian</b><small>Temukan repositori dan sumber</small></a>
+          <a href="#repositories" data-system-route="repositories"><b>Repositori</b><small>Jelajahi indeks proyek</small></a>
+          <a href="#fileManager" data-system-route="file-manager"><b>RILE MANAJER</b><small>Telusuri folder dan file</small></a>
+          <a href="./leksikon/"><b>Perpustakaan</b><small>Kamus Digital Modern · penelusuran kata dan data IC</small></a>
+          <a href="#workspace/projects" data-system-route="projects"><b>Proyek &amp; Tugas</b><small>Kelola rencana kerja lokal</small></a>
+          <a href="#workspace/analytics" data-system-route="analytics"><b>Analitik</b><small>Lihat ringkasan snapshot</small></a>
+          <a href="#hosts" data-system-route="hosts"><b>Domain &amp; Host</b><small>Jelajahi domain terpetakan</small></a>
+          <a href="#workspace/ai" data-system-route="ai"><b>Asisten AI</b><small>Buka ruang kerja AI</small></a>
+          <a href="#workspace/account" data-system-route="workspace-account"><b>Pengaturan</b><small>Preferensi workspace</small></a>
+          <a href="#workspace/help" data-system-route="workspace-help"><b>Bantuan</b><small>Panduan dan dukungan</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="code"><summary>Code</summary><div class="nav-dropdown-menu" aria-label="Menu Code"><a href="#hosts" data-system-route="hosts"><b>Katalog Domain</b><small>Indeks domain dan host yang tersedia pada snapshot</small></a><a href="#fileManager" data-system-route="file-manager"><b>RILE MANAJER</b><small>Telusuri root path /</small></a><a href="#workspace" data-code-workspace-link><b>Code Workspace</b><small>Editor kode, draft, pemeriksaan sintaks, dan alat kerja</small></a><a href="#workspace/features" data-system-route="features"><b>Feature Registry</b><small>12.288 fitur virtual per file</small></a><a href="./git-feature-catalog.html"><b>Katalog 1.500 Fitur Git</b><small>Spesifikasi, detail, dan prompt implementasi</small></a>\n          <a href="./feature-workbench.html"><b>Ruang Kerja Implementasi</b><small>Kelola pekerjaan, checklist, bukti, dan verifikasi fitur</small></a><a href="./github-operations.html"><b>GitHub Operations</b><small>Repositori, branch, commit, issue, PR, dan Actions dari API GitHub</small></a><a href="#platform/branches" data-system-route="branches"><b>Branches</b><small>Branch dan HEAD snapshot</small></a><a href="#platform/commits" data-system-route="commits"><b>Commits</b><small>SHA dan commit terakhir</small></a><a href="#platform/tags" data-system-route="tags"><b>Tags & releases</b><small>Buka tag pada provider sumber</small></a><div class="nav-dropdown-section"><p class="nav-dropdown-section-title">PLAN</p><a href="#workspace/projects" data-system-route="projects"><b>Projects</b><small>Papan kerja lokal lintas repo</small></a><a href="#workspace/issues" data-system-route="issues"><b>Issues</b><small>Pelacak masalah lokal</small></a><a href="#workspace/projects" data-system-route="projects"><b>Boards</b><small>Kanban proyek dan status tugas</small></a><a href="#platform/milestones" data-system-route="milestones"><b>Milestones</b><small>Target lokal per repositori</small></a><a href="#platform/roadmap" data-system-route="roadmap"><b>Roadmap</b><small>Rencana tanggal lokal</small></a></div>
+<div class="nav-dropdown-section"><p class="nav-dropdown-section-title">DELIVERY</p><a href="#platform/pipelines" data-system-route="pipelines"><b>Pipelines</b><small>GitHub Actions dan CI</small></a><a href="#platform/deployments" data-system-route="deployments"><b>Deployments</b><small>Pages dan deployment</small></a><a href="#platform/environments" data-system-route="environments"><b>Environments</b><small>Target deployment provider</small></a><a href="#platform/packages" data-system-route="packages"><b>Packages</b><small>Registry source</small></a><a href="#platform/security" data-system-route="security"><b>Security</b><small>Status pemindaian sumber</small></a></div>
+<div class="nav-dropdown-section"><p class="nav-dropdown-section-title">REVIEW</p><a href="#platform/pull-requests" data-system-route="pull-requests"><b>Pull Requests</b><small>Review dari GitHub</small></a><a href="#platform/merge-requests" data-system-route="merge-requests"><b>Merge Requests</b><small>Alur lintas provider</small></a><a href="#platform/review-queue" data-system-route="review-queue"><b>Review queue</b><small>Antrian review per repo</small></a><a href="#platform/discussions" data-system-route="discussions"><b>Discussions</b><small>Diskusi provider</small></a><a href="#platform/activity" data-system-route="activity"><b>Activity</b><small>Aktivitas commit snapshot</small></a></div>
+<div class="nav-dropdown-section"><p class="nav-dropdown-section-title">INSIGHTS</p><a href="#workspace/analytics" data-system-route="analytics"><b>Analytics</b><small>Metrik snapshot agregat</small></a><a href="#platform/integrations" data-system-route="integrations"><b>Integrations</b><small>GitHub, GitLab, Bitbucket</small></a><a href="#hosts" data-system-route="hosts"><b>Domains & hosts</b><small>Domain publik terpetakan</small></a><a href="#workspace/ai" data-system-route="ai"><b>AI Assistant</b><small>Ruang kerja AI lokal</small></a><button type="button" data-sync-hub-trigger><b>Snapshot Hub</b><small>Refresh snapshot bersama</small></button><a href="./aireber/" class="nav-aireber-link"><b>AI Reber</b><small>Studio statis · simpan lokal</small></a></div>
+<div class="nav-dropdown-section"><p class="nav-dropdown-section-title">MANAGE</p><a href="#manage/files" data-system-route="manage-files"><b>Files</b><small>Baca, tulis, tambah, edit, hapus</small></a><a href="#manage/storage" data-system-route="manage-storage"><b>Storage</b><small>Cadangan dan katalog workspace</small></a><a href="#manage/settings" data-system-route="manage-settings"><b>Settings</b><small>Preferensi penyimpanan lokal</small></a><a href="#manage/access" data-system-route="manage-access"><b>Access</b><small>Kebijakan baca dan tulis</small></a><a href="#manage/activity" data-system-route="manage-activity"><b>Activity</b><small>Riwayat perubahan RILE MANAJER</small></a>
+          <a href="#control/repository-hub"><b>Repository Hub</b><small>Katalog dan status snapshot</small></a>
+          <a href="#control/media-center"><b>Media &amp; Document Center</b><small>File gambar, video, film, dan dokumen</small></a>
+          <a href="#control/system-integration"><b>System Integration</b><small>Peta konektor dan layanan</small></a>
+          <a href="#control/sync-deploy"><b>Sync &amp; Deployment Center</b><small>Checklist rilis GitHub Pages</small></a>
+          <a href="#control/insights-growth"><b>Insights &amp; Growth</b><small>Catatan analitik dan ekspor</small></a></div>
+<div class="nav-dropdown-section"><p class="nav-dropdown-section-title">EXECUTE</p><a href="#execute/run" data-system-route="execute-run"><b>Run</b><small>Jalankan aksi terkontrol</small></a><a href="#execute/console" data-system-route="execute-console"><b>Console</b><small>Perintah allowlist sistem</small></a><a href="#execute/jobs" data-system-route="execute-jobs"><b>Jobs</b><small>Antrean pekerjaan lokal</small></a><a href="#execute/deploy" data-system-route="execute-deploy"><b>Deploy</b><small>Checklist publikasi provider</small></a><a href="#execute/logs" data-system-route="execute-logs"><b>Logs</b><small>Jejak eksekusi dan hasil</small></a></div>
+</div></details>
+        <details class="nav-dropdown" data-menu="aircloud"><summary>AIRCLOUD</summary><div class="nav-dropdown-menu" aria-label="Menu AirCloud">
+          <a href="#aircloud" data-system-route="aircloud"><b>BigCloud AirCloud</b><small>Pusat data terpadu · compute, jaringan, storage, database, AI, dan sistem airz/</small></a>
+          <a href="#aircloud/compute" data-system-route="aircloud-compute"><b>Compute</b><small>AC-M001 · virtual server &amp; instance</small></a>
+          <a href="#aircloud/vpc-infrastructure" data-system-route="aircloud-vpc-infrastructure"><b>VPC Infrastructure</b><small>AC-M002 · jaringan &amp; subnet</small></a>
+          <a href="#aircloud/storage" data-system-route="aircloud-storage"><b>Storage</b><small>AC-M003 · data &amp; volume</small></a>
+          <a href="#aircloud/database" data-system-route="aircloud-database"><b>Database</b><small>AC-M004 · basis data terola</small></a>
+          <a href="#aircloud/ai-ml" data-system-route="aircloud-ai-ml"><b>AI &amp; Machine Learning</b><small>AC-M006 · model, kluster GPU</small></a>
+          <a href="#aircloud/devops-toolchain" data-system-route="aircloud-devops-toolchain"><b>DevOps Toolchain</b><small>AC-M011 · CI/CD &amp; pipeline</small></a>
+          <a href="#fileManager/airz" data-system-route="file-manager"><b>Root /airz</b><small>Repo .AIRZ · mirror folder airz/</small></a>
+        </div></details>
+        <a class="main-nav-link" href="./aireber/" aria-label="Buka AI Reber static studio">AI REBER</a>
+        <a class="main-nav-link" href="./vendordomain/pricing/" aria-label="Buka Harga dan Pembayaran">HARGA DAN PEMBAYARAN</a>
+        <a class="main-nav-link" href="./dokumen/" aria-label="Buka REIC Dokumen">REIC DOKUMEN</a>
+        
+        
+        
+        
+
+        
+        <details class="nav-dropdown" data-menu="integrations"><summary>Integrasi</summary><div class="nav-dropdown-menu" aria-label="Menu integrasi"><a href="#snaps" data-system-route="snaps"><b>Pusat Integrasi SNAPS / MCP</b><small>Hubungkan MCP, Git, AI, token, dan sumber RAG</small></a><a href="#platform/integrations" data-system-route="integrations"><b>Konektor Platform</b><small>GitHub, GitLab, Bitbucket, dan layanan lain</small></a><a href="#control/system-integration"><b>Peta Integrasi Sistem</b><small>Ringkasan layanan dan konektor</small></a></div></details>
+        
+        
+        
+        <details class="nav-dropdown" data-menu="enterprise"><summary>Enterprise</summary><div class="nav-dropdown-menu" aria-label="Menu enterprise map list">
+          <a href="#enterprise/map" data-system-route="enterprise-map"><b>Enterprise Map List</b><small>Master registry · 10.000 menu hierarkis</small></a>
+          <a href="#enterprise/arch/core-code" data-enterprise-arch="core-code"><b>DevOps &amp; Git Platform</b><small>A01–A10 · repositori, CI/CD, keamanan</small></a>
+          <a href="#enterprise/arch/domain-dns-engine" data-enterprise-arch="domain-dns-engine"><b>Domain &amp; DNS Engine</b><small>A11 · registrasi, GeoDNS, DNSSEC, failover</small></a>
+          <a href="#enterprise/arch/hosting-ip-infra" data-enterprise-arch="hosting-ip-infra"><b>Hosting &amp; IP Infrastructure</b><small>A12 · VM, bare metal, IPAM, BGP anycast</small></a>
+          <a href="#enterprise/arch/hyper-monitoring" data-enterprise-arch="hyper-monitoring"><b>Hyper-Monitoring &amp; Observability</b><small>A13 · uptime, metrik agen, APM</small></a>
+          <a href="#enterprise/arch/edge-security-waf" data-enterprise-arch="edge-security-waf"><b>Edge Security WAF/CDN</b><small>A14 · edge cache, OWASP, DDoS scrubbing</small></a>
+          <a href="#enterprise/arch/content-moderation-cms" data-enterprise-arch="content-moderation-cms"><b>Content Moderation &amp; CMS</b><small>A15 · filter UGC, SEO, sitemap</small></a>
+          <a href="#enterprise/arch/alerting-incident" data-enterprise-arch="alerting-incident"><b>Alerting &amp; Incident Response</b><small>A16 · eskalasi, on-call, war room</small></a>
+          <a href="#enterprise/arch/iam-enterprise" data-enterprise-arch="iam-enterprise"><b>Identity &amp; Access Management</b><small>A17 · RBAC multi-tenant, SSO, MFA</small></a>
+          <a href="#enterprise/arch/storage-compliance" data-enterprise-arch="storage-compliance"><b>Data Storage &amp; Compliance</b><small>A18 · object storage, WORM audit</small></a>
+          <a href="#enterprise/arch/billing-metering" data-enterprise-arch="billing-metering"><b>Billing, Metering &amp; Provisioning</b><small>A19 · pay-per-use, budget alert</small></a>
+          <a href="#enterprise/arch/developer-marketplace" data-enterprise-arch="developer-marketplace"><b>Marketplace &amp; Dev Ecosystem</b><small>A20 · API engine, portal plugin</small></a>
+          <a href="#fileManager/sys/enterprise" data-system-route="file-manager"><b>Registry Filesystem</b><small>/sys/enterprise · shard JSON per menu</small></a>
+        </div></details>
+      
+      </nav>
+      <div class="topbar-actions">
+      <div class="topbar-search-wrap">
+        <form class="topbar-search" id="topbarSearchForm" role="search" aria-label="Pencarian cepat">
+          <input id="topbarSearchInput" type="search" placeholder="Cari sistem, repo, folder…" autocomplete="off" aria-label="Cari sistem, repositori, dan folder" />
+          <button type="submit" aria-label="Cari" title="Cari">⌕</button>
+        </form>
+      </div>
+
+        <span class="connection-state"><i aria-hidden="true"></i><span id="connectionLabel">Memuat indeks</span></span>
+        <button class="icon-button hub-button" id="syncHubButton" data-sync-hub-trigger type="button" title="Buka Snapshot Hub">Hub</button>
+        <button class="icon-button shell-button" id="shellButton" type="button" aria-expanded="false" aria-controls="shellPanel" title="Buka shell sistem">Shell</button>
+        <button class="icon-button settings-button" id="settingsButton" type="button" aria-expanded="false" aria-controls="settingsPanel" title="Pengaturan dashboard">Pengaturan</button>
+      </div>
+    </header>
+
+    <section class="system-shell panel" id="shellPanel" hidden aria-label="Shell sistem aman">
+      <header class="shell-header"><div><p class="eyebrow">PLANETBINTANG <span>/</span> ROOT SHELL</p><small>Browser safe mode · allowlist baca-saja</small></div><button class="shell-close" id="shellClose" type="button" aria-label="Tutup shell">×</button></header>
+      <div class="shell-disclaimer">Konsol ini menjalankan perintah dashboard yang terdaftar. Tidak menjalankan shell OS, kode bebas, atau isi repo.</div>
+      <div class="shell-output" id="shellOutput" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="shell-form" id="shellForm"><label><span>. &gt;</span><input id="shellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-label="Perintah shell" /></label><button type="submit">Jalankan</button></form>
+    </section>
+
+    <dialog class="sync-hub" id="syncHub" aria-labelledby="syncHubTitle">
+      <header class="sync-hub-heading"><div><p class="eyebrow">PLANETBINTANG <span>/</span> SNAPSHOT HUB</p><h2 id="syncHubTitle">Pusat sinkronisasi</h2><p>Tombol Hub membuka satu status snapshot untuk dashboard, workspace, RILE MANAJER, dan halaman platform.</p></div><button class="sync-hub-close" id="syncHubClose" type="button" aria-label="Tutup pusat sinkronisasi">×</button></header>
+      <div class="sync-hub-status" role="status" aria-live="polite"><i id="syncHubDot"></i><span><b id="syncHubState">Memeriksa snapshot</b><small id="syncHubMeta">Menunggu data indeks…</small></span></div>
+      <section class="hub-url-section" aria-labelledby="hubUrlTitle"><div class="hub-url-heading"><span class="eyebrow">ROUTE CATALOG / .L</span><h3 id="hubUrlTitle">URL fitur semua repositori</h3><p>Setiap repositori memiliki pintu fitur yang konsisten di root snapshot lokal `.L`.</p></div><div id="syncHubUrls" class="hub-url-list" aria-live="polite"><div class="hub-url-empty">Memuat katalog URL…</div></div></section>
+      <div class="sync-hub-actions"><button class="workspace-primary" id="syncHubRefresh" type="button">Muat ulang katalog</button><span class="workspace-secondary">Sinkronisasi snapshot lokal</span></div>
+      <p class="sync-hub-note">URL dibentuk dari nama repositori pada snapshot. Isi privat tidak dibuka; halaman ini hanya menampilkan metadata snapshot lokal.</p>
+    </dialog>
+
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Navigasi dashboard">
+      <button class="dashboard-sidebar-toggle" id="dashboardSidebarToggle" type="button" aria-expanded="false" aria-controls="dashboardSidebarNav" aria-label="Perluas navigasi dashboard"><span aria-hidden="true">☰</span><span class="dashboard-sidebar-toggle-label">MENU DASHBOARD</span></button>
+      <nav id="dashboardSidebarNav" aria-label="Navigasi modul dashboard">
+        <a href="#overview" data-system-route="system" aria-label="Beranda"><span aria-hidden="true">⌂</span><b>BERANDA</b></a>
+        <a href="#repositories" data-system-route="repositories" aria-label="Repositori"><span aria-hidden="true">▦</span><b>REPOSITORI</b></a>
+        <a href="#fileManager" data-system-route="file-manager" aria-label="File Manager"><span aria-hidden="true">▤</span><b>FILE MANAGER</b></a>
+        <a href="#hosts" data-system-route="hosts" aria-label="Domain dan DNS"><span aria-hidden="true">⌘</span><b>DOMAIN &amp; DNS</b></a>
+        <a href="#workspace/projects" data-system-route="projects" aria-label="Proyek"><span aria-hidden="true">◇</span><b>PROYEK</b></a>
+        <a href="#workspace/analytics" data-system-route="analytics" aria-label="Analitik"><span aria-hidden="true">▥</span><b>ANALITIK</b></a>
+        <a href="#workspace/ai" data-system-route="ai" aria-label="Asisten AI"><span aria-hidden="true">✦</span><b>ASISTEN AI</b></a>
+        <a href="#workspace/account" data-system-route="workspace-account" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><b>PENGATURAN</b></a>
+      </nav><p class="dashboard-sidebar-status"><i aria-hidden="true"></i><span>MENU MODUL</span></p>
+    </aside>
+    <main class="shell">
+      <section id="controlCenterContent" data-system-page="control-center" hidden aria-live="polite"></section>
+      <section class="hero panel" id="overview" data-system-page="system" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">PUBLIC SYSTEM DASHBOARD <span>/</span> ROOT .</p>
+          <h1 id="heroTitle">Satu pintu.<br /><em>Seluruh sistem.</em></h1>
+          <p class="hero-description">Satu pintu untuk seluruh sistem Planetbintang—repositori, file, media, proyek, delivery, dan AI Reber. Mulai dari chat Reber atau jelajahi identitas AI Global dan Negara AI.</p>
+
+          <div class="hero-meta"><span class="root-chip"><b>.</b> / planetbintang</span><span class="sync-chip" id="snapshotStatus">Menyiapkan data snapshot…</span></div>
+          <div class="home-ai-actions"><a class="home-ai-primary" href="./aireber/"><span class="home-ai-spark">✦</span><span><b>Buka AI Reber</b><small>Chat · File System · Workspace</small></span><span class="home-ai-arrow">↗</span></a><a class="home-ai-secondary" href="#fileManager" data-system-route="file-manager">Buka RILE MANAJER</a></div>
+        </div>
+        <button class="hero-logo" id="logoEntry" type="button" aria-label="Kembali ke halaman utama" data-system-route="system">
+          <span class="logo-outline"><img src="./media/brand/planetbintang-logo.svg" alt="" /></span>
+          <span class="logo-entry-label">HALAMAN UTAMA <b>↗</b></span>
+        </button>
+        <div class="hero-corner" aria-hidden="true">PB <span>001</span></div>
+      </section>
+
+
+
+      <section class="rpb-identity" data-system-page="system" aria-labelledby="rpbIdentityTitle">
+        <div><p class="rpb-kicker">PLANETBINTANG RILE · IDENTITAS WARNA</p><h2 id="rpbIdentityTitle">RPB — REIC PLANET BINTANG</h2><p><strong>REIC PUTIH BIRU</strong> menggunakan gradasi putih ke biru sebagai identitas visual PlanetBintang RILE.</p><p class="rpb-note">P = PUTIH · PLANET &nbsp; | &nbsp; B = BIRU · BINTANG</p><div class="rpb-swatches"><div class="rpb-swatch rpb-white">P · PUTIH<small>PPPPPP</small></div><div class="rpb-swatch rpb-blue">B · BIRU<small>BBBBBB</small></div><div class="rpb-swatch rpb-light">RPB · CAHAYA<small>RRPPBB</small></div></div></div>
+        <div class="rpb-glow"><div><p class="rpb-kicker">KODE IDENTITAS · PB / B / RPB</p><div class="rpb-code"><span>PB · PPPPPP</span><span>B · BBBBBB</span><span>RPB · RRPPBB</span><span>RGB · 7, 83, 200</span></div></div><div><p class="rpb-kicker">REIC · GRADASI PUTIH BIRU</p><div class="rpb-glow-bar" role="img" aria-label="Gradasi identitas putih PPPPPP, biru BBBBBB, dan RPB RRPPBB"></div></div></div>
+      </section>
+      <section class="home-media-partner" data-system-page="system" aria-labelledby="homeMediaPartnerTitle">
+        <div class="home-media-partner-heading">
+          <p class="eyebrow">PLANETBINTANG <span>/</span> MEDIA PARTNER</p>
+          <h2 id="homeMediaPartnerTitle">MEDIA PARTNER</h2>
+          <p>Jaringan media dan pers yang bersinergi dalam berbagai sistem media dan informasi dan membangun ekosistem media yang bersinergi.</p>
+        </div>
+        <a class="home-media-partner-image" href="./galeri/PEMIMPINUMUMPERSMEDIA.png?v=dd13ef3491c49533" target="_blank" rel="noopener noreferrer" aria-label="Buka gambar Media Partner ukuran penuh">
+          <img src="./galeri/PEMIMPINUMUMPERSMEDIA.png?v=dd13ef3491c49533" alt="Media Partner — Lembaga Pers Mahasiswa Universitas Siliwangi dan jaringan media partner" loading="lazy" decoding="async" />
+        </a>
+      </section>
+      <style id="home-media-partner-styles">
+        .home-media-partner{width:100%;margin:0 0 1.25rem;padding:clamp(14px,2vw,20px);box-sizing:border-box;border:1px solid rgba(119,174,225,.28);background:linear-gradient(135deg,rgba(13,30,53,.96),rgba(5,12,25,.98));color:#eaf4ff}
+        .home-media-partner-heading{margin:0 0 14px;max-width:980px}
+        .home-media-partner-heading h2{margin:.3rem 0 .65rem;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.25;letter-spacing:.04em;color:#eaf4ff}
+        .home-media-partner-heading>p:last-child{max-width:850px;margin:0;color:#d0deed;font-size:clamp(.9rem,1.25vw,1rem);line-height:1.75;text-wrap:pretty}
+        .home-media-partner-image{display:block;width:100%;overflow:hidden;border:1px solid rgba(119,174,225,.22);background:#071222}
+        .home-media-partner-image img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+        .home-media-partner-image:focus-visible{outline:3px solid #83d8ff;outline-offset:3px}
+        @media(max-width:640px){.home-media-partner{padding:10px;margin-bottom:1rem}.home-media-partner-heading{margin-bottom:10px}.home-media-partner-heading>p:last-child{font-size:.88rem}}
+      </style>
+      <section class="system-file-count" id="systemFileCountPanel" data-system-page="system" aria-label="Jumlah seluruh file sistem Planetbintang">
+        <div class="system-file-count-main"><p class="eyebrow">PLANETBINTANG <span>/</span> SYSTEM INVENTORY</p><h2>JUMLAH SELURUH FILE SISTEM</h2><strong id="totalSystemFileCount" aria-live="polite">—</strong><p id="fileCountCoverage">Menunggu data indeks seluruh repositori…</p></div>
+      </section>
+      <section class="live-tv-dashboard" data-live-tv-dashboard data-system-page="system" aria-label="Dashboard televisi, traffic, dan estimasi pendapatan">
+        <article class="live-tv-card live-tv-card-tv reic-layer-panel" data-reic-layer="01">
+          <div class="live-tv-card-head"><div class="reic-layer-heading"><span class="reic-layer-mark">REIC / LAYER 01</span><h2 class="live-tv-card-title">01 / PLANETBINTANG LIVE TV</h2></div><span class="live-tv-live">LIVE</span></div>
+          <div class="live-tv-player"><iframe data-live-tv-frame title="Portal siaran televisi langsung" src="https://klik.tvri.go.id/detailchannel/TVRI_CH_00" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="live-tv-player-note">Portal resmi penyiar · pemutaran tertanam mengikuti izin penyedia</div></div>
+          <div class="live-tv-channel-meta"><span data-live-tv-status role="status" aria-live="polite">Menyiapkan channel…</span><span>CHANNEL DIRECTORY</span></div>
+          <div class="live-tv-categories" role="group" aria-label="Kategori channel">
+            <button class="live-tv-category" type="button" data-live-tv-category="Semua" aria-pressed="true">SEMUA</button><button class="live-tv-category" type="button" data-live-tv-category="Berita" aria-pressed="false">BERITA</button><button class="live-tv-category" type="button" data-live-tv-category="Nasional" aria-pressed="false">NASIONAL</button><button class="live-tv-category" type="button" data-live-tv-category="Hiburan" aria-pressed="false">HIBURAN</button>
+          </div>
+          <div class="live-tv-channels" role="group" aria-label="Daftar channel televisi">
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://klik.tvri.go.id/detailchannel/TVRI_CH_00" data-live-tv-name="TVRI" data-live-tv-genre="Nasional" aria-pressed="true">TVRI · NASIONAL</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.metrotvnews.com/live" data-live-tv-name="Metro TV" data-live-tv-genre="Berita" aria-pressed="false">METRO TV · BERITA</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.kompas.tv/live" data-live-tv-name="Kompas TV" data-live-tv-genre="Berita" aria-pressed="false">KOMPAS TV · BERITA</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.tvonenews.com/live" data-live-tv-name="tvOne" data-live-tv-genre="Berita" aria-pressed="false">tvONE · BERITA</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.transtv.co.id/live" data-live-tv-name="Trans TV" data-live-tv-genre="Hiburan" aria-pressed="false">TRANS TV · HIBURAN</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.trans7.co.id/live-streaming" data-live-tv-name="Trans7" data-live-tv-genre="Hiburan" aria-pressed="false">TRANS7 · HIBURAN</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.inews.id/streaming" data-live-tv-name="iNews" data-live-tv-genre="Berita" aria-pressed="false">iNEWS · BERITA</button>
+            <button class="live-tv-channel" type="button" data-live-tv-url="https://www.rctiplus.com/tv/rcti" data-live-tv-name="RCTI+" data-live-tv-genre="Hiburan" aria-pressed="false">RCTI+ · HIBURAN</button>
+          </div>
+          <a class="live-tv-open" data-live-tv-open href="https://klik.tvri.go.id/detailchannel/TVRI_CH_00" target="_blank" rel="noopener noreferrer">BUKA TVRI DI SITUS RESMI ↗</a>
+        </article>
+        <article class="live-tv-card live-tv-metric reic-layer-panel" data-reic-layer="02">
+          <div class="live-tv-card-head"><div class="reic-layer-heading"><span class="reic-layer-mark">REIC / LAYER 02</span><h2 class="live-tv-card-title">02 / TRAFFIC VIEW</h2></div><span class="live-tv-live">SESI AKTIF</span></div>
+          <span class="live-tv-metric-label">VIEWER AKTIF · BROWSER INI</span><strong class="live-tv-metric-value" data-live-tv-active>1</strong><p class="live-tv-metric-sub">Tab aktif pada browser/perangkat ini, bukan jumlah penonton global.</p>
+          <div class="live-tv-metric-list"><div class="live-tv-metric-row"><span>WAKTU SESI AKTIF</span><strong data-live-tv-duration>00:00:00</strong></div><div class="live-tv-metric-row"><span>MENIT SESI AKTIF</span><strong data-live-tv-minutes>0.00</strong></div><div class="live-tv-metric-row"><span>CHANNEL DIPILIH</span><strong data-live-tv-current>TVRI</strong></div></div>
+          <p class="live-tv-estimate">Penghitungan berdasarkan halaman yang terlihat aktif; bukan bukti video sedang diputar. Data hanya lokal pada browser ini.</p>
+        </article>
+        <article class="live-tv-card live-tv-metric reic-layer-panel" data-reic-layer="03">
+          <div class="live-tv-card-head"><div class="reic-layer-heading"><span class="reic-layer-mark">REIC / LAYER 03</span><h2 class="live-tv-card-title">03 / ESTIMASI PENDAPATAN</h2></div><span class="live-tv-live">LIVE ESTIMATE</span></div>
+          <span class="live-tv-metric-label">ESTIMASI NILAI VIEW</span><strong class="live-tv-metric-value" data-live-tv-revenue>$0.00</strong><p class="live-tv-metric-sub">Tarif simulasi: US$1 untuk setiap 1 menit sesi halaman aktif.</p>
+          <div class="live-tv-metric-list"><div class="live-tv-metric-row"><span>TARIF / MENIT</span><strong>US$1.00</strong></div><div class="live-tv-metric-row"><span>MENIT TERHITUNG</span><strong data-live-tv-minutes>0.00</strong></div></div>
+          <p class="live-tv-estimate">Simulasi berdasarkan durasi sesi halaman, bukan menit tontonan terverifikasi atau pendapatan iklan aktual. Pembayaran nyata memerlukan integrasi monetisasi.</p>
+        </article>
+        <p class="live-tv-dashboard-foot">CATATAN: daftar channel berisi portal siaran resmi yang tersedia untuk dipilih. Sebagian penyedia dapat memblokir iframe; tombol situs resmi tetap tersedia. Angka ini belum mewakili penonton global. Statistik global dan menit pemutaran aktual membutuhkan backend analitik serta integrasi player.</p>
+      </section>
+      <style id="system-file-count-styles">
+        .system-file-count{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:1rem;margin:0 0 1.25rem;padding:1rem;background:linear-gradient(135deg,rgba(13,30,53,.96),rgba(5,12,25,.98));border:1px solid rgba(119,174,225,.28);color:#eaf4ff}
+        .system-file-count-main{min-width:0;padding:.8rem}.system-file-count h2{margin:.3rem 0 .5rem;font-size:clamp(1rem,2vw,1.25rem);letter-spacing:.04em}
+        .system-file-count-main>strong{display:block;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#83d8ff}
+        .system-file-count-main>p:last-child{margin:.55rem 0 0;color:#a9bfd6;font-size:.8rem;line-height:1.55}
+      </style>
+      <section class="reic-engine-feature" data-system-page="system" aria-labelledby="reicEngineTitle">
+        <a class="reic-engine-image-link" href="./vmdesktopreic/" aria-label="Buka Mesin Virtual REIC">
+          <img src="./galeri/d482119cdabc9232339169.png" alt="Visual Mesin Virtual REIC" loading="eager" decoding="async" />
+        </a>
+        <div class="reic-engine-copy">
+          <p class="eyebrow">VMDESKTOPREIC <span>/</span> VIRTUAL SYSTEM</p>
+          <h2 id="reicEngineTitle">MESIN VIRTUAL REIC</h2>
+          <p>Ruang kerja desktop virtual REIC untuk menjalankan tampilan, komponen, dan sistem dalam satu lingkungan terpadu.</p>
+          <a class="reic-engine-open" href="./vmdesktopreic/">BUKA MESIN VIRTUAL REIC <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <style id="reic-engine-feature-styles">
+        .reic-engine-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(1rem,3vw,2rem);align-items:center;width:100%;margin:0 0 1.5rem;padding:clamp(1rem,2.5vw,1.5rem);box-sizing:border-box;background:linear-gradient(135deg,rgba(13,30,53,.96),rgba(5,12,25,.98));border:1px solid rgba(119,174,225,.24);color:#eaf4ff}
+        .reic-engine-image-link{display:block;min-width:0;overflow:hidden;background:#071222}
+        .reic-engine-image-link img{display:block;width:100%;height:auto;max-height:460px;aspect-ratio:16/9;object-fit:cover}
+        .reic-engine-copy{min-width:0}
+        .reic-engine-copy h2{margin:.5rem 0 .75rem;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:.015em}
+        .reic-engine-copy p:not(.eyebrow){margin:0;color:#b7cbe0;line-height:1.75}
+        .reic-engine-open{display:inline-flex;gap:.8rem;align-items:center;margin-top:1.1rem;padding:.8rem 1rem;background:#123b5c;border:1px solid rgba(115,221,255,.45);color:#eaf8ff;text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.06em}
+        .reic-engine-open:hover{background:#185477}
+        @media(max-width:720px){.reic-engine-feature{grid-template-columns:1fr;gap:1rem;padding:1rem}.reic-engine-image-link img{aspect-ratio:16/9;max-height:none}.reic-engine-copy h2{font-size:clamp(1.55rem,7vw,2rem)}}
+      </style>
+
+      <section class="home-search-strip" data-system-page="system" aria-label="Pencarian utama Planetbintang">
+        <div class="home-search-copy"><p class="eyebrow">SNAPS / GLOBAL DISCOVERY</p><h2>Temukan dan buka sistem</h2><p>Cari repositori, folder, path, atau aplikasi yang sudah terpetakan.</p></div>
+        <form class="home-search-form" id="homeSearchForm" role="search" aria-label="Cari seluruh sistem Planetbintang">
+          <label class="visually-hidden" for="homeSearchInput">Cari sistem, repositori, atau folder</label>
+          <span class="home-search-input-wrap"><input id="homeSearchInput" type="search" placeholder="nama-repo/folder atau path…" autocomplete="off" aria-label="Cari sistem, repositori, atau folder" /><span class="home-search-domain-suffix" aria-hidden="true">.planetbintang.com</span></span>
+          <button type="submit" class="home-search-submit">Cari</button>
+        </form>
+      </section>
+
+      <section class="common-site-menu" data-system-page="system" aria-labelledby="commonSiteMenuTitle">
+        <div class="common-site-menu-heading">
+          <div><p class="eyebrow">MAIN MENU <span>/</span> ALL SERVICES</p><h2 id="commonSiteMenuTitle">SELURUH MENU UTAMA</h2><p>Semua menu utama ditampilkan langsung di halaman ini. Tidak ada kategori menu tambahan atau bagian menu lainnya.</p></div>
+          <a href="#cari" data-system-route="search" class="common-site-search-link">Cari di sistem <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="common-site-menu-grid">
+          <a class="common-site-menu-card" href="#repositories" data-system-route="repositories"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>Repositori</b><small>Indeks proyek, metadata, dan tautan sumber.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#fileManager" data-system-route="file-manager"><span class="common-site-menu-icon" aria-hidden="true">▣</span><span class="common-site-menu-copy"><b>RILE MANAJER</b><small>Jelajahi path, folder, dan berkas yang terindeks.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./aireber/"><span class="common-site-menu-icon" aria-hidden="true">✦</span><span class="common-site-menu-copy"><b>AI Reber</b><small>Studio asisten AI dan alat kerja Reber.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./irc/"><span class="common-site-menu-icon" aria-hidden="true">◉</span><span class="common-site-menu-copy"><b>IRC</b><small>Internasional Rile Chat · ruang percakapan dan identitas server.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/projects" data-system-route="projects"><span class="common-site-menu-icon" aria-hidden="true">☷</span><span class="common-site-menu-copy"><b>Proyek &amp; tugas</b><small>Kelola papan kerja dan daftar masalah lokal.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/analytics" data-system-route="analytics"><span class="common-site-menu-icon" aria-hidden="true">▥</span><span class="common-site-menu-copy"><b>Analitik</b><small>Ringkasan metrik dan kondisi snapshot.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#hosts" data-system-route="hosts"><span class="common-site-menu-icon" aria-hidden="true">◎</span><span class="common-site-menu-copy"><b>Domain &amp; host</b><small>Telusuri daftar domain dan host terpetakan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#platform/deployments" data-system-route="deployments"><span class="common-site-menu-icon" aria-hidden="true">⇧</span><span class="common-site-menu-copy"><b>Deploy &amp; rilis</b><small>Akses ringkasan deployment dan lingkungan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/help" data-system-route="workspace-help"><span class="common-site-menu-icon" aria-hidden="true">?</span><span class="common-site-menu-copy"><b>Bantuan</b><small>Panduan penggunaan fitur dan workspace.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/account" data-system-route="workspace-account"><span class="common-site-menu-icon" aria-hidden="true">⚙</span><span class="common-site-menu-copy"><b>Pengaturan</b><small>Preferensi dan pengaturan workspace.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vendordomain/pricing/"><span class="common-site-menu-icon" aria-hidden="true">₨</span><span class="common-site-menu-copy"><b>Harga dan Pembayaran</b><small>Katalog satuan REIC, estimasi harga, kebijakan OWNER, dan kanal pembayaran.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./dokumen/"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>REIC Dokumen</b><small>Pusat dokumen REIC, blueprint, spesifikasi komponen, dan referensi teknis.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+        
+
+          <a class="common-site-menu-card" href="./galeri/"><span class="common-site-menu-icon" aria-hidden="true">▧</span><span class="common-site-menu-copy"><b>GALERI</b><small>Koleksi gambar dan media Planetbintang.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vmdesktopreic/"><span class="common-site-menu-icon" aria-hidden="true">▣</span><span class="common-site-menu-copy"><b>VMDESKTOPREIC</b><small>Desktop virtual REIC dan ruang kerja layar.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./leksikon/"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>PERPUSTAKAAN</b><small>Kamus Digital Modern dan koleksi referensi.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vendordomain/"><span class="common-site-menu-icon" aria-hidden="true">◎</span><span class="common-site-menu-copy"><b>VENDORDOMAIN</b><small>Portal domain, layanan, dan modul platform.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./osmedia/"><span class="common-site-menu-icon" aria-hidden="true">▦</span><span class="common-site-menu-copy"><b>OSMEDIA</b><small>Lingkungan sistem dan aplikasi OSMEDIA.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#overview" data-system-route="system"><span class="common-site-menu-icon" aria-hidden="true">⌂</span><span class="common-site-menu-copy"><b>PORTAL</b><small>Pintu utama menuju layanan dan halaman situs.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#repositories" data-system-route="repositories"><span class="common-site-menu-icon" aria-hidden="true">⌘</span><span class="common-site-menu-copy"><b>CODE</b><small>Repositori, katalog fitur, branch, dan commit.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#aircloud" data-system-route="aircloud"><span class="common-site-menu-icon" aria-hidden="true">☁</span><span class="common-site-menu-copy"><b>AIR CLOUD</b><small>Konsol cloud, compute, storage, dan jaringan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          
+          
+          <a class="common-site-menu-card" href="#platform/pull-requests" data-system-route="pull-requests"><span class="common-site-menu-icon" aria-hidden="true">✓</span><span class="common-site-menu-copy"><b>REVIEW</b><small>Pull request, diskusi, dan antrean review.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          
+          <a class="common-site-menu-card" href="#platform/integrations" data-system-route="integrations"><span class="common-site-menu-icon" aria-hidden="true">⛓</span><span class="common-site-menu-copy"><b>INTEGRASI</b><small>Konektor platform, layanan, dan SNAPS/MCP.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          
+          <a class="common-site-menu-card" href="#manage/files" data-system-route="manage-files"><span class="common-site-menu-icon" aria-hidden="true">⚙</span><span class="common-site-menu-copy"><b>MANAGE</b><small>Pengelolaan file, storage, akses, dan konfigurasi.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#execute/run" data-system-route="execute-run"><span class="common-site-menu-icon" aria-hidden="true">▶</span><span class="common-site-menu-copy"><b>EXECUTE</b><small>Eksekusi aksi, jobs, console, dan log.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#enterprise/map" data-system-route="enterprise-map"><span class="common-site-menu-icon" aria-hidden="true">◇</span><span class="common-site-menu-copy"><b>ENTERPRISE</b><small>Peta layanan dan arsitektur enterprise.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="common-site-menu-footer"><span><i aria-hidden="true"></i> Seluruh menu utama tersedia pada tampilan ini</span><button type="button" data-sync-hub-trigger>Perbarui snapshot <span aria-hidden="true">↻</span></button></div>
+      </section>
+
+      <style id="home-reference-images-styles">
+        }
+      
+      /* Production homepage: hide only the floating OS MEDIA VM / REIC shortcuts, never the main PlanetBintang content. */
+      #osmedia-reic-launcher,#osmedia-reic-shell,[id*="osmedia-reic-launcher"],[class*="osmedia-reic-launcher"],[id*="osmedia"][id*="reic"][class*="float"],[class*="osmedia"][class*="reic"][class*="float"],[data-osmedia-reic-launcher],[data-floating-osmedia]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+      /* Keep the homepage in its normal document flow: no floating OS launcher, no artificial right-side blank area. */
+      body{overflow-x:hidden}
+      #overview,#repositories,#metricsOverview,.main-content{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+      .main-content{margin-left:auto;margin-right:auto}
+      .vm-home-showcase,.home-ai-gallery,.home-reference-images{position:relative;inset:auto;float:none;max-width:100%;box-sizing:border-box}
+      html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+      main,.main-content,.app-shell,.section-block,.platform-page,.enterprise-page,.tools-page,.snaps-page,.aircloud-page{max-width:100%;min-width:0;box-sizing:border-box}
+      img,iframe,video,canvas,svg{max-width:100%}
+      button,input,select,textarea{max-width:100%;min-width:0}
+      @media(max-width:760px){.main-content{padding-left:12px!important;padding-right:12px!important}.section-heading{gap:10px;flex-wrap:wrap}.toolbar,.fm-toolbar{flex-wrap:wrap}.fm-layout{grid-template-columns:minmax(0,1fr)!important}.fm-sidebar,.fm-inspector{min-width:0;max-width:100%}}
+
+
+      /* Kartu akses harga dan dokumen memiliki hierarki informasi khusus, tetap serasi dengan tema SNAPS. */
+      .common-site-menu-card[href="./vendordomain/pricing/"],
+      .common-site-menu-card[href="./dokumen/"]{min-height:142px;align-items:flex-start;background:linear-gradient(145deg,rgba(17,42,66,.96),rgba(7,18,34,.98));border-color:rgba(115,207,255,.32)}
+      .common-site-menu-card[href="./vendordomain/pricing/"] .common-site-menu-icon{color:#ffd27d}
+      .common-site-menu-card[href="./dokumen/"] .common-site-menu-icon{color:#83d8ff}
+      .common-site-menu-card[href="./vendordomain/pricing/"] .common-site-menu-copy b,
+      .common-site-menu-card[href="./dokumen/"] .common-site-menu-copy b{font-size:.92rem;letter-spacing:.045em}
+      .common-site-menu-card[href="./vendordomain/pricing/"] .common-site-menu-copy small,
+      .common-site-menu-card[href="./dokumen/"] .common-site-menu-copy small{line-height:1.65;max-width:42ch}
+      .common-site-menu-card[href="./vendordomain/pricing/"]:hover,
+      .common-site-menu-card[href="./dokumen/"]:hover{border-color:#73cfff;background:linear-gradient(145deg,#153b5a,#0a1b2d)}
+      @media(max-width:640px){.common-site-menu-card[href="./vendordomain/pricing/"],.common-site-menu-card[href="./dokumen/"]{min-height:112px}}
+    </style>
+<section class="provider-matrix" data-system-page="system" aria-labelledby="providerMatrixTitle">
+        <header><div><p>Antarmuka mengadopsi pola kerja umum tiap platform; konektor dan data live ditandai apa adanya.</p></div><span class="provider-matrix-badge">READ-ONLY ADAPTER MAP</span></header>
+        <div class="provider-grid">
+          <article class="provider-card provider-planet" aria-label="Planetbintang Sistem Model Planetbintang Versi 1"><div class="provider-orb" aria-hidden="true"><i></i><b></b></div><div class="provider-label"><span>PLANETBINTANG SISTEM</span><strong>MODEL PLANETBINTANG VERSI 1</strong></div></article>
+          <article class="provider-card provider-galaxy" aria-label="Galaxy Versi 1"><div class="provider-galaxy-art" aria-hidden="true"><i></i><b></b><em></em></div><div class="provider-label"><span>GALAXY</span><strong>VERSI 1</strong></div></article>
+          <article class="provider-card provider-universe" aria-label="Alamsemesta Versi 1"><div class="provider-universe-art" aria-hidden="true"><i></i><b></b><em></em><strong></strong></div><div class="provider-label"><span>ALAMSEMESTA</span><strong>VERSI 1</strong></div></article>
+          <article class="provider-card provider-magnet" aria-label="Listrikmagnet Versi 1"><div class="provider-magnet-art" aria-hidden="true"><i></i><b></b><em></em><strong></strong><span class="magnet-icon" aria-label="Ikon listrik magnet"><i></i><b></b><em></em></span></div><div class="provider-label"><span>LISTRIKMAGNET</span><strong>VERSI 1</strong></div></article>
+        </div>
+      </section>
+
+    <section id="workspace" class="workspace-section" data-system-page="workspace" hidden aria-label="Workspace Planetbintang">
+    <header class="workspace-heading">
+      <div><p class="eyebrow">WORKSPACE <span>/</span> PLANETBINTANG</p><h2>Ruang kerja sistem</h2><p class="section-description">Kelola tugas lokal, telusuri kode, dan pantau metadata repo. Perubahan lokal tetap berada di sistem snapshot ini.</p></div>
+      <div class="workspace-identity"><span class="workspace-avatar" id="workspaceAvatar">PB</span><span><b id="workspaceGreeting">Workspace lokal</b><small id="workspaceMode">Data tersimpan di browser ini</small></span></div>
+    </header>
+    <nav class="workspace-nav" id="workspaceNav" aria-label="Menu workspace" role="tablist">
+      <button type="button" role="tab" data-workspace-view="projects" aria-selected="true">▦ Proyek</button>
+      <button type="button" role="tab" data-workspace-view="issues" aria-selected="false">◎ Masalah</button>
+      <button type="button" role="tab" data-workspace-view="code" aria-selected="false">⌘ Code</button>
+      <button type="button" role="tab" data-workspace-view="analytics" aria-selected="false">▥ Analitik</button>
+      <button type="button" role="tab" data-workspace-view="account" aria-selected="false">⚙ Pengaturan akun</button>
+      <button type="button" role="tab" data-workspace-view="help" aria-selected="false">? Bantuan</button>
+      <button type="button" role="tab" data-workspace-view="ai" class="workspace-ai-tab" aria-selected="false">✦ AI</button>
+      <button type="button" role="tab" data-workspace-view="features" aria-selected="false">▤ Features</button>
+      <button type="button" role="tab" data-workspace-view="suite" aria-selected="false">✦ 25 Fitur Sistem</button>
+    </nav>
+
+    <section class="workspace-panel" data-workspace-panel="projects" role="tabpanel">
+      <div class="workspace-panel-heading"><div><p class="eyebrow">OVERVIEW <span>/</span> 01</p><h3>Proyek & papan tugas</h3><p>Susun pekerjaan per repositori dalam papan lokal sederhana.</p></div><span class="local-badge">LOCAL · BROWSER</span></div>
+      <div class="workspace-kpis"><article><small>REPO TERINDEKS</small><b id="wsRepoCount">—</b><span>snapshot lokal</span></article><article><small>TUGAS AKTIF</small><b id="wsTaskCount">0</b><span>tersimpan lokal</span></article><article><small>MASALAH LOKAL</small><b id="wsIssueCount">0</b><span>belum terkirim ke GitHub</span></article><article><small>HALAMAN AKTIF</small><b id="wsPagesCount">—</b><span>snapshot halaman</span></article></div>
+      <form id="taskCreateForm" class="workspace-create-form"><label><span>TUGAS BARU</span><input id="taskTitleInput" maxlength="140" required placeholder="Contoh: periksa formulir checkout" /></label><label><span>REPOSITORI</span><select id="taskRepoSelect"></select></label><label><span>STATUS</span><select id="taskStatusInput"><option value="backlog">Backlog</option><option value="progress">Dalam proses</option><option value="review">Review</option></select></label><button type="submit" class="workspace-primary">+ Tambah tugas</button></form>
+      <div class="kanban-board" id="taskBoard"><section class="kanban-column" data-task-column="backlog"><header><b>Backlog</b><span id="taskCountBacklog">0</span></header><div class="kanban-cards" id="taskBacklog"></div></section><section class="kanban-column" data-task-column="progress"><header><b>Dalam proses</b><span id="taskCountProgress">0</span></header><div class="kanban-cards" id="taskProgress"></div></section><section class="kanban-column" data-task-column="review"><header><b>Review</b><span id="taskCountReview">0</span></header><div class="kanban-cards" id="taskReview"></div></section></div>
+      <p class="workspace-note">Papan ini tersimpan di localStorage browser ini. Belum tersinkron sebagai Project GitHub.</p>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="issues" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ISSUE TRACKER <span>/</span> 02</p><h3>Masalah & diskusi</h3><p>Catat masalah, labeli, ubah status, dan tambahkan komentar secara lokal.</p></div><span class="local-badge">BELUM TERHUBUNG KE GITHUB ISSUES</span></div>
+      <div class="issue-workspace">
+        <aside class="issue-filters"><h4>Filter</h4><label>Repositori<select id="issueRepoFilter"></select></label><label>Status<select id="issueStatusFilter"><option value="all">Semua</option><option value="open">Terbuka</option><option value="closed">Selesai</option></select></label><label>Label<input id="issueLabelFilter" placeholder="mis. bug, UI" maxlength="32" /></label><form id="issueCreateForm"><label>Masalah baru<input id="issueTitleInput" required maxlength="140" placeholder="Ringkas masalah" /></label><button class="workspace-primary" type="submit">+ Buat masalah lokal</button></form></aside>
+        <div class="issue-list-pane"><div class="issue-list-heading"><b id="issueResultCount">Masalah lokal</b><small>Urut terbaru</small></div><div id="issueList" class="issue-list"></div></div>
+        <article id="issueDetail" class="issue-detail"><div class="workspace-empty">Pilih masalah di daftar atau buat masalah lokal baru.</div></article>
+      </div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="code" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">CODE WORKSPACE <span>/</span> 03</p><h3>Penampil & editor draft</h3><p>File yang tersedia pada snapshot lokal dapat dimuat. Edit disimpan sebagai draft lokal dan tidak melakukan commit/deploy.</p></div><span class="local-badge">TANPA EKSEKUSI KODE</span></div>
+      <section class="code-dashboard-overview" aria-label="Ringkasan Code Workspace">
+        <div class="code-dashboard-topline"><span class="code-live-dot"></span><span>PLANETBINTANG / CODE PLATFORM</span><span class="code-topline-rule"></span><small>DEVELOPMENT WORKSPACE</small></div>
+        <div class="code-dashboard-intro"><div><p class="code-kicker">GIT &amp; DEV PLATFORM</p><h4>Bangun, tinjau, dan kelola kode.</h4><p>Ruang kerja terpadu untuk menjelajahi repositori, membuka sumber file, menyusun draft, dan memeriksa perubahan.</p><div class="code-dashboard-links"><a href="#fileManager" data-system-route="file-manager">▣ Jelajahi File</a><a href="#repositories" data-system-route="repositories">⌘ Repositori</a><a href="#workspace/features" data-system-route="features">▤ Fitur Pengembangan</a></div></div><div class="code-hero-art" aria-hidden="true"><span>&lt;/&gt;</span><i></i><b></b><em></em></div></div>
+        <div class="code-overview-grid">
+          <article><span class="code-overview-icon">▣</span><div><small>SUMBER KODE</small><b>Repositori &amp; File</b><p>Telusuri sumber yang tersedia pada snapshot.</p></div><span class="code-state">READ</span></article>
+          <article><span class="code-overview-icon">⌘</span><div><small>EDITOR</small><b>Draft Workspace</b><p>Edit dan simpan perubahan secara lokal.</p></div><span class="code-state">LOCAL</span></article>
+          <article><span class="code-overview-icon">✓</span><div><small>PEMERIKSAAN</small><b>Validasi Kode</b><p>Periksa format JSON dan sintaks yang didukung.</p></div><span class="code-state">CHECK</span></article>
+          <article><span class="code-overview-icon">⇧</span><div><small>DELIVERY</small><b>GitHub Workflow</b><p>Gunakan GitHub untuk commit dan deployment.</p></div><span class="code-state">LINK</span></article>
+        </div>
+      </section>
+      <div class="code-toolbar"><label>Repo<select id="codeRepoSelect"></select></label><label>Path file<input id="codePathInput" placeholder="Pilih file dari RILE MANAJER" readonly /></label><button id="codePickFile" type="button" class="workspace-secondary">Pilih di RILE MANAJER</button><span id="codeGithubLink" class="workspace-secondary">Snapshot lokal aktif</span></div>
+      <div class="code-status" id="codeStatus" aria-live="polite">Pilih file dari RILE MANAJER. Isi repo privat mengikuti data yang tersedia pada snapshot lokal.</div>
+      <label class="visually-hidden" for="codeEditor">Editor draft lokal</label><textarea id="codeEditor" class="code-editor" spellcheck="false" autocapitalize="off" placeholder="Isi file publik akan tampil di sini. Untuk file yang tidak ada di snapshot, gunakan konten lokal; editor tetap berjalan di browser."></textarea>
+      <div class="code-actions"><button id="codeSaveDraft" class="workspace-primary" type="button">Simpan draft lokal</button><button id="codeRestoreSource" class="workspace-secondary" type="button">Pulihkan sumber</button><button id="codeFormatJson" class="workspace-secondary" type="button">Format JSON</button><button id="codeCheckSyntax" class="workspace-secondary" type="button">Periksa sintaks</button><button id="codeDownload" class="workspace-secondary" type="button">Unduh draft</button><span id="codeDirtyState">Belum ada perubahan</span></div>
+      <section class="code-advanced-grid" aria-label="Advanced code tools">
+        <article class="code-advanced-card code-multifile-card">
+          <header><span class="code-advanced-symbol">▤</span><div><small>WORKSPACE FILES</small><h4>Draft multi-file</h4></div><span id="codeDraftCount" class="code-advanced-count">0</span></header>
+          <p>Daftar file yang pernah disimpan sebagai draft pada browser ini. Pilih item untuk kembali mengeditnya.</p>
+          <div id="codeDraftList" class="code-draft-list"><div class="code-advanced-empty">Belum ada draft tersimpan.</div></div>
+        </article>
+        <article class="code-advanced-card code-source-card">
+          <header><span class="code-advanced-symbol">⑂</span><div><small>SOURCE CONTROL</small><h4>GitHub repository</h4></div><span class="code-advanced-count">LINK</span></header>
+          <p id="codeSourceRepoName">Pilih repositori pada toolbar editor untuk melihat pintasan GitHub.</p>
+          <div class="code-git-links" id="codeGitLinks">
+            <a data-git-link="home" href="https://github.com/planetbintang/.L" target="_blank" rel="noopener noreferrer">Repositori ↗</a>
+            <a data-git-link="branches" href="https://github.com/planetbintang/.L/branches" target="_blank" rel="noopener noreferrer">Branches ↗</a>
+            <a data-git-link="commits" href="https://github.com/planetbintang/.L/commits" target="_blank" rel="noopener noreferrer">Commit history ↗</a>
+            <a data-git-link="pulls" href="https://github.com/planetbintang/.L/pulls" target="_blank" rel="noopener noreferrer">Pull requests ↗</a>
+            <a data-git-link="actions" href="https://github.com/planetbintang/.L/actions" target="_blank" rel="noopener noreferrer">Actions / CI ↗</a>
+            <a data-git-link="releases" href="https://github.com/planetbintang/.L/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+          </div>
+          <div class="code-branch-info"><span>Cabang default dari snapshot</span><b id="codeDefaultBranch">Belum diketahui</b></div>
+          <small class="code-advanced-footnote">Tautan membuka halaman GitHub sebenarnya. Commit, push, merge, dan pengelolaan branch dilakukan setelah login di GitHub.</small>
+        </article>
+        <article class="code-advanced-card code-terminal-card">
+          <header><span class="code-advanced-symbol">›_</span><div><small>DEVELOPER CONSOLE</small><h4>Perintah Git</h4></div><span class="code-advanced-count">REFERENCE</span></header>
+          <p>Contoh perintah untuk terminal lokal. Salin sesuai kebutuhan; panel ini tidak menjalankan perintah di server.</p>
+          <div class="code-command-list">
+            <label><span>Periksa status</span><code>git status</code><button type="button" data-copy-command="git status">Salin</button></label>
+            <label><span>Lihat branch</span><code>git branch --all</code><button type="button" data-copy-command="git branch --all">Salin</button></label>
+            <label><span>Riwayat commit</span><code>git log --oneline -10</code><button type="button" data-copy-command="git log --oneline -10">Salin</button></label>
+            <label><span>Periksa perubahan</span><code>git diff</code><button type="button" data-copy-command="git diff">Salin</button></label>
+          </div>
+          <div id="codeCommandStatus" class="code-command-status" aria-live="polite">Perintah hanya sebagai referensi terminal lokal.</div>
+        </article>
+      </section>
+      <p class="workspace-note">Draft disimpan hanya pada browser perangkat ini. Tidak ada file privat yang diambil dari server publik; tidak ada tombol tulis, run, atau deploy otomatis. Perubahan tetap tersimpan sebagai draft lokal.</p>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="analytics" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ANALYTICS <span>/</span> 04</p><h3>Analitik sistem</h3><p>Ringkasan nyata dari snapshot repo dan pohon Git; bukan metrik pengunjung situs.</p></div><span class="local-badge">SNAPSHOT READ-ONLY</span></div>
+      <div class="analytics-kpis"><article><small>REPO</small><b id="analyticsRepos">—</b></article><article><small>PATH TERINDEKS</small><b id="analyticsPaths">—</b></article><article><small>FILE</small><b id="analyticsFiles">—</b></article><article><small>VIEW GITHUB 14 HARI</small><b id="analyticsViews">—</b></article><article><small>CLONE GITHUB 14 HARI</small><b id="analyticsClones">—</b></article></div>
+      <div class="analytics-grid"><article class="analytics-card"><h4>Bahasa utama terdeteksi</h4><div id="languageChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Jenis sistem</h4><div id="systemChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Visibilitas repositori</h4><div id="visibilityChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Aktivitas lokal workspace</h4><div id="localActivityChart" class="bar-chart"></div><small class="analytics-footnote">Tugas dan masalah lokal hanya terlihat pada browser ini.</small></article></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="ai" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">AI REBER <span>/</span> 06</p><h3>Re:Bersama di workspace Planetbintang</h3><p>Chat Reber terpasang di dalam menu .L dan membaca workspace RILE MANAJER yang sama.</p></div><span class="local-badge">FILE MANAGER LINKED</span></div>
+      <div class="reber-embedded panel">
+        <header class="reber-embedded-header"><div class="reber-embedded-brand"><span>Re</span><div><b>AI REBER</b><small>AlluniverS_OS · Planetbintang</small></div></div><a class="workspace-secondary" href="./aireber/">Buka AI Studio lengkap ↗</a></header>
+        <div class="reber-embedded-layout"><aside class="reber-embedded-context"><b>Workspace aktif</b><p id="reberWorkspaceStatus">Memeriksa RILE MANAJER…</p><small>Perintah: daftar file · baca file · tulis file · hapus file</small></aside><div class="reber-embedded-chat"><div id="reberEmbeddedMessages" class="reber-embedded-messages" role="log" aria-live="polite"><article class="reber-embedded-message assistant"><b>AI Reber</b><p>Re:Bersama. Saya siap membantu workspace RILE MANAJER Planetbintang.</p></article></div><form id="reberEmbeddedForm" class="reber-embedded-form"><textarea id="reberEmbeddedInput" rows="2" placeholder="Tanyakan sesuatu atau gunakan perintah RILE MANAJER…" aria-label="Pesan AI Reber"></textarea><button class="workspace-primary" type="submit">Kirim</button></form><div class="reber-embedded-quick"><button type="button" data-reber-prompt="daftar file">Daftar file</button><button type="button" data-reber-prompt="baca file ">Baca file</button><button type="button" data-reber-prompt="tulis file catatan.txt: ">Tulis file</button><button type="button" data-reber-prompt="hapus file ">Hapus file</button></div></div></div>
+        <p class="workspace-note">Mode panel .L berjalan aman di browser dan tersinkron ke <code>/workspace</code>. Untuk streaming model AI penuh, gunakan AI Studio lengkap dengan backend server yang terhubung.</p>
+      </div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="account" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ACCOUNT SETTINGS <span>/</span> 05</p><h3>Pengaturan akun & workspace</h3><p>Preferensi lokal, tidak mengubah identitas atau pengaturan GitHub.</p></div><span class="local-badge">PERANGKAT INI</span></div>
+      <div class="account-layout"><aside class="account-menu"><a href="#profileSettings" class="active">♙ Profil lokal</a><a href="#securitySettings">◇ Keamanan</a><a href="#integrationSettings">⌁ Integrasi</a><a href="#notificationSettings">♧ Notifikasi</a></aside><form id="profileForm" class="account-form"><section id="profileSettings"><h4>Profil tampilan</h4><label>Nama tampilan<input id="profileName" maxlength="60" placeholder="Nama yang tampil di workspace" /></label><label>Email (opsional, hanya lokal)<input id="profileEmail" type="email" maxlength="120" placeholder="nama@example.com" /></label></section><section id="securitySettings"><h4>Preferensi workspace</h4><label>Repo awal RILE MANAJER<select id="defaultRepoSelect"></select></label><label>Tema tampilan<select id="workspaceTheme"><option value="white">Putih + biru</option><option value="soft">Putih lembut + biru</option></select></label></section><section id="integrationSettings"><h4>Konektor & izin</h4><div class="integration-row"><span><b>GitHub</b><small>Snapshot publik tersedia; penulisan membutuhkan OAuth/backend.</small></span><em class="status-connected">SNAPSHOT</em></div><div class="integration-row"><span><b>AI provider</b><small>Belum terhubung ke runtime situs. Kunci API tidak pernah ditaruh di browser.</small></span><em class="status-pending">BELUM TERHUBUNG</em></div><div class="integration-row"><span><b>Eksekusi / deploy</b><small>Belum tersedia dari snapshot halaman statis.</small></span><em class="status-pending">NONAKTIF</em></div></section><section id="notificationSettings"><h4>Data lokal</h4><p>Profil, draft kode, papan tugas, masalah, dan permintaan AI hanya disimpan di localStorage browser ini.</p></section><button class="workspace-primary" type="submit">Simpan preferensi lokal</button><span id="profileSaveStatus" aria-live="polite"></span></form></div>
+    </section>
+
+    <section class="workspace-panel ai-panel" data-workspace-panel="ai" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">AI REBER <span>/</span> SAFE CHAT</p><h3>Asisten sistem Planetbintang</h3><p>Chat lokal untuk navigasi sistem, registry fitur, RILE MANAJER, dan bantuan umum. Mode ini tidak menjanjikan jawaban selalu benar atau akses unlimited ke provider AI.</p></div><span class="local-badge">LOCAL · NO API KEY</span></div>
+      <div class="ai-chat-shell"><div class="ai-chat-top"><label>Repo konteks<select id="aiRepoSelect"></select></label><span id="aiChatMode">Mode lokal · kuota browser</span><button id="aiChatClear" class="workspace-secondary" type="button">Bersihkan chat</button></div><div id="aiChatMessages" class="ai-chat-messages" role="log" aria-live="polite"></div><form id="aiChatForm" class="ai-chat-form"><textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Tanyakan tentang menu, filesystem, fitur, kode, atau minta langkah kerja…" required></textarea><button class="workspace-primary" type="submit">Kirim ke AI Reber</button></form><div class="ai-quick-actions"><button type="button" data-ai-chat-prompt="Jelaskan cara memakai Feature Registry dan membuka filesystem virtual.">Jelaskan Feature Registry</button><button type="button" data-ai-chat-prompt="Buatkan checklist pemeriksaan repository yang aman.">Checklist repo aman</button><button type="button" data-ai-chat-prompt="Apa batasan mode AI lokal ini?">Cek batasan AI</button></div></div>
+      <div class="ai-legacy-tools"><label class="visually-hidden" for="aiPrompt">Permintaan AI lama</label><textarea id="aiPrompt" hidden></textarea><button id="aiSaveRequest" type="button" hidden></button><button id="aiClearRequest" type="button" hidden></button><select id="aiRepoSelectLegacy" hidden></select><div id="aiHistory" hidden></div><span id="aiStatus" hidden></span></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="features" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">FEATURE REGISTRY <span>/</span> 07</p><h3>Submenu fitur sistem</h3><p>Indeks belasan ribu fitur virtual yang terhubung ke RILE MANAJER. Aksi di halaman ini hanya simulasi aman dan tidak menjalankan kode repository.</p></div><span class="local-badge">SAFE SIMULATION</span></div>
+      <div class="feature-toolbar"><label>Domain<select id="featureDomainFilter"><option value="all">Semua domain</option></select></label><label>Ekstensi<select id="featureExtensionFilter"><option value="all">Semua ekstensi</option><option value="html">.HTML</option><option value="css">.CSS</option><option value="js">.JS</option><option value="nz">.NZ</option></select></label><label class="feature-query">Cari fitur<input id="featureQuery" type="search" placeholder="domain, feature, atau nomor…" /></label><button id="featureReset" class="workspace-secondary" type="button">Reset</button></div>
+      <div class="feature-kpis"><article><small>FITUR TERDAFTAR</small><b id="featureTotal">—</b><span>registry virtual</span></article><article><small>DOMAIN</small><b id="featureDomainCount">—</b><span>jenis sistem</span></article><article><small>BUCKET</small><b id="featureBucketCount">—</b><span>lazy-load</span></article><article><small>STATUS</small><b id="featureRuntimeStatus">SAFE</b><span>tidak menjalankan kode</span></article></div>
+      <div class="feature-layout"><section class="feature-table-wrap"><div class="feature-table-heading"><b id="featureResultCount">Memuat fitur…</b><span id="featureSyncStatus">Manifest belum dimuat</span></div><div id="featureList" class="feature-list" role="list"></div></section><aside class="feature-inspector"><p class="eyebrow">FEATURE INSPECTOR</p><h4 id="featureInspectorTitle">Pilih fitur</h4><div id="featureInspectorData" class="feature-inspector-data">Pilih satu fitur untuk melihat path, tipe file, domain, dan preview kode.</div><pre id="featurePreview" class="feature-preview" hidden></pre><div class="feature-actions"><button id="featureSimulate" class="workspace-primary" type="button" disabled>Simulasikan</button><button id="featureOpenFs" class="workspace-secondary" type="button" disabled>Buka filesystem</button></div><p id="featureActionStatus" class="workspace-note">Mode aman: hanya membaca manifest dan membuat hasil simulasi lokal.</p></aside></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="suite" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">WORKSPACE SYSTEM <span>/</span> 25 × 6</p><h3>25 Fitur Utama · 150 Subfitur</h3><p>Pusat kendali ruang kerja PlanetBintang. Pilih subfitur untuk melihat ringkasan fungsi dan ruang kerja terkait.</p></div><span class="local-badge">KATALOG WORKSPACE</span></div>
+      <section class="workspace-feature-hub" aria-label="Katalog 25 fitur dan 150 subfitur">
+        <div class="workspace-feature-head"><div><p class="eyebrow">SYSTEM LIBRARY / FEATURE INDEX</p><h3>Jelajahi fitur ruang kerja</h3><p>25 kelompok fitur dengan enam subfitur terstruktur pada setiap kelompok.</p></div><input id="workspaceFeatureSearch" class="workspace-feature-search" type="search" placeholder="Cari fitur atau subfitur…" aria-label="Cari fitur dan subfitur workspace"></div>
+        <div class="workspace-feature-summary"><span><b>25</b> FITUR UTAMA</span><span><b>150</b> SUBFITUR</span><span><b>6</b> SUBFITUR / FITUR</span></div>
+        <div id="workspaceFeatureGrid" class="workspace-feature-grid"></div>
+        <p id="workspaceFeatureEmpty" class="workspace-feature-empty">Tidak ada fitur yang cocok dengan pencarian.</p>
+        <div id="workspaceFeatureStatus" class="workspace-note" role="status" aria-live="polite">Pilih salah satu subfitur untuk melihat penjelasan dan area kerjanya.</div>
+      </section>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="help" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">HELP CENTER <span>/</span> 06</p><h3>Pusat bantuan & komunitas</h3><p>Panduan memakai dashboard dan tautan dukungan ke repo sumber.</p></div></div>
+      <div class="help-search"><span>⌕</span><input id="helpSearch" placeholder="Cari panduan, file, konektor…" aria-label="Cari panduan bantuan" /></div><div class="help-cards" id="helpCards"><article><b>▤ Dokumentasi sistem</b><span>README, model data, snapshot dan batas runtime tersedia di paket lokal.</span><small>Baca dari paket snapshot</small></article><article><b>⚑ Pemeriksaan lokal</b><span>Validasi route, manifest, data tree, dan status sinkronisasi dilakukan di browser.</span><small>Mode independen</small></article><article><b>◎ Katalog repositori</b><span>Daftar repositori berasal dari snapshot tersimpan tanpa membuka provider eksternal.</span><small>Katalog snapshot</small></article><article><b>▧ RILE MANAJER</b><span>Pilih repo, mulai dari `/`, lalu buka folder. SHA adalah identitas objek snapshot.</span><small>Tip penggunaan</small></article><article><b>⌘ Editor draft</b><span>Isi file yang tersedia pada snapshot dan draft tetap diproses lokal.</span><small>Privasi kode</small></article><article><b>✦ AI & eksekusi</b><span>Fitur lokal memakai allowlist dan tidak membuka URL eksternal.</span><small>Batas platform</small></article></div></div></div></div>
+      <div class="ai-safety"><b>Integrasi belum aktif.</b> Untuk AI yang benar-benar membaca/mengubah repo, mengeksekusi skrip, dan deploy, diperlukan backend privat dengan autentikasi terpisah, penyimpanan secret server-side, sandbox terisolasi, persetujuan perubahan, serta pipeline deployment. UI ini tidak menyimpan token, tidak mengirim source code, tidak mengeksekusi perintah, dan tidak membuat klaim bahwa operasi telah berjalan.</div>
+    </section>
+  </section>
+
+    <section class="platform-page" id="platformPage" data-system-page="platform" hidden aria-label="Halaman fitur platform"><div id="platformContent"></div></section>
+    <section class="enterprise-page" id="enterpriseMapPage" data-system-page="enterprise" hidden aria-label="Enterprise Map List — Hyper-Enterprise Master Registry"><div id="enterpriseMapContent" class="enterprise-map-shell"></div></section>
+    <section class="tools-page" id="toolsPage" data-system-page="tools" hidden aria-label="Halaman Manage dan Execute"><div id="toolsContent"></div></section>
+    <section class="snaps-page" id="snapsPage" data-system-page="snaps" hidden aria-label="SNAPS — hub konektor MCP, sumber kode, AI Studio, dan RAG pustaka"><div id="snapsContent"></div></section>
+
+    <section class="aircloud-page" id="airCloudPage" data-system-page="aircloud" hidden aria-label="BigCloud AirCloud — sistem pusat data terpadu Planetbintang">
+      <div class="ac-shell" id="airCloudShell">
+        <header class="ac-top">
+          <div class="ac-top-brand"><span class="ac-top-icon" aria-hidden="true">☁️</span><div><p class="eyebrow">BIGCLOUD <span>/</span> AIRCLOUD DATA CENTER</p><h2 id="airCloudPageTitle">BigCloud AirCloud</h2><p class="ac-top-description">Satu pusat kendali untuk komputasi, jaringan, penyimpanan, basis data, AI, keamanan, dan seluruh layanan data Planetbintang.</p></div></div>
+          <div class="ac-top-actions"><span class="tools-badge" id="airCloudStorageBadge">DATA CENTER · SIAP</span><button class="workspace-secondary" type="button" id="airCloudSyncAll">Sinkron semua menu utama ke airz/</button></div>
+        </header>
+        <div class="ac-stats" id="airCloudStats"></div>
+        <div class="ac-layout">
+          <aside class="ac-sidebar" aria-label="Navigasi hierarkis Air Cloud">
+            <div class="ac-sidebar-head"><h3>Navigasi Layanan</h3><input id="airCloudSearch" type="search" placeholder="Cari menu, kode AC-M…, atau rute…" aria-label="Cari menu Air Cloud" /><p class="ac-sidebar-status" id="airCloudSidebarStatus">Memuat registry…</p></div>
+            <nav class="ac-nav" id="airCloudSidebarNav"></nav>
+          </aside>
+          <div class="ac-content" id="airCloudContent"><div id="airCloudPage"><!-- halaman menu dirender di sini --></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block safari-search-page" id="searchPage" data-system-page="search" hidden aria-label="Mesin pencari PlanetBintang">
+      <div class="safari-browser">
+        <header class="safari-toolbar" aria-label="Bilah pencarian">
+          <div class="safari-window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="safari-address-wrap">
+            <span class="safari-address-icon" aria-hidden="true">⌕</span>
+            <form id="globalSearchForm" class="safari-search-form" role="search">
+              <label class="visually-hidden" for="globalSearchInput">Kata kunci atau alamat URL</label>
+              <input id="globalSearchInput" name="q" type="search" placeholder="Masukkan domain, URL, atau kata kunci…" autocomplete="off" spellcheck="false" />
+              <button class="safari-search-submit icon-button" type="submit"><span aria-hidden="true">⌕</span> CARI</button>
+            </form>
+          </div>
+          <span class="safari-url-label" aria-label="PlanetBintang Domain Index">.NZ INDEX</span>
+        </header>
+        <main class="safari-results-page">
+          <section class="safari-search-hero">
+            <div class="safari-start-mark" aria-hidden="true">PB</div>
+            <p class="safari-eyebrow">PLANETBINTANG · .NZ DOMAIN INDEX</p>
+            <h2>PENCARIAN DOMAIN &amp; WEB</h2>
+            <p class="safari-description">Telusuri registri domain PlanetBintang, katalog AL.L DATA.MEDIA, URL, dan referensi web dari satu tempat.</p>
+            <form id="safariStartForm" class="safari-start-form" role="search">
+              <label class="visually-hidden" for="safariStartInput">Kata kunci pencarian</label>
+              <span class="safari-address-icon" aria-hidden="true">⌕</span>
+              <input id="safariStartInput" name="q" type="search" placeholder="Cari domain atau masukkan kata kunci…" autocomplete="off" />
+              <button class="safari-search-submit icon-button" type="submit"><span aria-hidden="true">⌕</span> CARI</button>
+            </form>
+            <nav class="safari-search-types" aria-label="Jenis pencarian">
+              <a class="is-active" data-search-type="all" href="#cari" aria-pressed="true">SEMUA</a>
+              <a data-search-type="domain" href="#cari" aria-pressed="false">DOMAIN</a>
+              <a data-search-type="web" href="#cari" aria-pressed="false">REFERENSI WEB</a>
+            </nav>
+          </section>
+          <section class="safari-results" aria-live="polite" aria-label="Daftar hasil pencarian">
+            <div class="safari-results-heading"><div><p class="safari-eyebrow">SEARCH RESULTS</p><h3 id="safariResultsTitle">HASIL PENCARIAN DOMAIN DAN WEB</h3></div><span id="safariResultsCount">SIAP</span></div>
+            <p id="safariResultsStatus" class="safari-results-status">Ketik query atau domain pada bilah pencarian atas. Daftar hasil akan muncul di area ini.</p>
+            <div id="safariResultsList" class="safari-results-list">
+              <article class="safari-result-card safari-result-placeholder"><span class="safari-result-icon">⌕</span><div><strong>Mulai pencarian web</strong><p>Hasil dari registri .NZ dan katalog domain AL.L akan ditampilkan di area ini.</p></div></article>
+            </div>
+          </section>
+          <p class="safari-search-caption">SUMBER DATA <strong>.NZ + AL.L / DATA.MEDIA</strong> · REFERENSI WEB</p>
+        </main>
+      </div>
+    </section>
+
+    <section class="section-block file-manager-section" id="fileManager" data-system-page="file-manager" hidden aria-labelledby="fileManagerTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">FILE SYSTEM <span>/</span> 0.1</p><h2 id="fileManagerTitle">BERANDA FILE</h2><p class="section-description">Telusuri pohon folder dan file seluruh repo terpilih dari path `/`. Kartu file berukuran 40×60 px; klik untuk memilih, folder untuk masuk.</p></div>
+          <div class="file-manager-brand"><img src="./folder-3d-icon.jpg" alt="Ikon folder sistem Planetbintang" /><span>ROOT PATH <b>/</b></span></div>
+        </div>
+        <section class="fm-github-catalog panel" aria-labelledby="fmGithubCatalogTitle">
+          <div class="fm-github-catalog-heading"><div><p class="eyebrow">CODE <span>/</span> GITHUB INDEX</p><h3 id="fmGithubCatalogTitle">Katalog Repositori GitHub</h3><p>Repositori ditampilkan langsung di RILE MANAJER. Pilih nama untuk membuka sumber atau telusuri berkas pada cabang default.</p></div><a class="text-button" href="#fileManager" data-system-route="file-manager">Buka pohon file ↓</a></div>
+          <div class="fm-github-catalog-tools"><label><span>CARI REPOSITORI</span><input id="fmGithubRepoSearch" type="search" placeholder="Cari nama repositori…" autocomplete="off" /></label><button class="text-button" id="fmGithubRepoRefresh" type="button">Segarkan daftar</button><span id="fmGithubRepoCount" aria-live="polite">Memuat katalog…</span></div>
+          <div id="fmGithubRepoCards" class="fm-github-repo-grid" aria-live="polite"></div>
+        </section>
+        <div class="fm-toolbar panel">
+          <label class="fm-repo-label"><span>REPOSITORY</span><select id="fileRepoSelect" aria-label="Pilih repositori"></select></label>
+          <button class="text-button" id="fileUpButton" type="button" disabled>↑ Folder atas</button>
+          <form class="fm-path-form" id="filePathForm"><label><span>PATH</span><input id="filePathInput" value="/" autocomplete="off" spellcheck="false" aria-label="Path folder" /></label><button class="text-button" type="submit">Buka</button></form>
+          <label class="fm-search"><span aria-hidden="true">⌕</span><input id="fileSearchInput" type="search" placeholder="Cari pada item folder termuat" autocomplete="off" aria-label="Cari di daftar folder yang dimuat" /></label>
+          <label class="fm-extension-label"><span>JENIS KODE</span><select id="fileExtensionFilter" aria-label="Filter ekstensi kode"><option value="all">Semua ekstensi</option><option value="html">.HTML</option><option value="css">.CSS</option><option value="js">.JS</option><option value="nz">.NZ</option></select></label>
+        </div>
+        <div class="fm-status" aria-live="polite"><span id="fileTreeStatus">Memuat peta pohon…</span><span id="fileIntegrityStatus">Integritas struktur: —</span><span id="fileActivityStatus">Aktivitas: —</span></div>
+        <div class="fm-layout">
+          <aside class="fm-sidebar" aria-label="Repositori dan folder pada tingkat ini"><div class="fm-pane-heading">REPOSITORI</div><div id="fileRepoShortcuts" class="fm-repo-shortcuts"></div><div class="fm-pane-heading fm-pane-heading-sub">FOLDER / PATH</div><button class="fm-root-button" id="fileRootButton" type="button">/ root</button><div id="fileFolderShortcuts" class="fm-folder-shortcuts"></div></aside>
+          <section class="fm-browser" aria-label="Isi folder">
+            <nav id="fileBreadcrumbs" class="fm-breadcrumbs" aria-label="Breadcrumb path"></nav>
+            <div id="fileTiles" class="file-tiles" role="list" aria-label="Kartu folder dan file"></div>
+            <button id="fileLoadMoreButton" class="text-button fm-load-more" type="button" hidden>Muat halaman berikutnya</button>
+            <div id="fileEmpty" class="fm-empty" hidden>Tidak ada item di path ini.</div>
+          </section>
+          <aside class="fm-inspector" aria-label="Informasi item dan penilaian statis">
+            <div class="fm-pane-heading">STATIC ASSESSMENT</div>
+            <h3 id="fileSelectionTitle">Pilih file atau folder</h3>
+            <div id="fileSelectionData" class="fm-selection-data">Isi file tidak dimuat. Penilaian memakai metadata tree, Git SHA, mode, ukuran, bahasa dan nama entry point.</div>
+            <a id="fileOpenGitHub" class="repo-action primary fm-open-link" href="#" hidden>Path snapshot lokal</a>
+            <button id="fileOpenEditorButton" class="repo-action fm-open-link" type="button" hidden>Buka editor lokal</button>
+            <div class="fm-assessment-note">Tidak menjalankan kode repo dan bukan audit kerentanan. Jalur rahasia/credential terdeteksi disaring.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="settings-panel panel" id="settingsPanel" hidden aria-labelledby="settingsTitle">
+        <div class="section-heading compact"><div><p class="eyebrow">KONFIGURASI LOKAL</p><h2 id="settingsTitle">Pengaturan dashboard</h2></div><button class="text-button" id="closeSettings" type="button">Tutup</button></div>
+        <div class="settings-grid">
+          <div class="setting-item"><span><b>Root sistem</b><small>Alias simbolik `.` → owner `planetbintang`</small></span><code>.</code></div>
+          <div class="setting-item"><span><b>Konektor data</b><small>Sumber snapshot → indeks statis</small></span><code id="connectorState">—</code></div>
+          <div class="setting-item"><span><b>Mode tampilan</b><small>Preferensi hanya tersimpan di browser ini</small></span><button class="text-button" id="themeButton" type="button">Ganti tema</button></div>
+          <div class="setting-item"><span><b>Privasi anggota</b><small>Nama, email, ID anggota dan identitas pengunjung tidak dikumpulkan.</small></span><code>TERSEMBUNYI</code></div>
+          <div class="setting-item"><span><b>Sinkronisasi</b><small>Snapshot tersimpan dan diproses secara lokal.</small></span><code id="syncState">—</code></div>
+          <div class="setting-item"><span><b>Refresh snapshot</b><small>Memuat ulang snapshot yang telah dipublikasikan, tanpa mengirim data pengguna.</small></span><button class="text-button" id="reloadButton" type="button">Muat ulang</button></div>
+        </div>
+      </section>
+
+      <section class="section-block" id="repositories" data-system-page="repositories" hidden aria-labelledby="repoTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">SYSTEM INDEX <span>/</span> 01</p><h2 id="repoTitle">Repositori & aplikasi</h2><p class="section-description">Nama dan tautan privat terlihat di dashboard publik sesuai instruksi pemilik. Isi kode tetap berada di GitHub dan memerlukan login.</p></div>
+          <span class="text-link">Profil snapshot lokal</span>
+        </div>
+        <div class="toolbar panel">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari nama, bahasa, sistem…" autocomplete="off" aria-label="Cari repositori" /></label>
+          <label class="select-wrap"><span class="visually-hidden">Filter visibilitas</span><select id="visibilityFilter"><option value="all">Semua visibilitas</option><option value="public">Publik</option><option value="private">Privat</option></select></label>
+          <label class="select-wrap"><span class="visually-hidden">Filter jenis aplikasi</span><select id="appFilter"><option value="all">Semua tipe aplikasi</option></select></label>
+          <button class="text-button" id="clearFilters" type="button">Reset</button>
+        </div>
+        <div class="results-line"><span id="resultCount">Memuat repositori…</span><span class="readonly-pill"><i></i> READ ONLY · TIDAK MENJALANKAN KODE</span></div>
+        <div class="repo-grid" id="repoGrid" aria-live="polite"><div class="loading-card">Memuat indeks sistem…</div></div>
+      </section>
+
+      <section class="section-block host-section" id="hosts" data-system-page="hosts" hidden aria-labelledby="hostTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">NETWORK MAP <span>/</span> 02</p><h2 id="hostTitle">Domain, host & DNS publik</h2><p class="section-description">Pemetaan memakai domain publik dari metadata repositori dan alamat DNS publik saat snapshot dibuat. IP bersama GitHub dapat berubah.</p></div>
+          <span class="snapshot-date" id="dnsUpdated">DNS snapshot: —</span>
+        </div>
+        <div class="host-grid" id="hostGrid"><div class="loading-card">Menyiapkan peta host…</div></div>
+      </section>
+
+
+      <section class="privacy-note panel" id="systemPrivacy" data-system-page="system" aria-label="Deskripsi sistem dan penyimpanan">
+        <span class="privacy-symbol" aria-hidden="true">i</span>
+        <div><strong>Deskripsi sistem dan penyimpanan lokal</strong><p>Sistem terintegrasi untuk mengelola kode, workspace, repositori, review, delivery, insight, RILE MANAJER, dan aktivitas proyek dalam satu root Planetbintang. Data RILE MANAJER tersimpan pada IndexedDB dan preferensi/workspace tertentu pada localStorage browser ini. Kapasitas mengikuti kuota browser/perangkat, dan data lokal tidak otomatis tersinkron antarperangkat.</p></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="footer-brand" href="#top" data-system-route="system"><img src="./media/brand/planetbintang-logo.svg" alt="" /> PLANETBINTANG <b>.</b></a><span id="footerSnapshot">Indeks statis · sumber snapshot lokal</span><span class="footer-source">Source dashboard · snapshot lokal</span></footer>
+    <noscript><div class="noscript">Aktifkan JavaScript untuk memfilter dan menampilkan indeks dashboard.</div></noscript>
+
+    <script>
+      (() => {
+        const frame = document.getElementById('searchSourceFrame');
+        const open = document.getElementById('searchSourceOpen');
+        const status = document.getElementById('searchSourceStatus');
+        const choices = [...document.querySelectorAll('.search-source-choice')];
+        if (!frame || !open || !status || !choices.length) return;
+        let selectedTitle = 'AL.L · index.html';
+        choices.forEach(button => button.addEventListener('click', () => {
+          const url = button.dataset.sourceUrl;
+          const title = button.dataset.sourceTitle || 'Sumber eksternal';
+          selectedTitle = title;
+          choices.forEach(item => {
+            const active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          frame.title = 'Pratinjau ' + title;
+          open.href = url;
+          const externalInteractive = /(?:google\.com|chatgpt\.com)/i.test(url);
+          if (externalInteractive) {
+            status.textContent = 'Mencoba membuka ' + title + ' di area penampil. Jika situs menolak iframe karena kebijakan keamanan, gunakan tombol “Buka situs” untuk membukanya di tab terpisah.';
+          } else {
+            status.textContent = 'Memuat ' + title + '. Jika situs menolak disematkan atau konten kosong, gunakan “Buka situs”.';
+          }
+          frame.src = url;
+        }));
+        frame.addEventListener('load', () => {
+          status.textContent = 'Permintaan pratinjau ' + selectedTitle + ' selesai. Jika konten kosong atau diblokir oleh kebijakan situs, gunakan “Buka situs”.';
+        });
+      })();
+    </script>
+
+    <script src="./pb-theme-switcher.js?v=20261112-native-r-font-v4" defer></script>
+    <script>
+      (() => {
+        const sidebar=document.getElementById('dashboardSidebar'),toggle=document.getElementById('dashboardSidebarToggle');
+        if(!sidebar||!toggle)return;
+        toggle.addEventListener('click',()=>{const expanded=sidebar.classList.toggle('is-expanded');toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Ciutkan navigasi dashboard':'Perluas navigasi dashboard');});
+        sidebar.querySelectorAll('a[data-system-route]').forEach(link=>link.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches){sidebar.classList.remove('is-expanded');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Perluas navigasi dashboard');}}));
+      })();
+    </script>
+    <script src="./dashboard.js?v=20261104-total-system-files-v2" defer></script>
+    <script src="./search-page.js?v=20261031-search-fast-v9" defer></script>
+    <script src="./system-shell.js?v=20261023-system-shell-blue" defer></script>
+    <script src="./local-file-store.js?v=20261026-aireber-store-v1" defer></script>
+    <style id="fm-github-catalog-styles">
+      .fm-github-catalog{margin:0 0 1rem;padding:1rem;border:1px solid rgba(119,174,225,.24);background:linear-gradient(145deg,rgba(13,30,53,.9),rgba(5,12,25,.96));color:#e8f2ff}
+      .fm-github-catalog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+      .fm-github-catalog h3{margin:.2rem 0 .4rem;font-size:1.1rem}.fm-github-catalog p{margin:.25rem 0;color:#9fb4cc;line-height:1.6}
+      .fm-github-catalog-tools{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin:1rem 0}
+      .fm-github-catalog-tools label{display:grid;gap:.3rem;flex:1;min-width:200px}.fm-github-catalog-tools label span{font-size:.68rem;letter-spacing:.1em;color:#9fb4cc}
+      .fm-github-catalog-tools input{width:100%;padding:.65rem .75rem;background:#081626;border:1px solid #29445f;color:#e8f2ff}
+      #fmGithubRepoCount{font-size:.78rem;color:#9fb4cc;padding:.6rem 0}
+      .fm-github-repo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.65rem}
+      .fm-github-repo-card{min-width:0;padding:.8rem;border:1px solid #29445f;background:rgba(7,18,34,.75)}
+      .fm-github-repo-card h4{margin:0 0 .4rem;font-size:.92rem;overflow-wrap:anywhere;color:#e8f2ff}.fm-github-repo-card p{font-size:.75rem;overflow-wrap:anywhere}
+      .fm-github-repo-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}.fm-github-repo-actions a{font-size:.75rem;color:#70c7ff;text-decoration:none;border:1px solid #31506e;padding:.4rem .55rem}
+      .fm-github-repo-empty{padding:1rem;border:1px dashed #31506e;color:#9fb4cc}
+      @media(max-width:600px){.fm-github-catalog{padding:.75rem}.fm-github-catalog-heading{display:block}}
+    </style>
+    <script>
+      (function(){
+        'use strict';
+        const search=document.getElementById('fmGithubRepoSearch');
+        const cards=document.getElementById('fmGithubRepoCards');
+        const count=document.getElementById('fmGithubRepoCount');
+        const refresh=document.getElementById('fmGithubRepoRefresh');
+        if(!search||!cards||!count||!refresh)return;
+        let repositories=[];
+        const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        function draw(){
+          const query=search.value.trim().toLocaleLowerCase();
+          const filtered=repositories.filter(repo=>repo&&typeof repo.name==='string'&&!/^\d+$/.test(repo.name.trim())&&repo.name.toLocaleLowerCase().includes(query));
+          count.textContent=filtered.length+' dari '+repositories.length+' repositori';
+          cards.innerHTML=filtered.length?filtered.map(repo=>'<article class="fm-github-repo-card"><h4>📦 '+escapeHtml(repo.name)+'</h4><p>planetbintang / '+escapeHtml(repo.name)+' · cabang '+escapeHtml(repo.defaultBranch||'default')+'</p><div class="fm-github-repo-actions"><a href="'+escapeHtml(repo.url)+'" target="_blank" rel="noopener noreferrer">Repositori ↗</a><a href="'+escapeHtml(repo.treeUrl)+'" target="_blank" rel="noopener noreferrer">Berkas ↗</a></div></article>').join(''):'<div class="fm-github-repo-empty">Tidak ada repositori yang cocok.</div>';
+        }
+        async function load(){
+          count.textContent='Memuat katalog…';refresh.disabled=true;
+          try{const response=await fetch('./data/github-repositories.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();repositories=(Array.isArray(data.repositories)?data.repositories:[]).filter(repo=>repo&&typeof repo.name==='string'&&!/^\d+$/.test(repo.name.trim()));draw();}
+          catch(error){count.textContent='Katalog gagal dimuat. Periksa data/github-repositories.json.';cards.innerHTML='';}
+          finally{refresh.disabled=false;}
+        }
+        search.addEventListener('input',draw);refresh.addEventListener('click',load);load();
+      })();
+    </script>
+    <script src="./file-manager.js?v=20261102-all-repositories-root-v2" defer></script>
+    <script src="./workspace.js?v=20261023-ice-platform-v1" defer></script>
+    <script src="./code-workspace-advanced.js?v=20261104-advanced-v1" defer></script>
+    <script src="./feature-catalog.js?v=20261025-feature-registry-v1" defer></script>
+    <script src="./ai-chat.js?v=20261026-ai-reber-local-v1" defer></script>
+    <script src="./reic-ai-center.js?v=20261115-reic-autobuilder-v1" defer></script>
+    <script src="./platform-view.js?v=20261023-platform-view-v1" defer></script>
+    <script src="./data/enterprise-menus-index.js?v=20261026-menu-rename-index-v1" defer></script>
+    <script src="./enterprise-map.js?v=20261026-enterprise-map-v2-renamed" defer></script>
+    <script src="./system-tools.js?v=20261024-manage-execute-v1" defer></script>
+    <script src="./system-navigation.js?v=20261113-control-route-unification-v1" defer></script>
+    <script src="./system-registry.js?v=20261028-system-registry-v1" defer></script>
+    <script src="./navigation-fix.js?v=20261030-dropdown-position-v2" defer></script>
+    <script src="./view-transition-system.js?v=20261026-route-transitions-v1" defer></script>
+    <script src="./aireber-bridge.js?v=20261025-file-manager-chat-v1" defer></script>
+    <script src="./snaps-bridge.js?v=20261026-snaps-storage-import-v3" defer></script>
+    <script src="./data/air-cloud-menus-index.js?v=20261026-aircloud-console-v1" defer></script>
+    <script src="./data/air-cloud-registry.js?v=20261026-aircloud-console-v1" defer></script>
+    <script src="./data/airz-features.js?v=20261026-airz-features-v1" defer></script>
+    <script src="./air-cloud-console.js?v=20261026-aircloud-feature-stack-v4" defer></script>
+    <script src="./planetbintang-themes.js?v=20261026-sync-reber-themes-v1" defer></script>
+    <script src="./control-center.js?v=20261026-control-center-v2" defer></script>
+    <script src="./network-map-modern.js?v=20261030-network-map-v1" defer></script>
+
+<!-- PlanetBintang CODE repository browser: added without replacing existing navigation -->
+
+
+    <script src="./workspace-modern.js?v=20261030-workspace-25x150-v3" defer></script>
+    <script src="./live-tv.js?v=20261110-dashboard-v3" defer></script>
+    <script src="./domain-dataset-view.js?v=20261110-domain-dataset-view-v1" defer></script>
+    <script src="./planetbintang-build-continuation.js?v=20261115-build-50-v1" defer></script>
+
+    <!-- PlanetBintang stage 01–10: additive diagnostic modules -->
+    <script src="./development/continuation/stage-01-10/modules/01-layout.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/02-header.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/03-navigation.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/04-sidebar.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/05-typography.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/06-typo-audit.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/07-language-audit.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/08-page-descriptions.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/09-surfaces.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/10-palette.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <script src="./development/continuation/stage-01-10/modules/audit-runner.js?v=20261115-stage-01-10-audit-v1" defer></script>
+    <!-- PlanetBintang: 10 stage systems × 10 physical files -->
+    <script src="./development/continuation/stages/01-layout/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/01-layout/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/01-layout/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/01-layout/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/02-header/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/02-header/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/02-header/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/02-header/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/03-navigation/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/03-navigation/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/03-navigation/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/03-navigation/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/04-sidebar/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/04-sidebar/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/04-sidebar/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/04-sidebar/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/05-typography/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/05-typography/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/05-typography/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/05-typography/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/06-copy-audit/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/06-copy-audit/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/06-copy-audit/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/06-copy-audit/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/07-language/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/07-language/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/07-language/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/07-language/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/08-page-description/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/08-page-description/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/08-page-description/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/08-page-description/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/09-surfaces/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/09-surfaces/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/09-surfaces/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/09-surfaces/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/10-palette/validators.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/10-palette/diagnostics.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/10-palette/tests.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/10-palette/runtime.js?v=20261115-01-10-x10" defer></script>
+    <script src="./development/continuation/stages/continuation-runner.js?v=20261115-01-10-x10" defer></script>
+    <!-- PlanetBintang continuation modules stages 11–20 -->
+    <script src="./development/continuation/stages/11-accessibility/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/11-accessibility/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/11-accessibility/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/11-accessibility/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/12-panel-consistency/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/12-panel-consistency/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/12-panel-consistency/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/12-panel-consistency/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/13-heading-hierarchy/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/13-heading-hierarchy/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/13-heading-hierarchy/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/13-heading-hierarchy/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/14-button-clarity/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/14-button-clarity/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/14-button-clarity/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/14-button-clarity/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/15-operational-status/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/15-operational-status/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/15-operational-status/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/15-operational-status/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/16-system-search/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/16-system-search/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/16-system-search/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/16-system-search/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/17-repository-filter/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/17-repository-filter/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/17-repository-filter/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/17-repository-filter/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/18-file-tree/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/18-file-tree/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/18-file-tree/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/18-file-tree/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/19-file-preview/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/19-file-preview/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/19-file-preview/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/19-file-preview/runtime.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/20-editor-save/validators.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/20-editor-save/diagnostics.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/20-editor-save/tests.js?v=20261115-11-20" defer></script>
+    <script src="./development/continuation/stages/20-editor-save/runtime.js?v=20261115-11-20" defer></script>
+    <!-- PlanetBintang continuation modules stages 21–30 -->
+    <script src="./development/continuation/stages/21-local-storage/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/21-local-storage/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/21-local-storage/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/21-local-storage/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/22-server-sync/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/22-server-sync/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/22-server-sync/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/22-server-sync/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/23-activity-history/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/23-activity-history/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/23-activity-history/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/23-activity-history/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/24-form-validation/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/24-form-validation/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/24-form-validation/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/24-form-validation/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/25-operational-notifications/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/25-operational-notifications/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/25-operational-notifications/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/25-operational-notifications/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/26-error-handling/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/26-error-handling/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/26-error-handling/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/26-error-handling/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/27-live-metrics-dashboard/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/27-live-metrics-dashboard/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/27-live-metrics-dashboard/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/27-live-metrics-dashboard/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/28-reic-component-catalog/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/28-reic-component-catalog/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/28-reic-component-catalog/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/28-reic-component-catalog/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/29-reic-generator/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/29-reic-generator/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/29-reic-generator/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/29-reic-generator/runtime.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/30-development-orchestrator/validators.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/30-development-orchestrator/diagnostics.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/30-development-orchestrator/tests.js?v=20261115-21-30" defer></script>
+    <script src="./development/continuation/stages/30-development-orchestrator/runtime.js?v=20261115-21-30" defer></script>
+  <script defer src="./development/continuation/stages/31-job-queue-monitor/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/32-build-logs/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/33-integrity-checks/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/34-ui-testing/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/35-accessibility-audit/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/36-input-security/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/37-access-management/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/38-github-integration/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/39-pages-publishing/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/40-link-checker/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/41-media-gallery-integration/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/42-theme-management/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/43-mobile-optimization/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/44-desktop-optimization/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/45-module-documentation/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/46-backup-restore/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/47-system-observability/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/48-production-readiness/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/49-staged-build-completion/runtime.js?v=20261116"></script>
+  <script defer src="./development/continuation/stages/50-release-governance/runtime.js?v=20261116"></script>
+</body>
+</html>
