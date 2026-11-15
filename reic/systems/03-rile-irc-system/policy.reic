@@ -1,0 +1,7 @@
+# RILE IRC System policy
+SYSTEM_ID: 03
+- Reject unknown operations and malformed identifiers.
+- Apply bounded input, storage, and retry limits.
+- Audit state mutations and permission decisions.
+- Never evaluate untrusted input as executable code.
+- Make retry and recovery idempotent.
