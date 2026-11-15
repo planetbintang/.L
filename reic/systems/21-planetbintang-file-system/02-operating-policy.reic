@@ -1,0 +1,7 @@
+# PlanetBintang File System Operating Policy
+
+- Constrain every path to the repository root.
+- Reject traversal, absolute external paths, and symlink escapes.
+- Preserve file metadata and version history.
+- Require approval and checkpoint for deletion or overwrite.
+- Persist operation audit through RILEMANAGER.
