@@ -1,0 +1,1 @@
+export function validate25Input(input={}){const required=["source","destination","snapshotId","verification"];const errors=required.filter(k=>input[k]===undefined||input[k]===null);if(input.source&&input.destination&&input.source===input.destination)errors.push("source-destination-must-differ");return{valid:errors.length===0,errors};}
