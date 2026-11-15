@@ -1,0 +1,21 @@
+# REIC Security Engine — Experience Contract
+
+System ID: 41
+Surface: security-policy
+Scope: Keamanan, autentikasi, sesi, proteksi akses, dan pemeriksaan integritas
+
+## Contract
+- Present the system's status and authorized work context without implying that unconfigured services are active.
+- Reuse the existing REIC 31–50 hub, service registry, policy engine, audit ledger, and resource budget.
+- Keep presentation and planning separate from privileged operations.
+
+## Safety invariants
+- Deny by default; require explicit actor, role, action, scope, and authorization.
+- Never expose credentials, tokens, session secrets, or sensitive payloads in the UI or logs.
+- Validate data before display or state transitions; bound user-controlled strings and collections.
+- Record provenance and audit metadata for privileged decisions.
+- Require human approval and a verified checkpoint before production-impacting changes.
+- Fail closed when policy, integrity, dependencies, or approval checks are missing.
+
+Lifecycle: proposed -> validated -> preview -> approved -> active -> paused/failed -> recovered.
+Status: presentation/contract scaffold; runtime activation requires configured adapters and tests.
