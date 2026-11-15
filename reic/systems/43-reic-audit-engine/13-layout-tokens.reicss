@@ -1,0 +1,5 @@
+/* REIC Audit Engine — Layout Tokens; scoped bright tokens */
+[data-reic-system="43"]{--reic-43-surface:#fff;--reic-43-surface-soft:#f4f9fc;--reic-43-text:#183247;--reic-43-muted:#5e7484;--reic-43-line:#d8e5ec;--reic-43-accent:#1686b8;--reic-43-focus:#075f91;color:var(--reic-43-text);background:var(--reic-43-surface);min-width:0}
+[data-reic-system="43"] .reic-43-panel{border:1px solid var(--reic-43-line);border-radius:0;background:var(--reic-43-surface-soft);min-width:0}
+[data-reic-system="43"] :focus-visible{outline:2px solid var(--reic-43-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="43"] .reic-43-layout{grid-template-columns:minmax(0,1fr)}}
