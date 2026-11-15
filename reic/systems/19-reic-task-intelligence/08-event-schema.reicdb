@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Task Intelligence Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp",
+    "systemId"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "task.decomposed",
+        "task.linked",
+        "task.blocked",
+        "task.ready"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "systemId": {
+      "const": 19
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
