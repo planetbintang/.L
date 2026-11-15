@@ -1,0 +1,34 @@
+{
+  "id": "reic-30",
+  "nodes": [
+    "telemetry-adapters",
+    "normalizer",
+    "threshold-engine",
+    "health-state",
+    "alert-router",
+    "history-store"
+  ],
+  "edges": [
+    [
+      "telemetry-adapters",
+      "normalizer"
+    ],
+    [
+      "normalizer",
+      "threshold-engine"
+    ],
+    [
+      "threshold-engine",
+      "health-state"
+    ],
+    [
+      "health-state",
+      "alert-router"
+    ],
+    [
+      "alert-router",
+      "history-store"
+    ]
+  ],
+  "failClosed": true
+}
