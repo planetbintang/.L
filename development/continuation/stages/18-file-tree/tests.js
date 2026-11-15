@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:18,part:'tests'});a.tests??={};a.tests[18]=()=>{const f=a.validators?.[18]?.()||['Validator belum dimuat'];return {passed:!f.length,findings:f,keyboardNavigationNeedsBrowserTest:true}}})();
