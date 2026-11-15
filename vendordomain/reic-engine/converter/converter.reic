@@ -1,0 +1,16 @@
+{
+  "schema": "planetbintang.vendordomain.converter.v1",
+  "id": "vd-converter",
+  "purpose": "Normalize domain records and price values without changing source truth.",
+  "conversions": [
+    "extension-case-normalization",
+    "IDR-formatting",
+    "period-normalization",
+    "source-field-mapping"
+  ],
+  "prohibited": [
+    "invent-registrar-price",
+    "infer-availability",
+    "drop-source-attribution"
+  ]
+}
