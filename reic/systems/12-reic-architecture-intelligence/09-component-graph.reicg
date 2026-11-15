@@ -1,0 +1,37 @@
+{
+  "id": "reic-12",
+  "name": "REIC Architecture Intelligence",
+  "nodes": [
+    {
+      "id": "validate",
+      "kind": "guard"
+    },
+    {
+      "id": "planner",
+      "kind": "service"
+    },
+    {
+      "id": "audit",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "validate",
+      "planner"
+    ],
+    [
+      "planner",
+      "audit"
+    ],
+    [
+      "audit",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}
