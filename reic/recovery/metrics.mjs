@@ -1,0 +1,1 @@
+export function createRecoveryMetrics(){const data={attempts:0,recovered:0,failed:0,restored:0};return Object.freeze({increment(k,n=1){if(!(k in data))throw Error("Unknown metric");data[k]+=n},snapshot:()=>({...data}),reset(){for(const k of Object.keys(data))data[k]=0}})}
