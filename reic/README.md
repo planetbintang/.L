@@ -90,7 +90,7 @@ Each system now has twenty physical component artifacts (ten original system art
 - 49 PlanetBintang Administration Engine — ecosystem configuration and operations.
 - 50 PlanetBintang Evolution Engine — evaluation-led continuous improvement.
 
-Each supplied system has ten physical component artifacts. See [Systems 41–50](systems/README-41-50.md). These are scaffolds until privileged runtime adapters, security controls, and tests are integrated.
+Each of the nine specified systems (41–45 and 47–50) now has twenty physical component artifacts: ten original files plus ten additional presentation components. See [Systems 41–50](systems/README-41-50.md) and the [searchable Systems 41–50 Dashboard](presentation/41-50/index.html). System 46 remains reserved. These are scaffolds until privileged runtime adapters, security controls, and tests are integrated.
 
 
 ## Runtime integration 31–50
