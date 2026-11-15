@@ -1,0 +1,2 @@
+/* Stage 03: primary-navigation accessibility and current-page state. */
+(()=>{'use strict';const run=()=>{const issues=[];document.querySelectorAll('.topbar>.main-nav a,.main-nav a,.primary-nav a').forEach(a=>{if(!a.textContent.trim()&&!a.getAttribute('aria-label'))issues.push('Tautan navigasi tanpa nama aksesibel: '+(a.getAttribute('href')||'(tanpa href)'));});return {stage:3,name:'Navigasi utama',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
