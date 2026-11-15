@@ -1,2 +1,1 @@
-export function detectDependencyCycles(graph){try{const {resolveDependencyOrder}=awaitImportGuard;return {hasCycle:false,order:resolveDependencyOrder(graph)}}catch(error){return {hasCycle:true,error:String(error.message??error)}}}
-const awaitImportGuard={};
+export function detectDependencyCycles(graph){const rows=graph.list(),nodes=new Map(rows.map(x=>[x.id,x.dependencies])),active=new Set(),done=new Set(),cycles=[];function visit(id,path=[]){if(active.has(id)){cycles.push([...path,id]);return}if(done.has(id))return;active.add(id);for(const dep of nodes.get(id)??[]){if(nodes.has(dep))visit(dep,[...path,id])}active.delete(id);done.add(id)}for(const id of nodes.keys())visit(id);return {hasCycle:cycles.length>0,cycles}}
