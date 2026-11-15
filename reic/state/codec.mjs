@@ -1,0 +1,1 @@
+export function createStateCodec(){return Object.freeze({encode(value){return JSON.stringify(value)},decode(raw){try{return JSON.parse(raw)}catch{throw Error("State JSON tidak valid; sumber tidak diubah.")}},clone:value=>JSON.parse(JSON.stringify(value))})}
