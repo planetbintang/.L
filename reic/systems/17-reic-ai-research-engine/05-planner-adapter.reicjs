@@ -1,0 +1,2 @@
+/** Normalize a research finding; source retrieval is performed by an authorized connector. */
+export function prepare17Work(input = {}) { const required=["question","sourceUrl","accessedAt","claims"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null); return {systemId:17,system:"REIC AI Research Engine",ready:missing.length===0,missing}; }
