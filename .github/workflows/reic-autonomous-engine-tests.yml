@@ -5,12 +5,16 @@ on:
     branches: [io]
     paths:
       - "reic-autonomous-engine.reicjs"
+      - "reic-development-orchestrator.reicjs"
       - "tests/reic-autonomous-engine.test.mjs"
+      - "tests/reic-development-orchestrator.test.mjs"
       - ".github/workflows/reic-autonomous-engine-tests.yml"
   pull_request:
     paths:
       - "reic-autonomous-engine.reicjs"
+      - "reic-development-orchestrator.reicjs"
       - "tests/reic-autonomous-engine.test.mjs"
+      - "tests/reic-development-orchestrator.test.mjs"
       - ".github/workflows/reic-autonomous-engine-tests.yml"
 
 permissions:
@@ -25,5 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Test REIC Autonomous Engine
-        run: node --test tests/reic-autonomous-engine.test.mjs
+      - name: Test REIC engines
+        run: |
+          node --test tests/reic-autonomous-engine.test.mjs
+          node --test tests/reic-development-orchestrator.test.mjs

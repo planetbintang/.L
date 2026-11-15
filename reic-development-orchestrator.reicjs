@@ -1,0 +1,105 @@
+const DEFAULT_MAX_PLAN_TASKS = 200;
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function validatePlan(plan, maxTasks) {
+  if (!Array.isArray(plan) || plan.length === 0) throw new TypeError("Plan harus berupa array tugas yang tidak kosong.");
+  if (plan.length > maxTasks) throw new RangeError("Jumlah tugas melebihi batas orchestrator.");
+  const byKey = new Map();
+  for (const item of plan) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) throw new TypeError("Setiap item plan harus berupa objek.");
+    const key = String(item.key ?? "").trim();
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(key)) throw new TypeError("Setiap tugas wajib memiliki key unik yang valid.");
+    if (byKey.has(key)) throw new Error("Key tugas duplikat: " + key);
+    if (typeof item.type !== "string" || !/^[a-z][a-z0-9.-]{1,79}$/.test(item.type)) throw new TypeError("type tugas tidak valid: " + key);
+    if (!Array.isArray(item.dependsOn ?? [])) throw new TypeError("dependsOn harus berupa array: " + key);
+    byKey.set(key, { ...item, key, dependsOn: [...new Set(item.dependsOn ?? [])] });
+  }
+  for (const item of byKey.values()) {
+    for (const dependency of item.dependsOn) {
+      if (!byKey.has(dependency)) throw new Error("Dependensi tidak ditemukan: " + item.key + " -> " + dependency);
+      if (dependency === item.key) throw new Error("Tugas tidak boleh bergantung pada dirinya sendiri: " + item.key);
+    }
+  }
+
+  const indegree = new Map([...byKey.keys()].map(key => [key, 0]));
+  const children = new Map([...byKey.keys()].map(key => [key, []]));
+  for (const item of byKey.values()) {
+    indegree.set(item.key, item.dependsOn.length);
+    for (const dependency of item.dependsOn) children.get(dependency).push(item.key);
+  }
+  const ready = [...byKey.keys()].filter(key => indegree.get(key) === 0).sort();
+  const ordered = [];
+  while (ready.length) {
+    const key = ready.shift();
+    ordered.push(byKey.get(key));
+    for (const child of children.get(key).sort()) {
+      indegree.set(child, indegree.get(child) - 1);
+      if (indegree.get(child) === 0) {
+        ready.push(child);
+        ready.sort();
+      }
+    }
+  }
+  if (ordered.length !== byKey.size) {
+    const cyclic = [...indegree.entries()].filter(([, degree]) => degree > 0).map(([key]) => key);
+    throw new Error("Siklus dependensi terdeteksi: " + cyclic.join(", "));
+  }
+  return ordered;
+}
+
+export function createREICDevelopmentOrchestrator(options = {}) {
+  const engine = options.engine;
+  const maxTasks = Math.max(1, Math.min(1000, Number(options.maxTasks) || DEFAULT_MAX_PLAN_TASKS));
+  if (!engine || typeof engine.enqueue !== "function" || typeof engine.inspect !== "function" || typeof engine.list !== "function") {
+    throw new TypeError("Orchestrator membutuhkan REIC Autonomous Engine yang valid.");
+  }
+
+  function submit(plan, metadata = {}) {
+    const ordered = validatePlan(plan, maxTasks);
+    const before = engine.inspect();
+    const available = Math.max(0, (Number(options.queueLimit) || 500) - before.total);
+    if (ordered.length > available) throw new Error("Kapasitas antrean tidak cukup; plan tidak dikirim.");
+    const ids = new Map();
+    const submitted = [];
+    for (const item of ordered) {
+      const task = engine.enqueue({
+        type: item.type,
+        payload: { ...(item.payload ?? {}), planKey: item.key, planMetadata: clone(metadata) },
+        dependsOn: item.dependsOn.map(key => ids.get(key)),
+        priority: item.priority ?? 0,
+        maxAttempts: item.maxAttempts ?? 3
+      });
+      ids.set(item.key, task.id);
+      submitted.push({ key: item.key, taskId: task.id, dependsOn: [...item.dependsOn] });
+    }
+    return Object.freeze({
+      submitted: submitted.length,
+      order: Object.freeze(submitted.map(item => item.key)),
+      tasks: Object.freeze(submitted.map(item => Object.freeze(item))),
+      status: "queued"
+    });
+  }
+
+  function inspect(planId) {
+    const tasks = engine.list({ limit: 500 }).filter(task => !planId || task.payload?.planMetadata?.planId === planId);
+    const counts = { queued: 0, running: 0, succeeded: 0, failed: 0, cancelled: 0, blocked: 0 };
+    const ids = new Set(tasks.map(task => task.id));
+    for (const task of tasks) {
+      if (task.status === "queued" && task.dependsOn.some(id => ids.has(id) && tasks.find(candidate => candidate.id === id)?.status !== "succeeded")) counts.blocked++;
+      else counts[task.status] = (counts[task.status] ?? 0) + 1;
+    }
+    return Object.freeze({ total: tasks.length, counts: Object.freeze(counts), tasks: Object.freeze(tasks) });
+  }
+
+  return Object.freeze({ submit, inspect, validate: plan => validatePlan(plan, maxTasks).map(item => item.key) });
+}
+
+export const REICDevelopmentOrchestrator = Object.freeze({
+  version: "1.0.0",
+  create: createREICDevelopmentOrchestrator,
+  capabilities: Object.freeze(["plan-validation", "dependency-dag", "cycle-detection", "capacity-preflight", "progress-inspection"])
+});
+export default REICDevelopmentOrchestrator;
