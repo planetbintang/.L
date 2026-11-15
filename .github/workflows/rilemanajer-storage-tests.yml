@@ -1,0 +1,33 @@
+name: RILEMANAJER Storage Tests
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "rilemanajer/**"
+      - "tests/rilemanajer-*.test.mjs"
+      - "tests/galeri-rilemanajer-adapter.test.mjs"
+      - ".github/workflows/rilemanajer-storage-tests.yml"
+  pull_request:
+    paths:
+      - "rilemanajer/**"
+      - "tests/rilemanajer-*.test.mjs"
+      - "tests/galeri-rilemanajer-adapter.test.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run RILEMANAJER and GALERI storage tests
+        run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs
