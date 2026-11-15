@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:5,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[5]?.()||[];return {stage:5,name:'Sistem tipografi',detail:a.diagnostics?.[5]?.(),findings:f,passed:!f.length}})})();
