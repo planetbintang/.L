@@ -1,0 +1,13 @@
+{
+  "id": "workflow-20",
+  "trigger": "scheduler.tick",
+  "steps": [
+    "read-ready-queue",
+    "filter-dependency-blocked",
+    "rank-by-priority-and-age",
+    "reserve-capacity",
+    "check-approval-policy",
+    "submit-to-workflow-engine"
+  ],
+  "onFailure": "leave-task-queued-and-report"
+}
