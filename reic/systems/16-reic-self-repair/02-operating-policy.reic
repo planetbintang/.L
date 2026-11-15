@@ -1,0 +1,8 @@
+# Operating Policy — REIC Self Repair
+
+- Diagnose first; never patch solely from an unverified guess.
+- Limit patch scope to the identified failure.
+- Require a recoverable checkpoint.
+- Run focused tests and regression tests after patching.
+- Roll back automatically when validation fails.
+- Keep a complete audit record; require approval for destructive actions.
