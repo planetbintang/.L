@@ -1,0 +1,5 @@
+/* PlanetBintang Evolution Engine — Layout Tokens; scoped bright tokens */
+[data-reic-system="50"]{--reic-50-surface:#fff;--reic-50-surface-soft:#f4f9fc;--reic-50-text:#183247;--reic-50-muted:#5e7484;--reic-50-line:#d8e5ec;--reic-50-accent:#1686b8;--reic-50-focus:#075f91;color:var(--reic-50-text);background:var(--reic-50-surface);min-width:0}
+[data-reic-system="50"] .reic-50-panel{border:1px solid var(--reic-50-line);border-radius:0;background:var(--reic-50-surface-soft);min-width:0}
+[data-reic-system="50"] :focus-visible{outline:2px solid var(--reic-50-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="50"] .reic-50-layout{grid-template-columns:minmax(0,1fr)}}
