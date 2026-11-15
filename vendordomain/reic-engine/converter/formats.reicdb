@@ -1,0 +1,22 @@
+{
+  "schema": "planetbintang.vendordomain.formats.v1",
+  "accepted": [
+    "json",
+    "csv",
+    "xml"
+  ],
+  "canonicalRecord": {
+    "extension": "string",
+    "category": "string",
+    "registrationPrice": "number|null",
+    "renewalPrice": "number|null",
+    "currency": "IDR",
+    "period": "year",
+    "source": "string|null",
+    "checkedAt": "ISO-8601|null"
+  },
+  "validation": {
+    "extension": "^\\\\.[a-z0-9.-]+$",
+    "currency": "IDR"
+  }
+}
