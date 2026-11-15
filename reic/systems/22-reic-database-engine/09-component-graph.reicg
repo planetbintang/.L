@@ -1,0 +1,24 @@
+{
+  "id": "reic-22",
+  "nodes": [
+    "schema-validator",
+    "transaction-manager",
+    "storage-adapter",
+    "audit-log"
+  ],
+  "edges": [
+    [
+      "schema-validator",
+      "transaction-manager"
+    ],
+    [
+      "transaction-manager",
+      "storage-adapter"
+    ],
+    [
+      "storage-adapter",
+      "audit-log"
+    ]
+  ],
+  "failClosed": true
+}
