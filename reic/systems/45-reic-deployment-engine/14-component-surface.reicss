@@ -1,0 +1,5 @@
+/* REIC Deployment Engine — Component Surface; scoped bright tokens */
+[data-reic-system="45"]{--reic-45-surface:#fff;--reic-45-surface-soft:#f4f9fc;--reic-45-text:#183247;--reic-45-muted:#5e7484;--reic-45-line:#d8e5ec;--reic-45-accent:#1686b8;--reic-45-focus:#075f91;color:var(--reic-45-text);background:var(--reic-45-surface);min-width:0}
+[data-reic-system="45"] .reic-45-panel{border:1px solid var(--reic-45-line);border-radius:0;background:var(--reic-45-surface-soft);min-width:0}
+[data-reic-system="45"] :focus-visible{outline:2px solid var(--reic-45-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="45"] .reic-45-layout{grid-template-columns:minmax(0,1fr)}}
