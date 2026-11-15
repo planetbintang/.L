@@ -1,0 +1,2 @@
+/** REIC Architecture Intelligence: deterministic planning adapter; no repository writes or code execution. */
+export function prepare12Work(input = {}) { const required = ["modules","dependencies","goals","constraints"]; const missing = required.filter((key) => input[key] === undefined || input[key] === null); return { systemId: 12, system: "REIC Architecture Intelligence", ready: missing.length === 0, missing }; }
