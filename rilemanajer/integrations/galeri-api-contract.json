@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "name": "GALERI-RILEMANAJER-ADAPTER",
+  "status": "backend-integration-module",
+  "module": "rilemanajer/integrations/galeri-storage-adapter.mjs",
+  "namespace": "galeri",
+  "exports": [
+    "storeGaleriMedia",
+    "readGaleriMedia",
+    "listGaleriMedia",
+    "removeGaleriMedia"
+  ],
+  "storageOwner": "RILEMANAJER",
+  "capacityAuthority": "SNAPS",
+  "securityRequirements": [
+    "Authenticate the account before passing ownerId or requesterId.",
+    "Never trust ownerId supplied directly by an unauthenticated client.",
+    "Keep private media private; only publish after an explicit visibility change.",
+    "Authorize each read and delete on the server.",
+    "Do not expose filesystem paths or storage root to browser clients.",
+    "Enforce upload size, MIME allowlists, malware scanning and rate limits at the HTTP layer."
+  ],
+  "existingGaleriApiCompatibility": {
+    "health": "GET /api/v1/health",
+    "profile": "GET /api/v1/me",
+    "files": "GET /api/v1/files",
+    "upload": "POST /api/v1/files",
+    "download": "GET /api/v1/files/{id}/content",
+    "publicFeed": "GET /api/v1/public/media"
+  },
+  "integrationNote": "This module is a storage adapter for the GALERI backend. It does not itself implement HTTP routes, authentication, account quotas, malware scanning, or deploy a persistent volume."
+}
