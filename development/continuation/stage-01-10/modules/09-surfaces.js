@@ -1,0 +1,2 @@
+/* Stage 09: surface and reduced-motion capability check. */
+(()=>{'use strict';const run=()=>{const issues=[];if(!window.matchMedia)issues.push('Pemeriksaan preferensi gerak tidak didukung browser ini.');const root=getComputedStyle(document.documentElement);if(!root.getPropertyValue('--pb-stage-surface').trim())issues.push('Token permukaan belum dimuat.');return {stage:9,name:'Permukaan aplikasi',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
