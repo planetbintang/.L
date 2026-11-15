@@ -1,0 +1,18 @@
+# PlanetBintang Administration Engine — Experience Contract
+
+System ID: 49
+Surface: admin-overview
+Scope: Konfigurasi, pengelolaan operasional, status layanan, dan riwayat perubahan
+
+## Contract
+- Reuse the existing REIC 31–50 hub, registry, policy engine, audit ledger, and resource budget.
+- Keep presentation and planning separate from privileged operations.
+- Validate data and preserve provenance for every consequential decision.
+
+## Safety
+- Deny by default; require explicit actor, role, action, scope, and authorization.
+- Never expose credentials, session secrets, or sensitive payloads.
+- Require human approval and verified checkpoints for production-impacting changes.
+- Fail closed when policy, integrity, dependencies, or approval checks are missing.
+
+Status: scaffold; runtime activation requires configured adapters and tests.
