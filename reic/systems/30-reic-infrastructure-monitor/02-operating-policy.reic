@@ -1,0 +1,7 @@
+# Infrastructure Monitoring Policy
+
+- Collect only metrics exposed by authorized telemetry sources.
+- Make thresholds configurable and versioned.
+- Distinguish warning, critical, and unknown states.
+- Redact secrets and unnecessary identifiers.
+- Do not claim measurements without collected observations.
