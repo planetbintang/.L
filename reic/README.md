@@ -31,3 +31,15 @@ node scripts/reic-autobuilder.mjs
 ## Automation
 
 GitHub Actions runs on manual dispatch, pushes to `io`, and a weekly schedule. The manifest and build queue are uploaded as an artifact for review. The workflow does not commit generated files, change source files, or deploy code.
+
+
+## REIC systems catalog
+
+The platform is organized as 20 bounded systems. Physical component contracts and schemas are stored in `reic/systems/`.
+
+- 01–10: autonomous engine, development orchestrator, RILE IRC, RILEMANAGER, execution, state persistence, workflow, dependency, integrity, and recovery.
+- 11–20: AI Developer, Architecture Intelligence, Code Generator, Code Refactoring, Self Testing, Self Repair, AI Research Engine, Knowledge Engine, Task Intelligence, and Autonomous Scheduler.
+
+Systems 11–20 each contain ten typed component artifacts: two `.reic`, two `.reicss`, two `.reicjs`, two `.reicdb`, and two `.reicg` files. These artifacts define contracts, UI tokens, planning/validation adapters, schemas, and graphs. Custom extensions require an explicit loader; they are not automatically executable by Node.js. Current adapters are safe planning/validation scaffolds, not autonomous code writers or shell runners.
+
+See [REIC Systems 01–10](systems/README.md) and [REIC Systems 11–20](systems/README-11-20.md).
