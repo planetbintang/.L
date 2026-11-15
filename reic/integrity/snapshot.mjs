@@ -1,0 +1,1 @@
+export function createIntegritySnapshot(manifest,{clock=()=>new Date().toISOString()}={}){return Object.freeze({version:1,createdAt:clock(),algorithm:"sha256",count:manifest.length,manifest:structuredClone(manifest)})}
