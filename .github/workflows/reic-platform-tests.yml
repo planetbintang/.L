@@ -1,0 +1,19 @@
+name: REIC Platform Tests
+on:
+  push:
+    branches: [io]
+    paths: ["reic/platform/**","tests/reic-platform-*.test.mjs",".github/workflows/reic-platform-tests.yml"]
+  pull_request:
+    paths: ["reic/platform/**","tests/reic-platform-*.test.mjs",".github/workflows/reic-platform-tests.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/reic-platform-*.test.mjs
