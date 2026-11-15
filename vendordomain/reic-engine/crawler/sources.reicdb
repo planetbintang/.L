@@ -1,0 +1,24 @@
+{
+  "schema": "planetbintang.vendordomain.sources.v1",
+  "sources": [
+    {
+      "id": "registrar-catalog",
+      "type": "registrar-api",
+      "url": null,
+      "enabled": false,
+      "requires": "owner-approved-api-credentials"
+    },
+    {
+      "id": "registry-reference",
+      "type": "registry-documentation",
+      "url": null,
+      "enabled": false,
+      "requires": "approved-public-source"
+    }
+  ],
+  "refreshPolicy": {
+    "manual": true,
+    "minimumIntervalSeconds": 3600
+  },
+  "lastVerifiedAt": null
+}
