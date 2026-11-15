@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.modules.push({stage:39,part:'runtime'});a.pagesPublishing??={};a.pagesPublishing[39]=()=>({repository:'planetbintang/.L',branch:'io',target:'GitHub Pages',htmlPresent:!!document.documentElement,deploymentVerified:false,updatedAt:new Date().toISOString()}); })();
