@@ -1,0 +1,10 @@
+/* Stage 09 — subtle clean surfaces; preserve existing component structure. */
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(.panel,.section-block,.metric-card,.repo-card,.fm-browser,.fm-inspector){
+  border-color:var(--pb-stage-line,#d7e5f5);
+}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(.panel,.metric-card,.repo-card){
+  box-shadow:var(--pb-stage-shadow,0 8px 24px rgba(36,88,145,.07));
+}
+:where(main,.main-content,.dashboard-content,.workspace-content) :where(.panel,.section-block){
+  background-color:var(--pb-stage-surface,#fff);
+}
