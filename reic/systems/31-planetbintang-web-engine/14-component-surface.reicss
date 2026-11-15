@@ -1,0 +1,30 @@
+/* PlanetBintang Web Engine — Component Surface
+ * Surface: page-composer
+ * Bright, clean, responsive design tokens; square geometry; no navy-heavy defaults.
+ * Keep selectors scoped to [data-reic-system="31"] and do not override global styles.
+ */
+[data-reic-system="31"] {
+  --reic-31-surface: #ffffff;
+  --reic-31-surface-soft: #f4f9fc;
+  --reic-31-text: #183247;
+  --reic-31-muted: #5e7484;
+  --reic-31-line: #d8e5ec;
+  --reic-31-accent: #1686b8;
+  --reic-31-focus: #075f91;
+  color: var(--reic-31-text);
+  background: var(--reic-31-surface);
+  min-width: 0;
+}
+[data-reic-system="31"] .reic-31-panel {
+  border: 1px solid var(--reic-31-line);
+  border-radius: 0;
+  background: var(--reic-31-surface-soft);
+  min-width: 0;
+}
+[data-reic-system="31"] :focus-visible {
+  outline: 2px solid var(--reic-31-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  [data-reic-system="31"] .reic-31-layout { grid-template-columns: minmax(0, 1fr); }
+}
