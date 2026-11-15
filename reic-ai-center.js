@@ -19,7 +19,7 @@
       .reic-ab-card small{display:block;color:#67809d;font-size:10px;font-weight:800;letter-spacing:.08em}
       .reic-ab-card b{display:block;margin:6px 0;color:#174e91;font-size:15px}
       .reic-ab-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-      .reic-ab-actions a,.reic-ab-actions button{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #1767bf;background:#1767bf;color:#fff;text-decoration:none;font:700 12px inherit;cursor:pointer}
+      .reic-ab-actions a,.reic-ab-actions button{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #1767bf;background:#1767bf;color:#fff;text-decoration:none;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
       .reic-ab-actions a.secondary{background:#fff;color:#17569a;border-color:#b8cde8}
       .reic-ab-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;counter-reset:stage}
       .reic-ab-stage{padding:9px;border-left:3px solid #75a8e8;background:#f5f9ff;font-size:11px;color:#355778}
