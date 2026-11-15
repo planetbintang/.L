@@ -1,0 +1,1 @@
+export function createSignatureMetadata({keyId,algorithm="sha256"}={}){if(!keyId)throw TypeError("keyId required");return Object.freeze({keyId,algorithm,createdAt:new Date().toISOString(),purpose:"manifest-integrity"})}
