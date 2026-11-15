@@ -86,8 +86,8 @@ export function createREICAutonomousEngine(options = {}) {
     const type = String(input.type ?? "").trim();
     if (!/^[a-z][a-z0-9.-]{1,79}$/.test(type)) throw new TypeError("type wajib berupa ID tugas lowercase yang valid.");
     const payload = safeObject(input.payload ?? {}, "payload");
-    const dependsOn = [...new Set(input.dependsOn ?? [])];
     if (!Array.isArray(input.dependsOn ?? [])) throw new TypeError("dependsOn harus berupa array.");
+    const dependsOn = [...new Set(input.dependsOn ?? [])];
     if (dependsOn.some(id => typeof id !== "string" || !getTask(id))) throw new Error("Setiap dependensi harus menunjuk tugas yang sudah ada.");
     if (dependsOn.length > 50) throw new Error("Maksimal 50 dependensi per tugas.");
     const priority = Number(input.priority ?? 0);

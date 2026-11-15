@@ -1,0 +1,29 @@
+name: REIC Autonomous Engine Tests
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "reic-autonomous-engine.reicjs"
+      - "tests/reic-autonomous-engine.test.mjs"
+      - ".github/workflows/reic-autonomous-engine-tests.yml"
+  pull_request:
+    paths:
+      - "reic-autonomous-engine.reicjs"
+      - "tests/reic-autonomous-engine.test.mjs"
+      - ".github/workflows/reic-autonomous-engine-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test REIC Autonomous Engine
+        run: node --test tests/reic-autonomous-engine.test.mjs

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createREICAutonomousEngine } from "../reic-autonomous-engine.reicjs";
+import fs from "node:fs";
+const source = fs.readFileSync(new URL("../reic-autonomous-engine.reicjs", import.meta.url), "utf8");
+const { createREICAutonomousEngine } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 
 function harness() {
   const values = new Map();
