@@ -1,0 +1,14 @@
+{
+  "id": "workflow-26",
+  "trigger": "api.request",
+  "steps": [
+    "authenticate",
+    "authorize",
+    "match-allowlisted-route",
+    "enforce-rate-limit",
+    "validate-payload",
+    "proxy-with-timeout",
+    "redact-and-audit"
+  ],
+  "onFailure": "deny-request"
+}
