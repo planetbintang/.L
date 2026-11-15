@@ -109,7 +109,7 @@
       @media(max-width:960px){.vm-home-heading{grid-template-columns:1fr}.vm-home-showcase h2{max-width:30ch}.vm-home-heading>p{max-width:75ch}}
       @media(max-width:640px){.vm-home-showcase{padding:1rem}.vm-home-showcase h2{font-size:clamp(1.55rem,7vw,2rem);line-height:1.16}.vm-home-showcase .vm-home-intro{font-size:.94rem;line-height:1.7}.vm-home-heading>p{padding:.85rem}.vm-home-card-body{padding:.9rem}}
     </style>
-    <title>Planetbintang · Root System</title>
+    <title>PlanetBintang · Root System</title>
 
     <style id="primary-nav-visibility-fix">
       /* Keep the requested destinations in the first visible part of the primary navigation. */
@@ -187,7 +187,7 @@ body:has(.pb-home-hero) .brand-icon-frame{width:76px;height:58px;border:0;backgr
 body:has(.pb-home-hero) .brand-icon-frame img{width:72px;height:54px}
 body:has(.pb-home-hero) .brand-wordmark{letter-spacing:-.03em;gap:0}
 body:has(.pb-home-hero) .brand-wordmark strong{font-size:clamp(17px,1.8vw,25px);color:#fff}
-body:has(.pb-home-hero) .brand-wordmark small{font:800 17px/1.2 inherit;color:#fff}
+body:has(.pb-home-hero) .brand-wordmark small{font-size:17px;font-weight:800;line-height:1.2;color:#fff}
 body:has(.pb-home-hero) .main-nav{flex:1;min-width:0;justify-content:center;gap:4px 9px;flex-wrap:wrap}
 body:has(.pb-home-hero) .main-nav a,body:has(.pb-home-hero) .main-nav summary{color:#f4fbff!important;font-size:clamp(9px,.85vw,13px);font-weight:850;text-transform:uppercase;text-shadow:0 1px 4px #001d3a}
 body:has(.pb-home-hero) .main-nav>*,body:has(.pb-home-hero) .main-nav .nav-dropdown{min-height:25px}
@@ -919,7 +919,7 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
     </script>
     <script src="./workspace-modern.js?v=20261030-workspace-25x150-v3" defer></script>
 <script id="pb-homepage-actions">
-(()=>{const byId=id=>document.getElementById(id);document.querySelectorAll('[data-pb-open]').forEach(button=>button.addEventListener('click',()=>{const kind=button.dataset.pbOpen;const target=byId(kind==='shell'?'shellButton':'settingsButton');if(target)target.click();}));const sync=()=>{const connection=byId('connectionLabel')?.textContent||'Menunggu snapshot';const snapshot=byId('snapshotStatus')?.textContent||'Menunggu data';const inventory=byId('fileCountCoverage')?.textContent||'Menunggu indeks';const cardConnection=byId('connectionLabelCard');if(cardConnection)cardConnection.textContent=connection;const snap=byId('pbSnapshotCard');if(snap)snap.textContent=snapshot;const inv=byId('pbInventoryCard');if(inv)inv.textContent=inventory;const dot=document.querySelector('.pb-status-dot');if(dot){dot.style.background=/error|gagal|offline/i.test(connection)?'#ff5b65':/snapshot|terhubung|siap/i.test(connection)?'#20df62':'#f3c54b';}};new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,characterData:true});window.addEventListener('planetbintang:snapshot-state',sync);sync();const runtime=byId('pbRuntimeCard');if(runtime)runtime.textContent='Browser · modul dashboard';})();
+(()=>{const byId=id=>document.getElementById(id);document.querySelectorAll('[data-pb-open]').forEach(button=>button.addEventListener('click',()=>{const target=byId(button.dataset.pbOpen==='shell'?'shellButton':'settingsButton');if(target)target.click();}));const write=(id,value)=>{const node=byId(id);const next=value||'—';if(node&&node.textContent!==next)node.textContent=next;};const sync=()=>{const connection=byId('connectionLabel')?.textContent?.trim()||'Menunggu snapshot';const snapshot=byId('snapshotStatus')?.textContent?.trim()||'Menunggu data';const inventory=byId('fileCountCoverage')?.textContent?.trim()||'Menunggu indeks';write('connectionLabelCard',connection);write('pbSnapshotCard',snapshot);write('pbInventoryCard',inventory);const dot=document.querySelector('.pb-status-dot');if(dot)dot.style.background=/error|gagal|offline/i.test(connection)?'#ff5b65':/snapshot|terhubung|siap/i.test(connection)?'#20df62':'#f3c54b';};['connectionLabel','snapshotStatus','fileCountCoverage'].forEach(id=>{const node=byId(id);if(node)new MutationObserver(sync).observe(node,{childList:true,characterData:true,subtree:true});});window.addEventListener('planetbintang:snapshot-state',sync);sync();write('pbRuntimeCard','Browser · modul dashboard');})();
 </script>
 </body>
 </html>
