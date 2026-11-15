@@ -1,0 +1,1 @@
+export function createDependencyCache({limit=500}={}){const cache=new Map();return Object.freeze({get:key=>cache.has(key)?structuredClone(cache.get(key)):null,set(key,value){if(!cache.has(key)&&cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,structuredClone(value));return true},clear:()=>cache.clear(),size:()=>cache.size})}
