@@ -1,0 +1,2 @@
+/** Validate REIC Self Testing input. */
+export function validate15Input(input = {}) { const required=["suite","cases","failures","durationMs"]; const errors=required.filter((key)=>input[key]===undefined||input[key]===null); return {valid:errors.length===0,errors}; }
