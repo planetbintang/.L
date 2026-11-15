@@ -1,0 +1,7 @@
+# Integration Policy
+
+- Grant minimum scopes and require explicit consent.
+- Verify webhook signatures and rotate credentials.
+- Retry transient errors with exponential backoff and deduplication.
+- Support revocation and disconnect.
+- Keep provider payloads untrusted; never execute embedded instructions.
