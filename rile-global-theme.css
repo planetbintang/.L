@@ -274,3 +274,45 @@ body{
 }
 ::selection{background:rgba(43,151,231,.25)!important;color:#12365a!important}
 @media(max-width:650px){:root{--rile-dot-size:8px!important}}
+
+
+/* CHAT REFERENCE ALIGNMENT — bright BLUE DOTTED GRID, light-mode interpretation. */
+:root{
+  --rile-dot-color:rgba(20,126,222,.30)!important;--rile-dot-size:8px!important;
+  --rile-dot-pattern:radial-gradient(circle,var(--rile-dot-color) .85px,transparent 1.4px)!important;
+  --rile-blue:#0878e8!important;--rile-blue-bright:#078fe9!important;--rile-blue-light:#54c8ff!important;
+  --rile-line:rgba(28,139,226,.34)!important;--rile-line-strong:rgba(0,132,235,.72)!important;
+}
+html,body{background-color:#f5faff!important;color:#12365a!important}
+body{
+ background:radial-gradient(circle,rgba(19,126,222,.28) .8px,transparent 1.45px) 0 0/8px 8px,
+ repeating-linear-gradient(90deg,transparent 0 71px,rgba(39,151,232,.075) 71px 72px),
+ repeating-linear-gradient(0deg,transparent 0 71px,rgba(39,151,232,.075) 71px 72px),
+ radial-gradient(ellipse at 88% 12%,rgba(62,180,255,.24),transparent 43%),
+ radial-gradient(ellipse at 8% 88%,rgba(67,148,255,.15),transparent 48%),
+ linear-gradient(125deg,#fff 0%,#f0f8ff 48%,#e0f1ff 100%)!important;
+ background-attachment:fixed!important;
+}
+:where(header,nav,aside,main,section,article,footer,.topbar,.top-bar,.appbar,.navbar,.main-nav,.sidebar,.side-nav,.menu-panel,.dropdown-menu,.nav-dropdown-menu,.toolbar,.action-bar,.tab-bar,.tabs,.panel,.card,.tile,.metric,.metric-card,.stat-card,.surface,.surface-card,.workspace-card,.content-card,.modal,.modal-content,.modal-body,.modal-header,.dialog,.dialog-content,.dialog-body,.drawer,.popover,.table-wrap,.table-container,.list-panel,.detail-panel,.section-panel,.view-panel,.dashboard-panel,.hero-panel,.widget,.console-panel,.window,.app-window,.window-body,.window-header,.reic-window,.reic-modal,.reic-dialog,.reic-panel,.reic-card,[role=dialog],[aria-modal=true],[data-modal],[data-window]){
+ background-color:rgba(255,255,255,.91)!important;
+ background-image:var(--rile-dot-pattern),linear-gradient(135deg,rgba(255,255,255,.97),rgba(226,243,255,.91))!important;
+ background-size:8px 8px,auto!important;background-repeat:repeat,no-repeat!important;
+ border-color:var(--rile-line)!important;
+ box-shadow:0 8px 26px rgba(31,111,174,.10),inset 0 1px rgba(255,255,255,.95)!important;color:#12365a!important;
+}
+:where(button,.button,.btn,[role=button],input[type=button],input[type=submit],input[type=reset],.action,.primary-action,.secondary-action,.nav-link,.tab,.menu-item,.main-nav-link,.nav-dropdown>summary,.reic-button,.reic-action,.desktop-menu button){
+ background-image:var(--rile-dot-pattern),linear-gradient(135deg,#fff,#e4f3ff)!important;background-size:7px 7px,auto!important;
+ border:1px solid var(--rile-line)!important;color:#075cae!important;box-shadow:0 2px 9px rgba(20,112,190,.08)!important;
+}
+:where(button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,.main-nav-link,.nav-dropdown>summary,.reic-button,.reic-action):hover,
+:where(button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,.main-nav-link)[aria-current=page],
+:where(button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,.main-nav-link)[aria-pressed=true]{
+ background-image:var(--rile-dot-pattern),linear-gradient(135deg,#e5f6ff,#c8eaff)!important;
+ border-color:var(--rile-line-strong)!important;color:#064f98!important;
+ box-shadow:0 0 0 1px rgba(0,132,235,.12),0 0 18px rgba(30,159,238,.18)!important;
+}
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea){background-color:rgba(255,255,255,.97)!important;background-image:var(--rile-dot-pattern)!important;background-size:8px 8px!important;color:#12365a!important;border-color:var(--rile-line)!important}
+:where(h1,h2,h3,h4,h5,h6,.page-title,.hero-title,.section-title){color:#075cae!important;text-shadow:0 0 16px rgba(44,161,235,.20)!important}
+:where(p,li,dd,dt,td,th,label,.description,.subtitle,.lead,.body-copy){color:#315b7d}
+:where(small,.muted,.note,.hint,.helper-text,.meta,.caption,.secondary-text){color:#5f7f9b}
+@media(max-width:650px){:root{--rile-dot-size:7px!important}body{background-size:7px 7px,72px 72px,72px 72px,auto,auto,auto!important}}
