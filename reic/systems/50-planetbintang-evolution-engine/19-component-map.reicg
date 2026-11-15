@@ -1,0 +1,57 @@
+{
+  "id": "reic-50-approval-history",
+  "systemId": 50,
+  "name": "Component Map",
+  "nodes": [
+    {
+      "id": "request",
+      "type": "validated-input"
+    },
+    {
+      "id": "policy",
+      "type": "authorization-check"
+    },
+    {
+      "id": "proposal",
+      "type": "measured-proposal"
+    },
+    {
+      "id": "approval",
+      "type": "human-approval"
+    },
+    {
+      "id": "audit",
+      "type": "audit-metadata"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "policy",
+      "condition": "schema-valid"
+    },
+    {
+      "from": "policy",
+      "to": "proposal",
+      "condition": "authorized"
+    },
+    {
+      "from": "proposal",
+      "to": "approval",
+      "condition": "quality-gates-pass"
+    },
+    {
+      "from": "approval",
+      "to": "audit",
+      "condition": "human-approved"
+    }
+  ],
+  "constraints": [
+    "deny-by-default",
+    "no-implicit-network-access",
+    "no-implicit-production-write",
+    "evidence-required",
+    "bounded-experiments",
+    "rollback-checkpoint-required"
+  ]
+}
