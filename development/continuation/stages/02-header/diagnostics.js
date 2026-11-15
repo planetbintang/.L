@@ -1,0 +1,2 @@
+/* Stage 2: diagnostic snapshot. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:2,part:'diagnostics',name:"Header responsif"});api.diagnostics??={};api.diagnostics[2]=()=>({stage:2,name:"Header responsif",selector:".topbar,.site-header,.app-header",matches:document.querySelectorAll(".topbar,.site-header,.app-header").length,viewport:{width:innerWidth,height:innerHeight}});})();
