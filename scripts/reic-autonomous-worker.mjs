@@ -10,7 +10,7 @@ const reportDir = path.join(root, 'automation/reports');
 const reportPath = path.join(reportDir, `session-${process.env.GITHUB_RUN_ID || 'local'}.json`);
 const apiKey = process.env.AI_API_KEY;
 const model = process.env.AI_MODEL;
-const endpoint = (process.env.AI_API_URL || 'https://api.openai.com/v1/chat/completions').replace(/\/$/, '');
+const endpoint = (process.env.AI_API_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
 const minutes = Math.max(1, Math.min(350, Number(process.env.SESSION_MINUTES || 30)));
 const deadline = Date.now() + minutes * 60_000;
 
