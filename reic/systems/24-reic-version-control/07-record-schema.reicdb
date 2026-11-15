@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revision Record",
+  "type": "object",
+  "required": [
+    "revision",
+    "parentRevision",
+    "createdAt"
+  ],
+  "properties": {
+    "revision": {
+      "type": "string"
+    },
+    "parentRevision": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "author": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "treeHash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
