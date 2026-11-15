@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.validators??={};a.validators[43]=()=>{const f=[];if(document.documentElement.scrollWidth>document.documentElement.clientWidth+2)f.push('Overflow horizontal terdeteksi');return f}})();
