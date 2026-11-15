@@ -1,0 +1,34 @@
+{
+  "id": "reic-26",
+  "nodes": [
+    "authn-authz",
+    "route-matcher",
+    "rate-limiter",
+    "schema-validator",
+    "upstream-proxy",
+    "audit"
+  ],
+  "edges": [
+    [
+      "authn-authz",
+      "route-matcher"
+    ],
+    [
+      "route-matcher",
+      "rate-limiter"
+    ],
+    [
+      "rate-limiter",
+      "schema-validator"
+    ],
+    [
+      "schema-validator",
+      "upstream-proxy"
+    ],
+    [
+      "upstream-proxy",
+      "audit"
+    ]
+  ],
+  "failClosed": true
+}
