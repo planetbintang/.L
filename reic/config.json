@@ -1,0 +1,36 @@
+{
+  "schema": "planetbintang.reic.config.v1",
+  "branch": "io",
+  "inventory": {
+    "includeTrackedFiles": true,
+    "excludeSensitivePaths": true,
+    "excludeDirectories": [
+      ".git",
+      "node_modules",
+      "vendor",
+      "dist",
+      "build",
+      "coverage",
+      ".next",
+      ".cache"
+    ]
+  },
+  "formats": {
+    ".html": ".REIC",
+    ".htm": ".REIC",
+    ".css": ".REICSS",
+    ".js": ".REICJS",
+    ".mjs": ".REICJS",
+    ".cjs": ".REICJS",
+    ".db": ".REICDB",
+    ".sqlite": ".REICDB",
+    ".sqlite3": ".REICDB"
+  },
+  "safety": {
+    "preserveOriginals": true,
+    "executeDiscoveredCode": false,
+    "automaticBulkRename": false,
+    "requireValidationBeforePublish": true
+  },
+  "scope": "current-checkout"
+}
