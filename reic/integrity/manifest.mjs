@@ -1,0 +1,1 @@
+import {createHash} from "node:crypto";export function createIntegrityManifest(files){return files.map(file=>({path:String(file.path),sha256:createHash("sha256").update(String(file.content)).digest("hex")})).sort((a,b)=>a.path.localeCompare(b.path))}
