@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "systemId": "04",
+  "entity": "file",
+  "fields": {
+    "path": "string",
+    "contentHash": "sha256",
+    "size": "integer",
+    "revision": "integer",
+    "updatedAt": "datetime"
+  },
+  "indexes": [
+    "path",
+    "contentHash"
+  ],
+  "constraints": [
+    "path confined to root",
+    "size >= 0"
+  ]
+}
