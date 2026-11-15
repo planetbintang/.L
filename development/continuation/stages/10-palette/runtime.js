@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:10,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[10]?.()||[];return {stage:10,name:'Aksen putih dan biru laut',detail:a.diagnostics?.[10]?.(),findings:f,passed:!f.length}})})();
