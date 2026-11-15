@@ -1,7 +1,7 @@
 {
   "name": "RILEMANAJER Storage API",
   "version": "1.0.0",
-  "status": "contract-only",
+  "status": "read-only-capacity-endpoints-implemented; write-and-authenticated-object-access-not-implemented",
   "baseUrl": "Configure window.REIC_API_BASE or meta[name=reic-api-base] on the trusted deployment.",
   "authentication": {
     "required": true,
@@ -17,6 +17,7 @@
     {
       "method": "GET",
       "path": "/api/v1/storage/capacity",
+      "status": "implemented",
       "response": {
         "totalBytes": "number",
         "freeBytes": "number",
@@ -27,6 +28,7 @@
     {
       "method": "GET",
       "path": "/api/v1/storage/namespaces",
+      "status": "implemented",
       "response": {
         "namespaces": [
           {
@@ -41,22 +43,26 @@
     {
       "method": "GET",
       "path": "/api/v1/storage/objects?namespace=galeri&limit=50",
-      "notes": "Paginated metadata only; enforce namespace authorization on the server."
+      "status": "implemented-read-only",
+      "notes": "Paginated metadata only; server validates namespace. Endpoint is currently read-only and has no user-level authentication."
     },
     {
       "method": "POST",
       "path": "/api/v1/storage/upload",
-      "notes": "Multipart upload; authenticate owner server-side, enforce size and MIME allowlists, scan files, rate-limit, and record audit events."
+      "status": "planned-not-implemented",
+      "notes": "Do not call until authentication, CSRF, MIME allowlist, upload limits, malware scanning, rate limits and audit logging are implemented."
     },
     {
       "method": "DELETE",
       "path": "/api/v1/storage/objects/{key}",
-      "notes": "Require owner or administrator authorization and CSRF validation."
+      "status": "planned-not-implemented",
+      "notes": "Do not call until owner/admin authorization and CSRF validation are implemented."
     }
   ],
   "capacitySemantics": {
     "physical": "Measured from the mounted storage volume; never infer from logical quotas.",
     "logical": "Namespace quotas are policy limits and do not reserve physical disk space.",
-    "failure": "If no backend is configured or reachable, the desktop must show unavailable state and must not pretend local persistence exists."
+    "failure": "If no backend is configured or reachable, the desktop must show unavailable state and must not pretend local persistence exists.",
+    "security": "Current capacity and namespace GET endpoints expose aggregate storage metrics without per-user authentication. Keep the host bound to loopback or behind a trusted access-controlled proxy; do not expose these endpoints publicly."
   }
 }
