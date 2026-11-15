@@ -1,0 +1,3 @@
+/** RILE IRC System: safe component adapter */
+export const SYSTEM_ID="03";export const SYSTEM_NAME="RILE IRC System";
+export function createSystemAdapter({clock=()=>new Date().toISOString(),emit=()=>{}}={}){let revision=0;return Object.freeze({describe(){return {id:SYSTEM_ID,name:SYSTEM_NAME,revision}},record(type,payload={}){if(typeof type!=="string"||!type)throw TypeError("Event type wajib diisi");const event={system:SYSTEM_ID,type,revision:++revision,at:clock(),payload:structuredClone(payload)};emit(event);return event},health(){return {id:SYSTEM_ID,status:"ready",revision}}})}
