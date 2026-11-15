@@ -148,3 +148,129 @@ body{
 @media(max-width:650px){
   :root{--rile-dot-size:7px}
 }
+
+
+/* RILE CLEAR LIGHT MODE — replace dark navy with a bright, clean, luminous blue-white system. */
+:root{
+  color-scheme:light!important;
+  --rile-bg:#f4faff!important;
+  --rile-bg-2:#e8f5ff!important;
+  --rile-blue:#1676df!important;
+  --rile-blue-bright:#159bea!important;
+  --rile-blue-light:#75caff!important;
+  --rile-line:rgba(48,137,220,.28)!important;
+  --rile-line-strong:rgba(24,119,214,.62)!important;
+  --rile-text:#12365a!important;
+  --rile-muted:#315b7d!important;
+  --rile-dim:#5f7f9b!important;
+  --rile-glass:linear-gradient(135deg,rgba(255,255,255,.96),rgba(233,247,255,.92))!important;
+  --rile-glass-soft:linear-gradient(135deg,rgba(255,255,255,.98),rgba(224,242,255,.94))!important;
+  --rile-dot-color:rgba(25,126,210,.24)!important;
+  --rile-dot-size:9px!important;
+  --rile-dot-pattern:radial-gradient(circle,var(--rile-dot-color) .8px,transparent 1.45px)!important;
+  --rile-shadow:0 10px 28px rgba(38,105,160,.12)!important;
+  --rile-glow:0 0 16px rgba(61,166,240,.16)!important;
+}
+html,body{
+  color-scheme:light!important;
+  background-color:#f4faff!important;
+  color:#12365a!important;
+}
+body{
+  background:
+    var(--rile-dot-pattern) 0 0/var(--rile-dot-size) var(--rile-dot-size),
+    radial-gradient(ellipse at 88% 12%,rgba(93,198,255,.22) 0%,transparent 42%),
+    radial-gradient(ellipse at 8% 88%,rgba(108,184,255,.18) 0%,transparent 46%),
+    linear-gradient(135deg,#fbfdff 0%,#edf7ff 48%,#dcefff 100%)!important;
+  background-attachment:fixed!important;
+}
+:where(
+  header,nav,aside,main,section,article,footer,
+  .topbar,.top-bar,.appbar,.navbar,.main-nav,.sidebar,.side-nav,
+  .menu-panel,.dropdown-menu,.nav-dropdown-menu,.toolbar,.action-bar,
+  .tab-bar,.tabs,.panel,.card,.tile,.metric,.metric-card,.stat-card,
+  .surface,.surface-card,.workspace-card,.content-card,.modal,.modal-content,
+  .modal-body,.modal-header,.dialog,.dialog-content,.dialog-body,.drawer,
+  .popover,.table-wrap,.table-container,.list-panel,.detail-panel,
+  .section-panel,.view-panel,.dashboard-panel,.hero-panel,.widget,
+  .console-panel,.window,.app-window,.window-body,.window-header,
+  .reic-window,.reic-modal,.reic-dialog,.reic-panel,.reic-card,
+  [role=dialog],[aria-modal=true],[data-modal],[data-window],
+  .menu,.menu-item,.menu-list,.navigation,.navigation-item
+){
+  background-color:rgba(255,255,255,.88)!important;
+  background-image:var(--rile-dot-pattern),linear-gradient(135deg,rgba(255,255,255,.97),rgba(231,245,255,.91))!important;
+  background-size:9px 9px,auto!important;
+  background-position:0 0,center!important;
+  background-repeat:repeat,no-repeat!important;
+  border-color:rgba(48,137,220,.28)!important;
+  color:#173e62!important;
+  box-shadow:0 8px 26px rgba(38,105,160,.10),inset 0 1px rgba(255,255,255,.9)!important;
+}
+:where(
+  button,.button,.btn,[role=button],input[type=button],input[type=submit],
+  input[type=reset],.action,.primary-action,.secondary-action,
+  .nav-link,.tab,.menu-item,.main-nav-link,.nav-dropdown>summary,
+  .reic-button,.reic-action,.desktop-menu button
+){
+  background-image:var(--rile-dot-pattern),linear-gradient(135deg,#ffffff 0%,#e5f4ff 100%)!important;
+  background-size:7px 7px,auto!important;
+  background-repeat:repeat,no-repeat!important;
+  border:1px solid rgba(40,128,211,.34)!important;
+  color:#15558e!important;
+  box-shadow:0 3px 12px rgba(38,105,160,.10),inset 0 1px rgba(255,255,255,.95)!important;
+  text-shadow:none!important;
+}
+:where(
+  button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,
+  .main-nav-link,.nav-dropdown>summary,.reic-button,.reic-action
+):hover,
+:where(button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,.main-nav-link)[aria-current=page],
+:where(button,.button,.btn,[role=button],.nav-link,.tab,.menu-item,.main-nav-link)[aria-pressed=true]{
+  background-image:var(--rile-dot-pattern),linear-gradient(135deg,#39a8f4 0%,#1676df 100%)!important;
+  border-color:#1676df!important;
+  color:#fff!important;
+  box-shadow:0 5px 16px rgba(22,118,223,.22)!important;
+}
+:where(
+  h1,h2,h3,h4,h5,h6,p,span,small,strong,b,label,legend,summary,li,
+  dt,dd,th,td,figcaption,.title,.heading,.eyebrow,.kicker,
+  .section-title,.section-label,.metric-label,.metric-value,.status-label,
+  .nav-label,.description,.subtitle,.lead,.body-copy,.caption,.note
+){
+  color:#315b7d!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  text-shadow:0 0 1px rgba(255,255,255,.9),0 1px 8px rgba(69,145,207,.10)!important;
+}
+:where(h1,h2,h3,h4,h5,h6,.page-title,.hero-title,.section-title){
+  color:#123f69!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 12px rgba(52,143,211,.16)!important;
+}
+:where(small,.muted,.note,.hint,.helper-text,.meta,.caption,.secondary-text){color:#64839d!important}
+:where(a){color:#126cba!important}
+:where(a:hover,a:focus-visible){color:#064d91!important}
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  background-color:rgba(255,255,255,.96)!important;
+  background-image:var(--rile-dot-pattern)!important;
+  background-size:9px 9px!important;
+  color:#173e62!important;
+  border-color:rgba(48,137,220,.36)!important;
+  box-shadow:inset 0 1px 3px rgba(38,105,160,.06)!important;
+}
+:where(input,select,textarea)::placeholder{color:#7895ad!important;opacity:1}
+:where(th){background-color:#e3f2ff!important;color:#174a75!important}
+:where(td){border-color:rgba(48,137,220,.16)!important}
+:where(tr:hover>td){background:rgba(87,176,238,.10)!important}
+:where(.badge,.pill,.tag,.chip,.status,.status-badge){
+  background-color:#eaf6ff!important;color:#245d8c!important;border-color:rgba(48,137,220,.28)!important
+}
+:where(.success,.ok,.status-success,[data-status=success]){color:#087c58!important}
+:where(.error,.danger,.failed,.bad,.status-error,[data-status=failure]){color:#bd3434!important}
+:where(.warning,.wait,.pending,.status-warning){color:#95610b!important}
+:where(button,a,input,select,textarea,[role=button],summary):focus-visible{
+  outline:2px solid #1676df!important;outline-offset:2px!important;
+  box-shadow:0 0 0 4px rgba(22,118,223,.12)!important;
+}
+::selection{background:rgba(43,151,231,.25)!important;color:#12365a!important}
+@media(max-width:650px){:root{--rile-dot-size:8px!important}}
