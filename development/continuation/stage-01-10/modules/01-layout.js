@@ -1,0 +1,2 @@
+/* Stage 01: non-destructive layout diagnostics. */
+(()=>{'use strict';const run=()=>{const root=document.querySelector('main')||document.body;const issues=[];if(root.scrollWidth>root.clientWidth+2)issues.push('Area konten utama berpotensi mengalami overflow horizontal.');document.documentElement.dataset.pbLayoutAudit=issues.length?'warning':'ok';return {stage:1,name:'Kerangka visual',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
