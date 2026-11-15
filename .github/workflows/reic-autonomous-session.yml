@@ -1,0 +1,57 @@
+name: REIC Autonomous Development Session
+
+on:
+  workflow_dispatch:
+    inputs:
+      session_minutes:
+        description: "Durasi sesi aktif (1–350 menit)"
+        required: true
+        default: "60"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reic-autonomous-development-io
+  cancel-in-progress: false
+
+jobs:
+  autonomous-session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout branch io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run bounded AI coding session
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+          SESSION_MINUTES: ${{ inputs.session_minutes }}
+        run: node scripts/reic-autonomous-worker.mjs
+
+      - name: Publish session report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reic-session-report-${{ github.run_id }}
+          path: automation/reports/
+          if-no-files-found: warn
+
+      - name: Publish checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reic-session-checkpoint-${{ github.run_id }}
+          path: automation/state/
+          if-no-files-found: warn
