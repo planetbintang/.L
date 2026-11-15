@@ -40,9 +40,13 @@ async function usage(dir) {
 export async function inspectCapacity(namespace) {
   const ns = namespaceName(namespace);
   const base = path.join(ROOT, ns);
+  await fs.mkdir(ROOT, { recursive: true });
   const used = await usage(base);
+  const stat = await fs.statfs(ROOT);
+  const volumeTotalBytes = Number(stat.blocks) * Number(stat.bsize);
+  const volumeAvailableBytes = Number(stat.bavail) * Number(stat.bsize);
   const quota = Number(process.env[`RILEMANAJER_QUOTA_${ns.toUpperCase()}`] || 0);
-  return { namespace: ns, root: base, usedBytes: used.bytes, objects: used.objects, quotaBytes: quota || null, remainingBytes: quota ? Math.max(0, quota - used.bytes) : null, quotaMode: quota ? 'configured-logical-limit' : 'physical-storage-limit' };
+  return { namespace: ns, root: base, usedBytes: used.bytes, objects: used.objects, quotaBytes: quota || null, remainingBytes: quota ? Math.max(0, quota - used.bytes) : volumeAvailableBytes, quotaMode: quota ? 'configured-logical-limit' : 'measured-volume-availability', volumeTotalBytes, volumeAvailableBytes, measuredAt: new Date().toISOString() };
 }
 export async function putObject({ namespace, key, data, contentType = 'application/octet-stream', metadata = {} }) {
   const ns = namespaceName(namespace);
@@ -71,9 +75,19 @@ export async function getObject({ namespace, key }) {
 }
 export async function deleteObject({ namespace, key }) {
   const ns = namespaceName(namespace);
-  const target = withinRoot(path.join(ROOT, ns, ...safeSegments(key)));
+  const segments = safeSegments(key);
+  const target = withinRoot(path.join(ROOT, ns, ...segments));
   await fs.unlink(target);
-  return { namespace: ns, key, deleted: true };
+  const indexDir = path.join(ROOT, '.index', ns);
+  for (const entry of await fs.readdir(indexDir, { withFileTypes: true }).catch(() => [])) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+    const indexPath = path.join(indexDir, entry.name);
+    try {
+      const record = JSON.parse(await fs.readFile(indexPath, 'utf8'));
+      if (record.key === segments.join('/')) await fs.unlink(indexPath);
+    } catch { /* Preserve malformed records for manual audit. */ }
+  }
+  return { namespace: ns, key: segments.join('/'), deleted: true };
 }
 export async function listNamespaces() {
   const result = [];
