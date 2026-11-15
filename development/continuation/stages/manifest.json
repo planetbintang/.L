@@ -2,10 +2,10 @@
   "name": "PlanetBintang Continuation Systems",
   "version": "1.0.0",
   "branch": "io",
-  "range": "01-20",
+  "range": "01-30",
   "physicalFilesPerSystem": 10,
-  "totalSystems": 20,
-  "totalPhysicalFiles": 200,
+  "totalSystems": 30,
+  "totalPhysicalFiles": 300,
   "systems": [
     {
       "id": 1,
@@ -366,15 +366,195 @@
         "acceptance.md",
         "runtime.js"
       ]
+    },
+    {
+      "id": 21,
+      "directory": "21-local-storage",
+      "name": "Penyimpanan lokal",
+      "path": "development/continuation/stages/21-local-storage/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 22,
+      "directory": "22-server-sync",
+      "name": "Sinkronisasi server",
+      "path": "development/continuation/stages/22-server-sync/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 23,
+      "directory": "23-activity-history",
+      "name": "Riwayat aktivitas",
+      "path": "development/continuation/stages/23-activity-history/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 24,
+      "directory": "24-form-validation",
+      "name": "Validasi formulir",
+      "path": "development/continuation/stages/24-form-validation/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 25,
+      "directory": "25-operational-notifications",
+      "name": "Notifikasi operasional",
+      "path": "development/continuation/stages/25-operational-notifications/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 26,
+      "directory": "26-error-handling",
+      "name": "Penanganan kesalahan",
+      "path": "development/continuation/stages/26-error-handling/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 27,
+      "directory": "27-live-metrics-dashboard",
+      "name": "Dashboard metrik aktual",
+      "path": "development/continuation/stages/27-live-metrics-dashboard/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 28,
+      "directory": "28-reic-component-catalog",
+      "name": "Katalog komponen REIC",
+      "path": "development/continuation/stages/28-reic-component-catalog/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 29,
+      "directory": "29-reic-generator",
+      "name": "Generator REIC",
+      "path": "development/continuation/stages/29-reic-generator/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 30,
+      "directory": "30-development-orchestrator",
+      "name": "Development Orchestrator",
+      "path": "development/continuation/stages/30-development-orchestrator/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
     }
   ],
   "integration": {
     "entry": "index.html",
     "runner": "development/continuation/stages/continuation-runner.js",
-    "css": "10 stylesheets",
-    "scripts": "80 stage modules plus runner",
+    "css": "30 stylesheets",
+    "scripts": "120 stage modules plus runner",
     "nonDestructive": true,
-    "range": "01-20",
-    "stylesheets": "20 stylesheets"
+    "range": "01-30",
+    "stylesheets": "30 stylesheets"
   }
 }
