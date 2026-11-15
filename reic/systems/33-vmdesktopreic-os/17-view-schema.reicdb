@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VMDESKTOPREIC OS View Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "systemId": {
+      "const": 33
+    },
+    "surface": {
+      "const": "keyboard-map"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "status": {
+      "enum": [
+        "idle",
+        "loading",
+        "ready",
+        "empty",
+        "error",
+        "blocked"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "systemId",
+    "surface",
+    "status"
+  ]
+}
