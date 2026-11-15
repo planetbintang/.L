@@ -1,7 +1,7 @@
 import http from "node:http";
 import path from "node:path";
 import { mkdir, readdir, stat, readFile } from "node:fs/promises";
-import { inspectCapacity, listNamespaces, listObjects } from "../../rilemanajer/core/storage-engine.mjs";
+
 
 
 const PORT = Number(process.env.REIC_PORT || 8787);
@@ -9,6 +9,9 @@ const OWNER = process.env.GITHUB_OWNER || "planetbintang";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const BING_KEY = process.env.BING_SEARCH_KEY || "";
 const ROOT = path.resolve(process.env.REIC_STORAGE_ROOT || "./data");
+process.env.RILEMANAJER_STORAGE_ROOT ||= process.env.REIC_STORAGE_ROOT || "./data";
+const { listNamespaces, listObjects } = await import("../../rilemanajer/core/storage-engine.mjs");
+
 const SEARCH_ROOTS = (process.env.REIC_SEARCH_ROOTS || [path.resolve(process.cwd(), "../.."), ROOT].join(","))
   .split(",").map(x => path.resolve(x.trim())).filter(Boolean);
 const ORIGINS = (process.env.REIC_ALLOWED_ORIGINS || "http://127.0.0.1:8787,http://localhost:8787,https://planetbintang.github.io")
