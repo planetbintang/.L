@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "system": "RILEMANAJER",
+  "compatibilityNames": ["FileManajer", "File Manager"],
+  "storageRootEnvironment": "RILEMANAJER_STORAGE_ROOT",
+  "defaultStorageRoot": "/srv/planetbintang/rilemanajer/data",
+  "repositoryPolicy": "metadata-and-code-only",
+  "binaryAssetsPolicy": "external-persistent-storage",
+  "capacityAuthority": "SNAPS",
+  "quotaMode": "per-namespace-configurable-logical-quota",
+  "namespaces": [
+    "planetbintang",
+    "reic",
+    "snaps",
+    "pppppp",
+    "bbbbbb",
+    "rrppbb",
+    "galeri",
+    "applications",
+    "documents",
+    "configuration",
+    "archives"
+  ],
+  "defaultMaxObjectBytes": 52428800,
+  "security": {
+    "rejectPathTraversal": true,
+    "rejectSymlinksDuringUsageScan": true,
+    "atomicWrites": true,
+    "privateFileMode": "0600",
+    "keepSecretsOutsideRepository": true
+  },
+  "capacityNotes": [
+    "SNAPS reports and governs configured logical quotas.",
+    "A logical quota is not a physical capacity guarantee.",
+    "Actual capacity depends on the mounted persistent volume and filesystem.",
+    "Do not allocate or advertise unprovisioned storage."
+  ]
+}
