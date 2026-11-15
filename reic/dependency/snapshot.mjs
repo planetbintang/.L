@@ -1,0 +1,1 @@
+export function createDependencySnapshot(graph,{clock=()=>new Date().toISOString()}={}){const nodes=graph.list().sort((a,b)=>a.id.localeCompare(b.id));const createdAt=clock();return Object.freeze({version:1,createdAt,nodes,serialize:()=>JSON.stringify({version:1,createdAt,nodes})})}
