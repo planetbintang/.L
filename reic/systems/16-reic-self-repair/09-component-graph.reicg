@@ -1,0 +1,45 @@
+{
+  "id": "reic-16",
+  "name": "REIC Self Repair",
+  "nodes": [
+    {
+      "id": "diagnose",
+      "kind": "service"
+    },
+    {
+      "id": "checkpoint",
+      "kind": "guard"
+    },
+    {
+      "id": "approval",
+      "kind": "gate"
+    },
+    {
+      "id": "patch",
+      "kind": "service"
+    },
+    {
+      "id": "validate",
+      "kind": "test"
+    }
+  ],
+  "edges": [
+    [
+      "diagnose",
+      "checkpoint"
+    ],
+    [
+      "checkpoint",
+      "approval"
+    ],
+    [
+      "approval",
+      "patch"
+    ],
+    [
+      "patch",
+      "validate"
+    ]
+  ],
+  "failClosed": true
+}
