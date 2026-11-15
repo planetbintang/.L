@@ -1,0 +1,2 @@
+/** Validate a task graph for required fields and obvious self-dependencies. */
+export function validate19Input(input = {}) { const required=["goal","acceptanceCriteria","capacity","dependencies"]; const errors=required.filter((key)=>input[key]===undefined||input[key]===null); if(input.dependencies?.includes?.(input.id)) errors.push("self-dependency"); return {valid:errors.length===0,errors}; }
