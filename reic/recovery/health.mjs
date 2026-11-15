@@ -1,0 +1,1 @@
+export function createRecoveryHealth(queue,journal){return Object.freeze({snapshot(){return {status:"ready",queued:queue.size(),events:journal.list().length}},assertHealthy(){const s=this.snapshot();if(s.queued>1000)throw Error("Recovery backlog too large");return s}})}
