@@ -1,0 +1,25 @@
+{
+  "id": "reic-21",
+  "name": "PlanetBintang File System",
+  "nodes": [
+    "path-guard",
+    "metadata-index",
+    "file-operations",
+    "rilemanager-audit"
+  ],
+  "edges": [
+    [
+      "path-guard",
+      "metadata-index"
+    ],
+    [
+      "metadata-index",
+      "file-operations"
+    ],
+    [
+      "file-operations",
+      "rilemanager-audit"
+    ]
+  ],
+  "failClosed": true
+}
