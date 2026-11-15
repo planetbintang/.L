@@ -1,0 +1,16 @@
+/* Stage 02 — header sizing without replacing existing header components. */
+:where(.topbar,.site-header,.app-header){
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+:where(.topbar,.site-header,.app-header) :where(.brand,.logo,.header-actions){
+  min-width:0;
+}
+:where(.topbar,.site-header,.app-header) :where(img,svg){
+  max-width:100%;
+}
+@media(max-width:760px){
+  :where(.topbar,.site-header,.app-header){gap:8px;}
+  :where(.topbar,.site-header,.app-header) :where(.brand,.logo){flex:0 1 auto;}
+}
