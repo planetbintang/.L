@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "systemId": "05",
+  "entity": "system_event",
+  "fields": {
+    "id": "string",
+    "type": "string",
+    "at": "datetime",
+    "revision": "integer",
+    "payload": "object"
+  },
+  "appendOnly": true,
+  "retention": 2000
+}
