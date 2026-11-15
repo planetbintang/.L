@@ -1,0 +1,1 @@
+export function prepare29Work(input={}){const required=["deviceId","capabilities","session","consent"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:29,system:"REIC Device Connectivity",ready:missing.length===0,missing};}
