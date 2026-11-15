@@ -96,3 +96,17 @@ Each of the nine specified systems (41–45 and 47–50) now has twenty physical
 ## Runtime integration 31–50
 
 The executable integration layer is in [reic/integration/31-50](integration/31-50/README.md). It provides deny-by-default authorization, hash-chained audit events, safe artifact parsing, quality and deployment gates, a service registry, resource budgets, and an integration hub. External services remain disconnected until explicit adapters and credentials are configured and tested.
+
+
+## Unified REIC Web Application
+
+The integrated REIC control surface is published at `https://planetbintang.github.io/.L/reic/`. It is additive to the existing AutoBuilder, `reic/systems/` artifacts, and presentation dashboards.
+
+- `index.html` loads the REIC application.
+- `system.reic` maps existing PlanetBintang applications, the 50 core REIC systems, and the 50 continuation runtimes.
+- `catalog.reicdb` holds the component catalog, core system catalog, and continuation stage registry.
+- `system.reicss` is fetched and mounted by the browser loader to avoid relying on custom-extension MIME types.
+- `runtime.reicjs` loads the 50 existing continuation `runtime.js` modules, provides searchable catalogs, exposes the stage 29 generator and stage 30 orchestrator controls.
+- `generator.reicg` is the generator profile loaded during application boot.
+
+The REIC page distinguishes "file runtime loaded" from "backend operational". The browser generator downloads a generated `.reic` artifact locally. The stage 30 queue is session-local. Repository writes, persistent databases, authentication, external integrations, privileged execution, and automatic production deployment still require authorized backend services and separate verification.
