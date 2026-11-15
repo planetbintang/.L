@@ -59,3 +59,19 @@ See [REIC Systems 01–10](systems/README.md) and [REIC Systems 11–20](systems
 - 30 REIC Infrastructure Monitor — health, capacity, and utilization monitoring.
 
 Each system has ten physical component files in `reic/systems/`: contracts, styles, JavaScript planning/validation adapters, JSON Schemas, and component/workflow graphs. See [Systems 21–30](systems/README-21-30.md). Adapters are scaffolds and do not perform I/O until authorized runtime integrations are implemented and tested.
+
+
+## REIC systems catalog 31–40 — Digital Products & Services
+
+- 31 PlanetBintang Web Engine — integrated website build and runtime workflows.
+- 32 REIC Application Engine — web and digital application generation.
+- 33 VMDESKTOPREIC OS — desktop application and work environment.
+- 34 OS MEDIA VM — digital media management and distribution.
+- 35 PlanetBintang Search Engine — internal and authorized external search.
+- 36 PlanetBintang Gallery Engine — visual asset collections and publication.
+- 37 VendorDomain Engine — domain, DNS, SSL, hosting, and related services.
+- 38 REIC Document Engine — document creation, management, and publication.
+- 39 REIC Content Publishing — content review and publishing lifecycle.
+- 40 PlanetBintang Service Engine — user-facing digital service workflows.
+
+Each system has ten physical component artifacts. See [Systems 31–40](systems/README-31-40.md). These are scaffolds until runtime integrations, permissions, and tests are completed.
