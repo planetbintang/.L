@@ -1,0 +1,15 @@
+{
+  "schema": "planetbintang.reicg.v1",
+  "name": "VendorDomain Presentation Profile",
+  "output": "html+css+js",
+  "entry": "presentation/main.reic",
+  "styles": "presentation/theme.reicss",
+  "runtime": "presentation/render.reicjs",
+  "data": "presentation/layout.reicdb",
+  "validation": [
+    "semantic-html",
+    "responsive-breakpoints",
+    "contrast",
+    "keyboard-accessibility"
+  ]
+}
