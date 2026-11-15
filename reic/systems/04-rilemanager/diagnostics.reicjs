@@ -1,0 +1,1 @@
+export function inspectStorage(storage){return {available:Boolean(storage?.read&&storage?.write),root:storage?.root??"adapter-defined",capabilities:["read","write","remove","list"]}}
