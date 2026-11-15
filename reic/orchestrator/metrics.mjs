@@ -1,0 +1,1 @@
+export function createOrchestratorMetrics(){const v={submitted:0,started:0,succeeded:0,failed:0,retries:0};return Object.freeze({increment(k,n=1){if(!(k in v)||!Number.isFinite(n))throw Error("Metrik tidak dikenal.");v[k]+=n;return v[k]},snapshot:()=>({...v}),reset(){for(const k of Object.keys(v))v[k]=0}})}
