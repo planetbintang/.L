@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.validators??={};a.validators[36]=()=>{const f=[];document.querySelectorAll('input,textarea,[contenteditable=true]').forEach((e,i)=>{if((e.value||'').length>10000)f.push('Input '+i+' terlalu panjang');});return f}})();
