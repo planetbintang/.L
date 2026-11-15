@@ -8,6 +8,8 @@ import { aireberAudit, aireberFiles, aireberSessions, aireberSettings, aireberUs
 const deriveKey = promisify(pbkdf2);
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
+const MAX_SETTINGS_BYTES = 16 * 1024;
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const clean = (value: unknown, max = 120) => String(value ?? "").trim().slice(0, max);
 
@@ -125,8 +127,15 @@ export const Route = createFileRoute("/api/account")({
         let sameOrigin = false;
         try { sameOrigin = !!origin && new URL(origin).host === new URL(request.url).host; } catch { /* invalid origin */ }
         if (origin && !sameOrigin && !allowedOrigins().has(origin)) return fail(request, "Origin tidak diizinkan.", 403);
-        let body: Record<string, unknown>;
-        try { body = await request.json() as Record<string, unknown>; } catch { return fail(request, "Body JSON tidak valid.", 400); }
+        const contentLength = Number(request.headers.get("content-length") || 0);
+        if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) return fail(request, "Ukuran permintaan melebihi batas 6 MB.", 413);
+        let rawBody: string;
+        try { rawBody = await request.text(); } catch { return fail(request, "Body permintaan tidak dapat dibaca.", 400); }
+        if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) return fail(request, "Ukuran permintaan melebihi batas 6 MB.", 413);
+        let parsed: unknown;
+        try { parsed = JSON.parse(rawBody); } catch { return fail(request, "Body JSON tidak valid.", 400); }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fail(request, "Body harus berupa objek JSON.", 400);
+        const body = parsed as Record<string, unknown>;
         const action = clean(body.action, 40);
 
         if (action === "register") {
@@ -148,6 +157,7 @@ export const Route = createFileRoute("/api/account")({
         }
         if (action === "login") {
           const email = clean(body.email, 254).toLowerCase(), password = String(body.password || "");
+          if (password.length > 128) return fail(request, "Email atau kata sandi salah.", 401);
           const [user] = await db.select().from(aireberUsers).where(eq(aireberUsers.email, email)).limit(1);
           if (!user || user.status !== "active") return fail(request, "Email atau kata sandi salah.", 401);
           const candidate = await hashPassword(password, user.passwordSalt);
@@ -172,7 +182,14 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, user: publicUser(user) });
         }
         if (action === "update-settings") {
-          const settings = body.settings && typeof body.settings === "object" && !Array.isArray(body.settings) ? body.settings : {};
+          if (!body.settings || typeof body.settings !== "object" || Array.isArray(body.settings)) return fail(request, "Format pengaturan tidak valid.", 400);
+          const inputSettings = body.settings as Record<string, unknown>;
+          if (Object.keys(inputSettings).some((key) => !["theme", "saveChatHistory", "emailNotice"].includes(key))) return fail(request, "Pengaturan memuat properti yang tidak didukung.", 400);
+          if (inputSettings.theme !== undefined && inputSettings.theme !== "rile-global") return fail(request, "Tema tidak didukung.", 400);
+          if (inputSettings.saveChatHistory !== undefined && typeof inputSettings.saveChatHistory !== "boolean") return fail(request, "Preferensi riwayat chat tidak valid.", 400);
+          if (inputSettings.emailNotice !== undefined && typeof inputSettings.emailNotice !== "boolean") return fail(request, "Preferensi email tidak valid.", 400);
+          const settings = { theme: "rile-global", saveChatHistory: true, emailNotice: false, ...inputSettings };
+          if (new TextEncoder().encode(JSON.stringify(settings)).byteLength > MAX_SETTINGS_BYTES) return fail(request, "Ukuran pengaturan terlalu besar.", 413);
           const [existing] = await db.select().from(aireberSettings).where(eq(aireberSettings.userId, auth.user.id)).limit(1);
           if (existing) await db.update(aireberSettings).set({ settings, updatedAt: new Date() }).where(eq(aireberSettings.userId, auth.user.id));
           else await db.insert(aireberSettings).values({ userId: auth.user.id, settings });
