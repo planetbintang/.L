@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "provider": "SNAPS",
+  "consumer": "RILEMANAJER",
+  "contract": "capacity-v1",
+  "requiredRuntimeMetrics": ["volumeTotalBytes", "volumeUsedBytes", "volumeAvailableBytes", "measuredAt"],
+  "optionalNamespaceQuotas": true,
+  "rules": [
+    "Only measured mounted-volume values may be reported as physical capacity.",
+    "Configured per-namespace quotas are logical limits, not disk reservations.",
+    "Reject writes when configured namespace quota would be exceeded.",
+    "Never silently migrate or delete existing data during capacity changes.",
+    "Keep namespace usage and metadata independently auditable."
+  ],
+  "namespaces": ["planetbintang", "reic", "snaps", "pppppp", "bbbbbb", "rrppbb"]
+}
