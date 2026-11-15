@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC Self Repair Record",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "createdAt",
+    "checkpoint"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "applied",
+        "validated",
+        "rolled-back",
+        "rejected"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checkpoint": {
+      "type": "string"
+    },
+    "patchRef": {
+      "type": "string"
+    },
+    "validation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
