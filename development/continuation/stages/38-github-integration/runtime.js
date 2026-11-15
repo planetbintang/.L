@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.modules.push({stage:38,part:'runtime'});a.githubIntegration??={};a.githubIntegration[38]={config:{repository:'planetbintang/.L',branch:'io'},status(){return {configured:true,tokenStoredInBrowser:false,apiConnectionVerified:false,authenticationRequired:true}}}; })();
