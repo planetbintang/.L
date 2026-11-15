@@ -1,0 +1,1 @@
+export function createDependencyMetrics(){const counts={registered:0,resolved:0,cycles:0,missing:0};return Object.freeze({increment(name){if(!(name in counts))throw Error("Metrik tidak dikenal");return ++counts[name]},snapshot:()=>({...counts}),reset(){for(const key of Object.keys(counts))counts[key]=0}})}
