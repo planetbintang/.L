@@ -3,14 +3,13 @@
   "title": "PLANETBINTANG · KATALOG 500.000 ASET VISUAL",
   "principle": "Semakin data bertambah maka penyimpanan semakin banyak dan semakin luas.",
   "totalVirtualAssets": 500000,
-  "generation": "on-demand",
+  "generation": "on-demand physical file generation; no placeholder catalog entry is counted as a saved file",
   "storage": {
-    "primary": "RILEMANAJER / FILEMANAJER",
-    "database": "IndexedDB",
-    "databaseName": "PlanetBintangRILEMedia",
-    "store": "assets",
-    "fallback": "localStorage metadata",
-    "virtualRoot": "/data/rilemanajer/media-assets/"
+    "primary": "Origin Private File System (OPFS): actual files on the browser's origin-private disk storage",
+    "index": "IndexedDB database PlanetBintangRILEMedia",
+    "physicalDirectory": "/PlanetBintang/RILEMANAJER/media-assets/",
+    "export": "Download generated files to a user-visible device folder",
+    "sync": "No server synchronization unless a server storage connector is added"
   },
   "categories": [
     {
@@ -217,5 +216,5 @@
       ".sketch"
     ]
   },
-  "note": "Katalog virtual 500.000 nomor aset; file biner hanya tersedia setelah dibuat, diimpor, atau diekspor. Format sumber memerlukan aplikasi yang sesuai."
+  "note": "500,000 is the planned maximum asset ID/capacity. Only files actually generated and written to OPFS are physical files. Browser storage quota applies; files remain tied to the same browser profile and site origin."
 }
