@@ -439,5 +439,407 @@
       "status": "registered",
       "runtimePath": "development/continuation/stages/50-release-governance/runtime.js"
     }
+  ],
+  "coreSystems": [
+    {
+      "id": 1,
+      "name": "REIC Autonomous Engine",
+      "description": "Mesin utama untuk menjalankan proses pembangunan bertahap.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 2,
+      "name": "REIC Development Orchestrator",
+      "description": "Mengatur urutan, prioritas, dependensi, dan distribusi pekerjaan.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 3,
+      "name": "RILE IRC",
+      "description": "Lapisan komunikasi dan koordinasi sistem.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 4,
+      "name": "RILEMANAGER",
+      "description": "Manajemen ruang kerja, berkas, dan proses pengembangan.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 5,
+      "name": "REIC Execution Engine",
+      "description": "Mengelola eksekusi tugas yang diizinkan dan tervalidasi.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 6,
+      "name": "REIC State Persistence",
+      "description": "Menyimpan status, checkpoint, dan konteks pembangunan.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 7,
+      "name": "REIC Workflow Engine",
+      "description": "Mengelola alur kerja dan transisi tahapan.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 8,
+      "name": "REIC Dependency Engine",
+      "description": "Menganalisis dan mengatur dependensi komponen.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 9,
+      "name": "REIC Integrity Engine",
+      "description": "Memeriksa integritas berkas dan struktur sistem.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 10,
+      "name": "REIC Recovery Engine",
+      "description": "Mendukung pemulihan dan rollback terkontrol.",
+      "group": "foundation",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 11,
+      "name": "REIC AI Developer",
+      "description": "Asisten pembangunan dan perencanaan komponen.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 12,
+      "name": "Architecture Intelligence",
+      "description": "Analisis struktur dan arsitektur aplikasi.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 13,
+      "name": "REIC Code Generator",
+      "description": "Membuat artefak kode dari spesifikasi tervalidasi.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 14,
+      "name": "REIC Code Refactoring",
+      "description": "Menganalisis dan merencanakan perapian kode.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 15,
+      "name": "REIC Self Testing",
+      "description": "Menjalankan pemeriksaan dan pengujian yang tersedia.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 16,
+      "name": "REIC Self Repair",
+      "description": "Menyusun rekomendasi perbaikan terkontrol.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 17,
+      "name": "REIC AI Research Engine",
+      "description": "Mengelola riset dan sumber pengetahuan.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 18,
+      "name": "REIC Knowledge Engine",
+      "description": "Mengelola indeks pengetahuan dan dokumentasi.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 19,
+      "name": "REIC Task Intelligence",
+      "description": "Mengklasifikasi tugas dan kebutuhan dependensi.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 20,
+      "name": "REIC Autonomous Scheduler",
+      "description": "Menjadwalkan pekerjaan berdasarkan aturan dan prioritas.",
+      "group": "ai",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 21,
+      "name": "PlanetBintang File System",
+      "description": "Mengelola direktori dan berkas di repositori .L.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 22,
+      "name": "REIC Database Engine",
+      "description": "Skema data operasional dan transaksi.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 23,
+      "name": "REIC Asset Engine",
+      "description": "Metadata gambar, animasi, video, ikon, dan aset digital.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 24,
+      "name": "REIC Version Control",
+      "description": "Riwayat, snapshot, perbedaan, dan versi kerja.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 25,
+      "name": "REIC Backup Engine",
+      "description": "Alur pencadangan, verifikasi, dan pemulihan.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 26,
+      "name": "REIC API Gateway",
+      "description": "Akses API yang diautentikasi dan diatur kebijakannya.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 27,
+      "name": "REIC Integration Engine",
+      "description": "Konektor aplikasi dan layanan yang diizinkan.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 28,
+      "name": "REIC Network Engine",
+      "description": "Kebijakan jaringan dan observabilitas konektivitas.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 29,
+      "name": "REIC Device Connectivity",
+      "description": "Antarmuka perangkat dan browser yang diizinkan.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 30,
+      "name": "REIC Infrastructure Monitor",
+      "description": "Pemantauan kesehatan, kapasitas, dan pemakaian.",
+      "group": "infrastructure",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 31,
+      "name": "PlanetBintang Web Engine",
+      "description": "Alur pembangunan dan runtime situs web.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 32,
+      "name": "REIC Application Engine",
+      "description": "Pembuatan aplikasi web dan digital.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 33,
+      "name": "VMDESKTOPREIC OS",
+      "description": "Desktop dan lingkungan kerja aplikasi REIC.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 34,
+      "name": "OS MEDIA VM",
+      "description": "Manajemen dan distribusi media digital.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 35,
+      "name": "PlanetBintang Search Engine",
+      "description": "Pencarian internal dan eksternal yang diizinkan.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 36,
+      "name": "PlanetBintang Gallery Engine",
+      "description": "Koleksi dan publikasi aset visual.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 37,
+      "name": "VendorDomain Engine",
+      "description": "Domain, DNS, SSL, hosting, dan layanan terkait.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 38,
+      "name": "REIC Document Engine",
+      "description": "Pembuatan, pengelolaan, dan publikasi dokumen.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 39,
+      "name": "REIC Content Publishing",
+      "description": "Siklus peninjauan dan publikasi konten.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 40,
+      "name": "PlanetBintang Service Engine",
+      "description": "Alur layanan digital untuk pengguna.",
+      "group": "products",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 41,
+      "name": "REIC Security Engine",
+      "description": "Autentikasi dan perlindungan akses.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 42,
+      "name": "REIC Permission Engine",
+      "description": "Otorisasi pengguna dan aplikasi.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 43,
+      "name": "REIC Audit Engine",
+      "description": "Catatan tindakan dan perubahan yang dapat ditelusuri.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 44,
+      "name": "REIC Quality Assurance",
+      "description": "Gerbang kualitas sebelum rilis.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 45,
+      "name": "REIC Deployment Engine",
+      "description": "Promosi produksi dan rollback terkontrol.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 46,
+      "name": "Reserved",
+      "description": "Sistem 46 belum ditentukan dan sengaja tidak diaktifkan.",
+      "group": "governance",
+      "status": "reserved",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 47,
+      "name": "REIC Monitoring & Alert",
+      "description": "Pemantauan kesehatan dan notifikasi kegagalan.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 48,
+      "name": "REIC Resource Management",
+      "description": "CPU, memori, penyimpanan, dan kapasitas layanan.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 49,
+      "name": "PlanetBintang Administration Engine",
+      "description": "Konfigurasi dan operasi ekosistem.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    },
+    {
+      "id": 50,
+      "name": "PlanetBintang Evolution Engine",
+      "description": "Peningkatan berkelanjutan berbasis evaluasi.",
+      "group": "governance",
+      "status": "catalogued",
+      "source": "reic/systems/"
+    }
   ]
 }
