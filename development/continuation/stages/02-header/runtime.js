@@ -1,0 +1,2 @@
+/* Stage 2: register executable check with shared continuation runner. */
+(()=>{'use strict';const api=window.PlanetBintangContinuation??=( {modules:[],checks:[],reports:[]} );api.modules.push({stage:2,part:'runtime',name:"Header responsif"});api.checks.push(()=>{const detail=api.diagnostics?.[2]?.()||{};const findings=api.validators?.[2]?.(document)||[];return {stage:2,name:"Header responsif",detail,findings,passed:findings.length===0};});})();
