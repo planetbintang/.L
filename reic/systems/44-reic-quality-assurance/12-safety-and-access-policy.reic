@@ -1,0 +1,18 @@
+# REIC Quality Assurance — Safety and Access Policy
+
+System ID: 44
+Surface: quality-dashboard
+Scope: Validasi struktur, pengujian, regresi, aksesibilitas, dan gerbang kualitas
+
+## Contract
+- Reuse the existing REIC 31–50 hub, registry, policy engine, audit ledger, and resource budget.
+- Keep presentation and planning separate from privileged operations.
+- Validate data and preserve provenance for every consequential decision.
+
+## Safety
+- Deny by default; require explicit actor, role, action, scope, and authorization.
+- Never expose credentials, session secrets, or sensitive payloads.
+- Require human approval and verified checkpoints for production-impacting changes.
+- Fail closed when policy, integrity, dependencies, or approval checks are missing.
+
+Status: scaffold; runtime activation requires configured adapters and tests.
