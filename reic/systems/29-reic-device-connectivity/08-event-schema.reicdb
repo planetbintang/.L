@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Device Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "device.permission.requested",
+        "device.connected",
+        "device.disconnected",
+        "device.permission.revoked"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "capability": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
