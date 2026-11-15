@@ -31,8 +31,12 @@
 </section>
 <section>
 <div class="section-head"><div><h2>Katalog sistem inti REIC · 01–50</h2><p>Daftar sistem inti yang sudah tercatat pada dokumentasi REIC, dipisahkan dari 50 tahap pembangunan.</p></div><span class="eyebrow">REIC SYSTEMS</span></div>
-<div class="filters"><input id="coreSearch" type="search" placeholder="Cari sistem inti REIC…" aria-label="Cari sistem inti"><select id="coreGroup" aria-label="Filter kategori sistem"><option value="">SEMUA KATEGORI</option><option value="foundation">MESIN & ORKESTRASI</option><option value="ai">AI & KECERDASAN</option><option value="infrastructure">INFRASTRUKTUR & DATA</option><option value="products">PRODUK & LAYANAN</option><option value="governance">KONTROL & TATA KELOLA</option></select></div>
-<p id="coreResult" class="eyebrow">Memuat katalog sistem inti…</p><div class="systems" id="coreSystems" aria-live="polite"></div>
+<div class="core-toolbar">
+<div class="filters"><input id="coreSearch" type="search" placeholder="Cari nama, fungsi, atau nomor sistem…" aria-label="Cari sistem inti"><select id="coreGroup" aria-label="Filter kategori sistem"><option value="">SEMUA KATEGORI</option><option value="foundation">MESIN & ORKESTRASI</option><option value="ai">AI & KECERDASAN</option><option value="infrastructure">INFRASTRUKTUR & DATA</option><option value="products">PRODUK & LAYANAN</option><option value="governance">KONTROL & TATA KELOLA</option></select><select id="coreSort" aria-label="Urutkan sistem"><option value="id">URUTAN 01–50</option><option value="name">NAMA A–Z</option></select></div>
+<div class="core-tools"><div class="core-view" role="group" aria-label="Mode tampilan"><button type="button" id="coreGridView" class="btn active" aria-pressed="true">KARTU</button><button type="button" id="coreListView" class="btn" aria-pressed="false">DAFTAR</button></div><span class="core-total">50 SISTEM · 5 KELOMPOK</span></div>
+</div>
+<div class="core-summary" id="coreSummary" aria-label="Ringkasan kategori"></div>
+<p id="coreResult" class="eyebrow">Memuat katalog sistem inti…</p><div class="systems core-grid" id="coreSystems" aria-live="polite"></div>
 </section>
 <section class="panel">
 <div class="section-head"><div><h2>Generator komponen REIC</h2><p>Buat definisi komponen tervalidasi dari runtime generator tahap 29.</p></div><span class="eyebrow">REICG</span></div>
