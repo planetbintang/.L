@@ -1,0 +1,13 @@
+# RILE IRC System
+ID: 03
+ROLE: Komunikasi, koordinasi, instruksi, dan interaksi
+VERSION: 1.0.0
+STATUS: scaffolded
+PURPOSE: Kanal, pesan, presence, moderasi, rate limit, izin, audit, command router, dan transport.
+
+CONTRACT:
+- Validate input before mutation.
+- Emit structured state-transition events.
+- Preserve previous successful state on failure.
+- Expose health and diagnostics.
+- Require explicit adapters for external I/O.
