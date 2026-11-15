@@ -1,0 +1,1 @@
+export function createFileInventory(entries){return entries.map(x=>({path:String(x.path),size:Number(x.size)||0,modifiedAt:x.modifiedAt??null,type:x.type??"file"})).sort((a,b)=>a.path.localeCompare(b.path))}
