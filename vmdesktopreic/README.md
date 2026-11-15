@@ -32,3 +32,11 @@ Paket indeks REIC yang ada tetap menjadi sumber indeks sistem. Angka sublink vir
 - `.reic` dapat berupa JSON manifest atau template markup HTML-kompatibel.
 - `.reicss` menggunakan sintaks CSS; `.reicjs` menggunakan ECMAScript module.
 - JSX/TS/TSX memerlukan transpiler build-time; PHP memerlukan server/backend. Keduanya tidak dijalankan langsung oleh GitHub Pages statis.
+
+
+## RILEMANAJER storage bridge
+- `rilemanajer-client.js` adalah klien browser untuk menampilkan status kapasitas penyimpanan server pada File Manager.
+- URL backend hanya dibaca dari `window.REIC_API_BASE` atau meta `reic-api-base`; nilai kosong berarti backend belum dikonfigurasi.
+- Klien membaca `GET /api/v1/storage/capacity` dan `GET /api/v1/storage/namespaces`, lalu menerbitkan event `reic:storage-status`.
+- `rilemanajer-api-contract.json` mendokumentasikan kontrak endpoint. Statusnya **contract-only**: endpoint belum dianggap aktif sebelum backend server benar-benar dipasang dan diuji.
+- File Manager tidak menyimpan kredensial. Backend wajib mengautentikasi pengguna, memeriksa hak akses, melindungi operasi tulis dari CSRF, membatasi unggahan, dan mencatat audit.
