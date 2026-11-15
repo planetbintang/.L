@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Backup Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "backup.started",
+        "backup.completed",
+        "backup.verified",
+        "backup.failed",
+        "restore.completed"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "snapshotId": {
+      "type": "string"
+    },
+    "checksum": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
