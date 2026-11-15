@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:23,part:'diagnostics'});a.diagnostics??={};a.diagnostics[23]=()=>({matched:document.querySelectorAll("[data-activity-log],.activity-log,[role=log]").length,backendVerified:false})})();
