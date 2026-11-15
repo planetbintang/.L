@@ -1,0 +1,14 @@
+# PlanetBintang File System
+
+Mengelola direktori dan berkas pada repositori .L.
+
+Inputs:
+root, path, operation, actor
+
+Guardrails:
+Batasi operasi pada root repositori.
+- Tolak path traversal dan symlink escape.
+- Pertahankan metadata dan izin.
+- Operasi hapus memerlukan persetujuan dan checkpoint.
+
+Status: scaffolded; runtime integration and tests required.
