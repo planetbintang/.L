@@ -1,0 +1,2 @@
+/** Validate provenance for a research record. */
+export function validate17Input(input = {}) { const required=["question","sourceUrl","accessedAt","claims"]; const errors=required.filter((key)=>input[key]===undefined||input[key]===null); if(input.sourceUrl && !/^https?:\/\//i.test(input.sourceUrl)) errors.push("sourceUrl-must-be-http"); return {valid:errors.length===0,errors}; }
