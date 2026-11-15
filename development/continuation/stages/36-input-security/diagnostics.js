@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.diagnostics??={};a.diagnostics[36]=()=>({count:document.querySelectorAll('input,textarea,[contenteditable=true]').length,updatedAt:new Date().toISOString()})})();
