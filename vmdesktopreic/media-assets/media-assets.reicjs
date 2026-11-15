@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const CATALOG_URL='./media-assets/catalog.reicg';
-const DB='PlanetBintangRILEMedia',STORE='assets',TOTAL=1000000000000000000,PAGE=48;
+const DB='PlanetBintangRILEMedia',STORE='assets',TOTAL=1000000000000,PAGE=48;
 const CATEGORY_KEYS=['wallpaper','illustration','graphic','texture','photo','logo-icon','3d','motion','character','ui'];\nconst categoryFor=n=>CATEGORY_KEYS[n%10];\nconst motifs=['aurora','orbit','waves','crystal','mesh','petals','rings','horizon','nebula','geometry','dots','ribbon','liquid','bloom','prism','radial'];
 const palettes=[['#f5fbff','#91d7ff','#1478d4','#e4f8ff'],['#effcf7','#8ddfc0','#188c83','#e8fff5'],['#fff8ed','#ffc98a','#dc7845','#fff0d9'],['#f8f4ff','#c6a5ff','#7852c9','#f3eaff'],['#f1f7ff','#8eb6ee','#315fa5','#eaf2ff'],['#fff4f8','#f6a9c8','#bd4f88','#ffeaf3'],['#f4fff0','#b8e69b','#4f9250','#efffe5'],['#f2fbff','#86e6e9','#168fa9','#e5fcff']];
 const pad=n=>String(n).padStart(12,'0'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
