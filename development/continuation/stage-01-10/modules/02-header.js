@@ -1,0 +1,2 @@
+/* Stage 02: responsive header diagnostics. */
+(()=>{'use strict';const run=()=>{const issues=[];document.querySelectorAll('.topbar,.site-header,.app-header').forEach((el,i)=>{if(el.scrollWidth>el.clientWidth+2)issues.push('Header '+(i+1)+' melebihi lebar wadah.');});return {stage:2,name:'Header responsif',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
