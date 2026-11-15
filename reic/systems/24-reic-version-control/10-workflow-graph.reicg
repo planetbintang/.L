@@ -1,0 +1,13 @@
+{
+  "id": "workflow-24",
+  "trigger": "revision.proposed",
+  "steps": [
+    "capture-change-set",
+    "validate-parent",
+    "create-immutable-revision",
+    "verify-diff",
+    "update-ref-with-lease",
+    "audit"
+  ],
+  "onFailure": "leave-ref-unchanged"
+}
