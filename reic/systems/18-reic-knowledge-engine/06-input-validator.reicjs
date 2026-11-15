@@ -1,0 +1,2 @@
+/** Validate knowledge identity, version, and provenance. */
+export function validate18Input(input = {}) { const required=["id","title","content","sources","version"]; const errors=required.filter((key)=>input[key]===undefined||input[key]===null); if(Array.isArray(input.sources)&&input.sources.length===0) errors.push("source-required"); return {valid:errors.length===0,errors}; }
