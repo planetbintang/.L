@@ -1,0 +1,45 @@
+{
+  "id": "reic-17",
+  "name": "REIC AI Research Engine",
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "input"
+    },
+    {
+      "id": "source-retrieval",
+      "kind": "connector"
+    },
+    {
+      "id": "provenance",
+      "kind": "guard"
+    },
+    {
+      "id": "synthesis",
+      "kind": "service"
+    },
+    {
+      "id": "knowledge-store",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "query",
+      "source-retrieval"
+    ],
+    [
+      "source-retrieval",
+      "provenance"
+    ],
+    [
+      "provenance",
+      "synthesis"
+    ],
+    [
+      "synthesis",
+      "knowledge-store"
+    ]
+  ],
+  "failClosed": true
+}
