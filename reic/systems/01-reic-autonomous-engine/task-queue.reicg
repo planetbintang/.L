@@ -1,0 +1,32 @@
+{
+  "graphVersion": 1,
+  "systemId": "01",
+  "workflow": [
+    {
+      "step": "validate",
+      "next": "execute"
+    },
+    {
+      "step": "execute",
+      "next": "persist"
+    },
+    {
+      "step": "persist",
+      "next": "verify"
+    },
+    {
+      "step": "verify",
+      "next": "complete"
+    }
+  ],
+  "failureEdges": [
+    {
+      "from": "execute",
+      "to": "recover"
+    },
+    {
+      "from": "persist",
+      "to": "recover"
+    }
+  ]
+}
