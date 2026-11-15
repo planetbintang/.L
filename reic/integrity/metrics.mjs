@@ -1,0 +1,1 @@
+export function createIntegrityMetrics(){const values={checked:0,valid:0,invalid:0,drift:0};return Object.freeze({add(key,n=1){if(!(key in values)||!Number.isFinite(n))throw Error("Unknown metric");values[key]+=n},snapshot:()=>({...values}),reset(){for(const k of Object.keys(values))values[k]=0}})}
