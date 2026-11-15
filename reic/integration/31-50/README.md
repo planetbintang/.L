@@ -10,4 +10,6 @@ This package adds an executable, dependency-injected integration layer for the 1
 - **Deployment gate:** requires permission, passing quality report, explicit human approval, and an injected deployment adapter.
 - **Resource budget and event router:** bounded reservations and isolated asynchronous event delivery.
 
+The [Systems 41–50 dashboard](../../presentation/41-50/index.html) presents the registered control, security, quality, monitoring, administration, and evolution systems. The central registry is authoritative; the dashboard does not mark adapters as connected merely because a system is listed.
+
 The package does not itself access providers, browsers, DNS, external networks, or production files. The deployment adapter must implement real checkpoint and rollback. Production activation requires configured policies, durable audit persistence, concrete adapters, tests, and reviewed deployment configuration. Do not grant wildcard capabilities to untrusted callers.
