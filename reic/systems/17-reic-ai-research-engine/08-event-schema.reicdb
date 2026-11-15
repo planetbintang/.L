@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REIC AI Research Engine Event",
+  "type": "object",
+  "required": [
+    "eventId",
+    "type",
+    "timestamp",
+    "systemId"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "systemId": {
+      "const": 17
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
