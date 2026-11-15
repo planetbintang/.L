@@ -1,0 +1,44 @@
+{
+  "graphVersion": 1,
+  "systemId": "04",
+  "nodes": [
+    {
+      "id": "manager",
+      "kind": "component"
+    },
+    {
+      "id": "path-policy",
+      "kind": "component"
+    },
+    {
+      "id": "storage-adapter",
+      "kind": "component"
+    },
+    {
+      "id": "version-store",
+      "kind": "component"
+    },
+    {
+      "id": "audit-log",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "manager",
+      "to": "path-policy"
+    },
+    {
+      "from": "manager",
+      "to": "storage-adapter"
+    },
+    {
+      "from": "manager",
+      "to": "version-store"
+    },
+    {
+      "from": "manager",
+      "to": "audit-log"
+    }
+  ]
+}
