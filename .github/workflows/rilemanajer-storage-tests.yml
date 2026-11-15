@@ -14,6 +14,7 @@ on:
       - "rilemanajer/**"
       - "tests/rilemanajer-*.test.mjs"
       - "tests/galeri-rilemanajer-adapter.test.mjs"
+      - "tests/snaps-rilemanajer-capacity.test.mjs"
   workflow_dispatch:
 
 permissions:
@@ -30,5 +31,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run RILEMANAJER and GALERI storage tests
+      - name: Run RILEMANAJER, GALERI and SNAPS storage tests
         run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs tests/snaps-rilemanajer-capacity.test.mjs
