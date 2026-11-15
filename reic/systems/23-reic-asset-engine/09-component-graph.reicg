@@ -1,0 +1,29 @@
+{
+  "id": "reic-23",
+  "nodes": [
+    "upload-gate",
+    "media-validator",
+    "checksum",
+    "asset-index",
+    "rilemanager"
+  ],
+  "edges": [
+    [
+      "upload-gate",
+      "media-validator"
+    ],
+    [
+      "media-validator",
+      "checksum"
+    ],
+    [
+      "checksum",
+      "asset-index"
+    ],
+    [
+      "asset-index",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}
