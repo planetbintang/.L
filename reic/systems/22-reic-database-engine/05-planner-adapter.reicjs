@@ -1,0 +1,1 @@
+export function prepare22Work(input={}){const required=["database","record","transaction","schemaVersion"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:22,system:"REIC Database Engine",ready:missing.length===0,missing};}
