@@ -422,10 +422,10 @@
       ]
     },
     {
-      "id": "media-assets-500000",
-      "title": "ASET GAMBAR & ANIMASI 500.000",
+      "id": "media-assets-1b",
+      "title": "ASET GAMBAR & ANIMASI 1.000.000.000",
       "theme": "GALERI POST / MEDIA ASSET STORAGE",
-      "description": "Katalog virtual 500.000 aset visual, format gambar, vector, animasi, video, 3D, dan file sumber. Generator on-demand; aset tersimpan pada IndexedDB RILEMANAJER di perangkat ini.",
+      "description": "Kapasitas 1 miliar ID lintas kategori; file fisik dibuat satu per satu dan disimpan pada OPFS RILEMANAJER, metadata diindeks melalui IndexedDB.",
       "folders": [
         {
           "name": "Media Assets Engine",
@@ -433,20 +433,20 @@
           "description": "Engine katalog, generator, dan format aset."
         },
         {
-          "name": "Katalog 500.000",
+          "name": "Kapasitas 1 Miliar ID",
           "path": "vmdesktopreic/media-assets/catalog.reicg",
           "description": "Manifest kategori, ekstensi, dan kapasitas virtual."
         },
         {
           "name": "RILEMANAJER Media Assets",
-          "path": "/data/rilemanajer/media-assets/",
-          "description": "Ruang penyimpanan aset tersimpan pada browser melalui IndexedDB."
+          "path": "/PlanetBintang/RILEMANAJER/media-assets/",
+          "description": "File fisik OPFS pada /PlanetBintang/RILEMANAJER/media-assets/; satu file ditambahkan setiap kali proses simpan dijalankan."
         }
       ],
       "files": [
         {
           "path": "vmdesktopreic/media-assets/catalog.reicg",
-          "label": "Manifest Katalog 500.000 Aset"
+          "label": "Manifest Katalog 1.000.000.000 Aset"
         },
         {
           "path": "vmdesktopreic/media-assets/media-assets.reicjs",
