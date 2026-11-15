@@ -1,6 +1,8 @@
 import http from "node:http";
 import path from "node:path";
 import { mkdir, readdir, stat, readFile } from "node:fs/promises";
+import { inspectCapacity, listNamespaces, listObjects } from "../../rilemanajer/core/storage-engine.mjs";
+
 
 const PORT = Number(process.env.REIC_PORT || 8787);
 const OWNER = process.env.GITHUB_OWNER || "planetbintang";
@@ -34,6 +36,38 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
     if (url.pathname === "/health") return send(res, 200, { status: "aktif", service: "REIC Local Host", version: "1.0" });
+    if (url.pathname === "/api/v1/storage/capacity") {
+      const namespaces = await listNamespaces();
+      const total = namespaces[0];
+      return send(res, 200, {
+        source: "physical-volume-statfs",
+        totalBytes: total.volumeTotalBytes,
+        freeBytes: total.volumeAvailableBytes,
+        usedBytes: Math.max(0, total.volumeTotalBytes - total.volumeAvailableBytes),
+        measuredAt: total.measuredAt
+      });
+    }
+    if (url.pathname === "/api/v1/storage/namespaces") {
+      const namespaces = await listNamespaces();
+      return send(res, 200, {
+        namespaces: namespaces.map(item => ({
+          name: item.namespace,
+          quotaBytes: item.quotaBytes,
+          usedBytes: item.usedBytes,
+          objectCount: item.objects,
+          remainingBytes: item.remainingBytes,
+          quotaMode: item.quotaMode,
+          measuredAt: item.measuredAt
+        }))
+      });
+    }
+    if (url.pathname === "/api/v1/storage/objects") {
+      const namespace = url.searchParams.get("namespace") || "";
+      const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit") || 50)));
+      const prefix = url.searchParams.get("prefix") || "";
+      const records = await listObjects({ namespace, prefix });
+      return send(res, 200, { namespace, total: records.length, objects: records.slice(0, limit) });
+    }
     if (url.pathname === "/api/reic/storage") {
       await mkdir(ROOT, { recursive: true });
       const rel = url.searchParams.get("path") || ".";
