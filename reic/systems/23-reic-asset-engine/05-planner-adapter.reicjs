@@ -1,0 +1,1 @@
+export function prepare23Work(input={}){const required=["assetId","mediaType","source","metadata"];const missing=required.filter(k=>input[k]===undefined||input[k]===null);return{systemId:23,system:"REIC Asset Engine",ready:missing.length===0,missing};}
