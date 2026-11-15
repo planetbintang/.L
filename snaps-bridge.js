@@ -335,7 +335,7 @@
     const authLabel = item.authType === 'custom-token' ? 'TOKEN KUSTOM' : item.authType === 'none-public' ? 'PUBLIK TANPA TOKEN' : item.authType;
     return `
     <article class="tools-card snaps-connector" data-snaps-id="${esc(item.id)}">
-      <div class="snaps-connector-head"><span class="snaps-mini-icon"><img src="${BRAND.folderIcon}" alt="" /><img class="snaps-mini-logo" src="${BRAND.logo}" alt="" /></span>
+      <div class="snaps-connector-head"><span class="snaps-mini-icon snaps-brand-icon"><img src="${BRAND.logo}" alt="Logo PlanetBintang" /></span>
         <div><b>${esc(item.title)}</b><small>${esc(item.kind)} · ${authLabel}</small></div>
         <em class="snaps-chip chip-${state.status}">${state.status.toUpperCase()}</em></div>
       <p class="snaps-endpoint" title="${esc(item.endpoint || '')}">${esc(item.endpoint || '—')}</p>
