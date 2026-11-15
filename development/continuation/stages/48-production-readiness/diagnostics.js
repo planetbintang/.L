@@ -1,0 +1,1 @@
+(()=>{const a=window.PlanetBintangContinuation??={modules:[],checks:[]};a.diagnostics??={};a.diagnostics[48]=()=>({matched:document.querySelectorAll("img,a[href],button").length,at:new Date().toISOString()})})();
