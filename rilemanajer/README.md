@@ -21,7 +21,7 @@ Set optional per-namespace byte quotas with `RILEMANAJER_QUOTA_<NAMESPACE>`, for
 
 ## API
 
-`core/storage-engine.mjs` exports `putObject`, `getObject`, `deleteObject`, `inspectCapacity`, and `listNamespaces`. Consumers must use these APIs rather than writing into another module's storage directory.
+`core/storage-engine.mjs` exports `putObject`, `getObject`, `deleteObject`, `listObjects`, `inspectCapacity`, and `listNamespaces`. Consumers must use these APIs rather than writing into another module's storage directory. The GALERI backend adapter is in `integrations/galeri-storage-adapter.mjs`; it provides media store/read/list/delete operations in the `galeri` namespace.
 
 ## Deployment requirements
 
