@@ -1,0 +1,1 @@
+export function normalizePrice(value){const n=Number(value);if(!Number.isFinite(n)||n<0)throw new TypeError("Harga harus berupa angka non-negatif");return Math.round(n);}export function normalizeDomain(value){return String(value||"").trim().toLowerCase().replace(/\.$/,"");}
