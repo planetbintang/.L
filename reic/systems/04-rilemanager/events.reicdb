@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "systemId": "04",
+  "entity": "file_event",
+  "fields": {
+    "id": "string",
+    "path": "string",
+    "operation": "enum",
+    "actor": "string",
+    "at": "datetime"
+  },
+  "operations": [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "restore"
+  ],
+  "appendOnly": true
+}
