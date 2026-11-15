@@ -1,0 +1,13 @@
+{
+  "id": "workflow-21",
+  "trigger": "filesystem.operation.requested",
+  "steps": [
+    "normalize-path",
+    "verify-root-boundary",
+    "authorize-operation",
+    "apply-operation",
+    "verify-checksum",
+    "persist-audit"
+  ],
+  "onFailure": "reject-and-report"
+}
