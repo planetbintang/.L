@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:4,part:'runtime'});a.checks.push(()=>{const f=a.validators?.[4]?.()||[];return {stage:4,name:'Sidebar adaptif',detail:a.diagnostics?.[4]?.(),findings:f,passed:!f.length}})})();
