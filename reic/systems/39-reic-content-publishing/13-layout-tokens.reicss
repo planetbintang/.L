@@ -1,0 +1,5 @@
+/* REIC Content Publishing — Layout Tokens; surface: content-preview; scoped bright theme */
+[data-reic-system="39"]{--reic-39-surface:#fff;--reic-39-surface-soft:#f4f9fc;--reic-39-text:#183247;--reic-39-muted:#5e7484;--reic-39-line:#d8e5ec;--reic-39-accent:#1686b8;--reic-39-focus:#075f91;color:var(--reic-39-text);background:var(--reic-39-surface);min-width:0}
+[data-reic-system="39"] .reic-39-panel{border:1px solid var(--reic-39-line);border-radius:0;background:var(--reic-39-surface-soft);min-width:0}
+[data-reic-system="39"] :focus-visible{outline:2px solid var(--reic-39-focus);outline-offset:2px}
+@media(max-width:720px){[data-reic-system="39"] .reic-39-layout{grid-template-columns:minmax(0,1fr)}}
