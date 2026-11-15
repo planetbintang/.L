@@ -1,0 +1,2 @@
+/* Stage 04: sidebar control diagnostics; no existing toggle behavior is replaced. */
+(()=>{'use strict';const run=()=>{const issues=[];document.querySelectorAll('.sidebar button,.app-sidebar button,.fm-sidebar button').forEach((b,i)=>{if(!b.textContent.trim()&&!b.getAttribute('aria-label')&&!b.getAttribute('title'))issues.push('Tombol sidebar '+(i+1)+' belum memiliki nama aksesibel.');});return {stage:4,name:'Sidebar adaptif',issues};};(window.PlanetBintangStageAudit??={}).checks??=[];window.PlanetBintangStageAudit.checks.push(run);})();
