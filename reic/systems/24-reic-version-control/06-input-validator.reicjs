@@ -1,0 +1,1 @@
+export function validate24Input(input={}){const required=["repository","revision","parentRevision","changeSet"];const errors=required.filter(k=>input[k]===undefined||input[k]===null);if(input.revision&&input.revision===input.parentRevision)errors.push("revision-parent-must-differ");return{valid:errors.length===0,errors};}
