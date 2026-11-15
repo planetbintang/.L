@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "systemId": "02",
+  "records": [
+    {
+      "id": "default",
+      "status": "ready",
+      "revision": 1,
+      "metadata": {
+        "owner": "planetbintang/.L",
+        "format": "REICDB"
+      }
+    }
+  ],
+  "indexes": [
+    "id",
+    "status",
+    "revision"
+  ],
+  "retention": {
+    "events": 2000,
+    "checkpoints": 50
+  }
+}
