@@ -39,3 +39,13 @@ GitHub Pages adalah hosting statis. Ia tidak menjalankan Node.js, PHP, Nginx, at
 ## Aktivasi komponen
 Berkas sumber tidak otomatis dieksekusi hanya karena berada dalam folder. REIC hanya memuat komponen yang terdaftar dalam manifest dan lolos validasi. REICSS diperlakukan sebagai gaya; REICJS sebagai modul dengan izin eksplisit; HTML/MD/JSON ditampilkan sebagai konten. Skrip tak dikenal tidak dijalankan otomatis.
 \n\n## Mesin Pencari REIC\n\nEndpoint `GET /api/reic/search?q=kata-kunci` menggabungkan indeks teks file pada root repositori dan direktori data lokal, hasil Wikipedia Indonesia, serta repositori GitHub publik. Jika `GITHUB_TOKEN` aktif dan memiliki izin pencarian konten yang sesuai, layanan juga mencoba pencarian kode pada repositori PlanetBintang yang dapat diakses token. Pencarian web Bing aktif bila `BING_SEARCH_KEY` diisi dengan kunci Bing Web Search API yang sah. Tanpa kunci itu, hasil sumber lain tetap tersedia. Atur `REIC_SEARCH_ROOTS` sebagai daftar direktori lokal dipisahkan koma (default `../../,./data` ketika server dijalankan dari folder ini). Indeks mengecualikan `.git`, `node_modules`, berkas `.env`, kunci privat, dan berkas di atas batas ukuran.\n\nPencarian hanya membaca konten teks; tidak menjalankan berkas yang ditemukan.\n
+
+## API kapasitas RILEMANAJER (read-only)
+Host lokal sekarang menyediakan:
+- `GET /api/v1/storage/capacity`: total, bebas, dan terpakai pada volume fisik yang sama dengan RILEMANAJER.
+- `GET /api/v1/storage/namespaces`: pemakaian byte, jumlah objek, dan batas kuota logis per namespace.
+- `GET /api/v1/storage/objects?namespace=galeri&limit=50`: metadata objek tersimpan (maksimal 100 item per permintaan).
+
+Host menyelaraskan `REIC_STORAGE_ROOT` ke `RILEMANAJER_STORAGE_ROOT` bila variabel khusus RILEMANAJER belum ditetapkan. Atur satu akar data yang sama agar File Manager, host, dan mesin penyimpanan tidak melihat direktori berbeda.
+
+**Keamanan saat ini:** endpoint kapasitas dan daftar namespace bersifat GET read-only dan belum memiliki autentikasi pengguna. Host tetap bind ke `127.0.0.1`; jangan mempublikasikan port atau endpoint ini melalui proxy publik tanpa lapisan autentikasi dan kontrol akses. Endpoint upload/hapus belum dibuat. Data kapasitas hanya tersedia bila host dijalankan pada mesin yang benar-benar memasang volume penyimpanan.
