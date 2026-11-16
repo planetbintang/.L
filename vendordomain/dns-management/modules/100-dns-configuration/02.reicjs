@@ -1,0 +1,2 @@
+export async function load100(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/dns-configuration",{method:"GET",params});}
+export const permissions100=["owner","admin","operator","viewer"];

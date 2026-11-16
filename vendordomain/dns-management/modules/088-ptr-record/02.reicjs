@@ -1,0 +1,2 @@
+export async function load088(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/ptr-record",{method:"GET",params});}
+export const permissions088=["owner","admin","operator","viewer"];

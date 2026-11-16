@@ -1,0 +1,2 @@
+export async function load089(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/soa-record",{method:"GET",params});}
+export const permissions089=["owner","admin","operator","viewer"];

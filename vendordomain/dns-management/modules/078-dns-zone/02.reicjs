@@ -1,0 +1,2 @@
+export async function load078(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/dns-zone",{method:"GET",params});}
+export const permissions078=["owner","admin","operator","viewer"];

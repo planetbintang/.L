@@ -1,0 +1,2 @@
+export const module100 = {"id":"100","slug":"dns-configuration","name":"DNS Configuration","description":"Kebijakan zona, TTL, resolver","kind":"configuration"};
+export function validate100(input){return input&&typeof input==="object"?{valid:true,input}:{valid:false,reason:"Input harus berupa objek."};}

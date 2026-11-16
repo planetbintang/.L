@@ -1,0 +1,2 @@
+export async function load084(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/txt-record",{method:"GET",params});}
+export const permissions084=["owner","admin","operator","viewer"];
