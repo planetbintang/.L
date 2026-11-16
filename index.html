@@ -452,6 +452,7 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
             <div class="pb-core-image-wrap">
               <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Ruang data center dengan deretan rak server dan infrastruktur jaringan" loading="lazy" />
               <span class="pb-core-index">CORE 02</span>
+              <span class="pb-core-brand-plate pb-core-server-brand"><span class="pb-core-brand-mark">PB</span><span><b>PLANETBINTANG</b><small>SERVER INFRASTRUCTURE</small></span></span>
             </div>
             <div class="pb-core-card-copy"><h3>GEDUNG DATA CENTER</h3><p>Representasi infrastruktur komputasi, server, jaringan, penyimpanan, dan layanan digital.</p><b>DATA CENTER SYSTEM</b></div>
           </article>
@@ -459,6 +460,7 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
             <div class="pb-core-image-wrap">
               <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Studio produksi multimedia dengan perangkat audio visual profesional" loading="lazy" />
               <span class="pb-core-index">CORE 03</span>
+              <span class="pb-core-brand-plate pb-core-media-brand"><span class="pb-core-brand-mark">PB</span><span><b>PLANETBINTANG</b><small>MEDIA MULTIMEDIA</small></span></span>
             </div>
             <div class="pb-core-card-copy"><h3>SISTEM MEDIA MULTIMEDIA</h3><p>Pusat produksi, pengelolaan, distribusi, dan integrasi konten multimedia.</p><b>MEDIA MULTIMEDIA SYSTEM</b></div>
           </article>
@@ -478,11 +480,19 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
         .pb-core-card:hover .pb-core-image-wrap img{transform:scale(1.035)}
         .pb-core-index{position:absolute;z-index:2;top:9px;left:9px;padding:5px 7px;background:rgba(2,20,38,.82);border:1px solid rgba(190,226,255,.48);color:#dff5ff;font-size:9px;font-weight:900;letter-spacing:.1em}
         .pb-core-building-sign{position:absolute;z-index:2;right:10px;bottom:10px;padding:6px 9px;background:rgba(3,31,56,.9);border:1px solid rgba(190,226,255,.65);color:#fff;font-size:clamp(9px,1.1vw,13px);font-weight:950;letter-spacing:.16em;text-shadow:0 1px 5px #00152a}
+        .pb-core-brand-plate{position:absolute;z-index:2;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:7px 10px;background:linear-gradient(110deg,rgba(3,24,44,.94),rgba(8,67,91,.88));border:1px solid rgba(170,229,255,.8);box-shadow:0 5px 18px rgba(0,0,0,.38);color:#fff;backdrop-filter:blur(7px)}
+        .pb-core-brand-mark{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid rgba(190,235,255,.85);background:linear-gradient(145deg,#d9f5ff,#64b9df);color:#08243a;font-size:12px;font-weight:1000;letter-spacing:-.08em}
+        .pb-core-brand-plate>span:last-child{display:grid;gap:2px;min-width:0}
+        .pb-core-brand-plate b{font-size:clamp(8px,.95vw,12px);font-weight:950;letter-spacing:.12em;white-space:nowrap}
+        .pb-core-brand-plate small{color:#aee8ff;font-size:8px;font-weight:800;letter-spacing:.13em;white-space:nowrap}
+        .pb-core-office .pb-core-building-sign{right:auto;left:10px;bottom:10px}
+        .pb-core-server-brand{right:10px;bottom:10px}
+        .pb-core-media-brand{right:10px;bottom:10px}
         .pb-core-card-copy{padding:clamp(9px,1.3vw,15px)}
         .pb-core-card-copy h3{margin:0 0 6px;color:#fff;font-size:clamp(11px,1.15vw,15px);line-height:1.35;letter-spacing:.045em}
         .pb-core-card-copy p{min-height:3.2em;margin:0 0 9px;color:#c5d8e7;font-size:clamp(10px,.9vw,12px);line-height:1.55}
         .pb-core-card-copy>b{display:block;padding-top:8px;border-top:1px solid rgba(160,211,245,.2);color:#8de0ff;font-size:9px;letter-spacing:.12em}
-        @media(max-width:640px){.pb-core-systems{padding:9px;margin-bottom:12px}.pb-core-heading{align-items:flex-start;flex-direction:column;gap:4px}.pb-core-heading>span{font-size:8px;text-align:left}.pb-core-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pb-core-index{top:5px;left:5px;padding:3px 4px;font-size:7px}.pb-core-building-sign{right:4px;bottom:5px;padding:3px 4px;font-size:7px;letter-spacing:.06em}.pb-core-card-copy{padding:7px}.pb-core-card-copy h3{font-size:9px;line-height:1.3;overflow-wrap:anywhere}.pb-core-card-copy p{min-height:0;margin-bottom:6px;font-size:8px;line-height:1.4}.pb-core-card-copy>b{padding-top:5px;font-size:7px;letter-spacing:.04em;overflow-wrap:anywhere}}
+        @media(max-width:640px){.pb-core-systems{padding:9px;margin-bottom:12px}.pb-core-heading{align-items:flex-start;flex-direction:column;gap:4px}.pb-core-heading>span{font-size:8px;text-align:left}.pb-core-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pb-core-index{top:5px;left:5px;padding:3px 4px;font-size:7px}.pb-core-building-sign{right:4px;bottom:5px;padding:3px 4px;font-size:7px;letter-spacing:.06em}.pb-core-office .pb-core-building-sign{left:4px;right:auto}.pb-core-brand-plate{right:4px;bottom:5px;gap:4px;padding:4px 5px}.pb-core-brand-mark{flex-basis:18px;width:18px;height:18px;font-size:8px}.pb-core-brand-plate b{font-size:6px;letter-spacing:.06em}.pb-core-brand-plate small{font-size:5px;letter-spacing:.04em}.pb-core-card-copy{padding:7px}.pb-core-card-copy h3{font-size:9px;line-height:1.3;overflow-wrap:anywhere}.pb-core-card-copy p{min-height:0;margin-bottom:6px;font-size:8px;line-height:1.4}.pb-core-card-copy>b{padding-top:5px;font-size:7px;letter-spacing:.04em;overflow-wrap:anywhere}}
         @media(prefers-reduced-motion:reduce){.pb-core-image-wrap img{transition:none}.pb-core-card:hover .pb-core-image-wrap img{transform:none}}
       </style>
 
