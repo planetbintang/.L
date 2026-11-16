@@ -357,3 +357,61 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .vd-price-strip{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.launcher-card,.ecosystem-card,.vd-promo-button{transition:none}}
+
+
+/* REIC header alignment — consistent with VendorDomain workspace */
+.reic-app>.top{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  min-width:0;
+}
+.reic-app>.top>.brand{
+  flex:0 0 auto!important;
+  min-width:max-content;
+}
+.reic-app>.top>.brand-mark{
+  border-radius:0!important;
+}
+.reic-app>.top>.main-nav{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  white-space:nowrap!important;
+  scrollbar-width:thin;
+  padding:2px 0 5px!important;
+}
+.reic-app>.top>.main-nav a{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+.reic-app>.top>.header-search{
+  display:grid!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  place-items:center;
+  margin-left:auto;
+}
+@media(max-width:1180px){
+  .reic-app>.top{display:flex!important;flex-wrap:nowrap!important}
+  .reic-app>.top>.main-nav{grid-column:auto!important;grid-row:auto!important;flex-wrap:nowrap!important}
+}
+@media(max-width:760px){
+  .reic-app>.top{padding:10px 12px!important;gap:9px!important}
+  .reic-app>.top>.brand{gap:8px!important}
+  .reic-app>.top>.brand-mark{width:36px!important;height:36px!important}
+  .reic-app>.top>.brand b{font-size:10px!important}
+  .reic-app>.top>.brand small{font-size:7px!important}
+  .reic-app>.top>.main-nav{flex:1 1 0!important;min-width:0!important}
+  .reic-app>.top>.main-nav a{padding:8px 7px!important;font-size:8px!important}
+}
