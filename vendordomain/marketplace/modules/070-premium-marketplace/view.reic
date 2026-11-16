@@ -1,0 +1,9 @@
+REIC/1.0
+module: 070
+name: Premium Marketplace
+function: Katalog domain premium dan listing yang diajukan pemilik atau broker.
+layout: Kartu penawaran dengan status verifikasi.
+entry: ../../index.html?module=070
+components: [header, filters, records, source-status, audit]
+actions: [validate, preview, draft, export]
+production: provider-integration-required
