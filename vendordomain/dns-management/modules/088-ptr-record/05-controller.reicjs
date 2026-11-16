@@ -1,0 +1,4 @@
+/* 088 PTR Record · controller */
+export const module88 = {"id":88,"code":"088","name":"PTR Record","description":"Memetakan alamat IP ke nama host reverse DNS.","layout":"panel-editor-table","entry":"../index.html#module-88","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:88, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

@@ -1,0 +1,4 @@
+/* 087 CAA Record · controller */
+export const module87 = {"id":87,"code":"087","name":"CAA Record","description":"Membatasi certificate authority yang diizinkan.","layout":"panel-editor-table","entry":"../index.html#module-87","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:87, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

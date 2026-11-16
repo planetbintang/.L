@@ -1,0 +1,4 @@
+/* 097 DNS Forwarding · controller */
+export const module97 = {"id":97,"code":"097","name":"DNS Forwarding","description":"Menyusun aturan penerusan DNS sebagai konfigurasi draft.","layout":"policy-configuration-panel","entry":"../index.html#module-97","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:97, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

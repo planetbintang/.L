@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "081 AAAA Record",
+  "type": "object",
+  "properties": {
+    "moduleId": {
+      "const": 81
+    },
+    "host": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "status": {
+      "enum": [
+        "Draft",
+        "Perlu ditinjau",
+        "Siap diekspor"
+      ]
+    }
+  },
+  "required": [
+    "moduleId",
+    "status"
+  ],
+  "additionalProperties": true
+}

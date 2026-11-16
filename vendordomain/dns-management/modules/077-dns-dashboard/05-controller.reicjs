@@ -1,0 +1,4 @@
+/* 077 DNS Dashboard · controller */
+export const module77 = {"id":77,"code":"077","name":"DNS Dashboard","description":"Ringkasan status zona, record, dan pemeriksaan.","layout":"panel-editor-table","entry":"../index.html#module-77","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:77, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

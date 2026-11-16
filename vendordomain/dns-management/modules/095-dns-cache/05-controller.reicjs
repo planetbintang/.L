@@ -1,0 +1,4 @@
+/* 095 DNS Cache · controller */
+export const module95 = {"id":95,"code":"095","name":"DNS Cache","description":"Melihat cache pemeriksaan lokal browser.","layout":"lookup-results-panel","entry":"../index.html#module-95","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:95, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

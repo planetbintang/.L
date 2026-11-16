@@ -1,0 +1,4 @@
+/* 094 DNS Resolver · controller */
+export const module94 = {"id":94,"code":"094","name":"DNS Resolver","description":"Menguji jawaban resolver DNS publik.","layout":"lookup-results-panel","entry":"../index.html#module-94","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:94, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

@@ -1,0 +1,4 @@
+/* 082 CNAME Record · controller */
+export const module82 = {"id":82,"code":"082","name":"CNAME Record","description":"Membuat alias nama host ke target kanonis.","layout":"panel-editor-table","entry":"../index.html#module-82","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:82, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

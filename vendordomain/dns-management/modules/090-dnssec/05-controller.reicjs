@@ -1,0 +1,4 @@
+/* 090 DNSSEC · controller */
+export const module90 = {"id":90,"code":"090","name":"DNSSEC","description":"Memeriksa dan mengelola status DNSSEC.","layout":"panel-editor-table","entry":"../index.html#module-90","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:90, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

@@ -1,0 +1,2 @@
+/* 085 NS Record · validation contract */
+export function validate85(record={}) { const errors=[]; if(!record.host) errors.push('Host wajib diisi'); if(record.ttl!==undefined && (!Number.isInteger(Number(record.ttl)) || Number(record.ttl)<60 || Number(record.ttl)>86400)) errors.push('TTL harus 60–86400'); return {valid:errors.length===0,errors}; }

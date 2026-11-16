@@ -1,0 +1,4 @@
+/* 080 A Record · controller */
+export const module80 = {"id":80,"code":"080","name":"A Record","description":"Mengarahkan nama host ke alamat IPv4.","layout":"panel-editor-table","entry":"../index.html#module-80","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:80, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

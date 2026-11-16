@@ -1,0 +1,4 @@
+/* 098 DNS Failover · controller */
+export const module98 = {"id":98,"code":"098","name":"DNS Failover","description":"Menyusun target cadangan dan urutan failover sebagai draft.","layout":"policy-configuration-panel","entry":"../index.html#module-98","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:98, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

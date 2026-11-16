@@ -1,0 +1,4 @@
+/* 092 DNS Lookup · controller */
+export const module92 = {"id":92,"code":"092","name":"DNS Lookup","description":"Mencari jawaban DNS melalui DNS-over-HTTPS.","layout":"lookup-results-panel","entry":"../index.html#module-92","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:92, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

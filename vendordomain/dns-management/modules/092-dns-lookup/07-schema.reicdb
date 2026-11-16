@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "092 DNS Lookup",
+  "type": "object",
+  "properties": {
+    "moduleId": {
+      "const": 92
+    },
+    "host": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "status": {
+      "enum": [
+        "Draft",
+        "Perlu ditinjau",
+        "Siap diekspor"
+      ]
+    }
+  },
+  "required": [
+    "moduleId",
+    "status"
+  ],
+  "additionalProperties": true
+}

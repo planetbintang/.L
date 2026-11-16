@@ -1,0 +1,4 @@
+/* 078 DNS Zone · controller */
+export const module78 = {"id":78,"code":"078","name":"DNS Zone","description":"Mengelola zona DNS dan SOA.","layout":"panel-editor-table","entry":"../index.html#module-78","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:78, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

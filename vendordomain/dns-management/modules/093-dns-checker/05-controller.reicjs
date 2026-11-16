@@ -1,0 +1,4 @@
+/* 093 DNS Checker · controller */
+export const module93 = {"id":93,"code":"093","name":"DNS Checker","description":"Memvalidasi sintaks record dan konsistensi draft.","layout":"lookup-results-panel","entry":"../index.html#module-93","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:93, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

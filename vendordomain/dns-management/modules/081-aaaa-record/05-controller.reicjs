@@ -1,0 +1,4 @@
+/* 081 AAAA Record · controller */
+export const module81 = {"id":81,"code":"081","name":"AAAA Record","description":"Mengarahkan nama host ke alamat IPv6.","layout":"panel-editor-table","entry":"../index.html#module-81","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:81, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

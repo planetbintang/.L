@@ -1,0 +1,4 @@
+/* 100 DNS Configuration · controller */
+export const module100 = {"id":100,"code":"100","name":"DNS Configuration","description":"Mengatur preferensi zona, resolver, TTL, dan mode kerja.","layout":"policy-configuration-panel","entry":"../index.html#module-100","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:100, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

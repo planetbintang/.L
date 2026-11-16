@@ -1,0 +1,4 @@
+/* 099 DNS Monitoring · controller */
+export const module99 = {"id":99,"code":"099","name":"DNS Monitoring","description":"Menyusun target pemantauan dan status pemeriksaan.","layout":"policy-configuration-panel","entry":"../index.html#module-99","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:99, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

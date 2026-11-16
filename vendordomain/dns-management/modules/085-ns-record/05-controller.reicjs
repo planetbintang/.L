@@ -1,0 +1,4 @@
+/* 085 NS Record · controller */
+export const module85 = {"id":85,"code":"085","name":"NS Record","description":"Mengatur delegasi nameserver.","layout":"panel-editor-table","entry":"../index.html#module-85","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:85, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

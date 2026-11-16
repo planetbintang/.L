@@ -1,0 +1,4 @@
+/* 086 SRV Record · controller */
+export const module86 = {"id":86,"code":"086","name":"SRV Record","description":"Mengatur lokasi layanan berbasis DNS.","layout":"panel-editor-table","entry":"../index.html#module-86","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:86, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

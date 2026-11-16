@@ -1,0 +1,4 @@
+/* 084 TXT Record · controller */
+export const module84 = {"id":84,"code":"084","name":"TXT Record","description":"Menyimpan verifikasi domain dan kebijakan teks.","layout":"panel-editor-table","entry":"../index.html#module-84","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:84, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

@@ -1,0 +1,4 @@
+/* 083 MX Record · controller */
+export const module83 = {"id":83,"code":"083","name":"MX Record","description":"Mengatur tujuan email dan prioritas.","layout":"panel-editor-table","entry":"../index.html#module-83","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:83, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

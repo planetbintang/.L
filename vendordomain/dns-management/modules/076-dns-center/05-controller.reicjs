@@ -1,0 +1,4 @@
+/* 076 DNS Center · controller */
+export const module76 = {"id":76,"code":"076","name":"DNS Center","description":"Pusat pengaturan DNS untuk seluruh zona dan domain.","layout":"panel-editor-table","entry":"../index.html#module-76","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:76, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

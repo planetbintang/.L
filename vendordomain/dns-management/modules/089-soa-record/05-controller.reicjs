@@ -1,0 +1,4 @@
+/* 089 SOA Record · controller */
+export const module89 = {"id":89,"code":"089","name":"SOA Record","description":"Mengatur informasi otoritatif dan timer zona.","layout":"panel-editor-table","entry":"../index.html#module-89","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:89, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }

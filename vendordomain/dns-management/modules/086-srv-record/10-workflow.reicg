@@ -1,0 +1,11 @@
+# REICG WORKFLOW 086
+state: draft
+steps:
+  - input
+  - validate
+  - review
+  - persist-local
+  - export-or-backend-approval
+live_mutation:
+  enabled: false
+  requires: [backend, provider_credentials_server_side, tenant_authorization, audit_log, approval]

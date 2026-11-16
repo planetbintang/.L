@@ -1,0 +1,4 @@
+/* 091 DNS Propagation · controller */
+export const module91 = {"id":91,"code":"091","name":"DNS Propagation","description":"Membandingkan jawaban resolver publik.","layout":"lookup-results-panel","entry":"../index.html#module-91","access":"member-read/admin-write-draft"};
+export function createDraft(input={}) { return { moduleId:91, ...input, status:'Draft', createdAt:new Date().toISOString(), providerMutation:false }; }
+export function canApplyLive(context={}) { return Boolean(context.backendConfigured && context.providerAuthorized && context.auditEnabled && context.approvalId); }
