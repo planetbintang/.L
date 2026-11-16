@@ -1,0 +1,17 @@
+REICG/1.0
+workflow: domain-center
+start: validate_request
+nodes:
+  validate_request: validate schema, normalize input, reject unsafe fields
+  authenticate: require active session and tenant membership
+  authorize: require owner/admin for protected changes
+  persist_draft: save tenant-scoped draft and audit event
+  provider_gate: require configured server-side provider adapter
+  approval: require explicit owner approval where policy demands
+  execute: disabled until provider sandbox and production checks pass
+  reconcile: verify provider response and update tenant record
+  fail_safe: retain request as failed; never claim success
+edges:
+  validate_request -> authenticate -> authorize -> persist_draft -> provider_gate
+  provider_gate -> approval -> execute -> reconcile
+  provider_gate -> fail_safe
