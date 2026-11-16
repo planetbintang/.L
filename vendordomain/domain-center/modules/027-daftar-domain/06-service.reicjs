@@ -1,0 +1,4 @@
+// Daftar Domain service boundary · no secrets in browser
+export const serviceContract={module:27,name:"Daftar Domain",readEndpoint:'/api/account/domains',auth:'Bearer session',tenantScope:true,providerAdapter:'not-configured'};
+export async function listDomains(api){if(typeof api!=='function')throw new TypeError('Authenticated API client required');return api('/api/account/domains');}
+export function assertProviderConfigured(config){if(!config?.serverSide||!config?.providerId)throw new Error('Provider adapter belum dikonfigurasi di server.');return true;}
