@@ -1,0 +1,6 @@
+REICG-POLICY/1.0
+module: 067
+default: deny
+require: [authenticated-session,tenant-isolation,csrf-protection,rate-limit,audit-log]
+secrets: server-only
+external-write: explicit-confirmation-and-provider-contract
