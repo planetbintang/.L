@@ -1,0 +1,10 @@
+REIC/1.0
+module: 051
+name: Marketplace Domain
+function: Pusat jual beli domain dengan katalog, pencarian, shortlist, dan alur permintaan registrar.
+layout: Katalog dan pencarian; kartu domain dengan status verifikasi dan sumber data.
+entry: ../../index.html?module=051
+components: [module-header, search-or-filter, result-workspace, source-status, activity-log]
+actions: [validate, preview, save-local-draft, export]
+source-of-truth: registry.json
+production: provider-adapter-required
