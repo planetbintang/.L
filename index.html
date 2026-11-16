@@ -279,14 +279,35 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
         <span class="brand-icon-frame"><img src="./media/brand/planetbintang-logo.svg" alt="Logo sistem Planetbintang" /></span>
         <span class="brand-wordmark"><strong>PlanetBintang</strong><small>REIC</small></span>
       </a>
-      <nav class="main-nav" aria-label="Peta navigasi utama PlanetBintang REIC" aria-description="Menu dikelompokkan menurut fungsi: eksplorasi, aplikasi, layanan, AI, pengembangan, operasi, dan enterprise.">
-        <a class="main-nav-link" href="./galeri/" aria-label="Buka Galeri gambar" title="Eksplorasi galeri media dan visual">GALERI</a>
+      <nav class="main-nav" aria-label="Peta navigasi utama PlanetBintang REIC" aria-description="Menu utama menampilkan layanan terbaru; fitur pengelolaan lanjutan tersedia di Lainnya.">
+        <a class="main-nav-link" href="./galeri/" aria-label="Buka Galeri" title="Galeri visual, gambar, dan media">GALERI</a>
+        <details class="nav-dropdown" data-menu="library"><summary>PERPUSTAKAAN</summary><div class="nav-dropdown-menu" aria-label="Menu Perpustakaan"><a href="./leksikon/" aria-label="Buka Perpustakaan Kamus Digital Modern"><b>Kamus Digital Modern</b><small>Penelusuran kata dan data IC</small></a><a href="./osmedia/" aria-label="Buka pustaka OS MEDIA"><b>Library OS MEDIA</b><small>Komponen, blok, dan aset sistem</small></a></div></details>
         <a class="main-nav-link" href="./vmdesktopreic/" aria-label="Buka VMDESKTOPREIC" title="Desktop REIC dan aplikasi sistem">VMDESKTOPREIC</a>
-        <details class="nav-dropdown" data-menu="library"><summary>Perpustakaan</summary><div class="nav-dropdown-menu" aria-label="Menu Perpustakaan"><a href="./leksikon/" aria-label="Buka Perpustakaan Kamus Digital Modern"><b>Kamus Digital Modern</b><small>Penelusuran kata dan data IC</small></a></div></details>
-        <a class="main-nav-link" href="./vendordomain/" aria-label="Buka dashboard Vendor Domain" title="Manajemen domain, DNS, dan layanan vendor">Vendor Domain</a>
-        <a class="main-nav-link" href="./hosting/" aria-label="Buka dashboard Hosting" title="Layanan hosting dan infrastruktur">HOSTING</a>
-        <a class="main-nav-link" href="./osmedia/" aria-label="Buka desktop OS MEDIA VM" title="Pusat media, komponen, dan workspace OS">OS MEDIA VM</a>
-        
+        <a class="main-nav-link" href="./osmedia/" aria-label="Buka OS MEDIA" title="Pusat media, komponen, dan workspace OS">OSMEDIA</a>
+        <a class="main-nav-link" href="#workspace/ai" data-system-route="ai" aria-label="Buka RILE" title="Ruang layanan RILE">RILE</a>
+        <a class="main-nav-link" href="#snaps" data-system-route="snaps" aria-label="Buka IRC" title="Pusat integrasi IRC dan konektor">IRC</a>
+        <a class="main-nav-link" href="#workspace/ai" data-system-route="ai" aria-label="Buka AI" title="Ruang kerja kecerdasan buatan">AI</a>
+        <a class="main-nav-link" href="./aireber/" aria-label="Buka AIREBER" title="Studio AI Reber">AIREBER</a>
+        <a class="main-nav-link" href="./vendordomain/" aria-label="Buka VendorDomain" title="Manajemen domain, DNS, dan layanan vendor">VENDORDOMAIN</a>
+        <a class="main-nav-link" href="./hosting/" aria-label="Buka Hosting" title="Layanan hosting dan infrastruktur">HOSTING</a>
+        <a class="main-nav-link" href="./vendordomain/pricing/" aria-label="Buka Harga dan Pembayaran">HARGA &amp; PEMBAYARAN</a>
+        <a class="main-nav-link" href="./dokumen/" aria-label="Buka REIC Dokumen" title="Dokumentasi dan referensi sistem REIC">REIC DOKUMEN</a>
+                <details class="nav-dropdown" data-menu="enterprise"><summary>Enterprise</summary><div class="nav-dropdown-menu" aria-label="Menu enterprise map list">
+          <a href="#enterprise/map" data-system-route="enterprise-map"><b>Enterprise Map List</b><small>Master registry · 10.000 menu hierarkis</small></a>
+          <a href="#enterprise/arch/core-code" data-enterprise-arch="core-code"><b>DevOps &amp; Git Platform</b><small>A01–A10 · repositori, CI/CD, keamanan</small></a>
+          <a href="#enterprise/arch/domain-dns-engine" data-enterprise-arch="domain-dns-engine"><b>Domain &amp; DNS Engine</b><small>A11 · registrasi, GeoDNS, DNSSEC, failover</small></a>
+          <a href="#enterprise/arch/hosting-ip-infra" data-enterprise-arch="hosting-ip-infra"><b>Hosting &amp; IP Infrastructure</b><small>A12 · VM, bare metal, IPAM, BGP anycast</small></a>
+          <a href="#enterprise/arch/hyper-monitoring" data-enterprise-arch="hyper-monitoring"><b>Hyper-Monitoring &amp; Observability</b><small>A13 · uptime, metrik agen, APM</small></a>
+          <a href="#enterprise/arch/edge-security-waf" data-enterprise-arch="edge-security-waf"><b>Edge Security WAF/CDN</b><small>A14 · edge cache, OWASP, DDoS scrubbing</small></a>
+          <a href="#enterprise/arch/content-moderation-cms" data-enterprise-arch="content-moderation-cms"><b>Content Moderation &amp; CMS</b><small>A15 · filter UGC, SEO, sitemap</small></a>
+          <a href="#enterprise/arch/alerting-incident" data-enterprise-arch="alerting-incident"><b>Alerting &amp; Incident Response</b><small>A16 · eskalasi, on-call, war room</small></a>
+          <a href="#enterprise/arch/iam-enterprise" data-enterprise-arch="iam-enterprise"><b>Identity &amp; Access Management</b><small>A17 · RBAC multi-tenant, SSO, MFA</small></a>
+          <a href="#enterprise/arch/storage-compliance" data-enterprise-arch="storage-compliance"><b>Data Storage &amp; Compliance</b><small>A18 · object storage, WORM audit</small></a>
+          <a href="#enterprise/arch/billing-metering" data-enterprise-arch="billing-metering"><b>Billing, Metering &amp; Provisioning</b><small>A19 · pay-per-use, budget alert</small></a>
+          <a href="#enterprise/arch/developer-marketplace" data-enterprise-arch="developer-marketplace"><b>Marketplace &amp; Dev Ecosystem</b><small>A20 · API engine, portal plugin</small></a>
+          <a href="#fileManager/sys/enterprise" data-system-route="file-manager"><b>Registry Filesystem</b><small>/sys/enterprise · shard JSON per menu</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="more"><summary>LAINNYA</summary><div class="nav-dropdown-menu" aria-label="Menu layanan dan pengelolaan lainnya">
         <details class="nav-dropdown common-portal-dropdown" data-menu="portal"><summary>Workspace</summary><div class="nav-dropdown-menu" aria-label="Workspace dan navigasi umum">
           <a href="#overview" data-system-route="system"><b>Beranda</b><small>Kembali ke dashboard utama</small></a>
           <a href="#cari" data-system-route="search"><b>Pencarian</b><small>Temukan repositori dan sumber</small></a>
@@ -330,22 +351,7 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
           <a href="#control/sync-deploy"><b>Sync &amp; Deployment Center</b><small>Checklist rilis GitHub Pages</small></a>
           <a href="#control/insights-growth"><b>Insights &amp; Growth</b><small>Catatan analitik dan ekspor</small></a></div></details>
         <details class="nav-dropdown" data-menu="execute"><summary>Eksekusi</summary><div class="nav-dropdown-menu" aria-label="Menu eksekusi"><a href="#execute/run" data-system-route="execute-run"><b>Run</b><small>Jalankan aksi terkontrol</small></a><a href="#execute/console" data-system-route="execute-console"><b>Console</b><small>Perintah allowlist sistem</small></a><a href="#execute/jobs" data-system-route="execute-jobs"><b>Jobs</b><small>Antrean pekerjaan lokal</small></a><a href="#execute/deploy" data-system-route="execute-deploy"><b>Deploy</b><small>Checklist publikasi provider</small></a><a href="#execute/logs" data-system-route="execute-logs"><b>Logs</b><small>Jejak eksekusi dan hasil</small></a></div></details>
-        <details class="nav-dropdown" data-menu="enterprise"><summary>Enterprise</summary><div class="nav-dropdown-menu" aria-label="Menu enterprise map list">
-          <a href="#enterprise/map" data-system-route="enterprise-map"><b>Enterprise Map List</b><small>Master registry · 10.000 menu hierarkis</small></a>
-          <a href="#enterprise/arch/core-code" data-enterprise-arch="core-code"><b>DevOps &amp; Git Platform</b><small>A01–A10 · repositori, CI/CD, keamanan</small></a>
-          <a href="#enterprise/arch/domain-dns-engine" data-enterprise-arch="domain-dns-engine"><b>Domain &amp; DNS Engine</b><small>A11 · registrasi, GeoDNS, DNSSEC, failover</small></a>
-          <a href="#enterprise/arch/hosting-ip-infra" data-enterprise-arch="hosting-ip-infra"><b>Hosting &amp; IP Infrastructure</b><small>A12 · VM, bare metal, IPAM, BGP anycast</small></a>
-          <a href="#enterprise/arch/hyper-monitoring" data-enterprise-arch="hyper-monitoring"><b>Hyper-Monitoring &amp; Observability</b><small>A13 · uptime, metrik agen, APM</small></a>
-          <a href="#enterprise/arch/edge-security-waf" data-enterprise-arch="edge-security-waf"><b>Edge Security WAF/CDN</b><small>A14 · edge cache, OWASP, DDoS scrubbing</small></a>
-          <a href="#enterprise/arch/content-moderation-cms" data-enterprise-arch="content-moderation-cms"><b>Content Moderation &amp; CMS</b><small>A15 · filter UGC, SEO, sitemap</small></a>
-          <a href="#enterprise/arch/alerting-incident" data-enterprise-arch="alerting-incident"><b>Alerting &amp; Incident Response</b><small>A16 · eskalasi, on-call, war room</small></a>
-          <a href="#enterprise/arch/iam-enterprise" data-enterprise-arch="iam-enterprise"><b>Identity &amp; Access Management</b><small>A17 · RBAC multi-tenant, SSO, MFA</small></a>
-          <a href="#enterprise/arch/storage-compliance" data-enterprise-arch="storage-compliance"><b>Data Storage &amp; Compliance</b><small>A18 · object storage, WORM audit</small></a>
-          <a href="#enterprise/arch/billing-metering" data-enterprise-arch="billing-metering"><b>Billing, Metering &amp; Provisioning</b><small>A19 · pay-per-use, budget alert</small></a>
-          <a href="#enterprise/arch/developer-marketplace" data-enterprise-arch="developer-marketplace"><b>Marketplace &amp; Dev Ecosystem</b><small>A20 · API engine, portal plugin</small></a>
-          <a href="#fileManager/sys/enterprise" data-system-route="file-manager"><b>Registry Filesystem</b><small>/sys/enterprise · shard JSON per menu</small></a>
         </div></details>
-      
       </nav>
       <div class="topbar-actions">
       <div class="topbar-search-wrap">
