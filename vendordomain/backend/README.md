@@ -8,7 +8,8 @@ Base path: `/api/hosting`
 - `GET /health` — database and migration readiness.
 - `POST /auth/register`, `POST /auth/login` — create account/workspace or issue a session.
 - `GET /auth/me`, `POST /auth/logout` — inspect or revoke a bearer session.
-- `GET /account/overview` — service, file and activity metrics.
+- `GET /account/overview` — tenant-scoped service, domain, membership, file and activity metrics.
+- `GET /account/members` — tenant-scoped member directory with role and status.
 - `GET/PUT /account/profile` — profile data mirrored to File Manager.
 - `POST /account/password` — change password and revoke other sessions.
 - `GET/POST /services`, `PUT/DELETE /services/:id` — tenant-scoped hosting resources.
