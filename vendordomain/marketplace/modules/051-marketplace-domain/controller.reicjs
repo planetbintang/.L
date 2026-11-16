@@ -1,0 +1,3 @@
+export const moduleDefinition = Object.freeze({id:51,code:"051",name:"Marketplace Domain",slug:"marketplace-domain",purpose:"Pusat jual beli domain dengan katalog, pencarian, shortlist, dan alur permintaan registrar.",layout:"Katalog dan pencarian; kartu domain dengan status verifikasi dan sumber data.",entry:"../../index.html?module=051",status:"provider-integration-required"});
+export function validateInput(value){return String(value??"").trim().length>0?{valid:true,value:String(value).trim()}:{valid:false,error:"Input wajib diisi"};}
+export function createDraft(payload){return {module:"051",createdAt:new Date().toISOString(),status:"local-draft",payload};}
