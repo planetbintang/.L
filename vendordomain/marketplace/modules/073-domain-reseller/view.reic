@@ -1,0 +1,9 @@
+REIC/1.0
+module: 073
+name: Domain Reseller
+function: Direktori program reseller, produk, margin, dan status integrasi vendor.
+layout: Tabel reseller dan status koneksi.
+entry: ../../index.html?module=073
+components: [header, filters, records, source-status, audit]
+actions: [validate, preview, draft, export]
+production: provider-integration-required
