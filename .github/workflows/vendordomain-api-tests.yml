@@ -29,6 +29,8 @@ jobs:
       - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/account.js
+          node --check vendordomain/dashboard/dashboard.js
+          node --check 'vendordomain/backend/api/hosting/[...route].mjs'
           node --check vendordomain/backend/server.mjs
       - name: Run API integration tests
         working-directory: vendordomain/backend
