@@ -1,2 +1,0 @@
-export async function load098(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/dns-failover",{method:"GET",params});}
-export const permissions098=["owner","admin","operator","viewer"];

@@ -1,2 +1,0 @@
-export async function load082(api,params={}){if(typeof api!=="function")throw new TypeError("API adapter wajib tersedia");return api("/api/dns/cname-record",{method:"GET",params});}
-export const permissions082=["owner","admin","operator","viewer"];
