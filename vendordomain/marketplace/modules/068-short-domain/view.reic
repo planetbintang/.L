@@ -1,0 +1,9 @@
+REIC/1.0
+module: 068
+name: Short Domain
+function: Pencarian kandidat domain pendek berdasarkan jumlah karakter.
+layout: Pencarian dan filter panjang nama.
+entry: ../../index.html?module=068
+components: [header, filters, records, source-status, audit]
+actions: [validate, preview, draft, export]
+production: provider-integration-required
