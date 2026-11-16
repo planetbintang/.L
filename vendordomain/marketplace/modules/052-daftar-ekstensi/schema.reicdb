@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daftar Ekstensi Record",
+  "type": "object",
+  "required": [
+    "id",
+    "createdAt",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending-verification",
+        "verified",
+        "rejected",
+        "completed"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tenantId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
