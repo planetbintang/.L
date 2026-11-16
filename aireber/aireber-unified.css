@@ -1,0 +1,112 @@
+/* AIREBER — unified borderless surface, background accents, responsive and functional. */
+:root{
+  --aireber-glow-a:rgba(20,154,255,.22);
+  --aireber-glow-b:rgba(0,220,205,.13);
+  --aireber-glow-c:rgba(91,112,255,.13);
+}
+html,body{
+  min-height:100%;
+  background:
+    radial-gradient(ellipse at 8% 4%,var(--aireber-glow-a),transparent 34%),
+    radial-gradient(ellipse at 92% 22%,var(--aireber-glow-b),transparent 32%),
+    radial-gradient(ellipse at 54% 100%,var(--aireber-glow-c),transparent 44%),
+    linear-gradient(145deg,#061321 0%,#071b2a 48%,#061426 100%) !important;
+  background-attachment:fixed !important;
+}
+.app-shell,.main-area,.workbench,.view-panel,.view-panel.active{
+  width:100%;max-width:none;background:transparent!important;border:0!important;
+  box-shadow:none!important;
+}
+.app-shell{padding:0!important}
+.appbar{
+  position:sticky;top:0;z-index:40;padding:10px clamp(12px,2vw,28px)!important;
+  background:rgba(4,17,31,.72)!important;backdrop-filter:blur(22px);
+  border:0!important;border-bottom:0!important;box-shadow:none!important;
+}
+.appbar .brand-mark,.tabs button,.back-link,.runtime-pill,.status-tag,
+.theme-picker select{
+  border:0!important;box-shadow:none!important;
+}
+.tabs button,.back-link{background:rgba(30,104,145,.18)!important}
+.tabs button.active{background:linear-gradient(110deg,rgba(0,125,255,.55),rgba(0,207,218,.32))!important}
+.system-banner,.aireber-welcome,.aireber-promo,.ai-capability-dashboard,
+.aireber-engine-card,.aireber-kpi,.aireber-panel,.surface,.sidebar,
+.reber-launch-card,.ai-capability-card,.aireber-alert,.aireber-session-chip{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+.system-banner{
+  margin:0!important;padding:clamp(24px,4vw,54px)!important;
+  background:linear-gradient(105deg,rgba(5,28,48,.72),rgba(8,79,100,.25),rgba(8,35,69,.48))!important;
+  color:var(--ink)!important;
+}
+.system-banner:before,.system-banner:after{display:none!important}
+.aireber-welcome,.aireber-promo,.aireber-engine-card,.ai-capability-dashboard{
+  background:linear-gradient(110deg,rgba(8,44,67,.52),rgba(8,91,112,.18),rgba(12,37,72,.34))!important;
+}
+.aireber-kpi,.aireber-panel,.surface,.sidebar{
+  background:rgba(7,29,47,.34)!important;backdrop-filter:blur(14px);
+}
+.aireber-kpi-grid,.aireber-dashboard-grid,.aireber-lower-grid,
+.aireber-overview-grid,.ai-capability-grid,.reber-launch-grid{gap:clamp(10px,1.4vw,20px)!important}
+.aireber-kpi,.aireber-panel,.aireber-engine-card{padding:clamp(14px,2vw,22px)!important}
+.aireber-module-list>div,.aireber-feed-row,.aireber-chart-main,
+.aireber-chart-placeholder,.aireber-empty-chart,.aireber-view-heading,
+.view-heading,.app-footer{border-color:transparent!important}
+.aireber-module-list>div,.aireber-quick-grid button,.aireber-alert,
+.aireber-feed-row,.aireber-promo-art,.aireber-engine-icon,
+.ai-capability-card,.reber-launch-card{
+  background-color:rgba(23,111,145,.12)!important;
+}
+.aireber-quick-grid button,.reber-launch-card,.ai-capability-card{
+  border:0!important;box-shadow:none!important;
+  background:linear-gradient(125deg,rgba(19,110,148,.2),rgba(23,64,112,.2))!important;
+  transition:background .2s ease,transform .2s ease;
+}
+.aireber-quick-grid button:hover,.reber-launch-card:hover,.ai-capability-card:hover{
+  border:0!important;background:linear-gradient(125deg,rgba(0,155,210,.3),rgba(25,91,158,.3))!important;
+}
+.aireber-chart-main{border-left:0!important}
+.aireber-chart-placeholder{background-image:linear-gradient(transparent,transparent)!important}
+.aireber-chart-empty,.aireber-chart-placeholder span{
+  border:0!important;background:rgba(13,87,113,.18)!important;
+}
+.aireber-engine-foot,.aireber-feed-row{border-top:0!important}
+.aireber-promo{background:radial-gradient(ellipse at 85% 50%,rgba(0,194,255,.2),transparent 35%),linear-gradient(110deg,rgba(5,30,52,.55),rgba(8,77,103,.2))!important}
+.banner-meta,.aireber-data-period,.aireber-notice-count,.ai-capability-state{
+  border:0!important;background:rgba(0,151,190,.15)!important;
+}
+.sidebar{border:0!important}
+.main-area{padding:clamp(12px,2vw,28px)!important}
+input,textarea,select{
+  border-color:rgba(104,194,224,.24)!important;
+  background-color:rgba(4,22,37,.72)!important;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid #65dfff!important;outline-offset:3px;
+}
+:root[data-theme="cahaya"] html,:root[data-theme="cahaya"] body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(64,177,255,.2),transparent 34%),
+    radial-gradient(ellipse at 92% 22%,rgba(74,205,190,.17),transparent 32%),
+    linear-gradient(145deg,#e9f5fb,#dcecf5 52%,#e8f2ff)!important;
+}
+:root[data-theme="cahaya"] .system-banner,
+:root[data-theme="cahaya"] .aireber-welcome,
+:root[data-theme="cahaya"] .aireber-promo,
+:root[data-theme="cahaya"] .ai-capability-dashboard,
+:root[data-theme="cahaya"] .aireber-engine-card,
+:root[data-theme="cahaya"] .aireber-kpi,
+:root[data-theme="cahaya"] .aireber-panel,
+:root[data-theme="cahaya"] .surface,
+:root[data-theme="cahaya"] .sidebar{
+  background:rgba(255,255,255,.38)!important;color:#123b59!important;
+}
+@media(max-width:760px){
+  .appbar{padding:8px!important}
+  .system-banner{padding:18px 14px!important}
+  .main-area{padding:12px 8px!important}
+  .aireber-kpi,.aireber-panel,.aireber-engine-card{padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .aireber-quick-grid button,.reber-launch-card,.ai-capability-card{transition:none!important}
+}
