@@ -144,11 +144,66 @@ body.vd-workspace-active{overflow:hidden}.vd-workspace-active .shell{display:non
 @media(max-width:1050px){.vd-app-top{flex-wrap:wrap;gap:8px}.vd-app-brand{order:0}.vd-global-search{order:1;margin-left:auto;flex:0 1 260px}.vd-topmenus{order:2;flex:1 1 100%;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.vd-menu-pop{position:fixed;top:110px;left:12px}}
 @media(max-width:560px){.vd-app-top{align-items:center;padding:9px 11px}.vd-app-brand{font-size:13px}.vd-app-logo{width:36px;height:36px}.vd-global-search{flex:1 1 100%;order:3}.vd-topmenus{order:2;gap:4px}.vd-menu summary,.vd-topmenus>a{font-size:10px;padding:8px 9px!important}.vd-work-head{padding:11px;align-items:flex-start;flex-direction:column}}
 
+
+/* PlanetBintang .L primary-app visual alignment */
+:root{color-scheme:light;--vd-ink:#153653;--vd-paper:#f7fbff;--vd-muted:#66809a;--vd-line:#c8dced;--vd-blue:#1674e8;--vd-cyan:#4fc4e8}
+body.vd-workspace-active{background:radial-gradient(ellipse 55rem 36rem at 2% -12%,rgba(143,202,255,.26),transparent 72%),radial-gradient(ellipse 44rem 32rem at 100% 8%,rgba(161,235,255,.22),transparent 73%),linear-gradient(160deg,#fbfdff 0%,#f1f7ff 48%,#f8fcff 100%);color:var(--vd-ink)}
+.vd-app{background:transparent;color:var(--vd-ink)}
+.vd-app-top{position:sticky;top:0;min-height:78px;padding:10px clamp(12px,2.2vw,34px);gap:clamp(8px,1.2vw,18px);border:0;border-bottom:1px solid rgba(98,157,219,.34);background:rgba(248,252,255,.9);box-shadow:0 10px 35px rgba(34,89,153,.08),inset 0 -1px rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(150%)}
+.vd-app-brand{gap:11px;color:#153a60;font-size:13px;letter-spacing:.07em}
+.vd-app-logo{width:42px;height:42px;flex:0 0 42px;border:1px solid #afcbe9;border-radius:0!important;background:linear-gradient(145deg,#fff,#eaf5ff);box-shadow:0 6px 18px rgba(27,94,164,.12);color:#153a60}
+.vd-app-logo img{width:32px;height:32px;object-fit:contain}
+.vd-app-brand small{color:#6f87a5;font-size:9px;letter-spacing:.1em}
+.vd-topmenus{gap:clamp(4px,.55vw,9px);align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b8d3ec transparent;padding:2px 1px 5px}
+.vd-topmenus>a,.vd-menu summary{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 9px;border:1px solid rgba(153,188,224,.54);border-radius:0!important;color:#355574;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(230,243,255,.78));box-shadow:0 3px 10px rgba(43,94,151,.06),inset 0 1px 0 #fff;font-size:9px;font-weight:750;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap}
+.vd-topmenus>a:hover,.vd-menu:hover>summary,.vd-menu[open]>summary{color:#075ec6;border-color:#8bb9ed;background:linear-gradient(145deg,#fff,#e1f2ff);box-shadow:0 7px 18px rgba(28,111,195,.12)}
+.vd-topmenus>*{position:relative;flex:0 0 auto}
+.vd-topmenus>*:not(:last-child)::after{content:"|";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:#91b5d7;font-size:11px;pointer-events:none}
+.vd-menu-pop{top:calc(100% + 7px);width:250px;border:1px solid #c6dced;border-radius:0!important;background:rgba(250,253,255,.98);box-shadow:0 18px 44px rgba(35,83,130,.16);backdrop-filter:blur(18px)}
+.vd-menu-pop button,.vd-menu-pop a{color:#315477;border-radius:0!important;font-size:11px}
+.vd-menu-pop button:hover,.vd-menu-pop a:hover{background:#e8f4ff;color:#075ec6}
+.vd-global-search{flex:0 0 clamp(145px,17vw,235px);max-width:235px}
+.vd-global-search input{min-height:38px;border:1px solid #bcd5ee;border-radius:0!important;background:#fff;color:#183a5b;padding:9px 11px}
+.vd-app-layout,.vd-main{background:transparent}
+.vd-work-head{padding:18px clamp(14px,2.5vw,38px);border-bottom:1px solid rgba(98,157,219,.25);background:rgba(248,252,255,.68);color:#153a60}
+.vd-work-head h1{font-size:clamp(18px,2vw,24px);letter-spacing:-.035em}
+.vd-work-head p{color:#66809a}
+.vd-work-actions button{border:1px solid #bcd5ee;border-radius:0!important;background:#fff;color:#315477}
+.vd-work-actions button:hover{border-color:#1674e8;background:#edf6ff}
+.vd-frame-wrap{background:transparent}
+.vd-welcome{min-height:100%;padding:clamp(20px,3.5vw,48px);background:transparent;color:#153653}
+.vd-welcome .eyebrow,.vd-welcome .vd-overview-kicker{color:#1674e8}
+.vd-welcome h2{color:#153a60;font-size:clamp(30px,4.2vw,54px);line-height:1.04;letter-spacing:-.055em}
+.vd-welcome>p{color:#5f7390;max-width:780px;font-size:14px;line-height:1.75}
+.vd-stack-overview{max-width:none;border:1px solid #c9dbef;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,246,255,.94));box-shadow:0 10px 30px rgba(34,89,153,.07)}
+.vd-overview-intro{border-bottom:1px solid #d7e6f4}
+.vd-overview-intro strong,.vd-overview-stats strong{color:#153a60}
+.vd-overview-intro small,.vd-overview-stats span{color:#66809a}
+.vd-overview-live{color:#28734e;border-color:#b8dfc8}
+.vd-overview-live i{background:#48a86d;box-shadow:0 0 10px #48a86d}
+.vd-overview-stats>div{border-color:#d7e6f4}
+.vd-five-stack{max-width:none;gap:10px}
+.vd-stack-block{border:1px solid #c9dbef;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,247,255,.95));box-shadow:0 8px 24px rgba(34,89,153,.055)}
+.vd-stack-block:before{background:linear-gradient(180deg,#1674e8,#4fc4e8)}
+.vd-stack-head{border-color:#d7e6f4;background:linear-gradient(180deg,#eef7ff,#f9fcff)}
+.vd-stack-number,.vd-stack-icon{color:#1674e8}
+.vd-stack-state{color:#6f87a5}
+.vd-stack-copy strong{color:#153a60}
+.vd-stack-copy span,.vd-stack-details{color:#5f7390}
+.vd-stack-details{border-color:#d7e6f4;background:rgba(239,247,255,.8)}
+.vd-stack-details b{color:#315477}
+.vd-stack-actions button{border:1px solid #bcd5ee;border-radius:0!important;background:#fff;color:#315477}
+.vd-stack-actions button:hover{border-color:#1674e8;background:#eaf5ff;color:#075ec6}
+.vd-production-note{border:1px solid #e4d5a9;border-radius:0!important;background:#fff9e9;color:#806022}
+@media(max-width:1050px){.vd-app-top{flex-wrap:wrap}.vd-topmenus{order:3;flex:1 1 100%;width:100%;overflow-x:auto}.vd-global-search{order:2;margin-left:auto}.vd-app-brand{order:0}}
+@media(max-width:560px){.vd-app-top{gap:7px;padding:9px 11px}.vd-app-brand{font-size:12px}.vd-app-logo{width:38px;height:38px;flex-basis:38px}.vd-global-search{order:2;flex:1 1 100%;max-width:none}.vd-topmenus{order:3;gap:5px}.vd-topmenus>a,.vd-menu summary{font-size:9px;padding:8px}.vd-work-head{padding:13px 12px}.vd-welcome{padding:17px 12px}.vd-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-overview-stats>div:nth-child(2){border-right:0}.vd-overview-stats>div{border-bottom:1px solid #d7e6f4}.vd-overview-stats>div:nth-child(n+3){border-bottom:0}}
+
 </style>
 <section class="vd-app" id="vdProductionApp" aria-label="VendorDomain production workspace">
 <header class="vd-app-top">
-<a class="vd-app-brand" href="./index.html" aria-label="VendorDomain beranda"><span class="vd-app-logo">VD</span><span>VendorDomain<small>DOMAIN & WEB PLATFORM</small></span></a>
+<a class="vd-app-brand" href="../index.html" aria-label="Beranda PlanetBintang"><span class="vd-app-logo"><img src="../media/brand/planetbintang-logo.svg" alt="PlanetBintang"></span><span>PlanetBintang<small>VENDORDOMAIN · REIC PLATFORM</small></span></a>
 <nav class="vd-topmenus" aria-label="Menu utama VendorDomain">
+<a class="vd-root-link" href="../index.html">BERANDA .L/</a><a class="vd-root-link" href="../galeri/">GALERI</a><a class="vd-root-link" href="../leksikon/">PERPUSTAKAAN</a><a class="vd-root-link" href="../vmdesktopreic/">VMDESKTOPREIC</a><a class="vd-root-link" href="../osmedia/">OSMEDIA</a><a class="vd-root-link" href="../aireber/">AIREBER</a>
 <details class="vd-menu"><summary>Dashboard ▾</summary><div class="vd-menu-pop"><button data-vd-view="welcome">Ringkasan sistem</button><button data-vd-view="enterprise">Workspace operasional</button><button data-vd-view="api">Konfigurasi API</button></div></details>
 <a href="./dns-management/index.html">DNS Management 076–100 ↗</a>
 <details class="vd-menu"><summary>DNS & Nameserver ▾</summary><div class="vd-menu-pop"><button data-vd-search="Pengelolaan Nameserver">Pengelolaan Nameserver</button><button data-vd-search="Editor Zona DNS">Editor Zona DNS</button><button data-vd-search="Kelola Record">Kelola Record DNS</button><button data-vd-search="Pengaturan TTL">Pengaturan TTL</button><button data-vd-search="Pemeriksaan Propagasi DNS">Pemeriksaan Propagasi DNS</button><button data-vd-search="Impor Zona DNS">Impor Zona DNS</button><button data-vd-search="Ekspor Zona DNS">Ekspor Zona DNS</button><button data-vd-search="Pengaturan DNSSEC">DNSSEC & DS Record</button><button data-vd-search="Peringatan Konflik DNS">Peringatan Konflik DNS</button></div></details>
