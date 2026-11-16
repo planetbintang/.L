@@ -294,7 +294,7 @@ export default async function handler(req, res) {
       const primaryNs = String(body.primaryNs || '').trim().toLowerCase();
       const secondaryNs = String(body.secondaryNs || '').trim().toLowerCase();
       const validName = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-      const validHost = value => !value || /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\\.?$/.test(value);
+      const validHost = value => !value || /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\.?$/.test(value);
       if (!validName.test(name) || !validHost(primaryNs) || !validHost(secondaryNs)) return json(res, 400, { error: 'Nama zona atau nameserver tidak valid.' });
       const row = (await client.query('INSERT INTO dns_zones (tenant_id,created_by,name,primary_ns,secondary_ns) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (tenant_id,name) DO UPDATE SET primary_ns=EXCLUDED.primary_ns,secondary_ns=EXCLUDED.secondary_ns,updated_at=now() RETURNING id,name,primary_ns AS "primaryNs",secondary_ns AS "secondaryNs",status,created_at AS "createdAt",updated_at AS "updatedAt"', [auth.tenant_id, auth.user_id, name, primaryNs || null, secondaryNs || null])).rows[0];
       await audit(client, auth, 'dns.zone.save_draft', 'dns_zone', row.id, { name });
