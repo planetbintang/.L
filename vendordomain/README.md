@@ -2,6 +2,7 @@
 
 ## Portal utama
 
+- **[Dashboard REIC — 25 menu / 250 file fisik](./dashboard/index.html)** — pusat kendali Dashboard 001–025, berbagi sesi akun VendorDomain, membaca ringkasan domain/member/File Manager dari API tenant saat backend aktif, serta menampilkan status integrasi.
 - **[SNAPS — PLANETBINTANG Central Cloud](./cloud/index.html)** — control plane cloud terpusat untuk katalog domain, DNS, compute, hosting, storage, database, network, security, API, AI, observability, billing, dan deployment. Setiap item ditautkan ke halaman fitur REIC pada registry 500 fitur.
 - **[VendorDomain — Domain & Web Services](./index.html)** — portal layanan utama dengan pemeriksaan format domain, generator nama, estimator biaya, penyimpanan catatan/keranjang lokal, draft website yang dapat diekspor sebagai HTML, koneksi health-check backend, dan pencarian seluruh 500 modul.
 - **[Workspace operasional Enterprise](./enterprise/index.html)** — 150 ruang kerja modul dengan CRUD data, pencarian/filter, ekspor/impor JSON, audit, konfigurasi API, dan DNS Manager Cloudflare.
