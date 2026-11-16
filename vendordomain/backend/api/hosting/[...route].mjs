@@ -293,14 +293,14 @@ export default async function handler(req, res) {
       const body = await readBody(req), name = String(body.name || '').trim().toLowerCase().replace(/\\.$/, '');
       const primaryNs = String(body.primaryNs || '').trim().toLowerCase();
       const secondaryNs = String(body.secondaryNs || '').trim().toLowerCase();
-      const validName = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-      const validHost = value => !value || /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\.?$/.test(value);
+      const validName = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+      const validHost = value => !value || /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\\.?$/.test(value);
       if (!validName.test(name) || !validHost(primaryNs) || !validHost(secondaryNs)) return json(res, 400, { error: 'Nama zona atau nameserver tidak valid.' });
       const row = (await client.query('INSERT INTO dns_zones (tenant_id,created_by,name,primary_ns,secondary_ns) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (tenant_id,name) DO UPDATE SET primary_ns=EXCLUDED.primary_ns,secondary_ns=EXCLUDED.secondary_ns,updated_at=now() RETURNING id,name,primary_ns AS "primaryNs",secondary_ns AS "secondaryNs",status,created_at AS "createdAt",updated_at AS "updatedAt"', [auth.tenant_id, auth.user_id, name, primaryNs || null, secondaryNs || null])).rows[0];
       await audit(client, auth, 'dns.zone.save_draft', 'dns_zone', row.id, { name });
       return json(res, 201, { zone: row, providerMode: 'draft' });
     }
-    const dnsZoneMatch = route.match(/^dns\\/zones\\/([0-9a-f-]{36})$/i);
+    const dnsZoneMatch = route.match(/^dns\/zones\/([0-9a-f-]{36})$/i);
     if (dnsZoneMatch && req.method === 'DELETE') {
       requireRole(auth);
       const row = (await client.query('DELETE FROM dns_zones WHERE id=$1 AND tenant_id=$2 RETURNING id,name', [dnsZoneMatch[1], auth.tenant_id])).rows[0];
@@ -325,7 +325,7 @@ export default async function handler(req, res) {
       await audit(client, auth, 'dns.record.save_draft', 'dns_record', row.id, { host, type });
       return json(res, 201, { record: row, providerMode: 'draft' });
     }
-    const dnsRecordMatch = route.match(/^dns\\/records\\/([0-9a-f-]{36})$/i);
+    const dnsRecordMatch = route.match(/^dns\/records\/([0-9a-f-]{36})$/i);
     if (dnsRecordMatch && req.method === 'DELETE') {
       requireRole(auth);
       const row = (await client.query('DELETE FROM dns_records WHERE id=$1 AND tenant_id=$2 RETURNING id,host,record_type', [dnsRecordMatch[1], auth.tenant_id])).rows[0];
