@@ -33,3 +33,31 @@ test('enforces the configured namespace quota', async () => {
   await storage.putObject({ namespace: 'bbbbbb', key: 'small.bin', data: '123' });
   await assert.rejects(() => storage.putObject({ namespace: 'bbbbbb', key: 'large.bin', data: '4' }), /Kuota namespace/);
 });
+
+
+test('overwriting a key keeps one current index record and replaces its metadata', async () => {
+  const key = 'objects/current.bin';
+  const first = await storage.putObject({ namespace: 'reic', key, data: 'old-bytes', metadata: { revision: 1 } });
+  const indexDir = path.join(root, '.index', 'reic');
+  await fs.writeFile(path.join(indexDir, 'legacy-duplicate.json'), JSON.stringify({ ...first, metadata: { revision: 0 } }));
+
+  await storage.putObject({ namespace: 'reic', key, data: 'new-bytes', metadata: { revision: 2 } });
+  const listed = await storage.listObjects({ namespace: 'reic', prefix: 'objects' });
+  const matches = listed.filter(item => item.key === key);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].metadata.revision, 2);
+  assert.equal((await storage.getObject({ namespace: 'reic', key })).data.toString(), 'new-bytes');
+
+  const indexFiles = await fs.readdir(indexDir);
+  const records = await Promise.all(indexFiles.filter(name => name.endsWith('.json')).map(async name =>
+    JSON.parse(await fs.readFile(path.join(indexDir, name), 'utf8'))
+  ));
+  assert.equal(records.filter(record => record.key === key).length, 1);
+});
+
+test('list prefix matches a namespace folder boundary', async () => {
+  await storage.putObject({ namespace: 'galeri', key: 'media/item.bin', data: 'media' });
+  await storage.putObject({ namespace: 'galeri', key: 'media-old/item.bin', data: 'other' });
+  const listed = await storage.listObjects({ namespace: 'galeri', prefix: 'media' });
+  assert.deepEqual(listed.map(item => item.key), ['media/item.bin']);
+});
