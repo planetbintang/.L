@@ -12,3 +12,21 @@ Dashboard memakai konfigurasi API dan sesi yang sama dengan portal (`vd-portal-a
 
 
 Lookup registri memakai IANA RDAP bootstrap untuk domain global, APNIC RDAP untuk IP/ASN, dan portal WHOIS resmi PANDI untuk `.id`. Lookup tidak sama dengan registrasi domain.
+
+
+## Dashboard module views — 2026-11
+
+The dashboard runtime renders a dedicated view for each of the 25 registry modules rather than a shared placeholder panel. Each view includes its function, layout description, module file links, source endpoint/provider, and an explicit integration state.
+
+- Tenant-backed views: domain totals, member directory, and available account activity.
+- Platform health views: backend health response, reported database/storage state, and loaded REIC registry metadata.
+- Provider-pending views: sales, revenue, visitor analytics, DNS inventory, SSL, hosting resource, website performance, server telemetry, cloud inventory, announcements, and incident alerts.
+- Dashboard preferences: refresh preference and compact mode are saved locally on the current browser only.
+
+The registry declares 25 modules and 10 physical source files per module (250 total): two REIC, two REICSS, two REICJS, two REICDB, and two REICG. The first module's ten files and the second module's ten files were checked against the repository. Other module paths remain defined by the registry and should be included in CI validation before release.
+
+No sales, revenue, traffic, server, DNS, SSL, or registrar figures are fabricated. A successful `/health` response only confirms the health endpoint responds; it does not establish that APNIC, IANA, PANDI, registrar EPP, DNS, payments, or hosting providers are connected.
+
+## Release gate
+
+Do not advertise this dashboard as a fully operational domain registrar until the production backend is deployed, tenant/RBAC and security checks pass, a registrar partner and provider credentials are configured server-side, sandbox transactions pass, and operational monitoring plus backup/restore drills are complete. IANA RDAP and APNIC RDAP lookups are informational registry lookups; PANDI WHOIS is an external registry lookup path. They do not provide domain purchase or transfer capability.
