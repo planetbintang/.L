@@ -1,0 +1,11 @@
+REICG/1.0
+workflow: 051-standard
+steps:
+  - validate-input
+  - check-user-session-and-tenant
+  - resolve-registry-or-provider
+  - present-result-with-source
+  - save-audit-record-if-server-backed
+  - export-or-close
+failure: stop-and-show-source-error
+transaction: disabled-until-provider-and-approval
