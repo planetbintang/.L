@@ -1,0 +1,3 @@
+export const moduleDefinition = Object.freeze({id:52,code:"052",name:"Daftar Ekstensi",slug:"daftar-ekstensi",purpose:"Menampilkan TLD yang dapat ditinjau beserta kategori, aturan, dan sumber registry.",layout:"Grid ekstensi; kartu TLD dengan kategori, kebijakan, dan tautan registry.",entry:"../../index.html?module=052",status:"provider-integration-required"});
+export function validateInput(value){return String(value??"").trim().length>0?{valid:true,value:String(value).trim()}:{valid:false,error:"Input wajib diisi"};}
+export function createDraft(payload){return {module:"052",createdAt:new Date().toISOString(),status:"local-draft",payload};}
