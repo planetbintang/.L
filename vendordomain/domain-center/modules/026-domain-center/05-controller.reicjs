@@ -1,0 +1,7 @@
+// Domain Center controller · module 26
+export const moduleCode='026';
+export const moduleName="Domain Center";
+export function normalizeInput(value){return String(value??'').trim();}
+export function canMutate(context){return Boolean(context?.authenticated&&context?.tenantId&&['owner','admin'].includes(context.role));}
+export function buildQuery(filters={}){return Object.fromEntries(Object.entries(filters).filter(([,v])=>v!==''&&v!==null&&v!==undefined));}
+export const operationBoundary='No provider mutation without an authenticated server-side adapter and explicit approval.';
