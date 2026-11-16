@@ -1,0 +1,33 @@
+name: Generate VendorDomain DNS modules
+on:
+  push:
+    branches: [io]
+    paths:
+      - 'vendordomain/dns-management/generate.mjs'
+      - '.github/workflows/generate-vendordomain-dns.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vendordomain-dns-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node vendordomain/dns-management/generate.mjs
+      - name: Commit generated physical module files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendordomain/dns-management
+          if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
+          git commit -m "Generate VendorDomain DNS modules 076-100"
+          git push origin io
