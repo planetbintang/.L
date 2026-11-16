@@ -5,3 +5,7 @@ Tahap 01: 25 menu dashboard, masing-masing memiliki 10 file fisik (250 file). Se
 Buka `index.html` melalui GitHub Pages. Konfigurasikan URL backend HTTPS melalui tombol KONFIGURASI API. Dashboard hanya menguji `/health`; metrik bisnis tetap kosong sampai endpoint tenant-scoped menyediakan data nyata. Frontend tidak menyimpan API key atau secret.
 
 APNIC mengelola IP/ASN, IANA mengoordinasikan DNS root dan identifier global, dan PANDI merupakan registry .id. Registrasi/renewal domain memerlukan registrar partner dan akses API/EPP yang sah. Operasi tulis default-deny sampai otorisasi, idempotency, dan audit tersedia.
+
+## Data member dan statistik akun
+
+Dashboard memakai konfigurasi API dan sesi yang sama dengan portal (`vd-portal-api` pada localStorage dan `vd-account-session` pada sessionStorage). Setelah pengguna login melalui Portal, dashboard membaca `/api/account/overview` untuk jumlah domain, domain aktif, membership workspace, dan metadata File Manager. Statistik penjualan, pendapatan, trafik, SSL, hosting, dan resource server tetap tidak tersedia sampai endpoint sumber data masing-masing disediakan; tidak ada angka sintetis yang dipakai.
