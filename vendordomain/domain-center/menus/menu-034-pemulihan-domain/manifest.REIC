@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 34,
+  "code": "034",
+  "name": "Pemulihan Domain",
+  "slug": "pemulihan-domain",
+  "description": "Eligibility restore, grace period, dan persetujuan.",
+  "kind": "restore",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

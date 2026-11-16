@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 41,
+  "code": "041",
+  "name": "Domain Internasional",
+  "slug": "domain-internasional",
+  "description": "Katalog TLD global dan pemetaan IANA RDAP.",
+  "kind": "international",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

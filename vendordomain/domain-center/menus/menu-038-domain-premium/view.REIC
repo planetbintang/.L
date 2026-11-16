@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 38,
+  "code": "038",
+  "name": "Domain Premium",
+  "slug": "domain-premium",
+  "description": "Katalog domain premium dan harga provider.",
+  "kind": "premium",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "price",
+      "label": "Price",
+      "required": false
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "required": false
+    },
+    {
+      "key": "provider",
+      "label": "Provider",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 40,
+  "code": "040",
+  "name": "Domain Publik",
+  "slug": "domain-publik",
+  "description": "Publikasi data domain dan status RDAP/WHOIS.",
+  "kind": "public",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

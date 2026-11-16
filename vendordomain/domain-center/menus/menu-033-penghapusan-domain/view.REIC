@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 33,
+  "code": "033",
+  "name": "Penghapusan Domain",
+  "slug": "penghapusan-domain",
+  "description": "Permintaan penghapusan dan pemeriksaan masa tenggang.",
+  "kind": "deletion",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "reason",
+      "label": "Reason",
+      "required": false
+    },
+    {
+      "key": "requestedBy",
+      "label": "RequestedBy",
+      "required": false
+    },
+    {
+      "key": "approval",
+      "label": "Approval",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

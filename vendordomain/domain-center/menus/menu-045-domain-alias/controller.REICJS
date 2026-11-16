@@ -1,0 +1,5 @@
+/* controller 045 Domain Alias */
+export const moduleId=45,moduleCode="045",moduleName="Domain Alias",moduleKind="alias",requiredFields=["sourceDomain","targetDomain","aliasType","status"];
+export function normalize(input={}){return Object.fromEntries(requiredFields.map(k=>[k,String(input[k]??"").trim()]))}
+export function validate(input={}){const value=normalize(input),errors=requiredFields.filter(k=>!value[k]).map(field=>({field,message:field+" wajib diisi"}));if(value.domain&&!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(value.domain))errors.push({field:"domain",message:"Format domain tidak valid"});return{ok:!errors.length,value,errors}}
+export function createDraft(input,tenantId=null){const v=validate(input);return v.ok?{ok:true,request:{id:"req-"+Date.now(),moduleId,status:"draft",tenantId,payload:v.value,providerExecution:false}}:v}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 46,
+  "code": "046",
+  "name": "Domain Redirect",
+  "slug": "domain-redirect",
+  "description": "Redirect HTTP 301/302 dari host sumber ke tujuan.",
+  "kind": "redirect",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

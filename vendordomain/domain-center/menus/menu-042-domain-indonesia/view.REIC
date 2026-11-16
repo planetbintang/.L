@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 42,
+  "code": "042",
+  "name": "Domain Indonesia",
+  "slug": "domain-indonesia",
+  "description": "Ekstensi .id, persyaratan, dan rujukan registrar PANDI.",
+  "kind": "indonesia",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "tld",
+      "label": "Tld",
+      "required": false
+    },
+    {
+      "key": "registrantType",
+      "label": "RegistrantType",
+      "required": false
+    },
+    {
+      "key": "documents",
+      "label": "Documents",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

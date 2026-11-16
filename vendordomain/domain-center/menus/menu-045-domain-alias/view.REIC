@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 45,
+  "code": "045",
+  "name": "Domain Alias",
+  "slug": "domain-alias",
+  "description": "Relasi alias domain dan domain kanonis.",
+  "kind": "alias",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "sourceDomain",
+      "label": "SourceDomain",
+      "required": true
+    },
+    {
+      "key": "targetDomain",
+      "label": "TargetDomain",
+      "required": false
+    },
+    {
+      "key": "aliasType",
+      "label": "AliasType",
+      "required": false
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

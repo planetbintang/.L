@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 37,
+  "code": "037",
+  "name": "Domain Pending",
+  "slug": "domain-pending",
+  "description": "Antrean permohonan, verifikasi, dan respons registrar.",
+  "kind": "pending",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "requestId",
+      "label": "RequestId",
+      "required": false
+    },
+    {
+      "key": "stage",
+      "label": "Stage",
+      "required": false
+    },
+    {
+      "key": "registrar",
+      "label": "Registrar",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

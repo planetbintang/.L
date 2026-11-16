@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 41,
+  "code": "041",
+  "name": "Domain Internasional",
+  "slug": "domain-internasional",
+  "description": "Katalog TLD global dan pemetaan IANA RDAP.",
+  "kind": "international",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "tld",
+      "label": "Tld",
+      "required": false
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "required": false
+    },
+    {
+      "key": "registry",
+      "label": "Registry",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

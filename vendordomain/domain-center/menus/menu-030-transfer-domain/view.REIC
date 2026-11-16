@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 30,
+  "code": "030",
+  "name": "Transfer Domain",
+  "slug": "transfer-domain",
+  "description": "Transfer registrar, kode EPP, dan status otorisasi.",
+  "kind": "transfer",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "currentRegistrar",
+      "label": "CurrentRegistrar",
+      "required": false
+    },
+    {
+      "key": "targetRegistrar",
+      "label": "TargetRegistrar",
+      "required": false
+    },
+    {
+      "key": "authCode",
+      "label": "AuthCode",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

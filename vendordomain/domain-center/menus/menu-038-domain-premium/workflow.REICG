@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "VD-038",
+  "steps": [
+    "validate",
+    "tenant-authorize",
+    "owner-approval",
+    "provider-capability-check",
+    "provider-submit",
+    "reconcile-webhook",
+    "append-audit"
+  ],
+  "providerSubmitGuard": "providerConfigured && authorization && idempotencyKey && auditEnabled",
+  "fallback": "draft-only",
+  "sideEffects": "none before provider guard"
+}

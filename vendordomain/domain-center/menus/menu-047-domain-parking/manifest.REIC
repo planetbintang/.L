@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 47,
+  "code": "047",
+  "name": "Domain Parking",
+  "slug": "domain-parking",
+  "description": "Domain parkir, landing page, dan nameserver.",
+  "kind": "parking",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

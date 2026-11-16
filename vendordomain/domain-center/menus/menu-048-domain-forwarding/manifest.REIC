@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 48,
+  "code": "048",
+  "name": "Domain Forwarding",
+  "slug": "domain-forwarding",
+  "description": "Penerusan domain, email, atau URL sesuai provider.",
+  "kind": "forwarding",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "queries": [
+    {
+      "name": "listTenantRecords",
+      "method": "GET",
+      "path": "/admin/cip/domains",
+      "scope": "authenticated tenant",
+      "providerMutation": false
+    },
+    {
+      "name": "saveDraft",
+      "method": "LOCAL",
+      "storageKey": "vd-domain-center-drafts-v1"
+    },
+    {
+      "name": "registryLookup",
+      "method": "GET",
+      "protocol": "RDAP",
+      "note": "Public metadata only; not availability"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "table": "vd_domain_portfolio",
+  "tenantScoped": true,
+  "primaryKey": "id",
+  "required": [
+    "id",
+    "tenant_id",
+    "status",
+    "created_at",
+    "domain"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "portfolio": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "owner": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "value": {
+      "type": "string",
+      "maxLength": 255
+    }
+  },
+  "indexes": [
+    "tenant_id",
+    "status",
+    "created_at"
+  ],
+  "security": "PII and registrar secrets server-side only"
+}

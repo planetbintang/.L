@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "table": "vd_domain_redirect",
+  "tenantScoped": true,
+  "primaryKey": "id",
+  "required": [
+    "id",
+    "tenant_id",
+    "status",
+    "created_at",
+    "sourceUrl"
+  ],
+  "properties": {
+    "sourceUrl": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "targetUrl": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "statusCode": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "enabled": {
+      "type": "string",
+      "maxLength": 255
+    }
+  },
+  "indexes": [
+    "tenant_id",
+    "status",
+    "created_at"
+  ],
+  "security": "PII and registrar secrets server-side only"
+}

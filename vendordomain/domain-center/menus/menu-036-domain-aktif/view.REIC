@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 36,
+  "code": "036",
+  "name": "Domain Aktif",
+  "slug": "domain-aktif",
+  "description": "Domain aktif, renewal, nameserver, dan pemilik.",
+  "kind": "active",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "owner",
+      "label": "Owner",
+      "required": false
+    },
+    {
+      "key": "expiresAt",
+      "label": "ExpiresAt",
+      "required": false
+    },
+    {
+      "key": "nameservers",
+      "label": "Nameservers",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

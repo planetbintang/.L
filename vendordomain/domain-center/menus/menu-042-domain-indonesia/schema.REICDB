@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "table": "vd_domain_indonesia",
+  "tenantScoped": true,
+  "primaryKey": "id",
+  "required": [
+    "id",
+    "tenant_id",
+    "status",
+    "created_at",
+    "domain"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "tld": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "registrantType": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "documents": {
+      "type": "string",
+      "maxLength": 255
+    }
+  },
+  "indexes": [
+    "tenant_id",
+    "status",
+    "created_at"
+  ],
+  "security": "PII and registrar secrets server-side only"
+}

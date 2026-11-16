@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 26,
+  "code": "026",
+  "name": "Domain Center",
+  "slug": "domain-center",
+  "description": "Pusat konsol domain: inventaris, permintaan, registry, dan integrasi registrar.",
+  "kind": "overview",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "required": false
+    },
+    {
+      "key": "owner",
+      "label": "Owner",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

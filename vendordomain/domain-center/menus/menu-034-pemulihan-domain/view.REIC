@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 34,
+  "code": "034",
+  "name": "Pemulihan Domain",
+  "slug": "pemulihan-domain",
+  "description": "Eligibility restore, grace period, dan persetujuan.",
+  "kind": "restore",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "restoreCode",
+      "label": "RestoreCode",
+      "required": false
+    },
+    {
+      "key": "registrar",
+      "label": "Registrar",
+      "required": false
+    },
+    {
+      "key": "approval",
+      "label": "Approval",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

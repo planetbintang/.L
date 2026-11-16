@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 28,
+  "code": "028",
+  "name": "Registrasi Domain",
+  "slug": "registrasi-domain",
+  "description": "Validasi permohonan registrasi dan siapkan permintaan registrar.",
+  "kind": "registration",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "registrant",
+      "label": "Registrant",
+      "required": false
+    },
+    {
+      "key": "tld",
+      "label": "Tld",
+      "required": false
+    },
+    {
+      "key": "registrar",
+      "label": "Registrar",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

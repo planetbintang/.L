@@ -1,0 +1,24 @@
+/* validation 043 */
+export const rules=[
+  {
+    "field": "domain",
+    "required": true,
+    "maxLength": 255
+  },
+  {
+    "field": "region",
+    "required": false,
+    "maxLength": 255
+  },
+  {
+    "field": "country",
+    "required": false,
+    "maxLength": 255
+  },
+  {
+    "field": "tld",
+    "required": false,
+    "maxLength": 255
+  }
+];
+export function validateRecord(r={}){const errors=rules.filter(x=>x.required&&!String(r[x.field]??"").trim()).map(x=>x.field+" wajib diisi");return{valid:!errors.length,errors}}

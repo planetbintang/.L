@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "table": "vd_domain_subdomain",
+  "tenantScoped": true,
+  "primaryKey": "id",
+  "required": [
+    "id",
+    "tenant_id",
+    "status",
+    "created_at",
+    "parentDomain"
+  ],
+  "properties": {
+    "parentDomain": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "subdomain": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "recordType": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "target": {
+      "type": "string",
+      "maxLength": 255
+    }
+  },
+  "indexes": [
+    "tenant_id",
+    "status",
+    "created_at"
+  ],
+  "security": "PII and registrar secrets server-side only"
+}

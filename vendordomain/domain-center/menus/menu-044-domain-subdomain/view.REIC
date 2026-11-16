@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 44,
+  "code": "044",
+  "name": "Domain Subdomain",
+  "slug": "domain-subdomain",
+  "description": "Domain induk, subdomain, dan target DNS.",
+  "kind": "subdomain",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "parentDomain",
+      "label": "ParentDomain",
+      "required": true
+    },
+    {
+      "key": "subdomain",
+      "label": "Subdomain",
+      "required": false
+    },
+    {
+      "key": "recordType",
+      "label": "RecordType",
+      "required": false
+    },
+    {
+      "key": "target",
+      "label": "Target",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

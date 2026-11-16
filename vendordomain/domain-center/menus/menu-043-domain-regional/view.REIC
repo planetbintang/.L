@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 43,
+  "code": "043",
+  "name": "Domain Regional",
+  "slug": "domain-regional",
+  "description": "Pengelompokan domain menurut wilayah dan registry.",
+  "kind": "regional",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "region",
+      "label": "Region",
+      "required": false
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "required": false
+    },
+    {
+      "key": "tld",
+      "label": "Tld",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

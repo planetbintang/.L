@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 29,
+  "code": "029",
+  "name": "Pendaftaran Domain Baru",
+  "slug": "pendaftaran-domain-baru",
+  "description": "Wizard pengajuan domain baru dan dokumen registran.",
+  "kind": "application",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "registrant",
+      "label": "Registrant",
+      "required": false
+    },
+    {
+      "key": "organization",
+      "label": "Organization",
+      "required": false
+    },
+    {
+      "key": "documents",
+      "label": "Documents",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 48,
+  "code": "048",
+  "name": "Domain Forwarding",
+  "slug": "domain-forwarding",
+  "description": "Penerusan domain, email, atau URL sesuai provider.",
+  "kind": "forwarding",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "destination",
+      "label": "Destination",
+      "required": false
+    },
+    {
+      "key": "forwardType",
+      "label": "ForwardType",
+      "required": false
+    },
+    {
+      "key": "enabled",
+      "label": "Enabled",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

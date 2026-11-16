@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 33,
+  "code": "033",
+  "name": "Penghapusan Domain",
+  "slug": "penghapusan-domain",
+  "description": "Permintaan penghapusan dan pemeriksaan masa tenggang.",
+  "kind": "deletion",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

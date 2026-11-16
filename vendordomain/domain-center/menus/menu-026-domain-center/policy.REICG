@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "default": "deny",
+  "roles": {
+    "owner": [
+      "domain.read",
+      "domain.request",
+      "domain.approve",
+      "domain.manage"
+    ],
+    "admin": [
+      "domain.read",
+      "domain.request",
+      "domain.approve"
+    ],
+    "operator": [
+      "domain.read",
+      "domain.request"
+    ],
+    "viewer": [
+      "domain.read"
+    ]
+  },
+  "guards": [
+    "tenant isolation",
+    "rate limiting",
+    "CSRF",
+    "idempotency",
+    "approval for destructive actions",
+    "append-only audit",
+    "server-side provider secrets"
+  ],
+  "productionGate": "Registrar contract/accreditation and adapter certification"
+}

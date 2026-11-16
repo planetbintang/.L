@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 46,
+  "code": "046",
+  "name": "Domain Redirect",
+  "slug": "domain-redirect",
+  "description": "Redirect HTTP 301/302 dari host sumber ke tujuan.",
+  "kind": "redirect",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "sourceUrl",
+      "label": "SourceUrl",
+      "required": true
+    },
+    {
+      "key": "targetUrl",
+      "label": "TargetUrl",
+      "required": false
+    },
+    {
+      "key": "statusCode",
+      "label": "StatusCode",
+      "required": false
+    },
+    {
+      "key": "enabled",
+      "label": "Enabled",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

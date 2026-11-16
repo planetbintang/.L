@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 35,
+  "code": "035",
+  "name": "Domain Kedaluwarsa",
+  "slug": "domain-kedaluwarsa",
+  "description": "Pantau domain kedaluwarsa dan risiko kehilangan.",
+  "kind": "expired",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "expiresAt",
+      "label": "ExpiresAt",
+      "required": false
+    },
+    {
+      "key": "owner",
+      "label": "Owner",
+      "required": false
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}

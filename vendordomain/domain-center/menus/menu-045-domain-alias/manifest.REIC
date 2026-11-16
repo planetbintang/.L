@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 45,
+  "code": "045",
+  "name": "Domain Alias",
+  "slug": "domain-alias",
+  "description": "Relasi alias domain dan domain kanonis.",
+  "kind": "alias",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "assets": [
+    "view.REIC",
+    "layout.REICSS",
+    "responsive.REICSS",
+    "controller.REICJS",
+    "validation.REICJS",
+    "schema.REICDB",
+    "queries.REICDB",
+    "workflow.REICG",
+    "policy.REICG"
+  ]
+}

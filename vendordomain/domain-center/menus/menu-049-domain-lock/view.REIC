@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 49,
+  "code": "049",
+  "name": "Domain Lock",
+  "slug": "domain-lock",
+  "description": "Registrar lock, transfer lock, dan audit keamanan.",
+  "kind": "lock",
+  "permissions": [
+    "domain.read",
+    "domain.request"
+  ],
+  "dataMode": "tenant-api-read/local-draft-write",
+  "providerStatus": "not-configured",
+  "component": "DomainWorkspaceView",
+  "sections": [
+    "summary",
+    "action-form",
+    "records-table",
+    "provider-status",
+    "audit-trail"
+  ],
+  "fields": [
+    {
+      "key": "domain",
+      "label": "Domain",
+      "required": true
+    },
+    {
+      "key": "lockState",
+      "label": "LockState",
+      "required": false
+    },
+    {
+      "key": "registrar",
+      "label": "Registrar",
+      "required": false
+    },
+    {
+      "key": "reason",
+      "label": "Reason",
+      "required": false
+    }
+  ],
+  "actions": [
+    "validate",
+    "save-draft",
+    "export-json",
+    "refresh-tenant-data"
+  ],
+  "notice": "Mutasi registrar menunggu adapter provider resmi."
+}
