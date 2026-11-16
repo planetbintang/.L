@@ -27,7 +27,7 @@ Service records are mirrored to `file_manager_entries` under `hosting/accounts/s
 The Vercel team has a Neon integration available. Create/select a PostgreSQL database and set `DATABASE_URL` as a Vercel Secret for Production and Preview. Apply migrations in order:
 1. `migrations/001_core.sql`
 2. `migrations/002_account_identity.sql`
-3. `migrations/003_hosting_workspace.sql`
+3. `migrations/003_hosting_workspace.sql`\n4. `migrations/004_dns_management.sql` — tenant-scoped DNS zones and records
 
 `002_platform_modules.sql` is a separate platform migration and is not required by this Hosting API. Do not apply both files named `002` as a numeric sequence.
 
