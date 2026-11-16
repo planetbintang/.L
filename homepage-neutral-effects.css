@@ -1,0 +1,28 @@
+/* Homepage typography cleanup: remove neon/glow treatment from labels and UI text. */
+body:has(.pb-home-hero) *,
+body:has(.pb-home-hero) *::before,
+body:has(.pb-home-hero) *::after {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+body:has(.pb-home-hero) .topbar,
+body:has(.pb-home-hero) .main-nav,
+body:has(.pb-home-hero) .main-nav *,
+body:has(.pb-home-hero) .common-site-menu-grid,
+body:has(.pb-home-hero) .common-site-menu-grid *,
+body:has(.pb-home-hero) #overview,
+body:has(.pb-home-hero) #overview *,
+body:has(.pb-home-hero) .vm-home-showcase,
+body:has(.pb-home-hero) .vm-home-showcase *,
+body:has(.pb-home-hero) #metricsOverview,
+body:has(.pb-home-hero) #metricsOverview * {
+  filter: none !important;
+}
+body:has(.pb-home-hero) .main-nav a,
+body:has(.pb-home-hero) .main-nav summary,
+body:has(.pb-home-hero) .common-site-menu-card,
+body:has(.pb-home-hero) .common-site-menu-card *,
+body:has(.pb-home-hero) .home-ai-card,
+body:has(.pb-home-hero) .vm-home-card {
+  text-shadow: none !important;
+}
