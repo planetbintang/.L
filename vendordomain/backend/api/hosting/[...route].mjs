@@ -283,6 +283,57 @@ export default async function handler(req, res) {
       await audit(client,auth,'file.delete','file_manager_entry',row.id,{path:row.path});
       return json(res,200,{deleted:true});
     }
+    // DNS Management: tenant-scoped persistent zone and record drafts.
+    if (route === 'dns/zones' && req.method === 'GET') {
+      const rows = await client.query('SELECT id,name,primary_ns AS "primaryNs",secondary_ns AS "secondaryNs",status,created_at AS "createdAt",updated_at AS "updatedAt" FROM dns_zones WHERE tenant_id=$1 ORDER BY name ASC', [auth.tenant_id]);
+      return json(res, 200, { zones: rows.rows, source: 'tenant_database', providerMode: 'draft' });
+    }
+    if (route === 'dns/zones' && req.method === 'POST') {
+      requireRole(auth);
+      const body = await readBody(req), name = String(body.name || '').trim().toLowerCase().replace(/\\.$/, '');
+      const primaryNs = String(body.primaryNs || '').trim().toLowerCase();
+      const secondaryNs = String(body.secondaryNs || '').trim().toLowerCase();
+      const validName = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+      const validHost = value => !value || /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\.?$/.test(value);
+      if (!validName.test(name) || !validHost(primaryNs) || !validHost(secondaryNs)) return json(res, 400, { error: 'Nama zona atau nameserver tidak valid.' });
+      const row = (await client.query('INSERT INTO dns_zones (tenant_id,created_by,name,primary_ns,secondary_ns) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (tenant_id,name) DO UPDATE SET primary_ns=EXCLUDED.primary_ns,secondary_ns=EXCLUDED.secondary_ns,updated_at=now() RETURNING id,name,primary_ns AS "primaryNs",secondary_ns AS "secondaryNs",status,created_at AS "createdAt",updated_at AS "updatedAt"', [auth.tenant_id, auth.user_id, name, primaryNs || null, secondaryNs || null])).rows[0];
+      await audit(client, auth, 'dns.zone.save_draft', 'dns_zone', row.id, { name });
+      return json(res, 201, { zone: row, providerMode: 'draft' });
+    }
+    const dnsZoneMatch = route.match(/^dns\\/zones\\/([0-9a-f-]{36})$/i);
+    if (dnsZoneMatch && req.method === 'DELETE') {
+      requireRole(auth);
+      const row = (await client.query('DELETE FROM dns_zones WHERE id=$1 AND tenant_id=$2 RETURNING id,name', [dnsZoneMatch[1], auth.tenant_id])).rows[0];
+      if (!row) return json(res, 404, { error: 'Zona DNS tidak ditemukan.' });
+      await audit(client, auth, 'dns.zone.delete_draft', 'dns_zone', row.id, { name: row.name });
+      return json(res, 200, { deleted: true, providerMode: 'draft' });
+    }
+    if (route === 'dns/records' && req.method === 'GET') {
+      const rows = await client.query('SELECT r.id,r.zone_id AS "zoneId",z.name AS "zoneName",r.host,r.record_type AS type,r.value,r.ttl,r.priority,r.status,r.created_at AS "createdAt",r.updated_at AS "updatedAt" FROM dns_records r LEFT JOIN dns_zones z ON z.id=r.zone_id AND z.tenant_id=r.tenant_id WHERE r.tenant_id=$1 ORDER BY r.created_at DESC LIMIT 1000', [auth.tenant_id]);
+      return json(res, 200, { records: rows.rows, source: 'tenant_database', providerMode: 'draft' });
+    }
+    if (route === 'dns/records' && req.method === 'POST') {
+      requireRole(auth);
+      const body = await readBody(req), host = String(body.host || '').trim().toLowerCase(), type = String(body.type || '').toUpperCase(), value = String(body.value || '').trim(), ttl = Number(body.ttl || 3600);
+      const allowedTypes = new Set(['A','AAAA','CNAME','MX','TXT','NS','SRV','CAA','PTR','SOA']);
+      if (!host || host.length > 253 || !allowedTypes.has(type) || !value || value.length > 4096 || !Number.isInteger(ttl) || ttl < 60 || ttl > 86400) return json(res, 400, { error: 'Host, tipe, nilai, atau TTL record tidak valid.' });
+      const zoneId = body.zoneId || null;
+      if (zoneId && !(await client.query('SELECT id FROM dns_zones WHERE id=$1 AND tenant_id=$2', [zoneId, auth.tenant_id])).rowCount) return json(res, 404, { error: 'Zona tidak ditemukan pada workspace ini.' });
+      const priority = body.priority === '' || body.priority === undefined || body.priority === null ? null : Number(body.priority);
+      if (priority !== null && (!Number.isInteger(priority) || priority < 0 || priority > 65535)) return json(res, 400, { error: 'Prioritas harus berupa bilangan 0–65535.' });
+      const row = (await client.query('INSERT INTO dns_records (tenant_id,zone_id,created_by,host,record_type,value,ttl,priority,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id,zone_id AS "zoneId",host,record_type AS type,value,ttl,priority,status,created_at AS "createdAt"', [auth.tenant_id, zoneId, auth.user_id, host, type, value, ttl, priority, String(body.status || 'Draft').slice(0,40)])).rows[0];
+      await audit(client, auth, 'dns.record.save_draft', 'dns_record', row.id, { host, type });
+      return json(res, 201, { record: row, providerMode: 'draft' });
+    }
+    const dnsRecordMatch = route.match(/^dns\\/records\\/([0-9a-f-]{36})$/i);
+    if (dnsRecordMatch && req.method === 'DELETE') {
+      requireRole(auth);
+      const row = (await client.query('DELETE FROM dns_records WHERE id=$1 AND tenant_id=$2 RETURNING id,host,record_type', [dnsRecordMatch[1], auth.tenant_id])).rows[0];
+      if (!row) return json(res, 404, { error: 'Record DNS tidak ditemukan.' });
+      await audit(client, auth, 'dns.record.delete_draft', 'dns_record', row.id, { host: row.host, type: row.record_type });
+      return json(res, 200, { deleted: true, providerMode: 'draft' });
+    }
+
     if (route === 'activity' && req.method === 'GET') {
       const rows = await client.query('SELECT id,action,resource_type,resource_id,metadata,created_at FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 100',[auth.tenant_id]);
       return json(res,200,{activity:rows.rows});
