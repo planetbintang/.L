@@ -9,6 +9,13 @@
 - **[Direktori 500 fitur](./features/index.html)** — katalog teknis dan halaman detail tiap fitur.
 - **[Backend API](./backend/README.md)** — Node.js API untuk data persisten, validasi domain, audit dan DNS Cloudflare opsional.
 
+## Domain Marketplace 051–075
+
+- **[Domain Marketplace](./marketplace/index.html)** — 25 modul katalog domain, TLD directory, RDAP lookup, shortlist, keyword/short-domain tools, premium listing, draft bidding, reseller/broker workflows, dan valuasi indikatif.
+- **250 file fisik** pada `marketplace/modules/051-*` hingga `075-*`; setiap modul memiliki 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
+- IANA digunakan untuk koordinasi root/TLD dan RDAP bootstrap; PANDI untuk namespace `.id`; APNIC untuk IP/ASN, bukan registrasi nama domain.
+- Pendaftaran, transfer, renewal, transaksi premium/auction, pembayaran, dan harga live belum diaktifkan tanpa registrar/API partner dan backend produksi yang terverifikasi.
+
 ## Sistem menu dan aset
 
 Registry `features/index.json` memuat 500 menu dengan ID, modul, kategori, deskripsi, fungsi, status integrasi, dan `detailPath` masing-masing. Halaman detail REIC berada di `features/pages/feature-NNN/index.reic`, menggunakan `feature-runtime.js` dan `api-config.js`; halaman hasil publikasi tersedia sebagai HTML melalui proses konversi REIC. Dokumentasi modul dan struktur data berada di folder masing-masing.
