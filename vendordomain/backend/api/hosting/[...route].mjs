@@ -169,12 +169,19 @@ export default async function handler(req, res) {
       return json(res, 200, { loggedOut: true });
     }
     if (route === 'account/overview' && req.method === 'GET') {
-      const [services, files, activity] = await Promise.all([
-        client.query('SELECT count(*)::int AS total,count(*) FILTER (WHERE status=\'active\')::int AS active FROM hosting_services WHERE tenant_id=$1 AND status<>\'deleted\'', [auth.tenant_id]),
+      const [services, files, activity, domains, memberships] = await Promise.all([
+        client.query("SELECT count(*)::int AS total,count(*) FILTER (WHERE status='active')::int AS active FROM hosting_services WHERE tenant_id=$1 AND status<>'deleted'", [auth.tenant_id]),
         client.query('SELECT count(*)::int AS total,coalesce(sum(byte_size),0)::bigint AS bytes FROM file_manager_entries WHERE tenant_id=$1', [auth.tenant_id]),
-        client.query('SELECT action,resource_type,resource_id,metadata,created_at FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 8', [auth.tenant_id])
+        client.query('SELECT action,resource_type,resource_id,metadata,created_at FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 8', [auth.tenant_id]),
+        client.query("SELECT count(*)::int AS total,count(*) FILTER (WHERE status='active')::int AS active FROM hosting_services WHERE tenant_id=$1 AND service_type='domain' AND status<>'deleted'", [auth.tenant_id]),
+        client.query('SELECT count(*)::int AS total FROM tenant_memberships WHERE tenant_id=$1', [auth.tenant_id])
       ]);
-      return json(res, 200, { tenant: { id: auth.tenant_id, name: auth.tenant_name, slug: auth.slug }, role: auth.role, counts: { services: services.rows[0].total, activeServices: services.rows[0].active, files: files.rows[0].total, bytes: Number(files.rows[0].bytes) }, recentActivity: activity.rows });
+      return json(res, 200, { tenant: { id: auth.tenant_id, name: auth.tenant_name, slug: auth.slug }, role: auth.role, counts: { services: services.rows[0].total, activeServices: services.rows[0].active, domains: domains.rows[0].total, activeDomains: domains.rows[0].active, members: memberships.rows[0].total, files: files.rows[0].total, bytes: Number(files.rows[0].bytes) }, recentActivity: activity.rows });
+    }
+    if (route === 'account/members' && req.method === 'GET') {
+      const result = await client.query('SELECT u.id,u.email,u.display_name,u.status,m.role,m.created_at AS joined_at FROM tenant_memberships m JOIN users u ON u.id=m.user_id WHERE m.tenant_id=$1 ORDER BY m.created_at ASC', [auth.tenant_id]);
+      const members = result.rows.map(row => ({ id: row.id, email: row.email, displayName: row.display_name, status: row.status, role: row.role, joinedAt: row.joined_at }));
+      return json(res, 200, { members, canManage: ['owner','admin'].includes(auth.role) });
     }
     if (route === 'account/profile' && req.method === 'GET') return json(res, 200, { user: safeUser(auth), tenant: { id: auth.tenant_id, name: auth.tenant_name, slug: auth.slug }, role: auth.role });
     if (route === 'account/profile' && req.method === 'PUT') {
