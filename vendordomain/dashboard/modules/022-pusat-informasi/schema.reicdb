@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "entities": [
+    {
+      "name": "dashboard_metric",
+      "fields": {
+        "id": "uuid",
+        "tenant_id": "uuid",
+        "metric_key": "text",
+        "value": "numeric",
+        "captured_at": "timestamptz"
+      },
+      "constraints": [
+        "tenant-isolation",
+        "read-authorized"
+      ]
+    }
+  ],
+  "writePolicy": "backend-only"
+}

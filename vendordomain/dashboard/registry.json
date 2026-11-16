@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "VendorDomain",
+  "section": "01 Dashboard",
+  "moduleCount": 25,
+  "physicalFiles": 250,
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ],
+  "status": "integration-required",
+  "notice": "Live metrics require authenticated tenant-scoped APIs. No sample values are represented as production data.",
+  "modules": [
+    {
+      "id": 1,
+      "code": "001",
+      "name": "Dashboard Utama",
+      "slug": "dashboard-utama",
+      "function": "Pusat kendali seluruh layanan",
+      "layout": "Kartu statistik, sidebar, panel aktivitas; ringkasan visual dan grafik.",
+      "path": "modules/001-dashboard-utama/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 2,
+      "code": "002",
+      "name": "Ringkasan Sistem",
+      "slug": "ringkasan-sistem",
+      "function": "Menampilkan kondisi keseluruhan sistem",
+      "layout": "Panel status dan indikator; kartu informasi sistem.",
+      "path": "modules/002-ringkasan-sistem/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 3,
+      "code": "003",
+      "name": "Statistik Domain",
+      "slug": "statistik-domain",
+      "function": "Menghitung jumlah domain",
+      "layout": "Grafik dan tabel domain aktif, pending, dan kedaluwarsa.",
+      "path": "modules/003-statistik-domain/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 4,
+      "code": "004",
+      "name": "Statistik Pengguna",
+      "slug": "statistik-pengguna",
+      "function": "Memantau pengguna",
+      "layout": "Kartu pengguna dan grafik pertumbuhan akun.",
+      "path": "modules/004-statistik-pengguna/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 5,
+      "code": "005",
+      "name": "Statistik Penjualan",
+      "slug": "statistik-penjualan",
+      "function": "Memantau transaksi penjualan",
+      "layout": "Grafik penjualan dan tabel transaksi.",
+      "path": "modules/005-statistik-penjualan/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 6,
+      "code": "006",
+      "name": "Statistik Pendapatan",
+      "slug": "statistik-pendapatan",
+      "function": "Menghitung pendapatan",
+      "layout": "Grafik keuangan dan kartu total pendapatan.",
+      "path": "modules/006-statistik-pendapatan/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 7,
+      "code": "007",
+      "name": "Statistik Pengunjung",
+      "slug": "statistik-pengunjung",
+      "function": "Memantau pengunjung website",
+      "layout": "Grafik trafik dan visualisasi kunjungan.",
+      "path": "modules/007-statistik-pengunjung/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 8,
+      "code": "008",
+      "name": "Statistik DNS",
+      "slug": "statistik-dns",
+      "function": "Memantau penggunaan DNS",
+      "layout": "Panel zona dan statistik record DNS.",
+      "path": "modules/008-statistik-dns/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 9,
+      "code": "009",
+      "name": "Statistik SSL",
+      "slug": "statistik-ssl",
+      "function": "Memantau sertifikat SSL",
+      "layout": "Kartu sertifikat, masa berlaku, dan status keamanan.",
+      "path": "modules/009-statistik-ssl/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 10,
+      "code": "010",
+      "name": "Statistik Hosting",
+      "slug": "statistik-hosting",
+      "function": "Memantau kapasitas hosting",
+      "layout": "Grafik CPU, RAM, dan penyimpanan.",
+      "path": "modules/010-statistik-hosting/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 11,
+      "code": "011",
+      "name": "Statistik Website",
+      "slug": "statistik-website",
+      "function": "Mengukur kondisi website",
+      "layout": "Daftar website dan grafik performa.",
+      "path": "modules/011-statistik-website/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 12,
+      "code": "012",
+      "name": "Statistik Server",
+      "slug": "statistik-server",
+      "function": "Memantau server",
+      "layout": "Kartu server dan grafik kesehatan.",
+      "path": "modules/012-statistik-server/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 13,
+      "code": "013",
+      "name": "Statistik Infrastruktur",
+      "slug": "statistik-infrastruktur",
+      "function": "Melihat penggunaan infrastruktur",
+      "layout": "Diagram infrastruktur dan pemetaan resource.",
+      "path": "modules/013-statistik-infrastruktur/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 14,
+      "code": "014",
+      "name": "Aktivitas Terbaru",
+      "slug": "aktivitas-terbaru",
+      "function": "Melihat aktivitas terakhir",
+      "layout": "Timeline aktivitas sistem.",
+      "path": "modules/014-aktivitas-terbaru/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 15,
+      "code": "015",
+      "name": "Aktivitas Pengguna",
+      "slug": "aktivitas-pengguna",
+      "function": "Melihat tindakan pengguna",
+      "layout": "Tabel aktivitas, identitas akun, dan waktu.",
+      "path": "modules/015-aktivitas-pengguna/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 16,
+      "code": "016",
+      "name": "Aktivitas Administrator",
+      "slug": "aktivitas-administrator",
+      "function": "Memantau pekerjaan administrator",
+      "layout": "Log aktivitas dan riwayat perubahan.",
+      "path": "modules/016-aktivitas-administrator/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 17,
+      "code": "017",
+      "name": "Status Layanan",
+      "slug": "status-layanan",
+      "function": "Melihat ketersediaan layanan",
+      "layout": "Kartu status dan indikator operasional.",
+      "path": "modules/017-status-layanan/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 18,
+      "code": "018",
+      "name": "Status Server",
+      "slug": "status-server",
+      "function": "Melihat kondisi server",
+      "layout": "Daftar server dan kesehatan server.",
+      "path": "modules/018-status-server/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 19,
+      "code": "019",
+      "name": "Status Database",
+      "slug": "status-database",
+      "function": "Memantau database",
+      "layout": "Panel koneksi, migrasi, dan kapasitas.",
+      "path": "modules/019-status-database/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 20,
+      "code": "020",
+      "name": "Status API",
+      "slug": "status-api",
+      "function": "Memeriksa API",
+      "layout": "Tabel endpoint dan status respons.",
+      "path": "modules/020-status-api/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 21,
+      "code": "021",
+      "name": "Status REIC",
+      "slug": "status-reic",
+      "function": "Memantau mesin REIC",
+      "layout": "Panel modul, runtime, dan versi kontrak.",
+      "path": "modules/021-status-reic/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 22,
+      "code": "022",
+      "name": "Pusat Informasi",
+      "slug": "pusat-informasi",
+      "function": "Menyampaikan informasi sistem",
+      "layout": "Daftar pengumuman dan pemberitahuan.",
+      "path": "modules/022-pusat-informasi/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 23,
+      "code": "023",
+      "name": "Pusat Peringatan",
+      "slug": "pusat-peringatan",
+      "function": "Mengelola peringatan",
+      "layout": "Daftar alert dengan tingkat prioritas.",
+      "path": "modules/023-pusat-peringatan/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 24,
+      "code": "024",
+      "name": "Laporan Dashboard",
+      "slug": "laporan-dashboard",
+      "function": "Menyajikan laporan ringkas",
+      "layout": "Grafik dan tabel laporan terintegrasi.",
+      "path": "modules/024-laporan-dashboard/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 25,
+      "code": "025",
+      "name": "Konfigurasi Dashboard",
+      "slug": "konfigurasi-dashboard",
+      "function": "Mengatur dashboard",
+      "layout": "Editor widget, urutan panel, dan preferensi.",
+      "path": "modules/025-konfigurasi-dashboard/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    }
+  ]
+}

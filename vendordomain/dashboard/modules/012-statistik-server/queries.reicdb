@@ -1,0 +1,18 @@
+{
+  "queries": [
+    {
+      "name": "tenantMetrics",
+      "operation": "SELECT",
+      "scope": "tenant_id = authenticated_tenant()",
+      "pagination": true
+    },
+    {
+      "name": "activityFeed",
+      "operation": "SELECT",
+      "scope": "tenant_id = authenticated_tenant()",
+      "order": "created_at DESC"
+    }
+  ],
+  "parameterized": true,
+  "untrustedInput": "never-interpolate"
+}

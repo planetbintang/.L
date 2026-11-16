@@ -1,0 +1,1 @@
+export function resolveModule(registry,id){return registry.modules.find(x=>x.id===Number(id))||null}export function summarize(records=[]){return {count:Array.isArray(records)?records.length:0,source:"authenticated-api-required"}}export function denyWrite(){throw new Error("Operasi tulis ditolak sampai endpoint backend, izin tenant, dan audit diaktifkan.")}

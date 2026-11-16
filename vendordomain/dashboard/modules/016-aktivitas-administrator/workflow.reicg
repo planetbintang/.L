@@ -1,0 +1,13 @@
+{
+  "trigger": "module-open",
+  "steps": [
+    "resolve-session",
+    "authorize-tenant",
+    "load-endpoint",
+    "validate-schema",
+    "render-data",
+    "audit-read"
+  ],
+  "failure": "show-unavailable-state",
+  "retry": "bounded"
+}

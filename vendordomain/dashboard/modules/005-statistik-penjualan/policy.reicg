@@ -1,0 +1,24 @@
+{
+  "default": "deny",
+  "roles": {
+    "viewer": [
+      "read"
+    ],
+    "member": [
+      "read"
+    ],
+    "admin": [
+      "read",
+      "configure"
+    ],
+    "owner": [
+      "read",
+      "configure",
+      "manage"
+    ]
+  },
+  "secrets": "server-only",
+  "tenantIsolation": true,
+  "auditRequired": true,
+  "pii": "minimize-and-mask"
+}
