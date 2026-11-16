@@ -9,7 +9,7 @@
 - **[Direktori 500 fitur](./features/index.html)** — katalog teknis dan halaman detail tiap fitur.
 - **[Backend API](./backend/README.md)** — Node.js API untuk data persisten, validasi domain, audit dan DNS Cloudflare opsional.
 
-## Domain Marketplace 051–075
+## DNS Management 076–100\n\n- **[DNS Management](./dns-management/index.html)** — 25 workspace DNS untuk zona, record A/AAAA/CNAME/MX/TXT/NS/SRV/CAA/PTR/SOA, DNSSEC, lookup, propagation, resolver, cache, forwarding, failover, monitoring, dan konfigurasi.\n- Registry modul memetakan **250 file fisik** (10 per menu): 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.\n- DNS zone dan record dapat disimpan persisten per tenant melalui Hosting API dan migration `004_dns_management.sql`. Status tetap draft sampai adapter provider DNS, domain ownership, approval, dan uji authoritative berhasil.\n- IANA dipakai untuk root/TLD dan RDAP bootstrap; APNIC untuk IP/ASN; PANDI untuk namespace `.id`. Ketiganya bukan satu API registrasi domain universal.\n\n## Domain Marketplace 051–075
 
 - **[Domain Marketplace](./marketplace/index.html)** — 25 modul katalog domain, TLD directory, RDAP lookup, shortlist, keyword/short-domain tools, premium listing, draft bidding, reseller/broker workflows, dan valuasi indikatif.
 - **250 file fisik** pada `marketplace/modules/051-*` hingga `075-*`; setiap modul memiliki 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
