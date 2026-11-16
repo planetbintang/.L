@@ -1,0 +1,9 @@
+REIC/1.0
+module: 071
+name: Domain Auction
+function: Papan informasi lelang domain, jadwal, dan status penawaran.
+layout: Daftar lelang dan status waktu; tanpa timer palsu.
+entry: ../../index.html?module=071
+components: [header, filters, records, source-status, audit]
+actions: [validate, preview, draft, export]
+production: provider-integration-required
