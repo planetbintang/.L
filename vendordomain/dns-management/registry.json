@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.0.0",
+  "module": "VendorDomain DNS Management",
+  "range": "076-100",
+  "menuCount": 25,
+  "filesPerMenu": 10,
+  "totalMenuFiles": 250,
+  "formats": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ],
+  "modules": [
+    {
+      "id": 76,
+      "code": "076",
+      "slug": "dns-center",
+      "name": "DNS Center",
+      "description": "Pusat pengaturan DNS dan zona",
+      "function": "Pusat pengaturan DNS dan zona",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/076-dns-center/01-module.reic",
+        "modules/076-dns-center/02-layout.reic",
+        "modules/076-dns-center/03-theme.reicss",
+        "modules/076-dns-center/04-components.reicss",
+        "modules/076-dns-center/05-controller.reicjs",
+        "modules/076-dns-center/06-validator.reicjs",
+        "modules/076-dns-center/07-schema.reicdb",
+        "modules/076-dns-center/08-seed.reicdb",
+        "modules/076-dns-center/09-route.reicg",
+        "modules/076-dns-center/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 77,
+      "code": "077",
+      "slug": "dns-dashboard",
+      "name": "DNS Dashboard",
+      "description": "Ringkasan status DNS dan aktivitas",
+      "function": "Ringkasan status DNS dan aktivitas",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/077-dns-dashboard/01-module.reic",
+        "modules/077-dns-dashboard/02-layout.reic",
+        "modules/077-dns-dashboard/03-theme.reicss",
+        "modules/077-dns-dashboard/04-components.reicss",
+        "modules/077-dns-dashboard/05-controller.reicjs",
+        "modules/077-dns-dashboard/06-validator.reicjs",
+        "modules/077-dns-dashboard/07-schema.reicdb",
+        "modules/077-dns-dashboard/08-seed.reicdb",
+        "modules/077-dns-dashboard/09-route.reicg",
+        "modules/077-dns-dashboard/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 78,
+      "code": "078",
+      "slug": "dns-zone",
+      "name": "DNS Zone",
+      "description": "Mengelola zona DNS otoritatif",
+      "function": "Mengelola zona DNS otoritatif",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/078-dns-zone/01-module.reic",
+        "modules/078-dns-zone/02-layout.reic",
+        "modules/078-dns-zone/03-theme.reicss",
+        "modules/078-dns-zone/04-components.reicss",
+        "modules/078-dns-zone/05-controller.reicjs",
+        "modules/078-dns-zone/06-validator.reicjs",
+        "modules/078-dns-zone/07-schema.reicdb",
+        "modules/078-dns-zone/08-seed.reicdb",
+        "modules/078-dns-zone/09-route.reicg",
+        "modules/078-dns-zone/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 79,
+      "code": "079",
+      "slug": "dns-records",
+      "name": "DNS Records",
+      "description": "Mengelola record, tipe, nilai, TTL",
+      "function": "Mengelola record, tipe, nilai, TTL",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/079-dns-records/01-module.reic",
+        "modules/079-dns-records/02-layout.reic",
+        "modules/079-dns-records/03-theme.reicss",
+        "modules/079-dns-records/04-components.reicss",
+        "modules/079-dns-records/05-controller.reicjs",
+        "modules/079-dns-records/06-validator.reicjs",
+        "modules/079-dns-records/07-schema.reicdb",
+        "modules/079-dns-records/08-seed.reicdb",
+        "modules/079-dns-records/09-route.reicg",
+        "modules/079-dns-records/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 80,
+      "code": "080",
+      "slug": "a-record",
+      "name": "A Record",
+      "description": "Pemetaan hostname ke IPv4",
+      "function": "Pemetaan hostname ke IPv4",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/080-a-record/01-module.reic",
+        "modules/080-a-record/02-layout.reic",
+        "modules/080-a-record/03-theme.reicss",
+        "modules/080-a-record/04-components.reicss",
+        "modules/080-a-record/05-controller.reicjs",
+        "modules/080-a-record/06-validator.reicjs",
+        "modules/080-a-record/07-schema.reicdb",
+        "modules/080-a-record/08-seed.reicdb",
+        "modules/080-a-record/09-route.reicg",
+        "modules/080-a-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 81,
+      "code": "081",
+      "slug": "aaaa-record",
+      "name": "AAAA Record",
+      "description": "Pemetaan hostname ke IPv6",
+      "function": "Pemetaan hostname ke IPv6",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/081-aaaa-record/01-module.reic",
+        "modules/081-aaaa-record/02-layout.reic",
+        "modules/081-aaaa-record/03-theme.reicss",
+        "modules/081-aaaa-record/04-components.reicss",
+        "modules/081-aaaa-record/05-controller.reicjs",
+        "modules/081-aaaa-record/06-validator.reicjs",
+        "modules/081-aaaa-record/07-schema.reicdb",
+        "modules/081-aaaa-record/08-seed.reicdb",
+        "modules/081-aaaa-record/09-route.reicg",
+        "modules/081-aaaa-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 82,
+      "code": "082",
+      "slug": "cname-record",
+      "name": "CNAME Record",
+      "description": "Alias DNS kanonis",
+      "function": "Alias DNS kanonis",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/082-cname-record/01-module.reic",
+        "modules/082-cname-record/02-layout.reic",
+        "modules/082-cname-record/03-theme.reicss",
+        "modules/082-cname-record/04-components.reicss",
+        "modules/082-cname-record/05-controller.reicjs",
+        "modules/082-cname-record/06-validator.reicjs",
+        "modules/082-cname-record/07-schema.reicdb",
+        "modules/082-cname-record/08-seed.reicdb",
+        "modules/082-cname-record/09-route.reicg",
+        "modules/082-cname-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 83,
+      "code": "083",
+      "slug": "mx-record",
+      "name": "MX Record",
+      "description": "Tujuan email dan prioritas MX",
+      "function": "Tujuan email dan prioritas MX",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/083-mx-record/01-module.reic",
+        "modules/083-mx-record/02-layout.reic",
+        "modules/083-mx-record/03-theme.reicss",
+        "modules/083-mx-record/04-components.reicss",
+        "modules/083-mx-record/05-controller.reicjs",
+        "modules/083-mx-record/06-validator.reicjs",
+        "modules/083-mx-record/07-schema.reicdb",
+        "modules/083-mx-record/08-seed.reicdb",
+        "modules/083-mx-record/09-route.reicg",
+        "modules/083-mx-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 84,
+      "code": "084",
+      "slug": "txt-record",
+      "name": "TXT Record",
+      "description": "Verifikasi domain dan kebijakan TXT",
+      "function": "Verifikasi domain dan kebijakan TXT",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/084-txt-record/01-module.reic",
+        "modules/084-txt-record/02-layout.reic",
+        "modules/084-txt-record/03-theme.reicss",
+        "modules/084-txt-record/04-components.reicss",
+        "modules/084-txt-record/05-controller.reicjs",
+        "modules/084-txt-record/06-validator.reicjs",
+        "modules/084-txt-record/07-schema.reicdb",
+        "modules/084-txt-record/08-seed.reicdb",
+        "modules/084-txt-record/09-route.reicg",
+        "modules/084-txt-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 85,
+      "code": "085",
+      "slug": "ns-record",
+      "name": "NS Record",
+      "description": "Delegasi nameserver",
+      "function": "Delegasi nameserver",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/085-ns-record/01-module.reic",
+        "modules/085-ns-record/02-layout.reic",
+        "modules/085-ns-record/03-theme.reicss",
+        "modules/085-ns-record/04-components.reicss",
+        "modules/085-ns-record/05-controller.reicjs",
+        "modules/085-ns-record/06-validator.reicjs",
+        "modules/085-ns-record/07-schema.reicdb",
+        "modules/085-ns-record/08-seed.reicdb",
+        "modules/085-ns-record/09-route.reicg",
+        "modules/085-ns-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 86,
+      "code": "086",
+      "slug": "srv-record",
+      "name": "SRV Record",
+      "description": "Layanan, port, bobot, target",
+      "function": "Layanan, port, bobot, target",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/086-srv-record/01-module.reic",
+        "modules/086-srv-record/02-layout.reic",
+        "modules/086-srv-record/03-theme.reicss",
+        "modules/086-srv-record/04-components.reicss",
+        "modules/086-srv-record/05-controller.reicjs",
+        "modules/086-srv-record/06-validator.reicjs",
+        "modules/086-srv-record/07-schema.reicdb",
+        "modules/086-srv-record/08-seed.reicdb",
+        "modules/086-srv-record/09-route.reicg",
+        "modules/086-srv-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 87,
+      "code": "087",
+      "slug": "caa-record",
+      "name": "CAA Record",
+      "description": "Kebijakan penerbit sertifikat",
+      "function": "Kebijakan penerbit sertifikat",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/087-caa-record/01-module.reic",
+        "modules/087-caa-record/02-layout.reic",
+        "modules/087-caa-record/03-theme.reicss",
+        "modules/087-caa-record/04-components.reicss",
+        "modules/087-caa-record/05-controller.reicjs",
+        "modules/087-caa-record/06-validator.reicjs",
+        "modules/087-caa-record/07-schema.reicdb",
+        "modules/087-caa-record/08-seed.reicdb",
+        "modules/087-caa-record/09-route.reicg",
+        "modules/087-caa-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 88,
+      "code": "088",
+      "slug": "ptr-record",
+      "name": "PTR Record",
+      "description": "Reverse DNS untuk blok IP",
+      "function": "Reverse DNS untuk blok IP",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/088-ptr-record/01-module.reic",
+        "modules/088-ptr-record/02-layout.reic",
+        "modules/088-ptr-record/03-theme.reicss",
+        "modules/088-ptr-record/04-components.reicss",
+        "modules/088-ptr-record/05-controller.reicjs",
+        "modules/088-ptr-record/06-validator.reicjs",
+        "modules/088-ptr-record/07-schema.reicdb",
+        "modules/088-ptr-record/08-seed.reicdb",
+        "modules/088-ptr-record/09-route.reicg",
+        "modules/088-ptr-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 89,
+      "code": "089",
+      "slug": "soa-record",
+      "name": "SOA Record",
+      "description": "Serial dan timer zona",
+      "function": "Serial dan timer zona",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/089-soa-record/01-module.reic",
+        "modules/089-soa-record/02-layout.reic",
+        "modules/089-soa-record/03-theme.reicss",
+        "modules/089-soa-record/04-components.reicss",
+        "modules/089-soa-record/05-controller.reicjs",
+        "modules/089-soa-record/06-validator.reicjs",
+        "modules/089-soa-record/07-schema.reicdb",
+        "modules/089-soa-record/08-seed.reicdb",
+        "modules/089-soa-record/09-route.reicg",
+        "modules/089-soa-record/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 90,
+      "code": "090",
+      "slug": "dnssec",
+      "name": "DNSSEC",
+      "description": "Status DS, DNSKEY, validasi DNSSEC",
+      "function": "Status DS, DNSKEY, validasi DNSSEC",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/090-dnssec/01-module.reic",
+        "modules/090-dnssec/02-layout.reic",
+        "modules/090-dnssec/03-theme.reicss",
+        "modules/090-dnssec/04-components.reicss",
+        "modules/090-dnssec/05-controller.reicjs",
+        "modules/090-dnssec/06-validator.reicjs",
+        "modules/090-dnssec/07-schema.reicdb",
+        "modules/090-dnssec/08-seed.reicdb",
+        "modules/090-dnssec/09-route.reicg",
+        "modules/090-dnssec/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 91,
+      "code": "091",
+      "slug": "dns-propagation",
+      "name": "DNS Propagation",
+      "description": "Pemeriksaan resolver publik",
+      "function": "Pemeriksaan resolver publik",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/091-dns-propagation/01-module.reic",
+        "modules/091-dns-propagation/02-layout.reic",
+        "modules/091-dns-propagation/03-theme.reicss",
+        "modules/091-dns-propagation/04-components.reicss",
+        "modules/091-dns-propagation/05-controller.reicjs",
+        "modules/091-dns-propagation/06-validator.reicjs",
+        "modules/091-dns-propagation/07-schema.reicdb",
+        "modules/091-dns-propagation/08-seed.reicdb",
+        "modules/091-dns-propagation/09-route.reicg",
+        "modules/091-dns-propagation/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 92,
+      "code": "092",
+      "slug": "dns-lookup",
+      "name": "DNS Lookup",
+      "description": "Lookup DNS-over-HTTPS",
+      "function": "Lookup DNS-over-HTTPS",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/092-dns-lookup/01-module.reic",
+        "modules/092-dns-lookup/02-layout.reic",
+        "modules/092-dns-lookup/03-theme.reicss",
+        "modules/092-dns-lookup/04-components.reicss",
+        "modules/092-dns-lookup/05-controller.reicjs",
+        "modules/092-dns-lookup/06-validator.reicjs",
+        "modules/092-dns-lookup/07-schema.reicdb",
+        "modules/092-dns-lookup/08-seed.reicdb",
+        "modules/092-dns-lookup/09-route.reicg",
+        "modules/092-dns-lookup/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 93,
+      "code": "093",
+      "slug": "dns-checker",
+      "name": "DNS Checker",
+      "description": "Validasi format dan kelengkapan record",
+      "function": "Validasi format dan kelengkapan record",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/093-dns-checker/01-module.reic",
+        "modules/093-dns-checker/02-layout.reic",
+        "modules/093-dns-checker/03-theme.reicss",
+        "modules/093-dns-checker/04-components.reicss",
+        "modules/093-dns-checker/05-controller.reicjs",
+        "modules/093-dns-checker/06-validator.reicjs",
+        "modules/093-dns-checker/07-schema.reicdb",
+        "modules/093-dns-checker/08-seed.reicdb",
+        "modules/093-dns-checker/09-route.reicg",
+        "modules/093-dns-checker/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 94,
+      "code": "094",
+      "slug": "dns-resolver",
+      "name": "DNS Resolver",
+      "description": "Pengujian jawaban resolver",
+      "function": "Pengujian jawaban resolver",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/094-dns-resolver/01-module.reic",
+        "modules/094-dns-resolver/02-layout.reic",
+        "modules/094-dns-resolver/03-theme.reicss",
+        "modules/094-dns-resolver/04-components.reicss",
+        "modules/094-dns-resolver/05-controller.reicjs",
+        "modules/094-dns-resolver/06-validator.reicjs",
+        "modules/094-dns-resolver/07-schema.reicdb",
+        "modules/094-dns-resolver/08-seed.reicdb",
+        "modules/094-dns-resolver/09-route.reicg",
+        "modules/094-dns-resolver/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 95,
+      "code": "095",
+      "slug": "dns-cache",
+      "name": "DNS Cache",
+      "description": "TTL dan jawaban cache resolver",
+      "function": "TTL dan jawaban cache resolver",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/095-dns-cache/01-module.reic",
+        "modules/095-dns-cache/02-layout.reic",
+        "modules/095-dns-cache/03-theme.reicss",
+        "modules/095-dns-cache/04-components.reicss",
+        "modules/095-dns-cache/05-controller.reicjs",
+        "modules/095-dns-cache/06-validator.reicjs",
+        "modules/095-dns-cache/07-schema.reicdb",
+        "modules/095-dns-cache/08-seed.reicdb",
+        "modules/095-dns-cache/09-route.reicg",
+        "modules/095-dns-cache/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 96,
+      "code": "096",
+      "slug": "dns-flush",
+      "name": "DNS Flush",
+      "description": "Purge cache provider pendukung",
+      "function": "Purge cache provider pendukung",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/096-dns-flush/01-module.reic",
+        "modules/096-dns-flush/02-layout.reic",
+        "modules/096-dns-flush/03-theme.reicss",
+        "modules/096-dns-flush/04-components.reicss",
+        "modules/096-dns-flush/05-controller.reicjs",
+        "modules/096-dns-flush/06-validator.reicjs",
+        "modules/096-dns-flush/07-schema.reicdb",
+        "modules/096-dns-flush/08-seed.reicdb",
+        "modules/096-dns-flush/09-route.reicg",
+        "modules/096-dns-flush/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 97,
+      "code": "097",
+      "slug": "dns-forwarding",
+      "name": "DNS Forwarding",
+      "description": "Aturan penerusan resolver",
+      "function": "Aturan penerusan resolver",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/097-dns-forwarding/01-module.reic",
+        "modules/097-dns-forwarding/02-layout.reic",
+        "modules/097-dns-forwarding/03-theme.reicss",
+        "modules/097-dns-forwarding/04-components.reicss",
+        "modules/097-dns-forwarding/05-controller.reicjs",
+        "modules/097-dns-forwarding/06-validator.reicjs",
+        "modules/097-dns-forwarding/07-schema.reicdb",
+        "modules/097-dns-forwarding/08-seed.reicdb",
+        "modules/097-dns-forwarding/09-route.reicg",
+        "modules/097-dns-forwarding/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 98,
+      "code": "098",
+      "slug": "dns-failover",
+      "name": "DNS Failover",
+      "description": "Target utama dan cadangan",
+      "function": "Target utama dan cadangan",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/098-dns-failover/01-module.reic",
+        "modules/098-dns-failover/02-layout.reic",
+        "modules/098-dns-failover/03-theme.reicss",
+        "modules/098-dns-failover/04-components.reicss",
+        "modules/098-dns-failover/05-controller.reicjs",
+        "modules/098-dns-failover/06-validator.reicjs",
+        "modules/098-dns-failover/07-schema.reicdb",
+        "modules/098-dns-failover/08-seed.reicdb",
+        "modules/098-dns-failover/09-route.reicg",
+        "modules/098-dns-failover/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 99,
+      "code": "099",
+      "slug": "dns-monitoring",
+      "name": "DNS Monitoring",
+      "description": "Resolusi, latency, kegagalan",
+      "function": "Resolusi, latency, kegagalan",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/099-dns-monitoring/01-module.reic",
+        "modules/099-dns-monitoring/02-layout.reic",
+        "modules/099-dns-monitoring/03-theme.reicss",
+        "modules/099-dns-monitoring/04-components.reicss",
+        "modules/099-dns-monitoring/05-controller.reicjs",
+        "modules/099-dns-monitoring/06-validator.reicjs",
+        "modules/099-dns-monitoring/07-schema.reicdb",
+        "modules/099-dns-monitoring/08-seed.reicdb",
+        "modules/099-dns-monitoring/09-route.reicg",
+        "modules/099-dns-monitoring/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    },
+    {
+      "id": 100,
+      "code": "100",
+      "slug": "dns-configuration",
+      "name": "DNS Configuration",
+      "description": "Kebijakan zona, TTL, resolver",
+      "function": "Kebijakan zona, TTL, resolver",
+      "layout": "Sidebar navigation + workspace panels + typed DNS form/table",
+      "view": "DNS control console",
+      "fileCount": 10,
+      "formats": {
+        "REIC": 2,
+        "REICSS": 2,
+        "REICJS": 2,
+        "REICDB": 2,
+        "REICG": 2
+      },
+      "files": [
+        "modules/100-dns-configuration/01-module.reic",
+        "modules/100-dns-configuration/02-layout.reic",
+        "modules/100-dns-configuration/03-theme.reicss",
+        "modules/100-dns-configuration/04-components.reicss",
+        "modules/100-dns-configuration/05-controller.reicjs",
+        "modules/100-dns-configuration/06-validator.reicjs",
+        "modules/100-dns-configuration/07-schema.reicdb",
+        "modules/100-dns-configuration/08-seed.reicdb",
+        "modules/100-dns-configuration/09-route.reicg",
+        "modules/100-dns-configuration/10-workflow.reicg"
+      ],
+      "status": "existing-module; provider-integration-required"
+    }
+  ]
+}

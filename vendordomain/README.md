@@ -88,3 +88,11 @@ Paket blueprint berstatus spesifikasi sampai parser/runtime, integrasi backend, 
 ## Manual REIC platform components
 
 Library [vendordomain/reic](./reic/README.md) adds 36 manual REIC components in six domains: identity and multi-user access, PostgreSQL and synchronization, API Gateway and module communication, DNS/domain/hosting/cloud storage, monitoring/backup/recovery/security, and billing/marketplace/enterprise. The contracts share OWNER governance, SNAPS policy authority, PLANETBINTANG ownership, deny-by-default, tenant isolation, idempotency and audit. Run `npm run validate:reic` from `vendordomain/backend` to validate the registry. Migration `002_platform_modules.sql` requires review and a tested backup before application.
+
+
+## DNS Management 076–100
+
+- [DNS Management Control Center](./dns-management/index.html) — 25 menu DNS 076–100.
+- 250 file fisik pada `dns-management/modules/076-*` sampai `100-*`, masing-masing 10 file: dua `.reic`, `.reicss`, `.reicjs`, `.reicdb`, dan `.reicg`.
+- Registry: `dns-management/registry.json`; UI: `index.html`, `dns.css`, `dns.js`.
+- Endpoint DNS Cloudflare yang tersedia masih administratif dan menggunakan `ADMIN_TOKEN` server-side, bukan sesi tenant. Jangan membuka secret ke browser. Operasi DNS multi-tenant memerlukan endpoint session-scoped, verifikasi domain, pemetaan zona per tenant, role check, dan audit.
