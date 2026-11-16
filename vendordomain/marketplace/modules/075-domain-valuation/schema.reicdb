@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain Valuation Input",
+  "type": "object",
+  "required": [
+    "domain",
+    "brandFit"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string"
+    },
+    "monthlySearch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "brandFit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.5
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "disclaimer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
