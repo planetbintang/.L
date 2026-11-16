@@ -1,0 +1,17 @@
+REICDB/1.0
+module_id: 27
+module_slug: daftar-domain
+entity: domain_operation_request
+fields:
+  id: uuid
+  tenant_id: uuid
+  domain_id: uuid|null
+  operation: string
+  status: draft|submitted|approved|rejected|completed
+  requested_by: uuid
+  created_at: timestamptz
+  updated_at: timestamptz
+constraints:
+  tenant_isolation: required
+  audit_record: required
+  provider_result: verified-only
