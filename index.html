@@ -251,6 +251,26 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
 @media(max-width:760px){html{scroll-padding-top:75px}body:has(.pb-home-hero) .topbar{min-height:68px;padding:6px 9px;gap:5px}body:has(.pb-home-hero) .brand{border:0;padding:0}body:has(.pb-home-hero) .brand-icon-frame{width:52px;height:44px}body:has(.pb-home-hero) .brand-icon-frame img{width:50px;height:42px}body:has(.pb-home-hero) .brand-wordmark strong{font-size:16px}body:has(.pb-home-hero) .brand-wordmark small{font-size:13px}body:has(.pb-home-hero) .main-nav{order:3;width:100%;justify-content:flex-start;gap:2px 8px;max-height:130px;overflow:auto}body:has(.pb-home-hero) .main-nav a,body:has(.pb-home-hero) .main-nav summary{font-size:9px}body:has(.pb-home-hero) .topbar-actions{margin-left:auto}body:has(.pb-home-hero) .topbar-search-wrap{max-width:130px}body:has(.pb-home-hero) .hub-button,body:has(.pb-home-hero) .shell-button,body:has(.pb-home-hero) .settings-button{font-size:0;width:34px;height:34px;padding:0}body:has(.pb-home-hero) .shell-button:after{content:"›_";font-size:14px}body:has(.pb-home-hero) .settings-button:after{content:"⚙";font-size:15px}body:has(.pb-home-hero) .hub-button:after{content:"⌂";font-size:15px}body:has(.pb-home-hero) .shell{padding:0 6px 24px}body:has(.pb-home-hero) .pb-home-hero{grid-template-columns:1fr;min-height:300px;padding:25px 8px 22px;gap:10px;margin-bottom:10px}body:has(.pb-home-hero) .pb-home-hero .hero-logo{display:none}body:has(.pb-home-hero) .pb-home-hero h1{font-size:36px}body:has(.pb-home-hero) .pb-home-hero .pb-tagline{font-size:19px}body:has(.pb-home-hero) .pb-home-hero .hero-description{font-size:12px}body:has(.pb-home-hero) .pb-hero-search{min-height:48px;width:100%}body:has(.pb-home-hero) .pb-hero-search input{padding:0 10px;font-size:12px}body:has(.pb-home-hero) .pb-hero-search .home-search-submit{padding:0 14px}.pb-app-launcher{padding:10px 7px}.pb-section-head h2{font-size:18px}.pb-app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pb-app-card{min-height:118px}.pb-app-icon{width:58px;height:55px;font-size:29px}.pb-app-card b{font-size:12px}.pb-dashboard-cards{grid-template-columns:1fr;margin:0 0 18px;gap:9px}.pb-info-card{min-height:0}.pb-info-card p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.pb-app-card{transition:none!important}}
 </style>
+
+    <style id="pb-brand-marquee-styles">
+      .pb-brand-marquee{width:100%;min-width:0;overflow:hidden;margin:0 0 clamp(14px,2vw,22px);padding:12px 0;background:linear-gradient(110deg,rgba(246,251,255,.97),rgba(226,242,253,.96));border:1px solid rgba(43,112,179,.28);box-shadow:0 10px 28px rgba(13,63,112,.08);color:#083a91}
+      .pb-brand-marquee-heading{display:flex;justify-content:space-between;gap:12px;padding:0 14px 9px;font-size:10px;font-weight:900;letter-spacing:.16em;color:#174cae}
+      .pb-brand-lane{position:relative;width:100%;overflow:hidden;padding:5px 0;isolation:isolate}
+      .pb-brand-track{display:flex;width:max-content;will-change:transform;animation:pb-brand-marquee-left 34s linear infinite}
+      .pb-brand-lane-right .pb-brand-track{animation-name:pb-brand-marquee-right}
+      .pb-brand-lane-left .pb-brand-track{animation-name:pb-brand-marquee-left}
+      .pb-brand-lane-slow .pb-brand-track{animation-duration:42s}
+      .pb-brand-group{display:flex;flex:0 0 auto;align-items:center;gap:10px;padding:0 5px}
+      .pb-brand-item{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:39px;padding:7px 14px;border:1px solid rgba(17,73,183,.68);background:rgba(255,255,255,.9);color:#123fa5;font-size:clamp(11px,.95vw,14px);font-weight:900;letter-spacing:.025em;white-space:nowrap;box-shadow:0 3px 8px rgba(24,76,154,.07)}
+      .pb-brand-primary{background:#1045bd;color:#fff;border-color:#1045bd}
+      .pb-brand-item img{width:23px;height:23px;object-fit:contain;background:#fff;padding:2px}
+      .pb-brand-mark b{display:inline-grid;place-items:center;width:25px;height:25px;background:#1248bd;color:#fff;font-size:12px}
+      @keyframes pb-brand-marquee-left{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+      @keyframes pb-brand-marquee-right{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      .pb-brand-lane:hover .pb-brand-track{animation-play-state:paused}
+      @media(max-width:640px){.pb-brand-marquee{padding:9px 0}.pb-brand-marquee-heading{padding:0 10px 7px;font-size:8px;letter-spacing:.1em}.pb-brand-item{min-height:35px;padding:6px 10px;font-size:10px}.pb-brand-group{gap:7px}.pb-brand-track{animation-duration:27s}.pb-brand-lane-slow .pb-brand-track{animation-duration:34s}}
+      @media(prefers-reduced-motion:reduce){.pb-brand-track,.pb-brand-lane-right .pb-brand-track,.pb-brand-lane-left .pb-brand-track{animation:none;transform:none}.pb-brand-group[aria-hidden="true"]{display:none}}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
@@ -394,6 +414,47 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
           <span class="logo-entry-label">HALAMAN UTAMA <b>↗</b></span>
         </button>
         <div class="hero-corner" aria-hidden="true">REIC <span>001</span></div>
+      </section>
+      <section class="pb-brand-marquee" id="pb-brand-marquee" data-system-page="system" aria-label="Brand dan ekosistem PlanetBintang REIC">
+        <div class="pb-brand-marquee-heading"><span>PLANETBINTANG REIC</span><span>GLOBAL DIGITAL ECOSYSTEM</span></div>
+        <div class="pb-brand-lane pb-brand-lane-right" aria-label="Baris brand pertama">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item pb-brand-primary"><img src="./media/brand/planetbintang-logo.svg" alt="" /> PLANETBINTANG REIC VENDORDOMAIN</span>
+              <span class="pb-brand-item">GLOBAL CORP PTL</span><span class="pb-brand-item">ALLUNIVERS</span><span class="pb-brand-item">DMEIC MEDIA</span><span class="pb-brand-item">EKSPRESI SOSIAL MEDIA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item pb-brand-primary"><img src="./media/brand/planetbintang-logo.svg" alt="" /> PLANETBINTANG REIC VENDORDOMAIN</span>
+              <span class="pb-brand-item">GLOBAL CORP PTL</span><span class="pb-brand-item">ALLUNIVERS</span><span class="pb-brand-item">DMEIC MEDIA</span><span class="pb-brand-item">EKSPRESI SOSIAL MEDIA</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-brand-lane pb-brand-lane-left" aria-label="Baris brand kedua">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item pb-brand-mark"><b>PB</b> PUTIH BIRU</span><span class="pb-brand-item pb-brand-mark"><b>PB</b> AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL MEDIA CENTER</span><span class="pb-brand-item">MEDIA 1 · EKOSISTEM MEDIA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item pb-brand-mark"><b>PB</b> PUTIH BIRU</span><span class="pb-brand-item pb-brand-mark"><b>PB</b> AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL MEDIA CENTER</span><span class="pb-brand-item">MEDIA 1 · EKOSISTEM MEDIA</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-brand-lane pb-brand-lane-right pb-brand-lane-slow" aria-label="Baris brand ketiga">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item">EKOSISTEM DIGITAL MEDIA</span><span class="pb-brand-item">AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL · ONLINE</span><span class="pb-brand-item">LAYAR DIGITAL · MONITOR DIGITAL</span>
+              <span class="pb-brand-item">MESIN BOARD · FORMULA ALGORITMA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item">EKOSISTEM DIGITAL MEDIA</span><span class="pb-brand-item">AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL · ONLINE</span><span class="pb-brand-item">LAYAR DIGITAL · MONITOR DIGITAL</span>
+              <span class="pb-brand-item">MESIN BOARD · FORMULA ALGORITMA</span>
+            </div>
+          </div>
+        </div>
       </section>
       <section class="pb-app-launcher" data-system-page="system" aria-labelledby="pbAppTitle">
         <div class="pb-section-head"><h2 id="pbAppTitle"><span>▦</span> Aplikasi Utama</h2><a href="#commonSiteMenuTitle">Lihat Semua Aplikasi <span>→</span></a></div>
