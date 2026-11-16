@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS dns_zones (
   provider_zone_id text,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (tenant_id, name)
+  UNIQUE (tenant_id, name),
+  UNIQUE (id, tenant_id)
 );
 CREATE INDEX IF NOT EXISTS dns_zones_tenant_updated_idx ON dns_zones (tenant_id, updated_at DESC);
 
