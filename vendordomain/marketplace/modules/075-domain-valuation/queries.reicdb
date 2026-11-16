@@ -1,0 +1,20 @@
+{
+  "module": "075",
+  "queries": [
+    {
+      "id": "save-valuation-draft",
+      "method": "LOCAL",
+      "resource": "browser-storage"
+    },
+    {
+      "id": "export-valuation",
+      "method": "LOCAL",
+      "resource": "json-export"
+    }
+  ],
+  "notAvailable": [
+    "comparable-sales",
+    "verified-market-price",
+    "professional-appraisal"
+  ]
+}
