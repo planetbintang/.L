@@ -1,0 +1,12 @@
+REICG-EVENTS/1.0
+module: Domain Center
+events:
+  - domain-center.request.created
+  - domain-center.request.approved
+  - domain-center.request.rejected
+  - domain-center.provider.completed
+  - domain-center.provider.failed
+required_envelope: event_id, tenant_id, actor_id, occurred_at, schema_version, correlation_id
+security: redact_auth_codes_tokens_passwords_and_provider_secrets
+idempotency: required_for_provider_mutations
+retention: audit-policy
