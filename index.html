@@ -434,6 +434,58 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
           <a class="pb-app-card" href="#workspace/features" data-system-route="features"><span class="pb-app-icon app-navy">▦</span><b>Desain</b><small>Template UI</small></a>
         </div>
       </section>
+      <section class="pb-core-systems" id="pb-core-systems" data-system-page="system" aria-labelledby="pbCoreSystemsTitle">
+        <div class="pb-core-heading">
+          <div><p class="pb-core-kicker">PLANETBINTANG / CORE INFRASTRUCTURE</p><h2 id="pbCoreSystemsTitle">TIGA SISTEM INTI</h2></div>
+          <span>OFFICE · DATA CENTER · MULTIMEDIA</span>
+        </div>
+        <div class="pb-core-grid">
+          <article class="pb-core-card pb-core-office">
+            <div class="pb-core-image-wrap">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Gedung tinggi bertingkat dengan fasad kaca sebagai kantor perusahaan PlanetBintang" loading="lazy" />
+              <span class="pb-core-building-sign">PLANETBINTANG</span>
+              <span class="pb-core-index">CORE 01</span>
+            </div>
+            <div class="pb-core-card-copy"><h3>GEDUNG KANTOR PERUSAHAAN</h3><p>Pusat identitas, koordinasi, pengelolaan, dan pengembangan ekosistem PlanetBintang.</p><b>PLANETBINTANG OFFICE</b></div>
+          </article>
+          <article class="pb-core-card pb-core-datacenter">
+            <div class="pb-core-image-wrap">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Ruang data center dengan deretan rak server dan infrastruktur jaringan" loading="lazy" />
+              <span class="pb-core-index">CORE 02</span>
+            </div>
+            <div class="pb-core-card-copy"><h3>GEDUNG DATA CENTER</h3><p>Representasi infrastruktur komputasi, server, jaringan, penyimpanan, dan layanan digital.</p><b>DATA CENTER SYSTEM</b></div>
+          </article>
+          <article class="pb-core-card pb-core-media">
+            <div class="pb-core-image-wrap">
+              <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Studio produksi multimedia dengan perangkat audio visual profesional" loading="lazy" />
+              <span class="pb-core-index">CORE 03</span>
+            </div>
+            <div class="pb-core-card-copy"><h3>SISTEM MEDIA MULTIMEDIA</h3><p>Pusat produksi, pengelolaan, distribusi, dan integrasi konten multimedia.</p><b>MEDIA MULTIMEDIA SYSTEM</b></div>
+          </article>
+        </div>
+      </section>
+      <style id="pb-core-systems-styles">
+        .pb-core-systems{width:100%;margin:0 0 1.25rem;padding:clamp(12px,2vw,20px);box-sizing:border-box;border:1px solid rgba(192,226,255,.34);background:linear-gradient(135deg,rgba(5,31,55,.94),rgba(6,55,65,.9));color:#f4fbff;box-shadow:0 14px 34px rgba(0,24,48,.18)}
+        .pb-core-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 13px}
+        .pb-core-kicker{margin:0 0 4px;color:#9fe5ff;font-size:10px;font-weight:900;letter-spacing:.18em}
+        .pb-core-heading h2{margin:0;color:#fff;font-size:clamp(18px,2vw,25px);letter-spacing:.045em;line-height:1.2}
+        .pb-core-heading>span{color:#c1dbea;font-size:9px;font-weight:800;letter-spacing:.12em;text-align:right}
+        .pb-core-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+        .pb-core-card{min-width:0;overflow:hidden;border:1px solid rgba(160,211,245,.34);background:rgba(4,20,37,.72);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+        .pb-core-image-wrap{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#173b59,#0b1b2c)}
+        .pb-core-image-wrap:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(1,12,25,.72));z-index:1;pointer-events:none}
+        .pb-core-image-wrap img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease;filter:saturate(.88) contrast(1.04)}
+        .pb-core-card:hover .pb-core-image-wrap img{transform:scale(1.035)}
+        .pb-core-index{position:absolute;z-index:2;top:9px;left:9px;padding:5px 7px;background:rgba(2,20,38,.82);border:1px solid rgba(190,226,255,.48);color:#dff5ff;font-size:9px;font-weight:900;letter-spacing:.1em}
+        .pb-core-building-sign{position:absolute;z-index:2;right:10px;bottom:10px;padding:6px 9px;background:rgba(3,31,56,.9);border:1px solid rgba(190,226,255,.65);color:#fff;font-size:clamp(9px,1.1vw,13px);font-weight:950;letter-spacing:.16em;text-shadow:0 1px 5px #00152a}
+        .pb-core-card-copy{padding:clamp(9px,1.3vw,15px)}
+        .pb-core-card-copy h3{margin:0 0 6px;color:#fff;font-size:clamp(11px,1.15vw,15px);line-height:1.35;letter-spacing:.045em}
+        .pb-core-card-copy p{min-height:3.2em;margin:0 0 9px;color:#c5d8e7;font-size:clamp(10px,.9vw,12px);line-height:1.55}
+        .pb-core-card-copy>b{display:block;padding-top:8px;border-top:1px solid rgba(160,211,245,.2);color:#8de0ff;font-size:9px;letter-spacing:.12em}
+        @media(max-width:640px){.pb-core-systems{padding:9px;margin-bottom:12px}.pb-core-heading{align-items:flex-start;flex-direction:column;gap:4px}.pb-core-heading>span{font-size:8px;text-align:left}.pb-core-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pb-core-index{top:5px;left:5px;padding:3px 4px;font-size:7px}.pb-core-building-sign{right:4px;bottom:5px;padding:3px 4px;font-size:7px;letter-spacing:.06em}.pb-core-card-copy{padding:7px}.pb-core-card-copy h3{font-size:9px;line-height:1.3;overflow-wrap:anywhere}.pb-core-card-copy p{min-height:0;margin-bottom:6px;font-size:8px;line-height:1.4}.pb-core-card-copy>b{padding-top:5px;font-size:7px;letter-spacing:.04em;overflow-wrap:anywhere}}
+        @media(prefers-reduced-motion:reduce){.pb-core-image-wrap img{transition:none}.pb-core-card:hover .pb-core-image-wrap img{transform:none}}
+      </style>
+
       <section class="pb-dashboard-cards" data-system-page="system" aria-label="Ringkasan informasi PlanetBintang">
         <article class="pb-info-card pb-info-system"><h2>▥ Informasi Sistem</h2><p>REPOSITORI TERINDEKS <strong id="metricTotal">—</strong></p><p>PUBLIK <strong id="metricPublic">—</strong></p><p>PRIVAT <strong id="metricPrivate">—</strong></p><p>GITHUB PAGES <strong id="metricPages">—</strong></p><p>INDEKS SHA-256 <strong id="metricHash">Menunggu snapshot</strong></p></article>
         <article class="pb-info-card pb-info-activity"><h2>ϟ Status &amp; Aktivitas</h2><p><i class="pb-status-dot"></i><span id="connectionLabelCard">Memuat status koneksi</span></p><p>Snapshot <strong id="pbSnapshotCard">Menunggu data</strong></p><p>Inventaris <strong id="pbInventoryCard">Menunggu indeks</strong></p><p>Runtime <strong id="pbRuntimeCard">Pemeriksaan browser</strong></p></article>
