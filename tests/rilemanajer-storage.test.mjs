@@ -28,9 +28,12 @@ test('rejects path traversal and unknown namespaces', async () => {
   await assert.rejects(() => storage.inspectCapacity('unknown'), /Namespace penyimpanan tidak terdaftar/);
 });
 
-test('enforces the configured namespace quota', async () => {
+test('enforces the configured namespace quota while allowing same-key replacement', async () => {
   process.env.RILEMANAJER_QUOTA_BBBBBB = '3';
   await storage.putObject({ namespace: 'bbbbbb', key: 'small.bin', data: '123' });
+  await storage.putObject({ namespace: 'bbbbbb', key: 'small.bin', data: '456' });
+  assert.equal((await storage.getObject({ namespace: 'bbbbbb', key: 'small.bin' })).data.toString(), '456');
+  assert.equal((await storage.inspectCapacity('bbbbbb')).usedBytes, 3);
   await assert.rejects(() => storage.putObject({ namespace: 'bbbbbb', key: 'large.bin', data: '4' }), /Kuota namespace/);
 });
 

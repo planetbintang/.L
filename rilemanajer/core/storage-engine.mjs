@@ -58,9 +58,17 @@ export async function putObject({ namespace, key, data, contentType = 'applicati
   const buffer = Buffer.isBuffer(data) ? data : Buffer.from(data);
   if (!buffer.length) throw new Error('Objek kosong tidak diizinkan.');
   if (buffer.length > MAX_OBJECT_BYTES) throw new Error('Objek melebihi batas ukuran per objek.');
-  const capacity = await inspectCapacity(ns);
-  if (capacity.quotaBytes && capacity.usedBytes + buffer.length > capacity.quotaBytes) throw new Error('Kuota namespace SNAPS/RILEMANAJER tidak mencukupi.');
   const target = withinRoot(path.join(ROOT, ns, ...segments));
+  let existingBytes = 0;
+  try {
+    const existing = await fs.lstat(target);
+    if (!existing.isFile()) throw new Error('Path objek tujuan bukan berkas reguler.');
+    existingBytes = existing.size;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const capacity = await inspectCapacity(ns);
+  if (capacity.quotaBytes && capacity.usedBytes - existingBytes + buffer.length > capacity.quotaBytes) throw new Error('Kuota namespace SNAPS/RILEMANAJER tidak mencukupi.');
   await fs.mkdir(path.dirname(target), { recursive: true });
   const temp = `${target}.tmp-${randomUUID()}`;
   await fs.writeFile(temp, buffer, { flag: 'wx', mode: 0o600 });
