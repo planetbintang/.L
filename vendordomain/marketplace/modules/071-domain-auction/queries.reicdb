@@ -1,0 +1,27 @@
+{
+  "module": "071",
+  "queries": [
+    {
+      "id": "list",
+      "method": "GET",
+      "resource": "tenant-scoped-records",
+      "requiresAuth": true
+    },
+    {
+      "id": "create-draft",
+      "method": "POST",
+      "resource": "tenant-scoped-drafts",
+      "requiresAuth": true,
+      "idempotencyKey": true
+    },
+    {
+      "id": "export",
+      "method": "LOCAL",
+      "resource": "json-export"
+    }
+  ],
+  "neverExpose": [
+    "provider-secret",
+    "other-tenant-data"
+  ]
+}
