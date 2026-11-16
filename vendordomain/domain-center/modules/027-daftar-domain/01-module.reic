@@ -1,0 +1,11 @@
+REIC/1.0
+module: Daftar Domain
+code: 027
+slug: daftar-domain
+function: Menampilkan seluruh domain
+layout: Tabel domain; filter pemilik, status, masa aktif
+capabilities: tenant domain query, filter, pagination
+entry: ../../index.html#module-27
+identity: tenant-scoped
+status: backend-required
+policy: deny-by-default
