@@ -1,0 +1,5 @@
+REICG/1.0
+workflow: 057-standard
+steps: [validate-input,authorize-tenant,resolve-registry-or-provider,show-source,save-audit-if-server-backed,export]
+failure: stop-and-show-source-error
+transaction: disabled-until-provider-and-approval
