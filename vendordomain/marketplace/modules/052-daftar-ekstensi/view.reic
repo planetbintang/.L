@@ -1,0 +1,10 @@
+REIC/1.0
+module: 052
+name: Daftar Ekstensi
+function: Menampilkan TLD yang dapat ditinjau beserta kategori, aturan, dan sumber registry.
+layout: Grid ekstensi; kartu TLD dengan kategori, kebijakan, dan tautan registry.
+entry: ../../index.html?module=052
+components: [module-header, search-or-filter, result-workspace, source-status, activity-log]
+actions: [validate, preview, save-local-draft, export]
+source-of-truth: registry.json
+production: provider-adapter-required
