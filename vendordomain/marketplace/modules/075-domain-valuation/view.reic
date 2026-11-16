@@ -1,0 +1,9 @@
+REIC/1.0
+module: 075
+name: Domain Valuation
+function: Estimasi indikatif nilai nama domain berdasarkan faktor transparan, bukan appraisal resmi.
+layout: Form analisis dan hasil estimasi beserta faktor penilaian.
+entry: ../../index.html?module=075
+components: [header, valuation-form, factor-breakdown, source-status, audit]
+actions: [validate, calculate-indicative-score, save-local-draft, export]
+production: indicative-only-no-market-appraisal
