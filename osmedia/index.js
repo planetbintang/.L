@@ -8,8 +8,8 @@ const titleOf=file=>(file.split('/').pop()||file).replace(/\.reic$/i,'').replace
 function selectedRows(){
  const term=q.value.trim().toLocaleLowerCase('id');
  let rows=all;
- if(filter==='core150')rows=all.filter(x=>x.source==='osmediavm').slice(0,150);
- else if(filter==='osmedia1500')rows=all.filter(x=>x.source==='osmediavm');
+ if(filter==='core150')rows=all.filter(x=>x.source==='aktif').slice(0,150);
+ else if(filter==='osmedia1500')rows=all.filter(x=>x.source==='aktif').slice(0,1500);
  if(term)rows=rows.filter(x=>(x.file+' '+x.title+' '+x.source).toLocaleLowerCase('id').includes(term));
  return rows;
 }
@@ -28,13 +28,12 @@ function draw(){
   const open=document.createElement('a');open.href='./recordin/index.html#'+encodeURIComponent(x.file);open.textContent='BUKA REIC ↗';
   foot.append(group,open);a.append(h,title,p,foot);return a;
  }));
- count.textContent=rows.length.toLocaleString('id')+' entri registri'+(rows.length>shown.length?' · tampil '+shown.length.toLocaleString('id'):'')+' · '+all.length.toLocaleString('id')+' berkas terdaftar';
+ count.textContent=rows.length.toLocaleString('id')+' entri registri · tampil '+shown.length.toLocaleString('id')+' · '+all.length.toLocaleString('id')+' berkas aktif';
  heading.textContent=labels[filter]||labels.all;
- let more=$('#load-more');
- if(more){more.hidden=shown.length>=rows.length;more.textContent='Muat 60 komponen berikutnya ('+(rows.length-shown.length).toLocaleString('id')+' tersisa)'}
- document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('selected',active);b.classList.toggle('active',active);});
+ const more=$('#load-more');if(more){more.hidden=shown.length>=rows.length;more.textContent='Muat 60 komponen berikutnya ('+(rows.length-shown.length).toLocaleString('id')+' tersisa)'}
+ document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('selected',active);b.classList.toggle('active',active)});
 }
-function setFilter(f){filter=f;visible=60;draw();$('#catalog').scrollIntoView({behavior:'smooth',block:'start'});}
+function setFilter(f){filter=f;visible=60;draw();$('#catalog').scrollIntoView({behavior:'smooth',block:'start'})}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
 q?.addEventListener('input',()=>{visible=60;draw()});
 $('#load-more')?.addEventListener('click',()=>{visible+=60;draw()});
@@ -46,8 +45,6 @@ async function loadCatalog(){
  const files=[...new Set(txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.toLowerCase().endsWith('.reic')&&!s.startsWith('/')&&!s.split('/').includes('..')))];
  all=files.filter(file=>groupOf(file)!=='osmediavm').map(file=>({file,title:titleOf(file),source:groupOf(file),type:'reic'}));
  draw();
- const hash=decodeURIComponent(location.hash.slice(1));
- if(hash){const target=all.find(x=>x.file===hash);if(target){q.value=target.title;filter='all';draw()}}
 }
 loadCatalog().catch(e=>{count.textContent='Katalog gagal dimuat: '+e.message;grid.replaceChildren()});
 })();
