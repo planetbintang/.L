@@ -1,0 +1,28 @@
+{
+  "format": "REICG-MANIFEST",
+  "version": "1.0.0",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "database": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "physicalFiles": 10,
+  "extensions": [
+    ".reic",
+    ".reicss",
+    ".reicjs",
+    ".reicdb",
+    ".reicg"
+  ],
+  "providerGate": "server-side-only"
+}

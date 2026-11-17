@@ -1,0 +1,1 @@
+export function createController(service,context={}){return {context,validate(input){return service.validate(input)},run(input){return service.run(input)}}}

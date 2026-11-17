@@ -134,6 +134,6 @@ $('#connect').addEventListener('click',()=>{$('#apiUrl').value=base();$('#result
 $('#cancel').addEventListener('click',()=>$('#dlg').close());
 $('#apiForm').addEventListener('submit',async e=>{e.preventDefault();try{const u=new URL($('#apiUrl').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Gunakan URL HTTPS tanpa kredensial atau query.');localStorage.setItem(API_KEY,u.href.replace(/\/+$/,''));await check();if(health)$('#dlg').close()}catch(err){$('#result').textContent=err.message}});
 $('#registryLookup').addEventListener('click',registryLookup);$('#registryQuery').addEventListener('keydown',e=>{if(e.key==='Enter')registryLookup()});
-fetch('./registry.json').then(r=>{if(!r.ok)throw Error('Registry tidak dapat dimuat');return r.json()}).then(d=>{if(!Array.isArray(d.modules)||d.modules.length!==225)throw Error('Registry dashboard harus memuat 225 entri: 001–200 dan 226–250.');registry=d;menu();open(1)}).catch(e=>$('#body').textContent=e.message);
+fetch('./registry.json').then(r=>{if(!r.ok)throw Error('Registry tidak dapat dimuat');return r.json()}).then(d=>{if(!Array.isArray(d.modules)||d.modules.length!==225)throw Error('Registry dashboard harus memuat 250 entri: 001–200 dan 226–275.');registry=d;menu();open(1)}).catch(e=>$('#body').textContent=e.message);
 metricCards();check();
 })();

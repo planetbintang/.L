@@ -136,3 +136,12 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Dashboard REIC menggabungkan menu 001–200 dan 226–250; modul 201–225 tetap tersedia melalui API & Developer workspace. File modul REIC Engine ditautkan langsung dari registry Dashboard.
 - Workspace membaca indikator sesi dari `vd-account-session` dan konfigurasi API VendorDomain yang sama dengan Dashboard. Draft lokal tetap berada di browser sampai endpoint tenant REIC dipasang.
 - IANA RDAP bootstrap digunakan untuk pencarian domain global; APNIC RDAP untuk IP/ASN; domain `.id` diarahkan ke WHOIS PANDI. Ketiganya bukan registrar universal. Registrasi, transfer, renewal, pembayaran, eksekusi kode, crawling eksternal, dan deployment memerlukan provider/adapter backend yang terotorisasi dan belum diaktifkan oleh file frontend.
+
+
+## AI & Automation 251–275
+
+- [AI & Automation Workspace](./ai-automation/index.html) — 25 menu AI terhubung ke Dashboard REIC.
+- 250 file fisik di `reic-engine/modules/251-ai-center` hingga `275-ai-configuration`; setiap menu memiliki 10 file: dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.
+- Dashboard menjadi 250 menu aktif dan 2.500 entri file sistem; REIC Engine menjadi 50 menu dan 500 file.
+- API tenant REIC menerima moduleCode 226–275; tulis owner/admin/operator, viewer hanya baca. Draft AI lokal dan heuristik tersedia; model eksternal, image rendering, crawler server-side, serta aksi provider memerlukan adapter, secret manager, approval, audit, dan tes produksi.
+- IANA RDAP bootstrap untuk domain global, APNIC RDAP untuk IP/ASN, PANDI untuk namespace .id. Registrasi memerlukan registrar terakreditasi.
