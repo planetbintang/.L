@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 347 "Two-Factor Authentication"
+CATEGORY "User & Access Management"
+PURPOSE "Mengelola status MFA melalui identity provider."
+LAYOUT "Wizard MFA."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

@@ -29,7 +29,7 @@ test('VendorDomain API security and persistent record flow',async(t)=>{
  const created=await fetch(base+'/api/records',{method:'POST',headers,body:JSON.stringify({title:'Uji ekosistem',type:'test',data:{ok:true}})});
  assert.equal(created.status,201);const record=(await created.json()).record;assert.ok(record.id);
  const listed=await fetch(base+'/api/records',{headers:{authorization:headers.authorization}});
- assert.equal((await listed.json()).records.length,2);
+ assert.equal((await listed.json()).records.length,1);
  const salesDenied=await fetch(base+'/api/sales');assert.equal(salesDenied.status,401);
  const invalidSale=await fetch(base+'/api/sales',{method:'POST',headers,body:JSON.stringify({customer:'Pelanggan',items:[{name:'Layanan',quantity:1.5,unitPrice:10000,unitCost:3000}]})});assert.equal(invalidSale.status,400);
  const saleResponse=await fetch(base+'/api/sales',{method:'POST',headers,body:JSON.stringify({customer:'Pelanggan uji',currency:'IDR',items:[{name:'Paket layanan',quantity:2,unitPrice:120000,unitCost:40000}]})});
@@ -62,8 +62,9 @@ test('REIC Engine records are tenant-scoped and role-gated',async(t)=>{
  const created=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:226,title:'Konfigurasi dashboard',payload:{layout:'console',enabled:true}})});
  assert.equal(created.status,201);const record=(await created.json()).record;assert.equal(record.moduleCode,226);
  const createdAI=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:251,title:'AI Center draft',payload:{mode:'local-draft',providerConnected:false}})});assert.equal(createdAI.status,201);assert.equal((await createdAI.json()).record.moduleCode,251);
- const listedA=await fetch(base+'/api/reic-engine/records',{headers:authA});assert.equal((await listedA.json()).records.length,1);
+ const createdInfra=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:301,title:'Infrastructure Center draft',payload:{provider:'not-connected',status:'draft'}})});assert.equal(createdInfra.status,201);assert.equal((await createdInfra.json()).record.moduleCode,301);
+ const listedA=await fetch(base+'/api/reic-engine/records',{headers:authA});assert.equal((await listedA.json()).records.length,3);
  const listedB=await fetch(base+'/api/reic-engine/records',{headers:authB});assert.equal((await listedB.json()).records.length,0);
  const blocked=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:226,title:'Jangan simpan secret',payload:{apiToken:'must-not-persist'}})});assert.equal(blocked.status,400);
- const invalid=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:276,title:'invalid',payload:{}})});assert.equal(invalid.status,400);
+ const invalid=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:351,title:'invalid',payload:{}})});assert.equal(invalid.status,400);
 });

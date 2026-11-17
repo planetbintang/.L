@@ -30,6 +30,8 @@ jobs:
         run: |
           node --check vendordomain/account.js
           node --check vendordomain/dashboard/dashboard.js
+          node --check vendordomain/server-infrastructure/app.js
+          node --check vendordomain/user-access/app.js
           node --check 'vendordomain/backend/api/hosting/[...route].mjs'
           node --check vendordomain/backend/server.mjs
       - name: Run API integration tests

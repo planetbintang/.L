@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 306 "Server Deployment"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Menerapkan rilis aplikasi melalui pipeline."
+LAYOUT "Konfigurasi rilis dan status workflow."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 320 "Network Management"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Mengelola jaringan, subnet, koneksi, dan topologi."
+LAYOUT "Network topology."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

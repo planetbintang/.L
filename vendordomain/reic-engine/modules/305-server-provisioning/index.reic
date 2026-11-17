@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 305 "Server Provisioning"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Menyiapkan konfigurasi server melalui provider."
+LAYOUT "Wizard konfigurasi."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated
