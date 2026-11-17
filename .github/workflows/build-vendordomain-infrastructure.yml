@@ -1,0 +1,28 @@
+name: Build VendorDomain Infrastructure 301-325
+on:
+  push:
+    branches: [io]
+    paths:
+      - ".github/workflows/build-vendordomain-infrastructure.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate 250 REIC system files and integrate dashboard
+        run: node scripts/build-vendordomain-infrastructure.mjs
+      - name: Commit generated systems
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendordomain/infrastructure vendordomain/dashboard vendordomain/backend vendordomain/README.md
+          git diff --cached --quiet || (git commit -m "Build VendorDomain Server & Infrastructure 301-325" && git push origin io)
