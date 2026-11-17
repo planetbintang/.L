@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.API.MODULE/1",
+  "code": 219,
+  "name": "API Sandbox",
+  "description": "Mengelola konfigurasi lingkungan uji terpisah dari produksi.",
+  "layout": "workspace sandbox",
+  "route": "/systems/219",
+  "storage": "tenant-scoped PostgreSQL",
+  "providerMode": "metadata_only",
+  "files": [
+    "index.reic",
+    "view.reicss",
+    "controller.reicjs",
+    "data.reicdb",
+    "generator.reicg",
+    "README.md",
+    "schema.json",
+    "permissions.json",
+    "tests.mjs",
+    "manifest.json"
+  ]
+}

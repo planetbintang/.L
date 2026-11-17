@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.API.MODULE/1",
+  "code": 202,
+  "name": "API Dashboard",
+  "description": "Ringkasan request, error, latency, dan kuota berdasarkan data terhubung.",
+  "layout": "grafik request",
+  "route": "/systems/202",
+  "storage": "tenant-scoped PostgreSQL",
+  "providerMode": "metadata_only",
+  "files": [
+    "index.reic",
+    "view.reicss",
+    "controller.reicjs",
+    "data.reicdb",
+    "generator.reicg",
+    "README.md",
+    "schema.json",
+    "permissions.json",
+    "tests.mjs",
+    "manifest.json"
+  ]
+}

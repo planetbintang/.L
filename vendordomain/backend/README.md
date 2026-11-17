@@ -61,3 +61,8 @@ Apply migration `migrations/005_ssl_security.sql` after migrations 001–004. Au
 ## Active Systems 001–125
 
 Apply `migrations/006_active_systems_001_125.sql`. Authenticated tenant-scoped endpoints: `GET/POST /api/hosting/systems/{001..125}` and `PUT/DELETE /api/hosting/systems/{001..125}/{uuid}`. Writes use the existing role guard. Data is stored in PostgreSQL and mirrored to the tenant File Manager. This is metadata/draft CRUD, not a live registrar, DNS, CA, or hosting mutation adapter.
+
+
+## API & Developer 201–225
+
+Apply `migrations/009_api_developer_201_225.sql` after migration 008. This expands the tenant-scoped system registry to feature codes 001–225. API & Developer modules 201–225 use the existing authenticated `/api/hosting/systems/{code}` routes; records are stored in PostgreSQL and mirrored into the tenant REIC File Manager. These routes manage metadata/drafts only and do not execute registrar, IANA, APNIC, PANDI, gateway, or provider-side changes.

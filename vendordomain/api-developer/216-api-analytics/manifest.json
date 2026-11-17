@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.API.MODULE/1",
+  "code": 216,
+  "name": "API Analytics",
+  "description": "Menganalisis volume request, error, dan penggunaan endpoint.",
+  "layout": "grafik statistik",
+  "route": "/systems/216",
+  "storage": "tenant-scoped PostgreSQL",
+  "providerMode": "metadata_only",
+  "files": [
+    "index.reic",
+    "view.reicss",
+    "controller.reicjs",
+    "data.reicdb",
+    "generator.reicg",
+    "README.md",
+    "schema.json",
+    "permissions.json",
+    "tests.mjs",
+    "manifest.json"
+  ]
+}

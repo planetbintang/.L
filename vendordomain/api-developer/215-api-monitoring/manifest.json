@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.API.MODULE/1",
+  "code": 215,
+  "name": "API Monitoring",
+  "description": "Memantau uptime dan latency berdasarkan health check nyata.",
+  "layout": "monitoring layanan",
+  "route": "/systems/215",
+  "storage": "tenant-scoped PostgreSQL",
+  "providerMode": "metadata_only",
+  "files": [
+    "index.reic",
+    "view.reicss",
+    "controller.reicjs",
+    "data.reicdb",
+    "generator.reicg",
+    "README.md",
+    "schema.json",
+    "permissions.json",
+    "tests.mjs",
+    "manifest.json"
+  ]
+}

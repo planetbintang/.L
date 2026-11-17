@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.API.MODULE/1",
+  "code": 201,
+  "name": "API Center",
+  "description": "Pusat pengelolaan API, katalog endpoint, versi, dan status layanan.",
+  "layout": "dashboard endpoint",
+  "route": "/systems/201",
+  "storage": "tenant-scoped PostgreSQL",
+  "providerMode": "metadata_only",
+  "files": [
+    "index.reic",
+    "view.reicss",
+    "controller.reicjs",
+    "data.reicdb",
+    "generator.reicg",
+    "README.md",
+    "schema.json",
+    "permissions.json",
+    "tests.mjs",
+    "manifest.json"
+  ]
+}

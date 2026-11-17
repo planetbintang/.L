@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "224 Developer Tools",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resourceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "resourceName"
+  ]
+}

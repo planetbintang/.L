@@ -1,0 +1,482 @@
+{
+  "schema": "PB.VENDORDOMAIN.API_DEVELOPER/1",
+  "section": "09",
+  "range": "201-225",
+  "items": [
+    {
+      "code": 201,
+      "name": "API Center",
+      "description": "Pusat pengelolaan API, katalog endpoint, versi, dan status layanan.",
+      "layout": "dashboard endpoint",
+      "route": "/systems/201",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 202,
+      "name": "API Dashboard",
+      "description": "Ringkasan request, error, latency, dan kuota berdasarkan data terhubung.",
+      "layout": "grafik request",
+      "route": "/systems/202",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 203,
+      "name": "API Documentation",
+      "description": "Dokumentasi referensi, autentikasi, skema, dan contoh pemanggilan API.",
+      "layout": "navigasi dokumentasi",
+      "route": "/systems/203",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 204,
+      "name": "API Explorer",
+      "description": "Mencoba endpoint melalui request builder dan melihat response JSON.",
+      "layout": "request dan response",
+      "route": "/systems/204",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 205,
+      "name": "API Generator",
+      "description": "Menyusun definisi endpoint, parameter, dan schema API.",
+      "layout": "editor schema",
+      "route": "/systems/205",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 206,
+      "name": "API Keys",
+      "description": "Mencatat metadata kunci API; nilai rahasia tetap disimpan di server/provider.",
+      "layout": "tabel metadata key",
+      "route": "/systems/206",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 207,
+      "name": "API Authentication",
+      "description": "Mengelola metode autentikasi dan kebijakan sesi API.",
+      "layout": "panel metode autentikasi",
+      "route": "/systems/207",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 208,
+      "name": "API Authorization",
+      "description": "Mengatur peran, scope, dan izin akses endpoint.",
+      "layout": "permission matrix",
+      "route": "/systems/208",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 209,
+      "name": "API Gateway",
+      "description": "Mendefinisikan routing, upstream, dan kebijakan gateway.",
+      "layout": "diagram routing",
+      "route": "/systems/209",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 210,
+      "name": "API Endpoints",
+      "description": "Mengelola katalog metode, path, versi, dan status endpoint.",
+      "layout": "tabel endpoint",
+      "route": "/systems/210",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 211,
+      "name": "API Requests",
+      "description": "Melihat riwayat request yang tersedia dari backend terhubung.",
+      "layout": "tabel request",
+      "route": "/systems/211",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 212,
+      "name": "API Responses",
+      "description": "Memeriksa payload response, header aman, dan kode status.",
+      "layout": "JSON response viewer",
+      "route": "/systems/212",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 213,
+      "name": "API Webhooks",
+      "description": "Mencatat target webhook, event, dan kebijakan pengiriman.",
+      "layout": "konfigurasi webhook",
+      "route": "/systems/213",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 214,
+      "name": "API Rate Limits",
+      "description": "Mendefinisikan batas request per tenant, key, dan jendela waktu.",
+      "layout": "panel kuota",
+      "route": "/systems/214",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 215,
+      "name": "API Monitoring",
+      "description": "Memantau uptime dan latency berdasarkan health check nyata.",
+      "layout": "monitoring layanan",
+      "route": "/systems/215",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 216,
+      "name": "API Analytics",
+      "description": "Menganalisis volume request, error, dan penggunaan endpoint.",
+      "layout": "grafik statistik",
+      "route": "/systems/216",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 217,
+      "name": "API Logs",
+      "description": "Mencatat dan meninjau aktivitas API yang tersedia bagi tenant.",
+      "layout": "tabel log",
+      "route": "/systems/217",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 218,
+      "name": "API Testing",
+      "description": "Mendefinisikan test case dan hasil pengujian endpoint.",
+      "layout": "test runner",
+      "route": "/systems/218",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 219,
+      "name": "API Sandbox",
+      "description": "Mengelola konfigurasi lingkungan uji terpisah dari produksi.",
+      "layout": "workspace sandbox",
+      "route": "/systems/219",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 220,
+      "name": "API Versioning",
+      "description": "Mencatat versi API, status rilis, dan catatan perubahan.",
+      "layout": "riwayat versi",
+      "route": "/systems/220",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 221,
+      "name": "SDK Generator",
+      "description": "Menyusun spesifikasi SDK untuk bahasa pemrograman pilihan.",
+      "layout": "generator SDK",
+      "route": "/systems/221",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 222,
+      "name": "Developer Portal",
+      "description": "Pusat dokumentasi, kredensial, dukungan, dan aktivitas developer.",
+      "layout": "dashboard developer",
+      "route": "/systems/222",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 223,
+      "name": "Developer Console",
+      "description": "Konsol request dan log teknis tanpa akses shell server.",
+      "layout": "console request",
+      "route": "/systems/223",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 224,
+      "name": "Developer Tools",
+      "description": "Kumpulan utilitas validasi URL, JSON, dan header API.",
+      "layout": "grid utilitas",
+      "route": "/systems/224",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    },
+    {
+      "code": 225,
+      "name": "API Configuration",
+      "description": "Mengelola konfigurasi API non-rahasia dan metadata environment.",
+      "layout": "panel konfigurasi",
+      "route": "/systems/225",
+      "files": [
+        "index.reic",
+        "view.reicss",
+        "controller.reicjs",
+        "data.reicdb",
+        "generator.reicg",
+        "README.md",
+        "schema.json",
+        "permissions.json",
+        "tests.mjs",
+        "manifest.json"
+      ]
+    }
+  ]
+}

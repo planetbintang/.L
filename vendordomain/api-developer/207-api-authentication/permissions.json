@@ -1,0 +1,20 @@
+{
+  "schema": "PB.VENDORDOMAIN.PERMISSIONS/1",
+  "read": [
+    "owner",
+    "admin",
+    "operator",
+    "viewer"
+  ],
+  "write": [
+    "owner",
+    "admin",
+    "operator"
+  ],
+  "delete": [
+    "owner",
+    "admin"
+  ],
+  "tenantIsolation": true,
+  "secretMaterialAllowed": false
+}
