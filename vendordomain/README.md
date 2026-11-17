@@ -116,3 +116,14 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - 250 file fisik di `email-communication/modules/176-*` sampai `200-*`, masing-masing 10 file: dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.
 - API tenant-scoped: `GET/POST /api/hosting/email/{176..200}`, `PUT/DELETE /api/hosting/email/{176..200}/{uuid}`; terapkan migration `backend/migrations/007_email_communication_176_200.sql` setelah 001–006.
 - Data metadata dicatat ke PostgreSQL tenant, File Manager dan audit. SMTP delivery, mailbox provisioning, IMAP/POP3, webmail, migration dan deliverability memerlukan provider adapter server-side yang terverifikasi.
+
+
+## Unified active systems 001–200
+
+- One dashboard registry at `dashboard/registry.json` now exposes all 200 menu items and routes each to its active workspace.
+- Systems 001–125 retain their existing 1,250 physical REIC files and active pages.
+- Systems 126–175 now have 50 workspaces, 500 physical files (10 per system), and tenant-scoped record forms.
+- Systems 176–200 retain the 250 Email & Communication files and their email control center.
+- Total active catalog: **200 menu systems / 2,000 physical REIC files**. The 500 broader feature catalogue remains separate; only entries 001–200 are part of this integrated active range.
+- Apply migration `backend/migrations/008_extend_active_systems_001_175.sql` after migrations 001–007 to permit tenant records for systems 126–175. The existing systems API now accepts 001–175; email 176–200 uses its dedicated endpoint.
+- Provider-side actions remain gated: domain registration, hosting changes, server restarts, DNS changes, SMTP delivery and similar operations require verified provider adapters, approvals, secrets management, and production tests.

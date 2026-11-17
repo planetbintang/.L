@@ -85,6 +85,7 @@ function open(id){
  active=id;const m=registry?.modules.find(x=>x.id===id);if(!m)return;
  menu($('#filter').value);$('#title').textContent=m.name;$('#description').textContent=m.function;
  $('#body').innerHTML=detailContent(m);
+ const workspace=m.workspacePath?'<div class="card"><div class="card-head"><h3>WORKSPACE AKTIF · '+esc(m.code)+'</h3><span class="state-tag">FILE REIC</span></div><p class="muted">Layout dan fungsi dijalankan dari file sistem modul. Data server tetap dibatasi ke tenant akun aktif.</p><a class="primary" style="display:inline-block;padding:11px 14px;text-decoration:none" href="'+esc(m.workspacePath)+'">BUKA WORKSPACE '+esc(m.code)+' ↗</a></div>':'';$('#body').insertAdjacentHTML('afterbegin',workspace);
  const form=$('#prefsForm');if(form){let p={};try{p=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{}$('#refreshEvery').value=String(p.refreshEvery??0);$('#compactMode').checked=!!p.compactMode;form.onsubmit=e=>{e.preventDefault();const next={refreshEvery:Number($('#refreshEvery').value),compactMode:$('#compactMode').checked};localStorage.setItem(CONFIG_KEY,JSON.stringify(next));document.body.classList.toggle('compact-dashboard',next.compactMode);$('#prefsResult').textContent='Preferensi tersimpan di perangkat ini.'}}
  $('#body').querySelectorAll('[data-action="refresh"]').forEach(b=>b.onclick=check);
  $('#body').querySelectorAll('[data-action="registry"]').forEach(b=>{$( '#registryQuery').focus();$('#registryQuery').scrollIntoView({behavior:'smooth',block:'center'})});
@@ -133,6 +134,6 @@ $('#connect').addEventListener('click',()=>{$('#apiUrl').value=base();$('#result
 $('#cancel').addEventListener('click',()=>$('#dlg').close());
 $('#apiForm').addEventListener('submit',async e=>{e.preventDefault();try{const u=new URL($('#apiUrl').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Gunakan URL HTTPS tanpa kredensial atau query.');localStorage.setItem(API_KEY,u.href.replace(/\/+$/,''));await check();if(health)$('#dlg').close()}catch(err){$('#result').textContent=err.message}});
 $('#registryLookup').addEventListener('click',registryLookup);$('#registryQuery').addEventListener('keydown',e=>{if(e.key==='Enter')registryLookup()});
-fetch('./registry.json').then(r=>{if(!r.ok)throw Error('Registry tidak dapat dimuat');return r.json()}).then(d=>{if(!Array.isArray(d.modules)||d.modules.length!==25)throw Error('Registry harus memuat tepat 25 modul.');registry=d;menu();open(1)}).catch(e=>$('#body').textContent=e.message);
+fetch('./registry.json').then(r=>{if(!r.ok)throw Error('Registry tidak dapat dimuat');return r.json()}).then(d=>{if(!Array.isArray(d.modules)||d.modules.length!==200)throw Error('Registry sistem aktif harus memuat 200 menu.');registry=d;menu();open(1)}).catch(e=>$('#body').textContent=e.message);
 metricCards();check();
 })();

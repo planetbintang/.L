@@ -398,7 +398,7 @@ export default async function handler(req, res) {
     }
 
     const systemMatch = route.match(/^systems\/([1-9][0-9]{0,2})(?:\/([0-9a-f-]{36}))?$/i);
-    if (systemMatch && Number(systemMatch[1]) >= 1 && Number(systemMatch[1]) <= 125) {
+    if (systemMatch && Number(systemMatch[1]) >= 1 && Number(systemMatch[1]) <= 175) {
       const featureCode=Number(systemMatch[1]),recordId=systemMatch[2],blockedKey=/private.?key|secret|token|password|credential|passphrase|pem|pfx/i;
       const containsSecret=(value,depth=0)=>{if(depth>8)return true;if(typeof value==='string')return /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|-----BEGIN CERTIFICATE-----/.test(value);if(Array.isArray(value))return value.some(v=>containsSecret(v,depth+1));if(value&&typeof value==='object')return Object.entries(value).some(([k,v])=>blockedKey.test(k)||containsSecret(v,depth+1));return false};
       if(req.method==='GET'&&!recordId){const rows=await client.query('SELECT id,feature_code AS "featureCode",resource_name AS "resourceName",detail,status,metadata,created_at AS "createdAt",updated_at AS "updatedAt" FROM vendordomain_system_records WHERE tenant_id=$1 AND feature_code=$2 ORDER BY updated_at DESC LIMIT 500',[auth.tenant_id,featureCode]);return json(res,200,{resources:rows.rows,featureCode,source:'tenant_database',providerMode:'draft'});}

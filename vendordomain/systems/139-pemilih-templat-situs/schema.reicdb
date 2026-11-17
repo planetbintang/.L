@@ -1,0 +1,1 @@
+CREATE TABLE vendordomain_system_records (id uuid PRIMARY KEY, tenant_id uuid NOT NULL, feature_code integer NOT NULL CHECK(feature_code BETWEEN 1 AND 175), resource_name text NOT NULL, detail text NOT NULL DEFAULT '', status text NOT NULL DEFAULT 'draft', metadata jsonb NOT NULL DEFAULT '{}'::jsonb); -- logical schema; shared physical table is created by migration 006/008
