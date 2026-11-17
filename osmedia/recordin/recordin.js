@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),list=$('#list'),search=$('#search'),view=$('#viewer'),source=$('#source'),back=$('#back'),count=$('#count');
-let entries=[],currentFile='';
+let entries=[],currentFile='',visibleEntries=60;
 const siteRoot=location.origin+location.pathname.split('/').slice(0,-3).join('/')+'/';
 const siteFile=file=>siteRoot+file.split('/').map(encodeURIComponent).join('/');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
