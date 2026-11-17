@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" fill="none">
+<defs>
+ <radialGradient id="earth" cx="40%" cy="30%"><stop stop-color="#c5f8ff"/><stop offset=".2" stop-color="#2ba8ff"/><stop offset=".65" stop-color="#0752ad"/><stop offset="1" stop-color="#03142e"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8feaff"/><stop offset=".35" stop-color="#147ee8"/><stop offset="1" stop-color="#071c43"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6f5ff"/><stop offset=".2" stop-color="#3278bb"/><stop offset="1" stop-color="#081b39"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="490" cy="360" rx="390" ry="27" fill="#078cff" opacity=".28" filter="url(#glow)"/>
+<circle cx="520" cy="158" r="147" fill="#007bff" opacity=".25" filter="url(#glow)"/>
+<circle cx="520" cy="150" r="135" fill="url(#earth)" stroke="#74dfff" stroke-width="2"/>
+<path d="M430 56l30 14 17 25-10 24-34 10-8 31-28-4-13-35 12-31 34-34zm113-22l42 15 24 33-17 25-34-9-23 21-28-14 8-38zm69 136l39 6 28 32-16 42-36 17-24-28 8-32-23-19zM441 204l34-10 22 22-9 45-30 27-30-31 6-31zm90 55l31-20 32 19-9 38-34 17-26-25z" fill="#57c9d9" opacity=".75"/>
+<path d="M388 150c48-78 143-115 230-84M399 208c70 65 173 77 253 21M520 15c-47 54-66 115-61 190m87-190c40 61 51 124 37 198" stroke="#b4f4ff" stroke-opacity=".48" stroke-width="2"/>
+<ellipse cx="520" cy="150" rx="135" ry="53" stroke="#a7eaff" stroke-opacity=".55"/>
+<path d="M386 151h268M520 15v270" stroke="#8feaff" stroke-opacity=".35"/>
+<!-- laptop -->
+<path d="M205 202l235-38 43 139-247 37z" fill="#06152c" stroke="#58cfff" stroke-width="4"/>
+<path d="M220 208l210-32 32 112-213 35z" fill="url(#glass)"/>
+<path d="M246 221h70v52h-70z" fill="#1bb8ff"/><path d="M322 221h70v52h-70z" fill="#e7faff"/><path d="M246 278h70v30h-70z" fill="#e7faff"/><path d="M322 278h70v30h-70z" fill="#1bb8ff"/>
+<path d="M191 341l254-42 66 20-251 49z" fill="url(#metal)" stroke="#5ccfff" stroke-width="3"/>
+<path d="M282 344l82-13 18 5-82 14z" fill="#a9eaff"/>
+<!-- server tower -->
+<path d="M730 86l111-25 4 244-111 30z" fill="url(#metal)" stroke="#62d7ff" stroke-width="3"/>
+<path d="M746 106l78-18 2 47-79 18zM747 164l79-18 1 47-79 18zM748 222l79-18 1 48-79 18z" fill="#061a35" stroke="#2b91d2" stroke-width="2"/>
+<g fill="#22d9ff"><circle cx="810" cy="116" r="4"/><circle cx="811" cy="174" r="4"/><circle cx="812" cy="233" r="4"/></g>
+<g stroke="#55baff" stroke-width="3"><path d="M760 123h35m-35 58h35m-34 58h35"/></g>
+<!-- mobile -->
+<rect x="642" y="194" width="61" height="128" rx="9" fill="#020c1d" stroke="#61d8ff" stroke-width="3"/>
+<rect x="649" y="207" width="47" height="98" rx="4" fill="url(#glass)"/><circle cx="672" cy="313" r="3" fill="#b8efff"/>
+<path d="M666 230l-12 7v20c0 14 10 22 18 25 9-5 18-13 18-25v-20l-18-7-6 0z" fill="#a8f6ff" opacity=".9"/>
+<!-- small device / cloud nodes -->
+<g stroke="#51d9ff" stroke-width="2" fill="#0a3263"><rect x="104" y="110" width="57" height="52"/><rect x="580" y="28" width="55" height="45"/><rect x="685" y="40" width="48" height="42"/></g>
+<g fill="#9cf0ff" font-family="Arial" font-size="25" font-weight="bold" text-anchor="middle"><text x="132" y="145">▦</text><text x="607" y="58">☁</text><text x="709" y="70">✧</text></g>
+<path d="M134 163v33m0-33l62-30m410-60l-34 25m120-15l-28 37" stroke="#31cfff" stroke-width="2" stroke-dasharray="4 6"/>
+<!-- base platform -->
+<ellipse cx="489" cy="350" rx="405" ry="18" fill="#082b5c" stroke="#1a9fff" stroke-width="3"/>
+<ellipse cx="489" cy="344" rx="355" ry="10" stroke="#58ddff" stroke-width="3" opacity=".8"/>
+<path d="M85 350l90 28h625l95-28" stroke="#1a8fff" stroke-width="3"/>
+</svg>
