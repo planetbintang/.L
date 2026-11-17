@@ -1,0 +1,30 @@
+name: Generate RILEMANAJER REIC modules
+on:
+  push:
+    branches: [io]
+    paths:
+      - 'vmdesktopreic/rilemanajer/generate-modules.mjs'
+      - '.github/workflows/generate-rilemanajer-modules.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate 100 physical REIC files
+        run: node vmdesktopreic/rilemanajer/generate-modules.mjs
+      - name: Commit generated modules
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vmdesktopreic/rilemanajer/modules
+          git diff --cached --quiet || git commit -m "Generate 100 physical RILEMANAJER REIC module files"
+          git push origin io
