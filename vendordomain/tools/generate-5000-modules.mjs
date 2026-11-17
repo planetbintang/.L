@@ -74,24 +74,20 @@ function makeFiles(feature) {
     ].join("\n")],
     [base + "-schema-query.reicdb", [
       "-- Tenant-scoped PostgreSQL schema template; reconcile with deployed migrations first.",
-      "CREATE TABLE IF NOT EXISTS vd_feature_" + code + " (",
-      " id UUID PRIMARY KEY DEFAULT gen_random_uuid(),",
-      " tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,",
-      " name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 200),",
-      " status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','active','archived')),",
-      " payload JSONB NOT NULL DEFAULT '{}'::jsonb,",
-      " created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now()",
-      ");",
-      "CREATE INDEX IF NOT EXISTS vd_feature_" + code + "_tenant_idx ON vd_feature_" + code + "(tenant_id,updated_at DESC);",
-      "ALTER TABLE vd_feature_" + code + " ENABLE ROW LEVEL SECURITY;",
-      "ALTER TABLE vd_feature_" + code + " FORCE ROW LEVEL SECURITY;"
+      "-- Uses the existing vendordomain_system_records table from migration 006.",
+      "SELECT id,resource_name,detail,status,metadata,created_at,updated_at",
+      "FROM vendordomain_system_records",
+      "WHERE tenant_id = $1::uuid AND feature_code = " + Number(code),
+      "ORDER BY updated_at DESC LIMIT $2;",
+      "-- Insert template: bind tenant UUID, actor UUID, resource name, detail, metadata JSON.",
+      "INSERT INTO vendordomain_system_records(tenant_id,created_by,feature_code,resource_name,detail,status,metadata)",
+      "VALUES($1::uuid,$2::uuid," + Number(code) + ",$3,$4,'draft',$5::jsonb) RETURNING id;"
     ].join("\n")],
     [base + "-seed-query.reicdb", [
-      "-- Registry metadata only; no invented live provider status or pricing.",
-      "INSERT INTO vd_module_registry(code,slug,name,category,status) VALUES(",
-      "'" + code + "','" + slug + "'," + JSON.stringify(title) + "," + JSON.stringify(category) + ",'provider-gated')",
-      "ON CONFLICT(code) DO UPDATE SET slug=EXCLUDED.slug,name=EXCLUDED.name,",
-      "category=EXCLUDED.category,updated_at=now();"
+      "-- Prepared query for a tenant-owned draft; all user values are bound parameters.",
+      "INSERT INTO vendordomain_system_records(tenant_id,created_by,feature_code,resource_name,detail,status,metadata)",
+      "VALUES($1::uuid,$2::uuid," + Number(code) + ",$3,$4,'draft',$5::jsonb) RETURNING id,created_at;",
+      "-- List only this tenant and feature: SELECT * FROM vendordomain_system_records WHERE tenant_id=$1::uuid AND feature_code=" + Number(code) + ";"
     ].join("\n")],
     [base + "-manifest-query.reicg", JSON.stringify({
       schemaVersion: "1.0.0", ...meta,
