@@ -79,7 +79,7 @@ async function streamUpload(req,res,{id,userId,kind}) {
     validateHeader:kind==='media'?(header)=>validMediaSignature(header,file.mime_type):undefined
    });
   }catch(error){
-   if(error.code==='EEXIST')return json(res,409,{error:'Berkas ini sudah memiliki unggahan. Buat draf baru untuk mengganti konten.'});
+   if(error.code==='EEXIST'){req.resume();return json(res,409,{error:'Berkas ini sudah memiliki unggahan. Buat draf baru untuk mengganti konten.'});}
    if(error.status===415)return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'});
    if(error.status===400)return json(res,400,{error:error.message});
    if(error.status===413)return json(res,413,{error:error.message});
