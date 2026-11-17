@@ -1,0 +1,54 @@
+name: Build VendorDomain User & Access Management 326-350
+on:
+  push:
+    branches: [io]
+    paths:
+      - "scripts/build-vendordomain-user-access.mjs"
+      - ".github/workflows/build-vendordomain-user-access.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vendordomain-user-access-326-350
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate 250 active REIC system files
+        run: node scripts/build-vendordomain-user-access.mjs
+      - name: Verify all physical files
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root='vendordomain/user-access/modules';
+          const dirs=fs.readdirSync(root,{withFileTypes:true}).filter(x=>x.isDirectory());
+          if(dirs.length!==25) throw new Error('Expected 25 module folders');
+          let count=0;
+          for(const d of dirs){
+            const p=path.join(root,d.name),files=fs.readdirSync(p);
+            if(files.length!==10) throw new Error(d.name+' must have 10 files');
+            for(const ext of ['.reic','.reicss','.reicjs','.reicdb','.reicg']) if(files.filter(f=>f.endsWith(ext)).length!==2) throw new Error(d.name+' missing '+ext);
+            for(const f of files) if(!fs.statSync(path.join(p,f)).size) throw new Error('Empty '+f);
+            count+=files.length;
+          }
+          if(count!==250) throw new Error('Expected 250 physical files, got '+count);
+          const r=JSON.parse(fs.readFileSync('vendordomain/user-access/registry.json','utf8'));
+          if(r.modules.length!==25||r.physicalFiles!==250) throw new Error('Registry mismatch');
+          console.log('Verified 25 modules / 250 physical REIC files.');
+          NODE
+      - name: Commit generated systems
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendordomain/user-access vendordomain/dashboard vendordomain/README.md
+          git diff --cached --quiet || (git commit -m "Build VendorDomain User & Access Management 326-350" && git push origin io)
