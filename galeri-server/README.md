@@ -12,6 +12,7 @@ GALERI menggunakan mesin penyimpanan bersama `rilemanajer/core/storage-engine.mj
 
 - Root kanonis: `RILEMANAJER_STORAGE_ROOT=/srv/planetbintang/rilemanajer/data`.
 - Namespace fisik GALERI: `<RILEMANAJER_STORAGE_ROOT>/galeri/`.
+- Indeks namespace: `<RILEMANAJER_STORAGE_ROOT>/.index/galeri/`; installer menyiapkan izin tulis khusus user service `galeri` tanpa mengambil alih indeks namespace lain.
 - Media: `galeri/media/{userId}/{mediaId}`; file privat: `galeri/data/{userId}/{fileId}`.
 - Nilai lama `RILEMANAJER_STORAGE_ROOT=/srv/planetbintang/rilemanajer/data/galeri` tetap didukung: server menormalkannya ke parent `data` sehingga path objek lama tetap sama dan tidak dipindahkan.
 - `GALERI_STORAGE_DIR` hanya fallback kompatibilitas filesystem langsung. Konfigurasi baru harus memakai root RILEMANAJER kanonis.
