@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "integrations": [
+    {
+      "name": "IANA Root Zone Database",
+      "purpose": "authoritative TLD delegation metadata",
+      "mode": "read-only-reference",
+      "url": "https://www.iana.org/domains/root/db",
+      "status": "not-connected-live"
+    },
+    {
+      "name": "APNIC RDAP",
+      "purpose": "IPv4, IPv6 and ASN registration lookup",
+      "mode": "read-only-lookup",
+      "baseUrl": "https://rdap.apnic.net",
+      "status": "not-connected-live"
+    },
+    {
+      "name": "PANDI .id RDAP",
+      "purpose": "domain registration data lookup for .id",
+      "mode": "read-only-lookup",
+      "baseUrl": "https://rdap.pandi.id/rdap/",
+      "status": "not-connected-live"
+    },
+    {
+      "name": "PANDI Registrar SRS",
+      "purpose": "domain create, renew, transfer and update",
+      "mode": "accredited-registrar-api-required",
+      "status": "credentials-and-accreditation-required"
+    }
+  ],
+  "productionGates": [
+    "backend-authentication",
+    "tenant-isolation",
+    "role-based-access-control",
+    "encrypted-secrets-vault",
+    "provider-contract-and-credentials",
+    "audit-log",
+    "payment-provider",
+    "backup-and-restore",
+    "monitoring-and-alerting"
+  ],
+  "notes": "Public static site must not call privileged registrar APIs directly. Route all writes through a protected backend."
+}
