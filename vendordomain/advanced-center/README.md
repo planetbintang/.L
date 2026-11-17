@@ -1,0 +1,1 @@
+VendorDomain Advanced Center 401–500. 100 modules × 10 physical files = 1,000 files. Browser workspace only; production backend and authorized providers still required.
