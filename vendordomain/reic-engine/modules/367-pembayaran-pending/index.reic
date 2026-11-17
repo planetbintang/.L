@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 367 "Pembayaran Pending"
+PURPOSE Antrean pembayaran yang menunggu konfirmasi.
+ROUTE /billing/367
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.367.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

@@ -1,0 +1,2 @@
+/* Controller 363 · Invoice Manager */
+export const module363={id:363,name:"Invoice Manager",permission:"billing.363.manage",mount(root,services={}){if(!root)throw Error("Root modul tidak tersedia");root.querySelectorAll("[data-vd-action]").forEach(b=>b.addEventListener("click",async()=>{if(b.dataset.vdAction==="refresh")await services.refresh?.();if(b.dataset.vdAction==="create")await services.create?.();if(b.dataset.vdAction==="export")await services.export?.()}));return()=>root.replaceChildren()}};

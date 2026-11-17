@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 369 "Refund Manager"
+PURPOSE Permintaan, persetujuan, dan pemrosesan pengembalian dana.
+ROUTE /billing/369
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.369.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

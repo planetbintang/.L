@@ -1,0 +1,2 @@
+/* Controller 368 · Pembayaran Berhasil */
+export const module368={id:368,name:"Pembayaran Berhasil",permission:"billing.368.manage",mount(root,services={}){if(!root)throw Error("Root modul tidak tersedia");root.querySelectorAll("[data-vd-action]").forEach(b=>b.addEventListener("click",async()=>{if(b.dataset.vdAction==="refresh")await services.refresh?.();if(b.dataset.vdAction==="create")await services.create?.();if(b.dataset.vdAction==="export")await services.export?.()}));return()=>root.replaceChildren()}};

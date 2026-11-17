@@ -1,0 +1,8 @@
+REIC/1.0
+VIEW 374
+TITLE "Tax Configuration"
+DESCRIPTION "Konfigurasi pajak, dasar pengenaan, dan pembulatan."
+REGIONS header,summary,filters,records,details,activity
+STATES loading,empty,error,ready
+EMPTY_STATE "Belum ada data dari backend."
+ERROR_STATE "Data tidak dapat dimuat atau akses ditolak."

@@ -1,0 +1,2 @@
+/* Controller 374 · Tax Configuration */
+export const module374={id:374,name:"Tax Configuration",permission:"billing.374.manage",mount(root,services={}){if(!root)throw Error("Root modul tidak tersedia");root.querySelectorAll("[data-vd-action]").forEach(b=>b.addEventListener("click",async()=>{if(b.dataset.vdAction==="refresh")await services.refresh?.();if(b.dataset.vdAction==="create")await services.create?.();if(b.dataset.vdAction==="export")await services.export?.()}));return()=>root.replaceChildren()}};

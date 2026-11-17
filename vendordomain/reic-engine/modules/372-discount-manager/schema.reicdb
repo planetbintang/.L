@@ -1,0 +1,4 @@
+REICDB/1.0
+TABLE billing_372 { id UUID PRIMARY KEY; tenant_id UUID NOT NULL INDEX; reference VARCHAR(120) UNIQUE; status ENUM('draft','pending','processing','paid','failed','cancelled','refunded') NOT NULL; amount_minor BIGINT NOT NULL CHECK amount_minor >= 0; currency CHAR(3) NOT NULL; metadata JSONB; created_at TIMESTAMPTZ NOT NULL; updated_at TIMESTAMPTZ NOT NULL }
+POLICY tenant_id = auth.tenant_id
+AUDIT insert,update,status_transition

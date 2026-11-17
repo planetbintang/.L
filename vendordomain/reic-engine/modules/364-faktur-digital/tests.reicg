@@ -1,0 +1,10 @@
+REICG/1.0
+TEST_PLAN 364
+- rejects unauthenticated requests
+- isolates tenant records
+- validates amount and currency on server
+- enforces idempotency for writes
+- records immutable audit events
+- handles provider timeout without duplicate charge
+- renders loading, empty, error, and ready states
+NO_LIVE_CHARGE=true

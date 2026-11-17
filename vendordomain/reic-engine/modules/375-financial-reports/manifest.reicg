@@ -1,0 +1,8 @@
+REICG/1.0
+WORKFLOW 375 "Financial Reports"
+TRIGGER authenticated_user_action | signed_provider_webhook | reconciliation_job
+GUARDS tenant_scope=true; permission=billing.375.manage
+STEPS validate -> authorize -> idempotency_check -> persist -> audit -> notify
+RETRY exponential_backoff max_attempts=5
+SECRETS server_environment_only
+PAYMENT_RULES never_trust_client_amount; verify_signature; idempotency_key_required

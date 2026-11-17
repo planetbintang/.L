@@ -1,0 +1,8 @@
+REICDB/1.0
+SEED 365
+-- Tidak membuat transaksi atau saldo contoh pada produksi.
+INSERT_POLICY disabled_by_default
+FIXTURE_SCOPE automated_tests_only
+CURRENCY_DEFAULT IDR
+AMOUNT_UNIT minor
+STATUS_SOURCE signed_provider_webhook_or_authorized_admin

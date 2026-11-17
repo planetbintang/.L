@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 352 "Billing Dashboard"
+PURPOSE Ringkasan kewajiban, pembayaran, jatuh tempo, dan rekonsiliasi.
+ROUTE /billing/352
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.352.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

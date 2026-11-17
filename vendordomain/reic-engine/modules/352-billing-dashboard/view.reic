@@ -1,0 +1,8 @@
+REIC/1.0
+VIEW 352
+TITLE "Billing Dashboard"
+DESCRIPTION "Ringkasan kewajiban, pembayaran, jatuh tempo, dan rekonsiliasi."
+REGIONS header,summary,filters,records,details,activity
+STATES loading,empty,error,ready
+EMPTY_STATE "Belum ada data dari backend."
+ERROR_STATE "Data tidak dapat dimuat atau akses ditolak."

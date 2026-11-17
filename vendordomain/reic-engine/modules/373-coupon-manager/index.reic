@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 373 "Coupon Manager"
+PURPOSE Kode kupon, masa berlaku, batas, dan penggunaan.
+ROUTE /billing/373
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.373.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

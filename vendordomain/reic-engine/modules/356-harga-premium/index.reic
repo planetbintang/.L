@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 356 "Harga Premium"
+PURPOSE Katalog domain premium dan penetapan harga khusus.
+ROUTE /billing/356
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.356.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

@@ -1,0 +1,8 @@
+REIC/1.0
+VIEW 363
+TITLE "Invoice Manager"
+DESCRIPTION "Pembuatan, penerbitan, dan pengelolaan invoice."
+REGIONS header,summary,filters,records,details,activity
+STATES loading,empty,error,ready
+EMPTY_STATE "Belum ada data dari backend."
+ERROR_STATE "Data tidak dapat dimuat atau akses ditolak."

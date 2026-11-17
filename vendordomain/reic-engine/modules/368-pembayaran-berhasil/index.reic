@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 368 "Pembayaran Berhasil"
+PURPOSE Daftar pembayaran terkonfirmasi dan bukti transaksi.
+ROUTE /billing/368
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.368.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

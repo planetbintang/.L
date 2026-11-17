@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 358 "Harga SSL"
+PURPOSE Tarif sertifikat SSL berdasarkan jenis dan masa berlaku.
+ROUTE /billing/358
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.358.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

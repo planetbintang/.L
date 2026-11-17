@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 364 "Faktur Digital"
+PURPOSE Dokumen faktur digital dan arsip pelanggan.
+ROUTE /billing/364
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.364.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 351 "Billing Center"
+PURPOSE Pusat penagihan dan pengendalian siklus tagihan.
+ROUTE /billing/351
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.351.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

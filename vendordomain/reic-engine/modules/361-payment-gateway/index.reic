@@ -1,0 +1,10 @@
+REIC/1.0
+MODULE 361 "Payment Gateway"
+PURPOSE Koneksi dan status penyedia pemrosesan pembayaran.
+ROUTE /billing/361
+LAYOUT financial-console
+COMPONENTS metrics,filters,data-grid,detail-panel,audit-log
+ACTIONS search,filter,refresh,export,create
+PERMISSION billing.361.manage
+DATA_SOURCE authenticated-billing-api
+LIVE_STATUS backend-integration-required

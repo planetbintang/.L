@@ -1,0 +1,8 @@
+REIC/1.0
+VIEW 373
+TITLE "Coupon Manager"
+DESCRIPTION "Kode kupon, masa berlaku, batas, dan penggunaan."
+REGIONS header,summary,filters,records,details,activity
+STATES loading,empty,error,ready
+EMPTY_STATE "Belum ada data dari backend."
+ERROR_STATE "Data tidak dapat dimuat atau akses ditolak."
