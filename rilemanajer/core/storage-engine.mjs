@@ -41,7 +41,7 @@ async function persistIndexRecord(record) {
   } finally {
     await fs.unlink(indexTemp).catch(() => {});
   }
-  for (const entry of await fs.readdir(indexDir, { withFileTypes: true })) {
+  for (const entry of await fs.readdir(indexDir, { withFileTypes: true }).catch(() => [])) {
     if (!entry.isFile() || !entry.name.endsWith('.json') || entry.name === path.basename(indexPath)) continue;
     const legacyPath = path.join(indexDir, entry.name);
     try {
