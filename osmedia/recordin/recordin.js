@@ -84,10 +84,13 @@ async function openFile(file){
 function draw(){
  const term=search.value.trim().toLocaleLowerCase('id');
  const found=entries.filter(x=>(x.file+' '+x.title+' '+x.source+' '+(x.type||'')).toLocaleLowerCase('id').includes(term));
- list.replaceChildren(...found.map(x=>{const a=el('a','item');a.href='#'+encodeURIComponent(x.file);a.append(el('strong','',x.title||x.file),el('small','',x.source||'REIC'),el('code','',x.file));a.addEventListener('click',e=>{e.preventDefault();openFile(x.file)});return a}));
- count.textContent=found.length.toLocaleString('id')+' berkas ditemukan'+(entries.length?' · total '+entries.length.toLocaleString('id'):'');
+ const shown=found.slice(0,visibleEntries);
+ list.replaceChildren(...shown.map(x=>{const a=el('a','item');a.href='#'+encodeURIComponent(x.file);a.append(el('strong','',x.title||x.file),el('small','',x.source||'REIC'),el('code','',x.file));a.addEventListener('click',e=>{e.preventDefault();openFile(x.file)});return a}));
+ count.textContent=found.length.toLocaleString('id')+' berkas ditemukan · tampil '+shown.length.toLocaleString('id')+' · total registri '+entries.length.toLocaleString('id');
+ const more=$('#loadMoreEntries');if(more){more.hidden=shown.length>=found.length;more.textContent='Muat 60 berkas berikutnya ('+(found.length-shown.length).toLocaleString('id')+' tersisa)'}
 }
-search.addEventListener('input',draw);
+search.addEventListener('input',()=>{visibleEntries=60;draw()});
+$('#loadMoreEntries')?.addEventListener('click',()=>{visibleEntries+=60;draw()});
 back.addEventListener('click',()=>{view.classList.add('hidden');list.parentElement.classList.remove('hidden');history.replaceState(null,'',location.pathname);$('#componentWorkspace').replaceChildren()});
 async function loadCatalog(){
  let data=null,lastError=null;
