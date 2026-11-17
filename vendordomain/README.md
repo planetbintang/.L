@@ -159,7 +159,7 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 ## Server & Infrastructure 301–325
 - Workspace: ./server-infrastructure/index.html
 - 250 file fisik di reic-engine/modules/301-* sampai 325-*, masing-masing 10 file REIC/REICSS/REICJS/REICDB/REICG.
-- Draft disimpan lokal; telemetry, provisioning, deployment, firewall, backup dan recovery memerlukan backend tenant, adapter provider, approval, dan audit.
+- Draft infrastruktur tersimpan per tenant melalui `/api/reic-engine/records` (moduleCode 301–325) pada backend VendorDomain; role viewer read-only, owner/admin/operator dapat membuat draft, dan hanya owner/admin dapat menghapus. Backend memakai penyimpanan persisten `DATA_DIR`; gunakan disk persisten dan backup teruji. Telemetry, provisioning, deployment, firewall, backup/recovery live tetap memerlukan adapter provider, approval, dan audit.
 
 ## User & Access Management 326–350
 - Workspace: ./user-access/index.html
