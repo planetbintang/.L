@@ -23,7 +23,7 @@ function initHeader(){
 }
 function initSidebar(){
  $('#sideModules').innerHTML=MODULES.map((m,i)=>'<button class="side-module" data-module="'+i+'"><span class="module-num">'+String(i+1).padStart(2,'0')+'</span><span class="module-name">'+esc(m.name)+'</span><span class="module-count">25</span></button>').join('');
- $('#moduleFilter').innerHTML='<option value="all">Semua modul</option>'+MODULES.map((m,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(m.name)+'</option>').join('');
+ $('#moduleFilter').innerHTML='<option value="all">Semua kelompok sistem</option>'+MODULES.map((m,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(m.name)+'</option>').join('');
  $all('.side-module').forEach(btn=>btn.addEventListener('click',()=>openModule(Number(btn.dataset.module))));
 }
 function applyFilters(reset=true){
