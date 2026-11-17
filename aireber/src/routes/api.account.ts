@@ -1,15 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, randomBytes, timingSafeEqual, pbkdf2 } from "node:crypto";
 import { promisify } from "node:util";
-import { and, desc, eq, gt, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lt } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { aireberAudit, aireberFiles, aireberSessions, aireberSettings, aireberUsers, aireberUsage } from "../../db/schema.js";
 
 const deriveKey = promisify(pbkdf2);
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
+const MAX_SETTINGS_BYTES = 16 * 1024;
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const clean = (value: unknown, max = 120) => String(value ?? "").trim().slice(0, max);
+
+type AccountPermission = "members:read" | "members:manage";
+const ROLE_PERMISSIONS: Record<string, readonly AccountPermission[]> = {
+  admin: ["members:read", "members:manage"],
+  member: [],
+};
+const hasPermission = (role: string, permission: AccountPermission) =>
+  ROLE_PERMISSIONS[role]?.includes(permission) ?? false;
 const allowedOrigins = () => new Set((process.env.REIC_ALLOWED_ORIGINS || "https://planetbintang.github.io").split(",").map((v) => v.trim()).filter(Boolean));
 const cors = (request: Request, response: Response) => {
   const origin = request.headers.get("origin") || "";
@@ -85,20 +95,28 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, settings: row?.settings || {} });
         }
         if (action === "audit") {
-          const rows = await db.select().from(aireberAudit).where(eq(aireberAudit.userId, auth.user.id)).orderBy(desc(aireberAudit.createdAt)).limit(100);
-          return json(request, { ok: true, audit: rows });
+          const params = new URL(request.url).searchParams;
+          const requestedLimit = Number(params.get("limit") || 50);
+          const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
+          const beforeValue = Number(params.get("before") || 0);
+          const conditions = [eq(aireberAudit.userId, auth.user.id)];
+          if (Number.isSafeInteger(beforeValue) && beforeValue > 0) conditions.push(lt(aireberAudit.id, beforeValue));
+          const rows = await db.select().from(aireberAudit).where(and(...conditions)).orderBy(desc(aireberAudit.id)).limit(limit);
+          return json(request, { ok: true, audit: rows, nextCursor: rows.length === limit ? rows[rows.length - 1]?.id ?? null : null });
         }
         if (action === "usage") {
-          const rows = auth.user.role === "admin"
+          if (auth.user.role === "admin" && !hasPermission(auth.user.role, "members:read")) return fail(request, "Izin members:read diperlukan.", 403);
+          const isAdmin = hasPermission(auth.user.role, "members:read");
+          const rows = isAdmin
             ? await db.select().from(aireberUsage).orderBy(desc(aireberUsage.createdAt)).limit(200)
             : await db.select().from(aireberUsage).where(eq(aireberUsage.userId, auth.user.id)).orderBy(desc(aireberUsage.createdAt)).limit(100);
-          const members = auth.user.role === "admin"
+          const members = isAdmin
             ? (await db.select().from(aireberUsers).orderBy(desc(aireberUsers.createdAt)).limit(250)).map((member) => ({ id: member.id, email: member.email, name: member.displayName, plan: member.plan, quotaRequests: member.quotaRequests, usedRequests: member.usedRequests, status: member.status }))
             : undefined;
           return json(request, { ok: true, quota: { plan: auth.user.plan, limit: auth.user.quotaRequests, used: auth.user.usedRequests, remaining: Math.max(0, auth.user.quotaRequests - auth.user.usedRequests), resetAt: auth.user.quotaResetAt }, usage: rows, members });
         }
         if (action === "members") {
-          if (auth.user.role !== "admin") return fail(request, "Akses khusus administrator.", 403);
+          if (!hasPermission(auth.user.role, "members:read")) return fail(request, "Izin members:read diperlukan.", 403);
           const members = await db.select().from(aireberUsers).orderBy(desc(aireberUsers.createdAt)).limit(250);
           return json(request, { ok: true, members: members.map(publicUser) });
         }
@@ -109,8 +127,15 @@ export const Route = createFileRoute("/api/account")({
         let sameOrigin = false;
         try { sameOrigin = !!origin && new URL(origin).host === new URL(request.url).host; } catch { /* invalid origin */ }
         if (origin && !sameOrigin && !allowedOrigins().has(origin)) return fail(request, "Origin tidak diizinkan.", 403);
-        let body: Record<string, unknown>;
-        try { body = await request.json() as Record<string, unknown>; } catch { return fail(request, "Body JSON tidak valid.", 400); }
+        const contentLength = Number(request.headers.get("content-length") || 0);
+        if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) return fail(request, "Ukuran permintaan melebihi batas 6 MB.", 413);
+        let rawBody: string;
+        try { rawBody = await request.text(); } catch { return fail(request, "Body permintaan tidak dapat dibaca.", 400); }
+        if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) return fail(request, "Ukuran permintaan melebihi batas 6 MB.", 413);
+        let parsed: unknown;
+        try { parsed = JSON.parse(rawBody); } catch { return fail(request, "Body JSON tidak valid.", 400); }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fail(request, "Body harus berupa objek JSON.", 400);
+        const body = parsed as Record<string, unknown>;
         const action = clean(body.action, 40);
 
         if (action === "register") {
@@ -132,6 +157,7 @@ export const Route = createFileRoute("/api/account")({
         }
         if (action === "login") {
           const email = clean(body.email, 254).toLowerCase(), password = String(body.password || "");
+          if (password.length > 128) return fail(request, "Email atau kata sandi salah.", 401);
           const [user] = await db.select().from(aireberUsers).where(eq(aireberUsers.email, email)).limit(1);
           if (!user || user.status !== "active") return fail(request, "Email atau kata sandi salah.", 401);
           const candidate = await hashPassword(password, user.passwordSalt);
@@ -156,7 +182,14 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, user: publicUser(user) });
         }
         if (action === "update-settings") {
-          const settings = body.settings && typeof body.settings === "object" && !Array.isArray(body.settings) ? body.settings : {};
+          if (!body.settings || typeof body.settings !== "object" || Array.isArray(body.settings)) return fail(request, "Format pengaturan tidak valid.", 400);
+          const inputSettings = body.settings as Record<string, unknown>;
+          if (Object.keys(inputSettings).some((key) => !["theme", "saveChatHistory", "emailNotice"].includes(key))) return fail(request, "Pengaturan memuat properti yang tidak didukung.", 400);
+          if (inputSettings.theme !== undefined && inputSettings.theme !== "rile-global") return fail(request, "Tema tidak didukung.", 400);
+          if (inputSettings.saveChatHistory !== undefined && typeof inputSettings.saveChatHistory !== "boolean") return fail(request, "Preferensi riwayat chat tidak valid.", 400);
+          if (inputSettings.emailNotice !== undefined && typeof inputSettings.emailNotice !== "boolean") return fail(request, "Preferensi email tidak valid.", 400);
+          const settings = { theme: "rile-global", saveChatHistory: true, emailNotice: false, ...inputSettings };
+          if (new TextEncoder().encode(JSON.stringify(settings)).byteLength > MAX_SETTINGS_BYTES) return fail(request, "Ukuran pengaturan terlalu besar.", 413);
           const [existing] = await db.select().from(aireberSettings).where(eq(aireberSettings.userId, auth.user.id)).limit(1);
           if (existing) await db.update(aireberSettings).set({ settings, updatedAt: new Date() }).where(eq(aireberSettings.userId, auth.user.id));
           else await db.insert(aireberSettings).values({ userId: auth.user.id, settings });
@@ -164,18 +197,26 @@ export const Route = createFileRoute("/api/account")({
           return json(request, { ok: true, settings });
         }
         if (action === "save-file") {
-          const path = safePath(body.path), name = clean(body.name, 180), content = String(body.content ?? "");
-          if (!path || !name) return fail(request, "Path dan nama file wajib diisi.", 400);
+          const path = safePath(body.path);
+          const name = clean(body.name, 180).replace(/[\u0000-\u001f\u007f]/g, "");
+          const content = String(body.content ?? "");
+          if (!path || !name || name === "." || name === ".." || name.includes("/") || name.includes("\\")) {
+            return fail(request, "Path atau nama file tidak valid.", 400);
+          }
           const size = new TextEncoder().encode(content).byteLength;
           if (size > MAX_FILE_BYTES) return fail(request, "Ukuran file maksimal 5 MB.", 413);
-          const mime = clean(body.mime, 120) || "text/plain";
-          const [file] = await db.insert(aireberFiles).values({ userId: auth.user.id, path, name, content, mime, size, metadata: body.metadata && typeof body.metadata === "object" ? body.metadata : {} })
-            .onConflictDoUpdate({ target: [aireberFiles.userId, aireberFiles.path], set: { name, content, mime, size, updatedAt: new Date(), metadata: body.metadata && typeof body.metadata === "object" ? body.metadata : {} } }).returning();
-          await audit(auth.user.id, "SAVE_FILE", { path, size });
+          const mimeInput = clean(body.mime, 120) || "text/plain";
+          const mime = /^[a-z0-9][a-z0-9.+-]*\/[a-z0-9][a-z0-9.+-]*$/i.test(mimeInput) ? mimeInput.toLowerCase() : "application/octet-stream";
+          const checksum = createHash("sha256").update(content, "utf8").digest("hex");
+          const clientMetadata = body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata as Record<string, unknown> : {};
+          const metadata = { ...clientMetadata, checksum: { algorithm: "sha256", value: checksum } };
+          const [file] = await db.insert(aireberFiles).values({ userId: auth.user.id, path, name, content, mime, size, metadata })
+            .onConflictDoUpdate({ target: [aireberFiles.userId, aireberFiles.path], set: { name, content, mime, size, updatedAt: new Date(), metadata } }).returning();
+          await audit(auth.user.id, "SAVE_FILE", { path, size, checksum });
           return json(request, { ok: true, file }, { status: 201 });
         }
         if (action === "update-member") {
-          if (auth.user.role !== "admin") return fail(request, "Akses khusus administrator.", 403);
+          if (!hasPermission(auth.user.role, "members:manage")) return fail(request, "Izin members:manage diperlukan.", 403);
           const id = Number(body.id), plan = clean(body.plan, 24), status = clean(body.status, 24);
           const plans: Record<string, number> = { free: 30, creator: 500, pro: 3000, enterprise: 30000 };
           if (!Number.isSafeInteger(id) || id < 1 || !(plan in plans) || !["active", "suspended"].includes(status)) return fail(request, "Data keanggotaan tidak valid.", 400);

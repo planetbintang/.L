@@ -1139,3 +1139,34 @@ body {
 .production-chat-note { margin: 14px 12px; padding: 13px 10px; border-top: 1px solid var(--reber-border-light); display: grid; gap: 7px; color: var(--reber-text-muted); font-size: 10px; }
 .production-chat-note b { color: var(--reber-text-secondary); }
 .production-chat-note small { color: #80dfe9; }
+
+
+/* Prompt 210 — operational admin dashboard */
+.account-sidebar-navigation{display:flex;flex-direction:column;gap:6px}
+.account-sidebar-toggle{min-height:40px;padding:9px 12px;border:1px solid rgba(60,145,230,.38);background:rgba(10,47,86,.65);color:#cde8ff;text-align:left;cursor:pointer}
+.account-sidebar.is-collapsed .account-sidebar-navigation{display:none}
+.account-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;border:1px solid rgba(60,145,230,.35);background:rgba(10,47,86,.42);margin:14px 0}
+.account-admin-toolbar>div{display:grid;gap:4px}
+.account-admin-toolbar small{color:#9bb8d8;font-size:11px}
+.account-admin-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.account-admin-shortcuts button{min-height:42px;padding:9px 13px;border:1px solid rgba(60,155,245,.4);background:#0a2b55;color:#eaf6ff;cursor:pointer}
+@media(max-width:760px){.account-sidebar-toggle{grid-column:1/-1}.account-admin-toolbar{align-items:flex-start}.account-admin-shortcuts button{flex:1 1 100%}}
+
+.account-nav-group{display:grid;gap:5px;margin:3px 0 8px}
+.account-nav-group>small{padding:7px 12px 3px;color:#75a9d8;font-size:9px;font-weight:800;letter-spacing:.13em}
+
+/* Nested navigation controls after task grouping */
+.account-nav-group>button{background:transparent;border:1px solid transparent;color:#c5dcf5;text-align:left;padding:12px;cursor:pointer;min-height:44px}
+.account-nav-group>button.active{border-color:#168bdf;background:rgba(0,122,220,.18);color:#fff}
+.account-sidebar-navigation>button.account-logout{margin-top:12px;color:#ff9ca7;border-color:rgba(230,90,110,.3)}
+@media(max-width:760px){.account-sidebar-navigation{grid-column:1/-1}}
+
+
+/* Prompt 213 — scoped unified account search */
+.account-search-result{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(100,160,210,.2)}
+.account-search-result>div{display:grid;gap:5px;min-width:0}
+.account-search-result small{color:#75cce8;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.account-search-result b{color:#e8f4ff;overflow-wrap:anywhere}
+.account-search-result p{margin:0;color:#a9c0d9;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.account-search-result>button{flex:0 0 auto;min-height:38px;padding:8px 12px;border:1px solid rgba(60,155,245,.4);background:#0a2b55;color:#eaf6ff;cursor:pointer}
+@media(max-width:560px){.account-search-result{align-items:flex-start;flex-direction:column}.account-search-result>button{width:100%}}

@@ -6,6 +6,7 @@ import {
   integer,
   boolean,
   jsonb,
+  index,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
@@ -168,7 +169,7 @@ export const aireberSessions = pgTable("aireber_sessions", {
   expiresAt: timestamp("expires_at").notNull(),
   revokedAt: timestamp("revoked_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, (table) => [index("aireber_sessions_user_idx").on(table.userId)]);
 
 export const aireberFiles = pgTable("aireber_files", {
   id: serial().primaryKey(),
@@ -196,7 +197,7 @@ export const aireberAudit = pgTable("aireber_audit", {
   action: text().notNull(),
   detail: jsonb(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, (table) => [index("aireber_audit_owner_created_idx").on(table.userId, table.createdAt)]);
 
 
 /** AIREBER production membership and quota ledger. */
@@ -208,7 +209,7 @@ export const aireberUsage = pgTable("aireber_usage", {
   model: text(),
   metadata: jsonb(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, (table) => [index("aireber_usage_user_created_idx").on(table.userId, table.createdAt)]);
 
 export const aireberPlans = pgTable("aireber_plans", {
   id: serial().primaryKey(),
