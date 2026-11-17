@@ -8,17 +8,20 @@ Kode dan konfigurasi instalasi berada di branch io. Ini belum berarti server sud
 
 ## Integrasi RILEMANAJER
 
-GALERI menggunakan direktori data RILEMANAJER pada REIC Server sebagai storage backend lokal yang dibatasi namespace. Tidak ada endpoint HTTP RILEMANAJER yang diasumsikan atau dibuat-buat.
+GALERI menggunakan mesin penyimpanan bersama `rilemanajer/core/storage-engine.mjs` melalui API streaming dan pembacaan stream. Database PostgreSQL tetap menjadi sumber otoritatif untuk identitas, kepemilikan, kuota akun, audit, dan status publikasi.
 
-- Root penyimpanan dikonfigurasi melalui `RILEMANAJER_STORAGE_ROOT`.
-- Nilai produksi yang disiapkan: `/srv/planetbintang/rilemanajer/data/galeri`.
-- Media galeri disimpan di `media/{userId}/{mediaId}`.
-- Berkas pribadi akun disimpan di `data/{userId}/{fileId}`.
-- PostgreSQL tetap menyimpan metadata, kepemilikan, kuota, audit, dan status publikasi.
+- Root kanonis: `RILEMANAJER_STORAGE_ROOT=/srv/planetbintang/rilemanajer/data`.
+- Namespace fisik GALERI: `<RILEMANAJER_STORAGE_ROOT>/galeri/`.
+- Media: `galeri/media/{userId}/{mediaId}`; file privat: `galeri/data/{userId}/{fileId}`.
+- Nilai lama `RILEMANAJER_STORAGE_ROOT=/srv/planetbintang/rilemanajer/data` tetap didukung: server menormalkannya ke parent `data` sehingga path objek lama tetap sama dan tidak dipindahkan.
+- `GALERI_STORAGE_DIR` hanya fallback kompatibilitas filesystem langsung. Konfigurasi baru harus memakai root RILEMANAJER kanonis.
+- Upload menggunakan `putObjectStream()`: ukuran aktual, batas maksimum, panjang metadata, signature media, indeks checksum, dan penulisan atomik diperiksa sebelum objek menjadi terlihat.
+- Pembacaan konten memakai `createObjectReadStream()`; penghapusan kompensasi memakai `deleteObject()`. Objek lama yang belum memiliki indeks tetap dapat dibaca melalui path namespace yang sama.
+- PostgreSQL tetap mengunci kuota akun dan mencatat `uploaded_at`; jika transaksi kuota gagal, objek dan indeks yang baru dibuat dibersihkan.
 - Draft/review/archived tetap privat; feed publik hanya mengirim media published dengan upload lengkap.
-- Proses systemd berjalan sebagai user `galeri`; direktori data harus dapat ditulis user tersebut dan tidak boleh berada di web root.
+- Proses systemd berjalan sebagai user `galeri`; direktori namespace harus dapat ditulis user tersebut dan berada di luar web root.
 
-Jalur RILEMANAJER yang ada di repositori terkait saat ini merupakan entry point kompatibilitas ke File Manajer lama, bukan API storage server yang tervalidasi. Karena itu integrasi tahap ini memakai filesystem REIC bersama pada server yang sama. Jika kelak RILEMANAJER menyediakan API resmi, adapter dapat diarahkan ke API tersebut tanpa mengubah kontrak metadata GALERI.
+Tidak ada migrasi atau penghapusan objek lama pada integrasi ini. File key dan layout fisik yang telah digunakan oleh GALERI dipertahankan; RILEMANAJER menambahkan indeks metadata dan menjadi satu-satunya jalur upload/baca baru ketika root kanonis dikonfigurasi.
 
 ## Komponen
 
