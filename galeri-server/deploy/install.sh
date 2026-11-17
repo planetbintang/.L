@@ -41,6 +41,11 @@ install -d -o root -g galeri -m 0750 "$(dirname "$ENV_FILE")"
 chown root:galeri "$ENV_FILE"; chmod 0640 "$ENV_FILE"
 install -d -o galeri -g galeri -m 0750 "$STORAGE_DIR" "$STORAGE_DIR/media" "$STORAGE_DIR/data"
 chown -R galeri:galeri "$STORAGE_DIR"
+if [[ -n "${RILEMANAJER_STORAGE_ROOT:-}" ]]; then
+  install -d -o root -g root -m 0755 "$RILE_DATA_ROOT/.index"
+  install -d -o galeri -g galeri -m 0750 "$RILE_DATA_ROOT/.index/galeri"
+  chown -R galeri:galeri "$RILE_DATA_ROOT/.index/galeri"
+fi
 chown -R root:galeri "$APP_DIR"
 cd "$APP_DIR"
 npm install --omit=dev --ignore-scripts
