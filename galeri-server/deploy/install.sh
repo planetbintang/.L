@@ -19,12 +19,22 @@ if ! command -v psql >/dev/null; then echo "PostgreSQL client (psql) wajib dipas
 set -a
 source "$ENV_FILE"
 set +a
-STORAGE_DIR="${RILEMANAJER_STORAGE_ROOT:-${GALERI_STORAGE_DIR:-}}"
-if [[ -z "$STORAGE_DIR" ]]; then echo "RILEMANAJER_STORAGE_ROOT wajib diisi."; exit 1; fi
-case "$STORAGE_DIR" in
-  /srv/planetbintang/rilemanajer/data/*) ;;
-  *) echo "Storage harus berada di namespace data RILEMANAJER (/srv/planetbintang/rilemanajer/data/...)."; exit 1 ;;
-esac
+if [[ -n "${RILEMANAJER_STORAGE_ROOT:-}" ]]; then
+  RILE_DATA_ROOT="$RILEMANAJER_STORAGE_ROOT"
+  case "$RILE_DATA_ROOT" in
+    /srv/planetbintang/rilemanajer/data) ;;
+    /srv/planetbintang/rilemanajer/data/galeri) RILE_DATA_ROOT="${RILE_DATA_ROOT%/galeri}" ;;
+    *) echo "RILEMANAJER_STORAGE_ROOT harus menunjuk root bersama /srv/planetbintang/rilemanajer/data (atau path namespace lama .../data/galeri)."; exit 1 ;;
+  esac
+  STORAGE_DIR="$RILE_DATA_ROOT/galeri"
+else
+  STORAGE_DIR="${GALERI_STORAGE_DIR:-}"
+  if [[ -z "$STORAGE_DIR" ]]; then echo "RILEMANAJER_STORAGE_ROOT wajib diisi."; exit 1; fi
+  case "$STORAGE_DIR" in
+    /srv/planetbintang/rilemanajer/data/*) ;;
+    *) echo "GALERI_STORAGE_DIR kompatibilitas harus berada di bawah root data RILEMANAJER."; exit 1 ;;
+  esac
+fi
 
 id galeri >/dev/null 2>&1 || useradd --system --home-dir /nonexistent --shell /usr/sbin/nologin galeri
 install -d -o root -g galeri -m 0750 "$(dirname "$ENV_FILE")"
