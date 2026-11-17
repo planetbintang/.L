@@ -96,3 +96,10 @@ Library [vendordomain/reic](./reic/README.md) adds 36 manual REIC components in 
 - 250 file fisik pada `dns-management/modules/076-*` sampai `100-*`, masing-masing 10 file: dua `.reic`, `.reicss`, `.reicjs`, `.reicdb`, dan `.reicg`.
 - Registry: `dns-management/registry.json`; UI: `index.html`, `dns.css`, `dns.js`.
 - Endpoint DNS Cloudflare yang tersedia masih administratif dan menggunakan `ADMIN_TOKEN` server-side, bukan sesi tenant. Jangan membuka secret ke browser. Operasi DNS multi-tenant memerlukan endpoint session-scoped, verifikasi domain, pemetaan zona per tenant, role check, dan audit.
+
+## SSL & Security 101–125
+
+- **[SSL & Security Center](./ssl-security/index.html)** — 25 workspace khusus sertifikat, CSR, instalasi, renewal, validasi domain, monitoring, TLS, security headers, CA, certificate chain, key references, audit, dan log.
+- **250 file modul** (10 per menu) beserta 25 halaman workspace interaktif, manifest, skema data, controller, service, token desain, dan pengujian.
+- **API tenant-scoped** tersedia pada `/api/hosting/ssl/{module-slug}` untuk menyimpan metadata draft ke PostgreSQL dan File Manager; terapkan migration `backend/migrations/005_ssl_security.sql` terlebih dahulu.
+- Operasi penerbitan/instalasi sertifikat, ACME, TLS probe, dan perubahan konfigurasi server tetap dinonaktifkan sampai CA/provider adapter, secrets server-side, verifikasi domain, approval, dan audit produksi tersedia.
