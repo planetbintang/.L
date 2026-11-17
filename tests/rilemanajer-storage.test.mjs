@@ -85,6 +85,8 @@ test('streams objects atomically and exposes a bounded read stream', async () =>
   const chunks = [];
   for await (const chunk of opened.stream) chunks.push(chunk);
   assert.equal(Buffer.concat(chunks).toString(), payload.toString());
+  const listed = await storage.listObjects({ namespace: 'galeri', prefix: 'media/stream-user' });
+  assert.equal(listed.some(item => item.key === key && item.sha256 === saved.sha256), true);
 });
 
 test('stream upload rejects mismatched lengths and removes its temporary file', async () => {
@@ -157,4 +159,20 @@ test('stream upload enforces namespace quota before commit', async () => {
     error => error.status === 413
   );
   assert.equal((await storage.inspectCapacity('snaps')).usedBytes, 3);
+});
+
+
+test('stream upload enforces the actual byte limit before commit', async () => {
+  const key = 'media/stream-user/oversize.bin';
+  await assert.rejects(
+    () => storage.putObjectStream({
+      namespace: 'galeri',
+      key,
+      stream: Readable.from([Buffer.from('12345')]),
+      maxBytes: 4,
+      expectedBytes: 5
+    }),
+    error => error.status === 413
+  );
+  await assert.rejects(() => storage.getObject({ namespace: 'galeri', key }), { code: 'ENOENT' });
 });
