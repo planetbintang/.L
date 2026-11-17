@@ -1,0 +1,3 @@
+export const system={"id":159,"name":"Page Builder","slug":"page-builder","description":"Menyusun halaman dari blok yang dapat dipindah.","category":"Website & CMS"};
+export function mount(root,api){if(!root)return;root.dataset.systemId="159";root.querySelector('[data-action="refresh"]')?.addEventListener('click',()=>api.refresh(system));root.querySelector('[data-action="create"]')?.addEventListener('click',()=>api.create(system));}
+export const actions=["list","create","read","update","archive","export"];

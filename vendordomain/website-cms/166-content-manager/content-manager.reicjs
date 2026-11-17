@@ -1,0 +1,2 @@
+export const system={"id":166,"name":"Content Manager","slug":"content-manager","description":"Mengelola artikel, halaman, dan status publikasi.","category":"Website & CMS"};
+export function mount(root,api){if(!root)return;root.dataset.systemId="166";root.querySelector('[data-action="refresh"]')?.addEventListener('click',()=>api.refresh(system));root.querySelector('[data-action="create"]')?.addEventListener('click',()=>api.create(system));}

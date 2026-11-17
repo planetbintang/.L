@@ -1,0 +1,2 @@
+export const system={"id":170,"name":"Website Deployment","slug":"website-deployment","description":"Menyiapkan build dan riwayat deployment.","category":"Website & CMS"};
+export function mount(root,api){if(!root)return;root.dataset.systemId="170";root.querySelector('[data-action="refresh"]')?.addEventListener('click',()=>api.refresh(system));root.querySelector('[data-action="create"]')?.addEventListener('click',()=>api.create(system));}

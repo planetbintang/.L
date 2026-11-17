@@ -1,0 +1,2 @@
+export const system={"id":156,"name":"Website Themes","slug":"website-themes","description":"Mengatur tema, warna, tipografi, dan tampilan.","category":"Website & CMS"};
+export function mount(root,api){if(!root)return;root.dataset.systemId="156";root.querySelector('[data-action="refresh"]')?.addEventListener('click',()=>api.refresh(system));root.querySelector('[data-action="create"]')?.addEventListener('click',()=>api.create(system));}

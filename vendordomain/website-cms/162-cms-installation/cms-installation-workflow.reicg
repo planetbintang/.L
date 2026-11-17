@@ -1,0 +1,8 @@
+graph "CMS Installation" {
+ id: 162
+ entry: workspace
+ nodes: [dashboard, workspace, validation, persistence, audit]
+ edges: [dashboard -> workspace, workspace -> validation, validation -> persistence, persistence -> audit]
+ roles: [owner, administrator, editor, viewer]
+ persistence: backend-adapter-required
+}

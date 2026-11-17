@@ -1,0 +1,2 @@
+export const system={"id":155,"name":"Website Templates","slug":"website-templates","description":"Menelusuri dan menerapkan template website.","category":"Website & CMS"};
+export function mount(root,api){if(!root)return;root.dataset.systemId="155";root.querySelector('[data-action="refresh"]')?.addEventListener('click',()=>api.refresh(system));root.querySelector('[data-action="create"]')?.addEventListener('click',()=>api.create(system));}

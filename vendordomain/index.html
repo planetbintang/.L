@@ -333,4 +333,5 @@ renderCart();updateEstimate();loadFeatures();if(location.hash==='#api')showApi()
 (()=>{document.querySelectorAll('[data-vd-module-card]').forEach(card=>card.addEventListener('click',()=>{const moduleName=card.getAttribute('data-vd-module-card');const search=document.getElementById('featureSearch');const moduleSelect=document.getElementById('featureModule');if(moduleSelect){moduleSelect.value='';moduleSelect.dispatchEvent(new Event('change',{bubbles:true}));}if(search){search.value=moduleName;search.dispatchEvent(new Event('input',{bubbles:true}));}const target=document.getElementById('modules');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),0);}));})();
 </script>
 
+<script src="./website-cms-center.js" defer></script>
 </body></html>

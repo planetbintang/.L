@@ -1,0 +1,12 @@
+{
+  "table": "media-library",
+  "primaryKey": "id",
+  "indexes": [
+    "status",
+    "projectId",
+    "ownerId",
+    "updatedAt"
+  ],
+  "tenantScoped": true,
+  "backup": "backend-required"
+}

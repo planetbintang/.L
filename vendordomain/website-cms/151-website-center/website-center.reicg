@@ -1,0 +1,8 @@
+graph "Website Center" {
+ id: 151
+ entry: dashboard
+ nodes: [dashboard, workspace, validation, persistence, audit]
+ edges: [dashboard -> workspace, workspace -> validation, validation -> persistence, persistence -> audit]
+ roles: [owner, administrator, editor, viewer]
+ persistence: backend-adapter-required
+}
