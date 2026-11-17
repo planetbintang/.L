@@ -103,3 +103,8 @@ Library [vendordomain/reic](./reic/README.md) adds 36 manual REIC components in 
 - **250 file modul** (10 per menu) beserta 25 halaman workspace interaktif, manifest, skema data, controller, service, token desain, dan pengujian.
 - **API tenant-scoped** tersedia pada `/api/hosting/ssl/{module-slug}` untuk menyimpan metadata draft ke PostgreSQL dan File Manager; terapkan migration `backend/migrations/005_ssl_security.sql` terlebih dahulu.
 - Operasi penerbitan/instalasi sertifikat, ACME, TLS probe, dan perubahan konfigurasi server tetap dinonaktifkan sampai CA/provider adapter, secrets server-side, verifikasi domain, approval, dan audit produksi tersedia.
+
+
+## Sistem Aktif 001–125
+
+Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `systems/NNN-slug/` (2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, 2 REICG). Halaman 001–100 dipertahankan; 101–125 menggunakan workspace SSL & Security. DetailPath registry diarahkan ke `pages/NNN-slug.html`. Jalankan migration backend `006_active_systems_001_125.sql` untuk penyimpanan tenant.

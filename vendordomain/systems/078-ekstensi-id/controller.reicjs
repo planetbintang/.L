@@ -1,0 +1,2 @@
+export const system078=Object.freeze({id:78,code:"078",slug:"ekstensi-id",name:"Ekstensi .id"});
+export function validate078(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

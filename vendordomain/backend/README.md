@@ -57,3 +57,7 @@ After adding `DATABASE_URL` and applying migrations, verify health, registration
 ## SSL & Security API
 
 Apply migration `migrations/005_ssl_security.sql` after migrations 001–004. Authenticated tenant-scoped endpoints are `GET/POST /api/hosting/ssl/{module-slug}` and `PUT/DELETE /api/hosting/ssl/{module-slug}/{resource-id}` for module slugs 101–125. Writes require an Owner/Admin/Operator role via the existing role guard. Records are stored in PostgreSQL and mirrored to the tenant File Manager namespace. These endpoints store metadata drafts only; they do not issue certificates, execute ACME challenges, install certificates, change TLS settings, or modify server configuration. Secret-like fields and PEM/private-key material are rejected.
+
+## Active Systems 001–125
+
+Apply `migrations/006_active_systems_001_125.sql`. Authenticated tenant-scoped endpoints: `GET/POST /api/hosting/systems/{001..125}` and `PUT/DELETE /api/hosting/systems/{001..125}/{uuid}`. Writes use the existing role guard. Data is stored in PostgreSQL and mirrored to the tenant File Manager. This is metadata/draft CRUD, not a live registrar, DNS, CA, or hosting mutation adapter.

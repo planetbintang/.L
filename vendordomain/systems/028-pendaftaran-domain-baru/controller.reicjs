@@ -1,0 +1,2 @@
+export const system028=Object.freeze({id:28,code:"028",slug:"pendaftaran-domain-baru",name:"Pendaftaran Domain Baru"});
+export function validate028(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

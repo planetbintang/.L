@@ -1,0 +1,2 @@
+export const system032=Object.freeze({id:32,code:"032",slug:"saran-nama-domain-ai",name:"Saran Nama Domain AI"});
+export function validate032(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

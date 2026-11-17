@@ -1,0 +1,2 @@
+export const system019=Object.freeze({id:19,code:"019",slug:"dashboard-multi-proyek",name:"Dashboard Multi-Proyek"});
+export function validate019(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

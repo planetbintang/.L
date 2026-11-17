@@ -1,0 +1,2 @@
+export const system004=Object.freeze({id:4,code:"004",slug:"pencarian-seluruh-menu",name:"Pencarian Seluruh Menu"});
+export function validate004(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

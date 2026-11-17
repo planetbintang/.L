@@ -1,0 +1,5 @@
+shared_table: vendordomain_system_records
+feature_code: 43
+tenant_scope: tenant_id
+fields: id(uuid), resource_name(varchar 253), detail(varchar 1000), status(enum), metadata(jsonb), created_by(uuid), timestamps
+secret_policy: never store private keys, tokens, passwords, PEM, PFX, or credentials

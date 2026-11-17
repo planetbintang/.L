@@ -1,0 +1,2 @@
+export const system069=Object.freeze({id:69,code:"069",slug:"keyword-domain",name:"Keyword Domain"});
+export function validate069(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

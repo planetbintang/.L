@@ -1,0 +1,2 @@
+export const system097=Object.freeze({id:97,code:"097",slug:"status-dukungan-vendor",name:"Status Dukungan Vendor"});
+export function validate097(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

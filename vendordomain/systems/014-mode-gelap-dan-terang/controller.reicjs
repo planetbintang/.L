@@ -1,0 +1,2 @@
+export const system014=Object.freeze({id:14,code:"014",slug:"mode-gelap-dan-terang",name:"Mode Gelap dan Terang"});
+export function validate014(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}

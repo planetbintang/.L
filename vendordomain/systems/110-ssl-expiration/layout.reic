@@ -1,0 +1,10 @@
+system: "ssl-expiration"
+code: "110"
+header: "VendorDomain / Sistem 110 / SSL Expiration"
+regions:
+ - overview: tenant, environment, status
+ - workspace: "Deteksi sertifikat kedaluwarsa dan ambang peringatan. Domain sertifikat; Tanggal berakhir dan severity"
+ - activity: audit history
+ - actions: validate, save draft, export
+responsive: true
+accessibility: labelled controls, keyboard navigation, 44px targets

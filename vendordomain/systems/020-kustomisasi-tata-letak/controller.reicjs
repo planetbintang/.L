@@ -1,0 +1,2 @@
+export const system020=Object.freeze({id:20,code:"020",slug:"kustomisasi-tata-letak",name:"Kustomisasi Tata Letak"});
+export function validate020(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}
