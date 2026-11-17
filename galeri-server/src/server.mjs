@@ -14,9 +14,20 @@ const STORAGE_ROOT = process.env.RILEMANAJER_STORAGE_ROOT || process.env.GALERI_
 for (const [key, value] of [['DATABASE_URL', process.env.DATABASE_URL], ['RILEMANAJER_STORAGE_ROOT (atau GALERI_STORAGE_DIR untuk kompatibilitas)', STORAGE_ROOT]]) {
   if (!value) throw new Error(`Missing environment variable: ${key}`);
 }
+const USE_RILEMANAJER = Boolean(process.env.RILEMANAJER_STORAGE_ROOT);
+const CONFIGURED_STORAGE = path.resolve(STORAGE_ROOT);
+const LEGACY_NAMESPACE_ROOT = USE_RILEMANAJER &&
+  path.basename(CONFIGURED_STORAGE) === 'galeri' &&
+  path.basename(path.dirname(CONFIGURED_STORAGE)) === 'data';
+const RILEMANAJER_ROOT = USE_RILEMANAJER
+  ? (LEGACY_NAMESPACE_ROOT ? path.dirname(CONFIGURED_STORAGE) : CONFIGURED_STORAGE)
+  : null;
+if (USE_RILEMANAJER) process.env.RILEMANAJER_STORAGE_ROOT = RILEMANAJER_ROOT;
+const STORAGE = USE_RILEMANAJER ? path.join(RILEMANAJER_ROOT, 'galeri') : CONFIGURED_STORAGE;
+const storageEngine = USE_RILEMANAJER ? await import('../../rilemanajer/core/storage-engine.mjs') : null;
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10, ssl: process.env.PGSSL === 'true' ? { rejectUnauthorized: true } : undefined });
 const PORT = Number(process.env.PORT || 8787), HOST = process.env.HOST || '127.0.0.1';
-const STORAGE = path.resolve(STORAGE_ROOT), STORAGE_PROVIDER = process.env.RILEMANAJER_STORAGE_ROOT ? 'RILEMANAJER' : 'REIC_LOCAL_COMPAT';
+const STORAGE_PROVIDER = USE_RILEMANAJER ? 'RILEMANAJER' : 'REIC_LOCAL_COMPAT';
 const MAX_UPLOAD = Number(process.env.MAX_UPLOAD_BYTES || 50 * 1024 * 1024);
 const SESSION_HOURS = Number(process.env.SESSION_TTL_HOURS || 168), COOKIE_SECURE = process.env.COOKIE_SECURE !== 'false';
 const origins = new Set((process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean));
@@ -45,42 +56,80 @@ function isAdmin(u){return u?.role==='admin'} function isEditor(u){return u?.rol
 function originAllowed(req){const origin=req.headers.origin;return !origin||origins.has(origin)}
 function safeMime(value){return /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/.test(String(value||''))}
 const storagePath = key => resolveStoragePath(STORAGE, key);
-async function validMediaSignature(target,mime){const h=await open(target,'r');try{const b=Buffer.alloc(16);await h.read(b,0,b.length,0);if(mime==='image/jpeg')return b[0]===0xff&&b[1]===0xd8&&b[2]===0xff;if(mime==='image/png')return b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));if(mime==='image/gif')return b.toString('ascii',0,3)==='GIF';if(mime==='image/webp')return b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP';if(mime==='video/webm')return b.subarray(0,4).equals(Buffer.from([0x1a,0x45,0xdf,0xa3]));if(mime==='video/mp4'||mime==='video/quicktime')return b.toString('ascii',4,8)==='ftyp';return false}finally{await h.close()}}
+function validMediaSignature(b,mime){if(!Buffer.isBuffer(b))return false;if(mime==='image/jpeg')return b[0]===0xff&&b[1]===0xd8&&b[2]===0xff;if(mime==='image/png')return b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));if(mime==='image/gif')return b.toString('ascii',0,3)==='GIF';if(mime==='image/webp')return b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP';if(mime==='video/webm')return b.subarray(0,4).equals(Buffer.from([0x1a,0x45,0xdf,0xa3]));if(mime==='video/mp4'||mime==='video/quicktime')return b.toString('ascii',4,8)==='ftyp';return false}
+async function validMediaSignatureFile(target,mime){const h=await open(target,'r');try{const b=Buffer.alloc(16);await h.read(b,0,b.length,0);return validMediaSignature(b,mime)}finally{await h.close()}}
 async function streamUpload(req,res,{id,userId,kind}) {
  const q=kind==='media'
-  ? await pool.query('SELECT id,storage_key,size_bytes,mime_type FROM galeri.media WHERE id=$1 AND owner_id=$2',[id,userId])
-  : await pool.query('SELECT id,storage_key,size_bytes,mime_type FROM galeri.files WHERE id=$1 AND user_id=$2',[id,userId]);
+  ? await pool.query('SELECT id,storage_key,size_bytes,mime_type,original_name FROM galeri.media WHERE id=$1 AND owner_id=$2',[id,userId])
+  : await pool.query('SELECT id,storage_key,size_bytes,mime_type,original_name FROM galeri.files WHERE id=$1 AND user_id=$2',[id,userId]);
  if(!q.rowCount)return json(res,404,{error:'Berkas tidak ditemukan'});
  const file=q.rows[0],expected=Number(file.size_bytes),declared=Number(req.headers['content-length']||0);
  if(!Number.isSafeInteger(expected)||expected<1||expected>MAX_UPLOAD||declared!==expected)return json(res,400,{error:'Ukuran upload tidak sesuai metadata'});
- const target=storagePath(file.storage_key);await mkdir(path.dirname(target),{recursive:true});
- let opened=false;const out=createWriteStream(target,{flags:'wx'});out.once('open',()=>opened=true);
- try{await pipeline(req,out)}catch(error){if(opened)await unlink(target).catch(()=>{});throw error}
- const info=await stat(target);if(info.size!==expected){await unlink(target);return json(res,400,{error:'Ukuran file hasil upload tidak cocok'})}
- if(kind==='media'){
-  if(!await validMediaSignature(target,file.mime_type)){await unlink(target);return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'})}
-  const client=await pool.connect();try{await client.query('BEGIN');const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){await client.query('ROLLBACK');await unlink(target);return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'})}await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);await client.query('UPDATE galeri.media SET uploaded_at=now() WHERE id=$1',[id]);await client.query('COMMIT')}catch(e){await client.query('ROLLBACK');await unlink(target).catch(()=>{});throw e}finally{client.release()}
- }else{
-  const client=await pool.connect();
+ const target=storagePath(file.storage_key);
+ if(storageEngine){
   try{
-   await client.query('BEGIN');
-   const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);
-   if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){
-    await client.query('ROLLBACK');await unlink(target).catch(()=>{});
-    return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'});
-   }
-   await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);
-   await client.query('COMMIT');
-  }catch(error){await client.query('ROLLBACK');await unlink(target).catch(()=>{});throw error}
-  finally{client.release()}
+   await storageEngine.putObjectStream({
+    namespace:'galeri',
+    key:file.storage_key,
+    stream:req,
+    contentType:file.mime_type||'application/octet-stream',
+    metadata:{ownerId:userId,recordId:id,kind,originalName:file.original_name||'media'},
+    maxBytes:MAX_UPLOAD,
+    expectedBytes:expected,
+    validateHeader:kind==='media'?(header)=>validMediaSignature(header,file.mime_type):undefined
+   });
+  }catch(error){
+   if(error.code==='EEXIST')return json(res,409,{error:'Berkas ini sudah memiliki unggahan. Buat draf baru untuk mengganti konten.'});
+   if(error.status===415)return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'});
+   if(error.status===400)return json(res,400,{error:error.message});
+   if(error.status===413)return json(res,413,{error:error.message});
+   throw error;
+  }
+ }else{
+  await mkdir(path.dirname(target),{recursive:true});
+  let opened=false;const out=createWriteStream(target,{flags:'wx'});out.once('open',()=>opened=true);
+  try{await pipeline(req,out)}catch(error){if(opened)await unlink(target).catch(()=>{});throw error}
+  const info=await stat(target);
+  if(info.size!==expected){await unlink(target);return json(res,400,{error:'Ukuran file hasil upload tidak cocok'})}
+  if(kind==='media'&&!await validMediaSignatureFile(target,file.mime_type)){await unlink(target);return json(res,415,{error:'Isi berkas tidak sesuai MIME image/video yang diizinkan'})}
  }
+ const removeStored=async()=>{
+  if(storageEngine){
+   try{await storageEngine.deleteObject({namespace:'galeri',key:file.storage_key})}
+   catch(error){console.error('[GALERI] storage rollback failed',error)}
+  }else await unlink(target).catch(()=>{});
+ };
+ const client=await pool.connect();
+ try{
+  await client.query('BEGIN');
+  const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);
+  if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){
+   await client.query('ROLLBACK');
+   await removeStored();
+   return json(res,413,{error:'Kuota penyimpanan tidak mencukupi'});
+  }
+  await client.query('UPDATE galeri.storage_quotas SET used_bytes=used_bytes+$2,updated_at=now() WHERE user_id=$1',[userId,expected]);
+  if(kind==='media')await client.query('UPDATE galeri.media SET uploaded_at=now() WHERE id=$1',[id]);
+  await client.query('COMMIT');
+ }catch(error){
+  await client.query('ROLLBACK').catch(()=>{});
+  await removeStored();
+  throw error;
+ }finally{client.release()}
  await audit(userId,kind==='media'?'media.uploaded':'file.uploaded',{fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
  return json(res,201,{ok:true,fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
 }
 async function sendStored(res,file,{inline=false,cache='private, no-store'}={}) {
- const target=storagePath(file.storage_key);const info=await stat(target);
- res.writeHead(200,{'content-type':file.mime_type,'content-length':String(info.size),'content-disposition':inline?'inline':`attachment; filename*=UTF-8''${encodeURIComponent(file.original_name||file.title||'media')}`,'x-content-type-options':'nosniff','cache-control':cache,'cross-origin-resource-policy':'cross-origin'});
- createReadStream(target).pipe(res);
+ let stream,bytes;
+ if(storageEngine){
+  const stored=await storageEngine.createObjectReadStream({namespace:'galeri',key:file.storage_key});
+  stream=stored.stream;bytes=stored.bytes;
+ }else{
+  const target=storagePath(file.storage_key),info=await stat(target);
+  stream=createReadStream(target);bytes=info.size;
+ }
+ res.writeHead(200,{'content-type':file.mime_type,'content-length':String(bytes),'content-disposition':inline?'inline':`attachment; filename*=UTF-8''${encodeURIComponent(file.original_name||file.title||'media')}`,'x-content-type-options':'nosniff','cache-control':cache,'cross-origin-resource-policy':'cross-origin'});
+ stream.on('error',error=>res.destroy(error));stream.pipe(res);
 }
 const server=http.createServer(async(req,res)=>{
  try{
