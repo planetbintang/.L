@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.wildcard-ssl
+route: /vendordomain/ssl-security/wildcard-ssl
+feature_id: 111
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Domain induk, cakupan subdomain, DNS challenge.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

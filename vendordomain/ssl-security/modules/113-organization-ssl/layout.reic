@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.organization-ssl
+route: /vendordomain/ssl-security/organization-ssl
+feature_id: 113
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Identitas badan usaha, kontak, dokumen.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

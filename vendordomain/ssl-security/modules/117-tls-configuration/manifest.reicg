@@ -1,0 +1,26 @@
+{
+  "id": 117,
+  "code": "117",
+  "name": "TLS Configuration",
+  "slug": "tls-configuration",
+  "module": "SSL & Security",
+  "description": "Kebijakan versi protokol dan cipher suite TLS.",
+  "layout": "TLS minimum, cipher policy, ALPN.",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "data.reicdb",
+    "schema.reicdb",
+    "styles.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantScoped": true,
+    "secretHandling": "Private keys and provider credentials remain server-side, never browser storage or repository.",
+    "liveOperations": "Disabled until provider adapter, approval and audit are configured."
+  }
+}

@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.ssl-installation
+route: /vendordomain/ssl-security/ssl-installation
+feature_id: 105
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Wizard pra-pemeriksaan, staging, verifikasi, rollback.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

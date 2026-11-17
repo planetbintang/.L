@@ -1,0 +1,26 @@
+{
+  "id": 124,
+  "code": "124",
+  "name": "Security Audit",
+  "slug": "security-audit",
+  "module": "SSL & Security",
+  "description": "Checklist audit konfigurasi SSL/TLS dan keamanan web.",
+  "layout": "Kontrol, bukti, temuan, severity, remediasi.",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "data.reicdb",
+    "schema.reicdb",
+    "styles.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantScoped": true,
+    "secretHandling": "Private keys and provider credentials remain server-side, never browser storage or repository.",
+    "liveOperations": "Disabled until provider adapter, approval and audit are configured."
+  }
+}

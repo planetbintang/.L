@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.domain-validation
+route: /vendordomain/ssl-security/domain-validation
+feature_id: 114
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Metode challenge, bukti kontrol, hasil.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

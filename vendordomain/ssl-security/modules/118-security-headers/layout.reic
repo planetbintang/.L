@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.security-headers
+route: /vendordomain/ssl-security/security-headers
+feature_id: 118
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: HSTS, CSP, X-Content-Type-Options, Referrer-Policy.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

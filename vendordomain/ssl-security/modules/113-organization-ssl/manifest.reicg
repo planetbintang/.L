@@ -1,0 +1,26 @@
+{
+  "id": 113,
+  "code": "113",
+  "name": "Organization SSL",
+  "slug": "organization-ssl",
+  "module": "SSL & Security",
+  "description": "Metadata organisasi untuk validasi sertifikat OV.",
+  "layout": "Identitas badan usaha, kontak, dokumen.",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "data.reicdb",
+    "schema.reicdb",
+    "styles.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantScoped": true,
+    "secretHandling": "Private keys and provider credentials remain server-side, never browser storage or repository.",
+    "liveOperations": "Disabled until provider adapter, approval and audit are configured."
+  }
+}

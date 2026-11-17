@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.private-key
+route: /vendordomain/ssl-security/private-key
+feature_id: 121
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Key ID, secret manager, hak akses.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

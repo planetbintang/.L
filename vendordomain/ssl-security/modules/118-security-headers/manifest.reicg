@@ -1,0 +1,26 @@
+{
+  "id": 118,
+  "code": "118",
+  "name": "Security Headers",
+  "slug": "security-headers",
+  "module": "SSL & Security",
+  "description": "Penyusunan header keamanan HTTP.",
+  "layout": "HSTS, CSP, X-Content-Type-Options, Referrer-Policy.",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "data.reicdb",
+    "schema.reicdb",
+    "styles.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantScoped": true,
+    "secretHandling": "Private keys and provider credentials remain server-side, never browser storage or repository.",
+    "liveOperations": "Disabled until provider adapter, approval and audit are configured."
+  }
+}

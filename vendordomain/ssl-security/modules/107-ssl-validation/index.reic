@@ -1,0 +1,7 @@
+# 107 · SSL Validation
+
+Tujuan: Validasi kontrol domain melalui DNS, HTTP, atau TLS-ALPN.
+
+Layout: Challenge, token, bukti, dan status.
+
+Operasi dimulai sebagai draft. Operasi CA, DNS, server, atau load balancer hanya melalui backend terautentikasi setelah pemeriksaan tenant, role, persetujuan, dan adapter provider tersedia.

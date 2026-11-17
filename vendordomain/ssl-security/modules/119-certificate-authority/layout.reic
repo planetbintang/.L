@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.certificate-authority
+route: /vendordomain/ssl-security/certificate-authority
+feature_id: 119
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: Nama CA, trust store, kebijakan, masa berlaku.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets

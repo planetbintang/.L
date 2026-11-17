@@ -1,0 +1,11 @@
+layout: vendordomain.ssl-security.tls-configuration
+route: /vendordomain/ssl-security/tls-configuration
+feature_id: 117
+mode: responsive-dashboard
+regions:
+ - header: breadcrumb, title, environment, API status
+ - summary: status, risk, pending approvals
+ - workspace: TLS minimum, cipher policy, ALPN.
+ - activity: audit events and validation results
+interactions: search, filter, create draft, validate, audit history
+accessibility: labelled controls, keyboard navigation, 44px minimum targets
