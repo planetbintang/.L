@@ -1,0 +1,22 @@
+{
+  "schema": "PB.VENDORDOMAIN.REICG.TEST/1",
+  "code": 250,
+  "cases": [
+    {
+      "name": "manifest-has-code",
+      "assert": "manifest.code === featureCode"
+    },
+    {
+      "name": "schema-tenant-scoped",
+      "assert": "schema.tenantScoped === true"
+    },
+    {
+      "name": "secret-fields-blocked",
+      "assert": "secretFieldsBlocked includes credentials"
+    },
+    {
+      "name": "provider-writes-denied",
+      "assert": "providerMode is not enabled by default"
+    }
+  ]
+}

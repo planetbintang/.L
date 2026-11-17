@@ -1,0 +1,2 @@
+export const module231=Object.freeze({"code":231,"name":"REIC Converter","description":"Mengonversi JSON, YAML, CSV, dan teks terstruktur melalui alur validasi.","layout":"Input, opsi, dan output","workspace":"../reic-engine/workspace.html?module=231","actions":["inspect","validate","save-local","export"],"providerMode":"read-only-until-configured","tenantScoped":true});
+export function validate231(value){return value&&typeof value==="object"&&!Array.isArray(value)?{valid:true}:{valid:false,error:"Data harus berupa objek JSON."};}

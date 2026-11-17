@@ -1,0 +1,13 @@
+REIC/1
+CODE: 248
+NAME: REIC Deployment
+DOMAIN: REIC ENGINE
+DESCRIPTION: Menyiapkan rilis dan menampilkan riwayat deployment yang tersedia.
+LAYOUT: Konfigurasi rilis
+WORKSPACE: ../reic-engine/workspace.html?module=248
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

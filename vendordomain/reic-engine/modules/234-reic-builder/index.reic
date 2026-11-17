@@ -1,0 +1,13 @@
+REIC/1
+CODE: 234
+NAME: REIC Builder
+DOMAIN: REIC ENGINE
+DESCRIPTION: Menyusun paket aplikasi dari modul, komponen, dan dependensi terdaftar.
+LAYOUT: Workspace dan panel build
+WORKSPACE: ../reic-engine/workspace.html?module=234
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

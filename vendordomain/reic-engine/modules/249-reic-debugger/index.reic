@@ -1,0 +1,13 @@
+REIC/1
+CODE: 249
+NAME: REIC Debugger
+DOMAIN: REIC ENGINE
+DESCRIPTION: Menganalisis log, validasi, dan temuan kesalahan paket REIC.
+LAYOUT: Editor, temuan, dan log
+WORKSPACE: ../reic-engine/workspace.html?module=249
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

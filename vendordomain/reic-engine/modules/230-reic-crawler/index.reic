@@ -1,0 +1,13 @@
+REIC/1
+CODE: 230
+NAME: REIC Crawler
+DOMAIN: REIC ENGINE
+DESCRIPTION: Mengelola antrean pemeriksaan halaman yang diizinkan dan mencatat hasil metadata.
+LAYOUT: Antrean dan hasil crawl
+WORKSPACE: ../reic-engine/workspace.html?module=230
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

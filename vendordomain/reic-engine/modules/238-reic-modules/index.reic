@@ -1,0 +1,13 @@
+REIC/1
+CODE: 238
+NAME: REIC Modules
+DOMAIN: REIC ENGINE
+DESCRIPTION: Mengelola daftar modul, dependensi, status, dan versi.
+LAYOUT: Daftar modul dan dependensi
+WORKSPACE: ../reic-engine/workspace.html?module=238
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

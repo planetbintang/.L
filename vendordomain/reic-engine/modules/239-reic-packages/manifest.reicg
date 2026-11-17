@@ -1,0 +1,29 @@
+{
+  "schema": "PB.VENDORDOMAIN.REICG/1",
+  "generator": "reic-engine-module",
+  "code": 239,
+  "name": "REIC Packages",
+  "dependencies": [
+    "vendordomain/dashboard/registry.json",
+    "vendordomain/reic-engine/registry.json"
+  ],
+  "entry": "index.reic",
+  "assets": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "policy": {
+    "arbitraryCodeExecution": false,
+    "providerWrites": "deny-by-default",
+    "tenantIsolation": true,
+    "auditRequired": true
+  }
+}

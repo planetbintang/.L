@@ -1,0 +1,13 @@
+REIC/1
+CODE: 233
+NAME: REIC Generator
+DOMAIN: REIC ENGINE
+DESCRIPTION: Membuat kerangka paket REIC berdasarkan spesifikasi modul.
+LAYOUT: Formulir spesifikasi dan output
+WORKSPACE: ../reic-engine/workspace.html?module=233
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

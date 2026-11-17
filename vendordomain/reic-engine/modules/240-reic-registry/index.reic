@@ -1,0 +1,13 @@
+REIC/1
+CODE: 240
+NAME: REIC Registry
+DOMAIN: REIC ENGINE
+DESCRIPTION: Mencari dan memvalidasi entri registry komponen serta modul.
+LAYOUT: Katalog dan pencarian
+WORKSPACE: ../reic-engine/workspace.html?module=240
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

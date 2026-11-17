@@ -1,0 +1,2 @@
+export const module230=Object.freeze({"code":230,"name":"REIC Crawler","description":"Mengelola antrean pemeriksaan halaman yang diizinkan dan mencatat hasil metadata.","layout":"Antrean dan hasil crawl","workspace":"../reic-engine/workspace.html?module=230","actions":["inspect","validate","save-local","export"],"providerMode":"read-only-until-configured","tenantScoped":true});
+export function validate230(value){return value&&typeof value==="object"&&!Array.isArray(value)?{valid:true}:{valid:false,error:"Data harus berupa objek JSON."};}

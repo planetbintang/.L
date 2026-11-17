@@ -1,0 +1,13 @@
+REIC/1
+CODE: 227
+NAME: REIC Explorer
+DOMAIN: REIC ENGINE
+DESCRIPTION: Menjelajahi registry, struktur modul, dependensi, serta metadata file REIC.
+LAYOUT: Pohon file dan panel detail
+WORKSPACE: ../reic-engine/workspace.html?module=227
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

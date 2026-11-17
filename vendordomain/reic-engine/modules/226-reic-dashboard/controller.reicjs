@@ -1,0 +1,2 @@
+export const module226=Object.freeze({"code":226,"name":"REIC Dashboard","description":"Pusat kontrol REIC yang merangkum modul, status runtime, konfigurasi, dan aktivitas workspace.","layout":"Kartu modul dan statistik","workspace":"../reic-engine/workspace.html?module=226","actions":["inspect","validate","save-local","export"],"providerMode":"read-only-until-configured","tenantScoped":true});
+export function validate226(value){return value&&typeof value==="object"&&!Array.isArray(value)?{valid:true}:{valid:false,error:"Data harus berupa objek JSON."};}

@@ -1,0 +1,2 @@
+export const module250=Object.freeze({"code":250,"name":"REIC Configuration","description":"Mengelola parameter runtime, preferensi, dan konfigurasi mesin.","layout":"Panel konfigurasi","workspace":"../reic-engine/workspace.html?module=250","actions":["inspect","validate","save-local","export"],"providerMode":"read-only-until-configured","tenantScoped":true});
+export function validate250(value){return value&&typeof value==="object"&&!Array.isArray(value)?{valid:true}:{valid:false,error:"Data harus berupa objek JSON."};}

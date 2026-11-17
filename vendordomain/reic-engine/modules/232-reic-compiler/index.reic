@@ -1,0 +1,13 @@
+REIC/1
+CODE: 232
+NAME: REIC Compiler
+DOMAIN: REIC ENGINE
+DESCRIPTION: Memeriksa struktur paket REIC dan menghasilkan laporan build tanpa mengeksekusi kode arbitrer.
+LAYOUT: Editor dan hasil build
+WORKSPACE: ../reic-engine/workspace.html?module=232
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

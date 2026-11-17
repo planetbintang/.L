@@ -1,0 +1,13 @@
+REIC/1
+CODE: 229
+NAME: REIC Renderer
+DOMAIN: REIC ENGINE
+DESCRIPTION: Menyusun pratinjau antarmuka dari definisi layout dan token REIC.
+LAYOUT: Kanvas dan konfigurasi
+WORKSPACE: ../reic-engine/workspace.html?module=229
+STYLE: screen.reicss + tokens.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GRAPH: manifest.reicg + tests.reicg
+STATE: ACTIVE_MODULE_DEFINITION

@@ -1,0 +1,23 @@
+{
+  "schema": "PB.VENDORDOMAIN.REICDB/1",
+  "table": "reic_engine_records",
+  "featureCode": 236,
+  "tenantScoped": true,
+  "fields": [
+    "recordId",
+    "resourceName",
+    "payload",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "secretFieldsBlocked": [
+    "token",
+    "secret",
+    "password",
+    "privateKey",
+    "pem",
+    "pfx"
+  ],
+  "persistence": "local workspace until tenant API endpoint is deployed"
+}
