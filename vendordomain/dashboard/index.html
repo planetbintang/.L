@@ -10,6 +10,38 @@
 @media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.app{display:block}.sidebar{position:relative;height:auto;min-height:0;padding:12px}.brand{padding-bottom:12px}.sidebar .nav-caption,.sidebar>.navbtn,.sidebar-foot{display:none}.module-list{display:flex;overflow:auto;gap:5px;padding:8px 0}.module{flex:0 0 auto}.module-head{width:auto;white-space:nowrap;border:1px solid #ffffff18}.subnav{position:absolute;z-index:7;background:#171a2c;max-height:55vh;overflow:auto;min-width:240px;padding:8px;box-shadow:0 12px 28px #0005}.topbar{height:58px}.global-search{width:min(48vw,230px)}.content{padding:17px 13px 35px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:21px}.pagehead{flex-direction:column}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.feature-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.top-actions .userbtn{display:none}.bar-row{grid-template-columns:95px 1fr 24px}.panel{padding:13px}}
+
+/* Hosting dashboard visual refresh */
+:root{--bg:#edf4fc;--surface:#fff;--ink:#102747;--muted:#627894;--line:#dce8f5;--nav:#09264b;--nav2:#103968;--purple:#0877e8;--blue:#0877e8;--cyan:#25b8d1;--green:#12a978;--amber:#e59a22;--shadow:0 8px 26px rgba(23,65,112,.08)}
+html,body{background:#edf4fc;color:#102747}
+.app{grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#08264c 0%,#0b3567 55%,#08264c 100%);color:#e8f3ff}
+.brand{border-color:#ffffff20}.brandmark{border-radius:50%;background:linear-gradient(145deg,#24c7e5,#1764d8);box-shadow:0 5px 20px #20a9ec55}
+.nav-caption{color:#8eafd2}.navbtn,.module-head{color:#c7d9ef;border-radius:5px}
+.navbtn:hover,.navbtn.active,.module-head:hover,.module.open>.module-head{background:linear-gradient(90deg,#087be9,#1264c8);color:#fff}
+.navbtn .ico{color:#8bdcff}.module-head .modno{color:#8fb3d9}.subnav button{color:#b4c9e3;border-color:#45678d}.subnav button:hover,.subnav button.selected{color:#fff;background:#ffffff12;border-color:#4bc9ef}
+.sidebar-foot{color:#9bb5d2;border-color:#ffffff20}
+.topbar{background:#fff;border-color:#dce8f5;box-shadow:0 3px 15px #12365b08}
+.content{max-width:none;padding-top:22px}
+.pagehead h1{color:#102747;font-size:27px}.eyebrow{color:#0877e8}
+.btn{border-radius:5px;border-color:#d8e5f3}.btn.primary{background:linear-gradient(110deg,#0877e8,#19a8d4);border-color:#0877e8}
+.hosting-hero{min-height:190px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr) minmax(170px,.45fr);align-items:center;gap:12px;padding:25px 30px;margin:0 0 17px;border-radius:10px;color:#fff;background:radial-gradient(ellipse at 72% 100%,#1768ad 0,transparent 43%),radial-gradient(ellipse at 90% 0,#273d94 0,transparent 40%),linear-gradient(105deg,#061b3c,#082d63 55%,#061a3c);box-shadow:0 12px 30px #0a3c7720}
+.hosting-hero:before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(#b9e9ff 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hosting-copy,.hosting-tagline,.hosting-orbit{position:relative;z-index:1}.hosting-kicker{font-size:9px;letter-spacing:.2em;color:#80dcff;font-weight:850}.hosting-copy h2{font-size:clamp(23px,3vw,36px);line-height:1.1;letter-spacing:-.04em;margin:9px 0}.hosting-copy h2 span{color:#6dd8ff}.hosting-copy p{max-width:520px;color:#d1e5ff;font-size:12px;margin:0}.hosting-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}.hosting-primary{background:linear-gradient(110deg,#087ff0,#20b8d4);color:#fff;padding:10px 15px;border-radius:5px;font-size:10px;font-weight:850}.hosting-primary span{margin-left:12px}.hosting-live{font-size:9px;color:#b7d7f5}.hosting-live i{display:inline-block;width:7px;height:7px;background:#35dfa8;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #35dfa8}
+.hosting-orbit{height:145px;display:grid;place-items:center}.orbit-glow{position:absolute;width:170px;height:80px;border-radius:50%;background:#1b91e8;filter:blur(36px);opacity:.35}.orbit-planet{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#b8f2ff 0,#318ed1 22%,#0a4b9a 57%,#041c4b 100%);box-shadow:inset -13px -10px 25px #001437,0 0 35px #47c7ff66;position:relative}.orbit-planet:after{content:"";position:absolute;inset:15px 5px;border-radius:50%;border:1px solid #b9ecff55;transform:rotate(-25deg)}.orbit-ring{position:absolute;width:190px;height:52px;border:2px solid #8ce7ff99;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 12px #41bfff55}.orbit-star{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 9px #fff}.star-a{top:18px;right:24px}.star-b{bottom:19px;left:25px}
+.hosting-tagline{border-left:1px solid #8abbe877;padding:12px 0 12px 20px}.hosting-tagline b{display:block;font-size:12px;letter-spacing:.04em}.hosting-tagline span{display:block;color:#b8d4ef;font-size:10px;margin-top:6px}
+.metric,.panel{border-radius:8px;border-color:#dce8f5;box-shadow:0 6px 20px rgba(28,76,128,.06)}
+.metric{padding:15px 17px}.metric-icon{background:#eaf4ff;color:#0877e8;border-radius:7px}.metric strong{color:#102e55}.metric small{color:#7187a1}
+.panel-head h2,.panel-head h3{color:#102747}.panel-head small{color:#7187a1}
+.chart-placeholder{background:linear-gradient(135deg,#f7fbff,#edf5ff);border-color:#d8e7f7;border-radius:7px}
+.quick{border-radius:7px;background:linear-gradient(145deg,#fff,#f4f8ff);border-color:#dce8f5;min-height:82px}.quick:hover{background:#eef7ff;border-color:#73b9ee}
+.feature-card{border-radius:7px;border-color:#dce8f5}.feature-card:hover{border-color:#70b7ed}
+.global-search input{border-radius:5px;background:#f5f9fe;border-color:#dce8f5}
+.iconbtn,.userbtn{border-radius:5px}
+.status.ok{background:#e7f8f1;color:#0b9466}
+@media(max-width:900px){.hosting-hero{grid-template-columns:1fr minmax(140px,.55fr)}.hosting-tagline{display:none}}
+@media(max-width:760px){.app{display:block}.sidebar{background:linear-gradient(90deg,#08264c,#0b3567)}.hosting-hero{padding:20px;min-height:175px;grid-template-columns:1fr minmax(100px,.5fr)}.orbit-planet{width:82px;height:82px}.orbit-ring{width:130px;height:38px}.hosting-orbit{height:105px}.content{padding:14px 12px 30px}}
+@media(max-width:430px){.hosting-hero{grid-template-columns:1fr}.hosting-orbit{display:none}.hosting-copy h2{font-size:25px}}
 </style></head>
 <body>
 <div class="app">
@@ -28,6 +60,11 @@
  <main class="content">
   <section id="overview" class="view active">
    <div class="pagehead"><div><div class="eyebrow">ENTERPRISE DOMAIN CONTROL CENTER</div><h1>Dashboard VendorDomain</h1><p>Pusat kendali domain, DNS, hosting, keamanan, transaksi, dan seluruh sistem REIC.</p></div><div class="actions"><button class="btn" id="openFeatures">JELAJAHI 500 FITUR</button><button class="btn primary" id="checkApi">UJI KONEKSI</button></div></div>
+   <section class="hosting-hero">
+    <div class="hosting-copy"><div class="hosting-kicker">PLANETBINTANG · DIGITAL INFRASTRUCTURE</div><h2>VendorDomain <span>Hosting</span></h2><p>Kelola domain, DNS, SSL, hosting, dan layanan digital dari satu pusat kendali yang terintegrasi.</p><div class="hosting-actions"><button class="hosting-primary" id="heroExplore">JELAJAHI LAYANAN <span>→</span></button><span class="hosting-live"><i></i> REGISTRY SISTEM TERSEDIA</span></div></div>
+    <div class="hosting-orbit" aria-hidden="true"><div class="orbit-glow"></div><div class="orbit-planet"></div><div class="orbit-ring"></div><div class="orbit-star star-a"></div><div class="orbit-star star-b"></div></div>
+    <div class="hosting-tagline"><b>INOVASI TANPA BATAS</b><span>Infrastruktur digital dalam satu workspace</span></div>
+   </section>
    <div class="metrics">
     <article class="metric"><div class="metric-top">MENU INTI <span class="metric-icon">▦</span></div><strong id="moduleCount">—</strong><small>Kelompok sistem VendorDomain</small></article>
     <article class="metric"><div class="metric-top">TOTAL FITUR <span class="metric-icon">✦</span></div><strong id="featureCount">—</strong><small>Submenu yang terdaftar</small></article>
@@ -89,7 +126,7 @@ async function testApi(){const base=apiBase();if(!base){apiState='BELUM DIKONFIG
 function openApi(){ $('#apiUrl').value=apiBase();$('#apiResult').textContent='';$('#apiDialog').showModal()}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-feature]');if(f){showFeature(f.dataset.feature);return}const m=e.target.closest('[data-module-open]');if(m){showModule(m.dataset.moduleOpen);return}});
 $$('.navbtn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-$('#openFeatures').onclick=()=>{openFeatureSearch('');};$('#featureSearch').addEventListener('input',renderFeatures);$('#moduleFilter').addEventListener('change',renderFeatures);
+$('#openFeatures').onclick=()=>{openFeatureSearch('');};$('#heroExplore').onclick=()=>{openFeatureSearch('hosting');};$('#featureSearch').addEventListener('input',renderFeatures);$('#moduleFilter').addEventListener('change',renderFeatures);
 $('#globalSearch').addEventListener('input',e=>{const q=e.target.value.trim();if(q.length>1)openFeatureSearch(q)});
 $('#refresh').onclick=()=>location.reload();$('#checkApi').onclick=testApi;$('#testApi').onclick=testApi;$('#configureApi').onclick=openApi;$('#apiSettings').onclick=openApi;
 $('#cancelApi').onclick=()=>$('#apiDialog').close();$('#apiForm').addEventListener('submit',async e=>{e.preventDefault();try{const u=new URL($('#apiUrl').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Gunakan URL HTTPS tanpa kredensial/query.');localStorage.setItem(API_KEY,u.href.replace(/\/+$/,''));await testApi();$('#apiResult').textContent='URL disimpan pada perangkat ini.';if(apiState==='TERJANGKAU')setTimeout(()=>$('#apiDialog').close(),500)}catch(err){$('#apiResult').textContent=err.message}});
