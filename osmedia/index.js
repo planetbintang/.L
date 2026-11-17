@@ -47,4 +47,42 @@ async function loadCatalog(){
  draw();
 }
 loadCatalog().catch(e=>{count.textContent='Katalog gagal dimuat: '+e.message;grid.replaceChildren()});
+
+const appBlocks=[
+ {name:'Beranda PlanetBintang',folder:'',file:'index.html',category:'Portal utama',description:'Pintu masuk utama seluruh sistem PlanetBintang.'},
+ {name:'OSMEDIA',folder:'osmedia/',file:'osmedia/index.html',category:'Komponen OS & Sistem',description:'Katalog komponen OS, perangkat, aplikasi, dan REIC.'},
+ {name:'VendorDomain',folder:'vendordomain/',file:'vendordomain/index.html',category:'Domain & Infrastruktur',description:'Workspace pengelolaan domain dan modul VendorDomain.'},
+ {name:'VMDESKTOPREIC',folder:'vmdesktopreic/',file:'vmdesktopreic/index.html',category:'Desktop REIC',description:'Lingkungan desktop REIC.'},
+ {name:'REIC Explorer',folder:'osmedia/recordin/',file:'osmedia/recordin/index.html',category:'Explorer & List Blok',description:'Jelajahi dan buka berkas sumber REIC.'},
+ {name:'Dokumen',folder:'dokumen/',file:'dokumen/index.html',category:'Dokumentasi',description:'Pusat tampilan dokumen.'},
+ {name:'Aireber',folder:'aireber/',file:'aireber/index.html',category:'Aplikasi',description:'Halaman aplikasi Aireber.'},
+ {name:'Galeri',folder:'galeri/',file:'galeri/index.html',category:'Media',description:'Galeri media PlanetBintang.'}
+];
+function renderListBlok(){
+ const root=$('#list-blok-grid'),search=$('#list-blok-search'),counter=$('#list-blok-count');
+ if(!root)return;
+ const term=(search?.value||'').trim().toLocaleLowerCase('id');
+ const rows=appBlocks.filter(x=>(x.name+' '+x.folder+' '+x.file+' '+x.category).toLocaleLowerCase('id').includes(term));
+ const base='https://planetbintang.github.io/.L/';
+ root.replaceChildren(...rows.map((item,i)=>{
+  const card=document.createElement('article');card.className='list-blok-card';
+  const top=document.createElement('div');top.className='list-blok-card-top';
+  const num=document.createElement('span');num.className='list-blok-number';num.textContent=String(i+1).padStart(2,'0');
+  const category=document.createElement('small');category.textContent=item.category.toUpperCase();
+  top.append(num,category);
+  const title=document.createElement('h3');title.textContent=item.name;
+  const desc=document.createElement('p');desc.textContent=item.description;
+  const folder=document.createElement('code');folder.className='list-blok-path';folder.textContent='/'+item.folder;
+  const url=document.createElement('a');url.className='list-blok-url';url.href=base+item.file;url.target='_blank';url.rel='noopener';url.textContent=base+item.file;
+  const actions=document.createElement('div');actions.className='list-blok-actions';
+  const open=document.createElement('a');open.className='list-blok-open';open.href=base+item.file;open.target='_blank';open.rel='noopener';open.textContent='BUKA APLIKASI ↗';
+  const copy=document.createElement('button');copy.type='button';copy.textContent='SALIN URL';
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(base+item.file);copy.textContent='TERSALIN ✓';setTimeout(()=>copy.textContent='SALIN URL',1600)}catch{copy.textContent='SALIN GAGAL'}});
+  actions.append(open,copy);card.append(top,title,desc,folder,url,actions);return card;
+ }));
+ counter.textContent=rows.length+' / '+appBlocks.length+' aplikasi dan folder';
+}
+$('#list-blok-search')?.addEventListener('input',renderListBlok);
+renderListBlok();
+
 })();

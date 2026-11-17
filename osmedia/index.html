@@ -8,9 +8,9 @@
   <title>PlanetBintang | Komponen OS, Perangkat & Aplikasi</title>
   <link rel="icon" href="../media/brand/planetbintang-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./index.css">
-  <link rel="stylesheet" href="./reference-dashboard.css?v=20261118-reic-registry-v2">
+  <link rel="stylesheet" href="./reference-dashboard.css?v=20261118-list-blok-v1">
   <link rel="stylesheet" href="./account.css?v=20261113-osmedia-dashboard">
-  <script src="./index.js?v=20261118-reic-registry-v2" defer></script>
+  <script src="./index.js?v=20261118-list-blok-v1" defer></script>
   <script src="./account.js?v=20261113-osmedia-dashboard" defer></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
       <a href="#sistem"><span>◈</span> Sistem⌄</a>
       <a href="#platform"><span>▦</span> Platform⌄</a>
       <a href="#tools"><span>⚒</span> Tools⌄</a>
+      <a href="#list-blok"><span>▦</span> List Blok</a>
       <a href="./pusat_integrasi/index.html"><span>⚙</span> Integrasi⌄</a>
     </nav>
     <div class="header-actions">
@@ -164,6 +165,16 @@
             <a href="#catalog"><span>♧</span><b>AI &amp; Machine</b><small>Learning</small></a><a href="#catalog"><span>⌘</span><b>IoT &amp; Edge</b><small>Computing</small></a><a href="#catalog"><span>⚛</span><b>Quantum</b><small>Computing</small></a><a href="#catalog"><span>☁</span><b>Cloud</b><small>Computing</small></a><a href="#catalog"><span>⬡</span><b>Blockchain</b><small>&nbsp;</small></a>
           </div>
         </section>
+      </section>
+
+      <section class="list-blok-section" id="list-blok" aria-labelledby="list-blok-title">
+        <div class="list-blok-heading">
+          <div><p class="hero-kicker">PLANETBINTANG / APP DIRECTORY</p><h2 id="list-blok-title">LIST BLOK · LINK APLIKASI</h2><p>Daftar blok aplikasi dan folder yang tersedia pada repository PlanetBintang. Pilih Buka Aplikasi untuk menuju halaman, atau salin URL foldernya.</p></div>
+          <span class="list-blok-count" id="list-blok-count">Memuat daftar aplikasi…</span>
+        </div>
+        <div class="list-blok-toolbar"><label for="list-blok-search">Cari aplikasi atau folder</label><input id="list-blok-search" type="search" placeholder="Contoh: VendorDomain, dokumen, osmedia…"></div>
+        <div class="list-blok-grid" id="list-blok-grid" aria-live="polite"></div>
+        <p class="list-blok-note">URL menggunakan alamat GitHub Pages resmi: <a href="https://planetbintang.github.io/.L/" target="_blank" rel="noopener">https://planetbintang.github.io/.L/</a> + jalur folder/berkas aplikasi.</p>
       </section>
 
       <section class="catalog-section" id="catalog">
