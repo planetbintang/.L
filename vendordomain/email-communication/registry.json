@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "VendorDomain",
+  "section": "08 Email & Communication",
+  "range": "176-200",
+  "moduleCount": 25,
+  "physicalFiles": 250,
+  "filesPerModule": 10,
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ],
+  "status": "tenant-workspace-provider-required",
+  "notice": "Tenant-scoped metadata CRUD is implemented. Mailbox provisioning and message delivery require a configured server-side email provider adapter.",
+  "modules": [
+    {
+      "id": 176,
+      "code": "176",
+      "name": "Email Center",
+      "slug": "email-center",
+      "function": "Pusat layanan email.",
+      "layout": "Dashboard dan akun.",
+      "view": "Konsol email.",
+      "api": "/api/hosting/email/176",
+      "fields": [
+        "domain",
+        "akunAdmin",
+        "kuota",
+        "status"
+      ],
+      "path": "modules/176-email-center/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 177,
+      "code": "177",
+      "name": "Email Dashboard",
+      "slug": "email-dashboard",
+      "function": "Ringkasan aktivitas email.",
+      "layout": "Kartu statistik.",
+      "view": "Trafik email.",
+      "api": "/api/hosting/email/177",
+      "fields": [
+        "periode",
+        "terkirim",
+        "diterima",
+        "gagal"
+      ],
+      "path": "modules/177-email-dashboard/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 178,
+      "code": "178",
+      "name": "Email Hosting",
+      "slug": "email-hosting",
+      "function": "Mengelola hosting email.",
+      "layout": "Daftar layanan.",
+      "view": "Kapasitas email.",
+      "api": "/api/hosting/email/178",
+      "fields": [
+        "domain",
+        "paket",
+        "kapasitas",
+        "status"
+      ],
+      "path": "modules/178-email-hosting/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 179,
+      "code": "179",
+      "name": "Email Accounts",
+      "slug": "email-accounts",
+      "function": "Membuat dan mengelola akun.",
+      "layout": "Tabel akun.",
+      "view": "Alamat dan kuota.",
+      "api": "/api/hosting/email/179",
+      "fields": [
+        "alamatEmail",
+        "kuotaMB",
+        "status",
+        "catatan"
+      ],
+      "path": "modules/179-email-accounts/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 180,
+      "code": "180",
+      "name": "Email Generator",
+      "slug": "email-generator",
+      "function": "Membuat alamat email.",
+      "layout": "Formulir domain dan nama akun.",
+      "view": "Generator.",
+      "api": "/api/hosting/email/180",
+      "fields": [
+        "domain",
+        "namaAkun",
+        "alamatHasil",
+        "status"
+      ],
+      "path": "modules/180-email-generator/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 181,
+      "code": "181",
+      "name": "Email Forwarding",
+      "slug": "email-forwarding",
+      "function": "Meneruskan email.",
+      "layout": "Editor aturan.",
+      "view": "Alamat asal dan tujuan.",
+      "api": "/api/hosting/email/181",
+      "fields": [
+        "alamatAsal",
+        "alamatTujuan",
+        "status",
+        "aktif"
+      ],
+      "path": "modules/181-email-forwarding/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 182,
+      "code": "182",
+      "name": "Email Aliases",
+      "slug": "email-aliases",
+      "function": "Membuat alias email.",
+      "layout": "Tabel alias.",
+      "view": "Relasi alamat.",
+      "api": "/api/hosting/email/182",
+      "fields": [
+        "alamatAlias",
+        "alamatTujuan",
+        "status",
+        "aktif"
+      ],
+      "path": "modules/182-email-aliases/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 183,
+      "code": "183",
+      "name": "Email Migration",
+      "slug": "email-migration",
+      "function": "Memindahkan email.",
+      "layout": "Formulir server asal dan tujuan.",
+      "view": "Progres.",
+      "api": "/api/hosting/email/183",
+      "fields": [
+        "serverAsal",
+        "serverTujuan",
+        "jumlahPesan",
+        "status"
+      ],
+      "path": "modules/183-email-migration/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 184,
+      "code": "184",
+      "name": "Email Storage",
+      "slug": "email-storage",
+      "function": "Mengelola kapasitas email.",
+      "layout": "Grafik penyimpanan.",
+      "view": "Pemakaian kotak surat.",
+      "api": "/api/hosting/email/184",
+      "fields": [
+        "alamatEmail",
+        "kapasitasMB",
+        "terpakaiMB",
+        "status"
+      ],
+      "path": "modules/184-email-storage/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 185,
+      "code": "185",
+      "name": "Webmail",
+      "slug": "webmail",
+      "function": "Membuka layanan email berbasis web.",
+      "layout": "Panel kotak masuk.",
+      "view": "Antarmuka email.",
+      "api": "/api/hosting/email/185",
+      "fields": [
+        "webmailUrl",
+        "domain",
+        "status",
+        "catatan"
+      ],
+      "path": "modules/185-webmail/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 186,
+      "code": "186",
+      "name": "SMTP Management",
+      "slug": "smtp-management",
+      "function": "Mengatur pengiriman email.",
+      "layout": "Formulir SMTP.",
+      "view": "Server dan port.",
+      "api": "/api/hosting/email/186",
+      "fields": [
+        "hostname",
+        "port",
+        "modeTLS",
+        "status"
+      ],
+      "path": "modules/186-smtp-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 187,
+      "code": "187",
+      "name": "IMAP Management",
+      "slug": "imap-management",
+      "function": "Mengatur akses IMAP.",
+      "layout": "Konfigurasi koneksi.",
+      "view": "Parameter IMAP.",
+      "api": "/api/hosting/email/187",
+      "fields": [
+        "hostname",
+        "port",
+        "modeTLS",
+        "status"
+      ],
+      "path": "modules/187-imap-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 188,
+      "code": "188",
+      "name": "POP3 Management",
+      "slug": "pop3-management",
+      "function": "Mengatur akses POP3.",
+      "layout": "Panel konfigurasi.",
+      "view": "Parameter POP3.",
+      "api": "/api/hosting/email/188",
+      "fields": [
+        "hostname",
+        "port",
+        "modeTLS",
+        "status"
+      ],
+      "path": "modules/188-pop3-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 189,
+      "code": "189",
+      "name": "MX Configuration",
+      "slug": "mx-configuration",
+      "function": "Mengatur mail exchanger.",
+      "layout": "Tabel record MX.",
+      "view": "Prioritas server.",
+      "api": "/api/hosting/email/189",
+      "fields": [
+        "hostnameMX",
+        "prioritas",
+        "domain",
+        "status"
+      ],
+      "path": "modules/189-mx-configuration/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 190,
+      "code": "190",
+      "name": "SPF Management",
+      "slug": "spf-management",
+      "function": "Mengelola kebijakan SPF.",
+      "layout": "Editor TXT.",
+      "view": "Kebijakan pengirim.",
+      "api": "/api/hosting/email/190",
+      "fields": [
+        "domain",
+        "recordTXT",
+        "policy",
+        "status"
+      ],
+      "path": "modules/190-spf-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 191,
+      "code": "191",
+      "name": "DKIM Management",
+      "slug": "dkim-management",
+      "function": "Mengatur tanda tangan email.",
+      "layout": "Panel kunci dan selector.",
+      "view": "Status DKIM.",
+      "api": "/api/hosting/email/191",
+      "fields": [
+        "domain",
+        "selector",
+        "publicKeyRef",
+        "status"
+      ],
+      "path": "modules/191-dkim-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 192,
+      "code": "192",
+      "name": "DMARC Management",
+      "slug": "dmarc-management",
+      "function": "Mengelola kebijakan DMARC.",
+      "layout": "Editor record.",
+      "view": "Kebijakan dan laporan.",
+      "api": "/api/hosting/email/192",
+      "fields": [
+        "domain",
+        "policy",
+        "rua",
+        "status"
+      ],
+      "path": "modules/192-dmarc-management/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 193,
+      "code": "193",
+      "name": "Email Verification",
+      "slug": "email-verification",
+      "function": "Memvalidasi alamat email.",
+      "layout": "Formulir pemeriksaan.",
+      "view": "Hasil verifikasi.",
+      "api": "/api/hosting/email/193",
+      "fields": [
+        "alamatEmail",
+        "hasilSintaks",
+        "domain",
+        "status"
+      ],
+      "path": "modules/193-email-verification/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 194,
+      "code": "194",
+      "name": "Email Deliverability",
+      "slug": "email-deliverability",
+      "function": "Mengukur keterkiriman email.",
+      "layout": "Grafik dan laporan.",
+      "view": "Reputasi pengiriman.",
+      "api": "/api/hosting/email/194",
+      "fields": [
+        "periode",
+        "delivered",
+        "bounced",
+        "complaints"
+      ],
+      "path": "modules/194-email-deliverability/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 195,
+      "code": "195",
+      "name": "Email Security",
+      "slug": "email-security",
+      "function": "Mengatur keamanan email.",
+      "layout": "Panel kebijakan.",
+      "view": "Kontrol proteksi.",
+      "api": "/api/hosting/email/195",
+      "fields": [
+        "domain",
+        "policy",
+        "mfaRequired",
+        "status"
+      ],
+      "path": "modules/195-email-security/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 196,
+      "code": "196",
+      "name": "Spam Protection",
+      "slug": "spam-protection",
+      "function": "Mengurangi email spam.",
+      "layout": "Filter dan aturan.",
+      "view": "Daftar kebijakan.",
+      "api": "/api/hosting/email/196",
+      "fields": [
+        "domain",
+        "filterMode",
+        "threshold",
+        "status"
+      ],
+      "path": "modules/196-spam-protection/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 197,
+      "code": "197",
+      "name": "Mailing Lists",
+      "slug": "mailing-lists",
+      "function": "Mengelola daftar penerima.",
+      "layout": "Tabel kontak.",
+      "view": "Kelompok penerima.",
+      "api": "/api/hosting/email/197",
+      "fields": [
+        "namaDaftar",
+        "alamatEmail",
+        "consent",
+        "status"
+      ],
+      "path": "modules/197-mailing-lists/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 198,
+      "code": "198",
+      "name": "Email Templates",
+      "slug": "email-templates",
+      "function": "Mengelola template email.",
+      "layout": "Galeri template.",
+      "view": "Editor pesan.",
+      "api": "/api/hosting/email/198",
+      "fields": [
+        "namaTemplate",
+        "subject",
+        "locale",
+        "status"
+      ],
+      "path": "modules/198-email-templates/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 199,
+      "code": "199",
+      "name": "Email Campaign",
+      "slug": "email-campaign",
+      "function": "Mengelola kampanye email.",
+      "layout": "Editor kampanye dan statistik.",
+      "view": "Laporan kampanye.",
+      "api": "/api/hosting/email/199",
+      "fields": [
+        "namaKampanye",
+        "audienceRef",
+        "jadwal",
+        "status"
+      ],
+      "path": "modules/199-email-campaign/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    },
+    {
+      "id": 200,
+      "code": "200",
+      "name": "Email Logs",
+      "slug": "email-logs",
+      "function": "Melihat catatan email.",
+      "layout": "Tabel log.",
+      "view": "Status pengiriman.",
+      "api": "/api/hosting/email/200",
+      "fields": [
+        "messageId",
+        "recipient",
+        "event",
+        "status"
+      ],
+      "path": "modules/200-email-logs/",
+      "files": [
+        "view.reic",
+        "layout.reic",
+        "theme.reicss",
+        "tokens.reicss",
+        "controller.reicjs",
+        "adapter.reicjs",
+        "schema.reicdb",
+        "queries.reicdb",
+        "workflow.reicg",
+        "policy.reicg"
+      ]
+    }
+  ]
+}

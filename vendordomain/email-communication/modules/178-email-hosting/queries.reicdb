@@ -1,0 +1,2 @@
+-- Tenant-bound query for Email Hosting
+SELECT id,feature_code,resource_name,detail,status,metadata,created_at,updated_at FROM email_communication_records WHERE tenant_id=:authenticated_tenant_id AND feature_code=178 ORDER BY updated_at DESC LIMIT 500;

@@ -1,0 +1,9 @@
+REIC.POLICY/1
+module: 183
+default: deny
+roles: owner,admin,operator
+read: authenticated-tenant-members
+write: owner,admin,operator
+secret-storage: prohibited-in-browser
+cross-tenant-access: deny
+external-delivery: disabled

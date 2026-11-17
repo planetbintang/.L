@@ -1,0 +1,19 @@
+{
+  "schema": "PB.VENDORDOMAIN.EMAIL/191/1",
+  "table": "email_communication_records",
+  "tenantScoped": true,
+  "featureCode": 191,
+  "fields": {
+    "resourceName": "string",
+    "detail": "string",
+    "status": [
+      "draft",
+      "pending",
+      "review",
+      "archived"
+    ],
+    "metadata": "jsonb"
+  },
+  "sensitiveData": "reject credentials, tokens, private keys and mailbox contents",
+  "providerOperations": "disabled until adapter configured"
+}

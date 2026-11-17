@@ -108,3 +108,11 @@ Library [vendordomain/reic](./reic/README.md) adds 36 manual REIC components in 
 ## Sistem Aktif 001–125
 
 Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `systems/NNN-slug/` (2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, 2 REICG). Halaman 001–100 dipertahankan; 101–125 menggunakan workspace SSL & Security. DetailPath registry diarahkan ke `pages/NNN-slug.html`. Jalankan migration backend `006_active_systems_001_125.sql` untuk penyimpanan tenant.
+
+
+## Email & Communication 176–200
+
+- [Email & Communication Control Center](./email-communication/index.html) — 25 menu operasional untuk akun, hosting email, forwarding, alias, MX, SPF, DKIM, DMARC, keamanan, template, kampanye, dan log.
+- 250 file fisik di `email-communication/modules/176-*` sampai `200-*`, masing-masing 10 file: dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.
+- API tenant-scoped: `GET/POST /api/hosting/email/{176..200}`, `PUT/DELETE /api/hosting/email/{176..200}/{uuid}`; terapkan migration `backend/migrations/007_email_communication_176_200.sql` setelah 001–006.
+- Data metadata dicatat ke PostgreSQL tenant, File Manager dan audit. SMTP delivery, mailbox provisioning, IMAP/POP3, webmail, migration dan deliverability memerlukan provider adapter server-side yang terverifikasi.

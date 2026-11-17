@@ -1,0 +1,5 @@
+export const moduleCode=185;
+export const moduleName="Webmail";
+export const apiPath='/email/185';
+export const fields=["webmailUrl","domain","status","catatan"];
+export function validateRecord(x){if(!x||typeof x!=='object'||Array.isArray(x))throw new TypeError('Record harus berupa objek');const resourceName=String(x.resourceName||x[fields[0]]||'').trim();if(!resourceName||resourceName.length>253)throw new Error('Nama resource wajib diisi');return {resourceName,detail:String(x.detail||'').slice(0,1000),metadata:x.metadata||{}}}

@@ -1,0 +1,5 @@
+export const moduleCode=177;
+export const moduleName="Email Dashboard";
+export const apiPath='/email/177';
+export const fields=["periode","terkirim","diterima","gagal"];
+export function validateRecord(x){if(!x||typeof x!=='object'||Array.isArray(x))throw new TypeError('Record harus berupa objek');const resourceName=String(x.resourceName||x[fields[0]]||'').trim();if(!resourceName||resourceName.length>253)throw new Error('Nama resource wajib diisi');return {resourceName,detail:String(x.detail||'').slice(0,1000),metadata:x.metadata||{}}}
