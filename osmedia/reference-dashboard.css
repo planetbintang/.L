@@ -4,3 +4,28 @@
 .feature{display:flex;flex-direction:column;gap:7px}.feature-head,.feature-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.feature-foot{margin-top:auto;padding-top:7px;border-top:1px solid #ffffff18}.feature-config-link{align-self:flex-start}.feature-icon{display:grid;place-items:center;width:27px;height:27px;border:1px solid #2776b1;color:#4bdfff}
 {display:flex;justify-content:center;padding:18px 0}.catalog-more button{padding:10px 18px;border:1px solid #198bd0;background:linear-gradient(120deg,#0759b8,#06377b);color:#fff;font-weight:700;cursor:pointer}.catalog-more button[hidden]{display:none}
 .catalog-more{display:flex;justify-content:center;padding:18px 0}.catalog-more button{padding:10px 18px;border:1px solid #198bd0;background:linear-gradient(120deg,#0759b8,#06377b);color:#fff;font-weight:700;cursor:pointer}.catalog-more button[hidden]{display:none}
+
+/* LIST BLOK — app and folder URL directory */
+.list-blok-section{margin:20px 0;padding:22px;border:1px solid rgba(49,151,255,.42);border-radius:14px;background:linear-gradient(145deg,rgba(4,28,62,.96),rgba(3,12,30,.98));box-shadow:0 12px 32px rgba(0,0,0,.24)}
+.list-blok-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}
+.list-blok-heading h2{margin:4px 0 8px;color:#f4f8ff;font-size:clamp(20px,2.2vw,28px)}
+.list-blok-heading p:not(.hero-kicker){max-width:760px;color:#b7cce8;margin:0}
+.list-blok-count{white-space:nowrap;color:#45dcff;font-size:12px;font-weight:800}
+.list-blok-toolbar{display:flex;align-items:center;gap:12px;margin:14px 0}
+.list-blok-toolbar label{color:#d5e9ff;font-size:12px;font-weight:700}
+.list-blok-toolbar input{flex:1;min-width:120px;padding:11px 13px;border:1px solid #235c91;border-radius:7px;background:#071b36;color:#fff}
+.list-blok-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list-blok-card{min-width:0;padding:15px;border:1px solid rgba(52,139,225,.48);border-radius:10px;background:linear-gradient(135deg,rgba(12,49,91,.9),rgba(5,24,49,.94))}
+.list-blok-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.list-blok-number{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#075dbb;color:#fff;font-size:12px;font-weight:800}
+.list-blok-card-top small{color:#58d8ff;font-size:10px;font-weight:800;letter-spacing:.08em}
+.list-blok-card h3{margin:12px 0 6px;color:#fff;font-size:17px}
+.list-blok-card p{min-height:36px;margin:0 0 10px;color:#bfd0e4;font-size:12px;line-height:1.5}
+.list-blok-path{display:block;overflow-wrap:anywhere;margin:7px 0;color:#9bc8ff;font-size:11px}
+.list-blok-url{display:block;overflow-wrap:anywhere;color:#43d9ff;font-size:11px;line-height:1.5}
+.list-blok-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-blok-open,.list-blok-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 11px;border:1px solid #178be0;border-radius:5px;background:#0754a9;color:#fff;text-decoration:none;font-size:10px;font-weight:800;cursor:pointer}
+.list-blok-actions button{background:transparent;color:#9fdfff}
+.list-blok-note{margin:14px 0 0;color:#b8cce2;font-size:11px;overflow-wrap:anywhere}
+.list-blok-note a{color:#45d9ff}
+@media(max-width:720px){.list-blok-section{padding:14px}.list-blok-heading{display:block}.list-blok-count{display:block;margin-top:10px}.list-blok-toolbar{align-items:stretch;flex-direction:column}.list-blok-grid{grid-template-columns:1fr}.list-blok-card p{min-height:0}}
