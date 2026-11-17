@@ -1,4 +1,7 @@
 import fs from 'node:fs/promises';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
@@ -25,6 +28,26 @@ function withinRoot(candidate) {
 }
 function indexFilename(key) {
   return `${createHash('sha256').update(key).digest('hex')}.json`;
+}
+async function persistIndexRecord(record) {
+  const indexDir = path.join(ROOT, '.index', record.namespace);
+  await fs.mkdir(indexDir, { recursive: true });
+  const indexPath = path.join(indexDir, indexFilename(record.key));
+  const indexTemp = `${indexPath}.tmp-${randomUUID()}`;
+  try {
+    await fs.writeFile(indexTemp, JSON.stringify(record, null, 2) + '\\n', { mode: 0o600, flag: 'wx' });
+    await fs.rename(indexTemp, indexPath);
+  } finally {
+    await fs.unlink(indexTemp).catch(() => {});
+  }
+  for (const entry of await fs.readdir(indexDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.json') || entry.name === path.basename(indexPath)) continue;
+    const legacyPath = path.join(indexDir, entry.name);
+    try {
+      const legacy = JSON.parse(await fs.readFile(legacyPath, 'utf8'));
+      if (legacy.namespace === record.namespace && legacy.key === record.key) await fs.unlink(legacyPath);
+    } catch { /* Preserve malformed records for manual audit. */ }
+  }
 }
 async function usage(dir) {
   let bytes = 0;
@@ -74,32 +97,98 @@ export async function putObject({ namespace, key, data, contentType = 'applicati
   await fs.writeFile(temp, buffer, { flag: 'wx', mode: 0o600 });
   await fs.rename(temp, target);
   const record = { schemaVersion: 1, id: randomUUID(), namespace: ns, key: normalizedKey, bytes: buffer.length, sha256: createHash('sha256').update(buffer).digest('hex'), contentType, metadata, storedAt: new Date().toISOString() };
-  const indexDir = path.join(ROOT, '.index', ns);
-  await fs.mkdir(indexDir, { recursive: true });
-  const indexPath = path.join(indexDir, indexFilename(normalizedKey));
-  const indexTemp = `${indexPath}.tmp-${randomUUID()}`;
-  try {
-    await fs.writeFile(indexTemp, JSON.stringify(record, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
-    await fs.rename(indexTemp, indexPath);
-  } finally {
-    await fs.unlink(indexTemp).catch(() => {});
-  }
-  // Remove legacy random-name index entries for this key after the canonical entry is safe.
-  for (const entry of await fs.readdir(indexDir, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith('.json') || entry.name === path.basename(indexPath)) continue;
-    const legacyPath = path.join(indexDir, entry.name);
-    try {
-      const legacy = JSON.parse(await fs.readFile(legacyPath, 'utf8'));
-      if (legacy.namespace === ns && legacy.key === normalizedKey) await fs.unlink(legacyPath);
-    } catch { /* Preserve malformed records for manual audit. */ }
-  }
+  await persistIndexRecord(record);
   return record;
+}
+export async function putObjectStream({
+  namespace, key, stream, contentType = 'application/octet-stream', metadata = {},
+  maxBytes = MAX_OBJECT_BYTES, expectedBytes, validateHeader
+}) {
+  const ns = namespaceName(namespace);
+  const normalizedKey = safeSegments(key).join('/');
+  if (!stream || typeof stream.pipe !== 'function') throw new TypeError('Stream objek wajib berupa readable stream.');
+  const requestedLimit = Number(maxBytes);
+  const limit = Number.isSafeInteger(requestedLimit) && requestedLimit > 0
+    ? Math.min(MAX_OBJECT_BYTES, requestedLimit)
+    : MAX_OBJECT_BYTES;
+  if (expectedBytes !== undefined && (!Number.isSafeInteger(Number(expectedBytes)) || Number(expectedBytes) < 1 || Number(expectedBytes) > limit)) {
+    throw Object.assign(new Error('Ukuran objek tidak sesuai metadata.'), { status: 400 });
+  }
+
+  const target = withinRoot(path.join(ROOT, ns, ...normalizedKey.split('/')));
+  try {
+    const existing = await fs.lstat(target);
+    if (existing.isSymbolicLink() || !existing.isFile()) throw new Error('Path objek tujuan bukan berkas reguler.');
+    throw Object.assign(new Error('Objek sudah ada dan tidak dapat ditimpa melalui upload.'), { code: 'EEXIST', status: 409 });
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  const temp = `${target}.tmp-${randomUUID()}`;
+  let bytes = 0;
+  let header = Buffer.alloc(0);
+  const digest = createHash('sha256');
+  const meter = new Transform({
+    transform(chunk, encoding, callback) {
+      bytes += chunk.length;
+      if (bytes > limit) return callback(Object.assign(new Error('Objek melebihi batas ukuran upload.'), { status: 413 }));
+      digest.update(chunk);
+      if (header.length < 16) header = Buffer.concat([header, chunk.subarray(0, 16 - header.length)]);
+      callback(null, chunk);
+    }
+  });
+
+  let committed = false;
+  try {
+    await pipeline(stream, meter, createWriteStream(temp, { flags: 'wx', mode: 0o600 }));
+    if (!bytes) throw Object.assign(new Error('Objek kosong tidak diizinkan.'), { status: 400 });
+    if (expectedBytes !== undefined && bytes !== Number(expectedBytes)) {
+      throw Object.assign(new Error('Ukuran file hasil upload tidak cocok dengan metadata.'), { status: 400 });
+    }
+    if (typeof validateHeader === 'function' && !(await validateHeader(header))) {
+      throw Object.assign(new Error('Validasi signature objek gagal.'), { status: 415 });
+    }
+
+    const capacity = await inspectCapacity(ns);
+    if (capacity.quotaBytes && capacity.usedBytes > capacity.quotaBytes) {
+      throw Object.assign(new Error('Kuota namespace SNAPS/RILEMANAJER tidak mencukupi.'), { status: 413 });
+    }
+
+    await fs.link(temp, target);
+    committed = true;
+    await fs.unlink(temp);
+    const record = {
+      schemaVersion: 1,
+      id: randomUUID(),
+      namespace: ns,
+      key: normalizedKey,
+      bytes,
+      sha256: digest.digest('hex'),
+      contentType,
+      metadata,
+      storedAt: new Date().toISOString()
+    };
+    await persistIndexRecord(record);
+    return record;
+  } catch (error) {
+    await fs.unlink(temp).catch(() => {});
+    if (committed) await fs.unlink(target).catch(() => {});
+    throw error;
+  }
 }
 export async function getObject({ namespace, key }) {
   const ns = namespaceName(namespace);
   const target = withinRoot(path.join(ROOT, ns, ...safeSegments(key)));
   const data = await fs.readFile(target);
   return { data, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') };
+}
+export async function createObjectReadStream({ namespace, key }) {
+  const ns = namespaceName(namespace);
+  const target = withinRoot(path.join(ROOT, ns, ...safeSegments(key)));
+  const info = await fs.lstat(target);
+  if (info.isSymbolicLink() || !info.isFile()) throw new Error('Objek penyimpanan bukan berkas reguler.');
+  return { stream: createReadStream(target), bytes: info.size };
 }
 export async function deleteObject({ namespace, key }) {
   const ns = namespaceName(namespace);
