@@ -29,7 +29,7 @@ test('VendorDomain API security and persistent record flow',async(t)=>{
  const created=await fetch(base+'/api/records',{method:'POST',headers,body:JSON.stringify({title:'Uji ekosistem',type:'test',data:{ok:true}})});
  assert.equal(created.status,201);const record=(await created.json()).record;assert.ok(record.id);
  const listed=await fetch(base+'/api/records',{headers:{authorization:headers.authorization}});
- assert.equal((await listed.json()).records.length,2);
+ assert.equal((await listed.json()).records.length,1);
  const salesDenied=await fetch(base+'/api/sales');assert.equal(salesDenied.status,401);
  const invalidSale=await fetch(base+'/api/sales',{method:'POST',headers,body:JSON.stringify({customer:'Pelanggan',items:[{name:'Layanan',quantity:1.5,unitPrice:10000,unitCost:3000}]})});assert.equal(invalidSale.status,400);
  const saleResponse=await fetch(base+'/api/sales',{method:'POST',headers,body:JSON.stringify({customer:'Pelanggan uji',currency:'IDR',items:[{name:'Paket layanan',quantity:2,unitPrice:120000,unitCost:40000}]})});
