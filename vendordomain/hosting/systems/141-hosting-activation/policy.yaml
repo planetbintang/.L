@@ -1,0 +1,12 @@
+module: 141-hosting-activation
+policy:
+  default: DENY
+  tenant_scope_required: true
+  server_authorization: required
+  approval_required: true
+  audit_required: true
+integrations:
+  hosting_provider: adapter_required
+  identity: oidc_required
+  database: postgresql_required
+  secrets: server_secret_manager_only

@@ -1,0 +1,6 @@
+/* Controller contract; mutations remain DENY until server activation. */
+export const moduleId=136;
+export const moduleName="Reseller Hosting";
+export const policy={defaultDecision:'DENY',tenantScopeRequired:true,approvalRequired:true};
+export function validateResource(value){const v=String(value||'').trim();if(!v||v.length>160)throw new Error('Resource tidak valid');return v;}
+export async function executeProviderAction(){throw new Error('DENY: provider adapter, server authorization, audit, and approval are not active.');}

@@ -1,0 +1,17 @@
+{
+  "format": "PB-REICDB",
+  "module_id": 138,
+  "table": "hosting_hosting_provisioning",
+  "tenant_key": "tenant_id",
+  "columns": [
+    "id:uuid",
+    "tenant_id:uuid",
+    "resource_ref:varchar(160)",
+    "status:varchar(24)",
+    "payload:jsonb",
+    "created_at:timestamptz"
+  ],
+  "row_level_security": true,
+  "audit_table": "audit_events",
+  "policy": "DENY_BY_DEFAULT"
+}
