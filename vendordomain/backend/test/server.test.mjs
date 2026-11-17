@@ -49,3 +49,20 @@ test('VendorDomain API security and persistent record flow',async(t)=>{
  const malformed=await fetch(base+'/api/records',{method:'POST',headers,body:'{' });
  assert.equal(malformed.status,400);
 });
+
+test('REIC Engine records are tenant-scoped and role-gated',async(t)=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'vd-reic-')),port=await freePort();
+ const backendDir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+ const child=spawn(process.execPath,['server.mjs'],{cwd:backendDir,env:{...process.env,PORT:String(port),HOST:'127.0.0.1',DATA_DIR:dir,ADMIN_TOKEN:'test-admin-token-that-is-long-enough-123456',ALLOWED_ORIGIN:'https://planetbintang.github.io',RATE_LIMIT_MAX:'100'},stdio:'ignore'});
+ const base='http://127.0.0.1:'+port;t.after(async()=>{child.kill('SIGTERM');await rm(dir,{recursive:true,force:true});});
+ let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base+'/health')).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,100));}assert.equal(ready,true);
+ const register=async(email)=>{const r=await fetch(base+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,displayName:'Pengguna Uji',password:'strong-test-password-123',workspaceName:'Workspace '+email})});assert.equal(r.status,201);return (await r.json()).token;};
+ const tokenA=await register('reic-a@example.test'),tokenB=await register('reic-b@example.test');
+ const authA={authorization:'Bearer '+tokenA,'content-type':'application/json'},authB={authorization:'Bearer '+tokenB,'content-type':'application/json'};
+ const created=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:226,title:'Konfigurasi dashboard',payload:{layout:'console',enabled:true}})});
+ assert.equal(created.status,201);const record=(await created.json()).record;assert.equal(record.moduleCode,226);
+ const listedA=await fetch(base+'/api/reic-engine/records',{headers:authA});assert.equal((await listedA.json()).records.length,1);
+ const listedB=await fetch(base+'/api/reic-engine/records',{headers:authB});assert.equal((await listedB.json()).records.length,0);
+ const blocked=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:226,title:'Jangan simpan secret',payload:{apiToken:'must-not-persist'}})});assert.equal(blocked.status,400);
+ const invalid=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:999,title:'invalid',payload:{}})});assert.equal(invalid.status,400);
+});
