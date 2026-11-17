@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),grid=$('#grid'),q=$('#q'),count=$('#count'),heading=$('#heading');
 let all=[],filter='all',visible=60;
-const labels={core150:'150 komponen inti',osmedia1500:'1.500+ komponen OS MEDIA',all:'17.857+ komponen REIC'};
+const labels={core150:'150 komponen inti',osmedia1500:'1.500+ komponen sistem',all:'16.347+ komponen REIC aktif'};
 const glyphs=['◈','⌘','▦','⌕','✧','◇','⌂','▤','◉','⊞','↗','⚙'];
 const groupOf=file=>file.split('/')[0]||'root';
 const titleOf=file=>(file.split('/').pop()||file).replace(/\.reic$/i,'').replace(/index$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toLocaleUpperCase('id'));
@@ -28,7 +28,7 @@ function draw(){
   const open=document.createElement('a');open.href='./recordin/index.html#'+encodeURIComponent(x.file);open.textContent='BUKA REIC ↗';
   foot.append(group,open);a.append(h,title,p,foot);return a;
  }));
- count.textContent=rows.length.toLocaleString('id')+' entri registri'+(rows.length>shown.length?' · tampil '+shown.length.toLocaleString('id'):'')+' · '+all.length.toLocaleString('id')+' jalur sumber';
+ count.textContent=rows.length.toLocaleString('id')+' entri registri'+(rows.length>shown.length?' · tampil '+shown.length.toLocaleString('id'):'')+' · '+all.length.toLocaleString('id')+' berkas terdaftar';
  heading.textContent=labels[filter]||labels.all;
  let more=$('#load-more');
  if(more){more.hidden=shown.length>=rows.length;more.textContent='Muat 60 komponen berikutnya ('+(rows.length-shown.length).toLocaleString('id')+' tersisa)'}
@@ -44,7 +44,7 @@ async function loadCatalog(){
  if(!response.ok)throw Error('Daftar REIC HTTP '+response.status);
  const txt=await response.text();
  const files=[...new Set(txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.toLowerCase().endsWith('.reic')&&!s.startsWith('/')&&!s.split('/').includes('..')))];
- all=files.map(file=>({file,title:titleOf(file),source:groupOf(file),type:'reic'}));
+ all=files.filter(file=>groupOf(file)!=='osmediavm').map(file=>({file,title:titleOf(file),source:groupOf(file),type:'reic'}));
  draw();
  const hash=decodeURIComponent(location.hash.slice(1));
  if(hash){const target=all.find(x=>x.file===hash);if(target){q.value=target.title;filter='all';draw()}}
