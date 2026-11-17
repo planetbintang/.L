@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 331 "User Profiles"
+CATEGORY "User & Access Management"
+PURPOSE "Mengelola profil akun yang sedang login."
+LAYOUT "Detail profil."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

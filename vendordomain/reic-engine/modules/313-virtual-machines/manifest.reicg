@@ -1,0 +1,28 @@
+{
+  "format": "VENDORDOMAIN-REIC-MODULE",
+  "version": "1.0.0",
+  "id": 313,
+  "name": "Virtual Machines",
+  "slug": "virtual-machines",
+  "function": "Mengelola siklus hidup mesin virtual.",
+  "category": "Server & Infrastructure",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantIsolation": true,
+    "denyByDefault": true,
+    "providerGated": true,
+    "approvalRequired": true,
+    "auditRequired": true
+  }
+}

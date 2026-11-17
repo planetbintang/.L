@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 327 "User Dashboard"
+CATEGORY "User & Access Management"
+PURPOSE "Merangkum akun dan keanggotaan pengguna."
+LAYOUT "Kartu ringkasan."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

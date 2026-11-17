@@ -1,0 +1,28 @@
+{
+  "format": "VENDORDOMAIN-REIC-MODULE",
+  "version": "1.0.0",
+  "id": 345,
+  "name": "Login History",
+  "slug": "login-history",
+  "function": "Menampilkan riwayat login backend.",
+  "category": "User & Access Management",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantIsolation": true,
+    "denyByDefault": true,
+    "providerGated": true,
+    "approvalRequired": true,
+    "auditRequired": true
+  }
+}

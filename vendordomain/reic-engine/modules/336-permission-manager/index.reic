@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 336 "Permission Manager"
+CATEGORY "User & Access Management"
+PURPOSE "Mengatur izin modul berdasarkan least privilege."
+LAYOUT "Matriks akses."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

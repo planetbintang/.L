@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 316 "Load Balancer"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Mengelola backend pool dan distribusi trafik."
+LAYOUT "Diagram backend."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

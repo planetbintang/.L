@@ -1,0 +1,1 @@
+export const moduleId=328;export const adapterContract={scope:"tenant",auth:"session-required",secrets:"server-side-only",writes:"approval-and-audit-required",provider:"not-configured-by-default"};export async function readStatus(client){if(!client?.request)return {status:"not-connected",source:null};return client.request("/api/hosting/modules/328",{method:"GET"})};

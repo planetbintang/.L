@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 307 "Server Monitoring"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Memantau kesehatan server dari telemetri."
+LAYOUT "Grafik resource monitor."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

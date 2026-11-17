@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 301 "Infrastructure Center"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Pusat pengelolaan infrastruktur."
+LAYOUT "Diagram layanan dan dashboard."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated

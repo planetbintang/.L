@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 303 "Server Manager"
+CATEGORY "Server & Infrastructure"
+PURPOSE "Mengelola inventaris dan siklus hidup server."
+LAYOUT "Tabel server dan detail."
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; approval-required; audit-required; provider-gated
