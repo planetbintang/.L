@@ -1,1 +1,53 @@
-(()=>{'use strict';const $=s=>document.querySelector(s);const grid=$('#grid'),q=$('#q'),count=$('#count'),heading=$('#heading');let all=[],filter='infrastruktur-150';const glyphs=['◈','⌘','▦','⌕','✧','◇','⌂','▤','◉','⊞','↗','⚙'];function draw(){const term=q.value.trim().toLocaleLowerCase('id');const rows=all.filter(x=>x.source===filter&&[x.file,x.title,x.id,x.source].join(' ').toLocaleLowerCase('id').includes(term));grid.replaceChildren(...rows.slice(0,180).map((x,i)=>{const a=document.createElement('article');a.className='feature';const h=document.createElement('div');h.className='feature-head';const id=document.createElement('small');id.textContent=x.id||x.source;const icon=document.createElement('span');icon.className='feature-icon';icon.textContent=glyphs[i%glyphs.length];h.append(id,icon);const title=document.createElement('strong');title.textContent=x.title;const p=document.createElement('p');p.textContent='Komponen desktop dengan definisi REIC serta stylesheet dan JavaScript khusus.';const foot=document.createElement('div');foot.className='feature-foot';const group=document.createElement('span');group.textContent=x.source.replace('infrastruktur-','INFRA / ');const open=document.createElement('a');open.href='./recordin/index.html#'+encodeURIComponent(x.file);open.textContent='BUKA REIC ↗';foot.append(group,open);const config=document.createElement('a');config.className='feature-config-link';config.href='./konfigurasi/index.html?file='+encodeURIComponent(x.file);config.textContent='KONFIGURASI BERLAPIS ⚙';config.addEventListener('click',e=>e.stopPropagation());a.append(h,title,p,foot,config);return a}));count.textContent=rows.length.toLocaleString('id')+' komponen ditemukan'+(rows.length>180?' · gunakan pencarian untuk mempersempit':'');heading.textContent=filter==='infrastruktur-150'?'150 fitur utama':filter==='infrastruktur-1500'?'Registri 1.500':'Infrastruktur 15.000';document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('selected',active);b.classList.toggle('active',active)})}function setFilter(f){filter=f;draw();$('#catalog').scrollIntoView({behavior:'smooth',block:'start'})}document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));$('#jump').addEventListener('click',()=>$('#catalog').scrollIntoView({behavior:'smooth'}));q.addEventListener('input',draw);function tick(){$('#clock').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);async function loadCatalog(){let files=[];try{const r=await fetch('./recordin/manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();files=Array.isArray(data)?data:Array.isArray(data?.files)?data.files:[]}catch(_){}if(!files.length){const r=await fetch('../scripts/html-reic-migration-manifest.txt',{cache:'no-cache'});if(!r.ok)throw Error('Daftar REIC HTTP '+r.status);const txt=await r.text();files=txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.toLowerCase().endsWith('.reic')).map(file=>({file,title:file.split('/').pop().replace(/\.reic$/i,''),source:file.split('/').slice(0,-1).join('/')||'Root',type:'reic'}))}all=files.filter(x=>x&&typeof x.file==='string'&&x.file.endsWith('.reic')&&x.source!=='recordin');draw()}loadCatalog().catch(e=>count.textContent='Katalog belum tersedia: '+e.message+'. Periksa daftar REIC.')})();
+(()=>{'use strict';
+const $=s=>document.querySelector(s),grid=$('#grid'),q=$('#q'),count=$('#count'),heading=$('#heading');
+let all=[],filter='all',visible=60;
+const labels={core150:'150 komponen inti',osmedia1500:'1.500+ komponen OS MEDIA',all:'17.857+ komponen REIC'};
+const glyphs=['◈','⌘','▦','⌕','✧','◇','⌂','▤','◉','⊞','↗','⚙'];
+const groupOf=file=>file.split('/')[0]||'root';
+const titleOf=file=>(file.split('/').pop()||file).replace(/\.reic$/i,'').replace(/index$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toLocaleUpperCase('id'));
+function selectedRows(){
+ const term=q.value.trim().toLocaleLowerCase('id');
+ let rows=all;
+ if(filter==='core150')rows=all.filter(x=>x.source==='osmediavm').slice(0,150);
+ else if(filter==='osmedia1500')rows=all.filter(x=>x.source==='osmediavm');
+ if(term)rows=rows.filter(x=>(x.file+' '+x.title+' '+x.source).toLocaleLowerCase('id').includes(term));
+ return rows;
+}
+function draw(){
+ const rows=selectedRows(),shown=rows.slice(0,visible);
+ grid.replaceChildren(...shown.map((x,i)=>{
+  const a=document.createElement('article');a.className='feature';
+  const h=document.createElement('div');h.className='feature-head';
+  const id=document.createElement('small');id.textContent=x.source.toUpperCase()+' · '+String(all.indexOf(x)+1).padStart(5,'0');
+  const icon=document.createElement('span');icon.className='feature-icon';icon.textContent=glyphs[i%glyphs.length];
+  h.append(id,icon);
+  const title=document.createElement('strong');title.textContent=x.title;
+  const p=document.createElement('p');p.textContent='Definisi REIC dari registri repository. Buka berkas sumber untuk melihat antarmuka dan kode modul.';
+  const foot=document.createElement('div');foot.className='feature-foot';
+  const group=document.createElement('span');group.textContent=x.file;
+  const open=document.createElement('a');open.href='./recordin/index.html#'+encodeURIComponent(x.file);open.textContent='BUKA REIC ↗';
+  foot.append(group,open);a.append(h,title,p,foot);return a;
+ }));
+ count.textContent=rows.length.toLocaleString('id')+' entri registri'+(rows.length>shown.length?' · tampil '+shown.length.toLocaleString('id'):'')+' · '+all.length.toLocaleString('id')+' jalur sumber';
+ heading.textContent=labels[filter]||labels.all;
+ let more=$('#load-more');
+ if(more){more.hidden=shown.length>=rows.length;more.textContent='Muat 60 komponen berikutnya ('+(rows.length-shown.length).toLocaleString('id')+' tersisa)'}
+ document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('selected',active);b.classList.toggle('active',active);});
+}
+function setFilter(f){filter=f;visible=60;draw();$('#catalog').scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+q?.addEventListener('input',()=>{visible=60;draw()});
+$('#load-more')?.addEventListener('click',()=>{visible+=60;draw()});
+$('#hero-search-form')?.addEventListener('submit',e=>{e.preventDefault();visible=60;draw();$('#catalog')?.scrollIntoView({behavior:'smooth'})});
+async function loadCatalog(){
+ const response=await fetch('../scripts/html-reic-migration-manifest.txt',{cache:'no-cache'});
+ if(!response.ok)throw Error('Daftar REIC HTTP '+response.status);
+ const txt=await response.text();
+ const files=[...new Set(txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.toLowerCase().endsWith('.reic')&&!s.startsWith('/')&&!s.split('/').includes('..')))];
+ all=files.map(file=>({file,title:titleOf(file),source:groupOf(file),type:'reic'}));
+ draw();
+ const hash=decodeURIComponent(location.hash.slice(1));
+ if(hash){const target=all.find(x=>x.file===hash);if(target){q.value=target.title;filter='all';draw()}}
+}
+loadCatalog().catch(e=>{count.textContent='Katalog gagal dimuat: '+e.message;grid.replaceChildren()});
+})();
