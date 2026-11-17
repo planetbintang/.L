@@ -21,7 +21,7 @@ Set optional per-namespace byte quotas with `RILEMANAJER_QUOTA_<NAMESPACE>`, for
 
 ## API
 
-`core/storage-engine.mjs` exports `putObject`, `getObject`, `deleteObject`, `listObjects`, `inspectCapacity`, and `listNamespaces`. Consumers must use these APIs rather than writing into another module's storage directory. The GALERI backend adapter is in `integrations/galeri-storage-adapter.mjs`; it provides media store/read/list/delete operations in the `galeri` namespace.
+`core/storage-engine.mjs` exports `putObject`, `putObjectStream`, `getObject`, `createObjectReadStream`, `deleteObject`, `listObjects`, `inspectCapacity`, and `listNamespaces`. Consumers must use these APIs rather than writing into another module's storage directory. Streaming uploads are written to a private temporary file, checked against byte limits/expected size and an optional header validator, then committed without replacing an existing key; the checksum index is persisted atomically. `createObjectReadStream` provides bounded-memory reads. The GALERI backend adapter is in `integrations/galeri-storage-adapter.mjs`; the HTTP backend also uses the shared engine directly for its `media/` and `data/` keys in the `galeri` namespace.
 
 ## Deployment requirements
 
