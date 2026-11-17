@@ -334,6 +334,59 @@ export default async function handler(req, res) {
       return json(res, 200, { deleted: true, providerMode: 'draft' });
     }
 
+
+    // SSL & Security: tenant-scoped metadata drafts. No CA or server mutation is performed here.
+    const sslParts = route.match(/^ssl\/([a-z0-9-]+)(?:\/([0-9a-f-]{36}))?$/i);
+    if (sslParts && Object.hasOwn({"ssl-center":101,"ssl-dashboard":102,"ssl-certificate":103,"ssl-generator":104,"ssl-installation":105,"ssl-renewal":106,"ssl-validation":107,"ssl-verification":108,"ssl-monitoring":109,"ssl-expiration":110,"wildcard-ssl":111,"multi-domain-ssl":112,"organization-ssl":113,"domain-validation":114,"extended-validation":115,"https-redirect":116,"tls-configuration":117,"security-headers":118,"certificate-authority":119,"certificate-chain":120,"private-key":121,"public-key":122,"encryption-center":123,"security-audit":124,"security-logs":125}, sslParts[1])) {
+      const featureCode = {"ssl-center":101,"ssl-dashboard":102,"ssl-certificate":103,"ssl-generator":104,"ssl-installation":105,"ssl-renewal":106,"ssl-validation":107,"ssl-verification":108,"ssl-monitoring":109,"ssl-expiration":110,"wildcard-ssl":111,"multi-domain-ssl":112,"organization-ssl":113,"domain-validation":114,"extended-validation":115,"https-redirect":116,"tls-configuration":117,"security-headers":118,"certificate-authority":119,"certificate-chain":120,"private-key":121,"public-key":122,"encryption-center":123,"security-audit":124,"security-logs":125}[sslParts[1]];
+      const secretKey = /private.?key|secret|token|password|credential|passphrase|pem|pfx/i;
+      const hasSecret = (value, depth=0) => {
+        if (depth > 8) return true;
+        if (typeof value === 'string') return /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|-----BEGIN CERTIFICATE-----/.test(value);
+        if (Array.isArray(value)) return value.some(v => hasSecret(v, depth+1));
+        if (value && typeof value === 'object') return Object.entries(value).some(([k,v]) => secretKey.test(k) || hasSecret(v, depth+1));
+        return false;
+      };
+      if (req.method === 'GET' && !sslParts[2]) {
+        const rows = await client.query('SELECT id,feature_code AS "featureCode",resource_name AS "resourceName",status,metadata,created_at AS "createdAt",updated_at AS "updatedAt" FROM ssl_security_resources WHERE tenant_id=$1 AND feature_code=$2 ORDER BY updated_at DESC LIMIT 500', [auth.tenant_id, featureCode]);
+        return json(res, 200, { resources: rows.rows, source: 'tenant_database', providerMode: 'draft', liveOperations: false });
+      }
+      if (req.method === 'POST' && !sslParts[2]) {
+        requireRole(auth);
+        const body = await readBody(req), resourceName = String(body.resourceName || '').trim();
+        const metadata = body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata) ? body.metadata : {};
+        const status = String(body.status || 'draft');
+        if (!resourceName || resourceName.length > 253) return json(res, 400, { error: 'Nama resource harus berisi 1–253 karakter.' });
+        if (!['draft','pending','review','archived'].includes(status)) return json(res, 400, { error: 'Status draft tidak valid.' });
+        if (hasSecret(metadata) || hasSecret(body.notes || '')) return json(res, 400, { error: 'Data rahasia terdeteksi. Private key, token, password, passphrase, dan material PEM tidak boleh dikirim ke API metadata.' });
+        const row = (await client.query('INSERT INTO ssl_security_resources (tenant_id,created_by,feature_code,resource_name,status,metadata) VALUES ($1,$2,$3,$4,$5,$6::jsonb) RETURNING id,feature_code AS "featureCode",resource_name AS "resourceName",status,metadata,created_at AS "createdAt",updated_at AS "updatedAt"', [auth.tenant_id, auth.user_id, featureCode, resourceName, status, JSON.stringify({...metadata, ...(body.notes ? {notes:String(body.notes).slice(0,3000)} : {})})])).rows[0];
+        await writeFileRecord(client, auth, 'hosting/security/ssl/' + auth.tenant_id + '/' + sslParts[1] + '/' + row.id + '.reic', row.id + '.reic', JSON.stringify({schema:'PB.VENDORDOMAIN.SSL/1',...row,tenantId:auth.tenant_id}, null, 2));
+        await audit(client, auth, 'ssl.resource.create', 'ssl_security_resource', row.id, {featureCode,resourceName});
+        return json(res, 201, {resource:row,providerMode:'draft',liveOperations:false});
+      }
+      if (sslParts[2] && req.method === 'PUT') {
+        requireRole(auth);
+        const body = await readBody(req), metadata = body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata) ? body.metadata : {};
+        if (hasSecret(metadata) || hasSecret(body.notes || '')) return json(res, 400, {error:'Data rahasia tidak boleh dikirim ke API metadata.'});
+        const old = (await client.query('SELECT id,resource_name,status,metadata FROM ssl_security_resources WHERE id=$1 AND tenant_id=$2 AND feature_code=$3', [sslParts[2],auth.tenant_id,featureCode])).rows[0];
+        if (!old) return json(res,404,{error:'Resource SSL tidak ditemukan pada workspace ini.'});
+        const name = body.resourceName === undefined ? old.resource_name : String(body.resourceName).trim();
+        const status = body.status === undefined ? old.status : String(body.status);
+        if (!name || name.length > 253 || !['draft','pending','review','archived'].includes(status)) return json(res,400,{error:'Nama atau status resource tidak valid.'});
+        const merged = body.metadata === undefined ? old.metadata : metadata;
+        const row = (await client.query('UPDATE ssl_security_resources SET resource_name=$1,status=$2,metadata=$3::jsonb,updated_at=now() WHERE id=$4 AND tenant_id=$5 RETURNING id,feature_code AS "featureCode",resource_name AS "resourceName",status,metadata,created_at AS "createdAt",updated_at AS "updatedAt"', [name,status,JSON.stringify(merged),sslParts[2],auth.tenant_id])).rows[0];
+        await audit(client,auth,'ssl.resource.update','ssl_security_resource',row.id,{featureCode,status});
+        return json(res,200,{resource:row,providerMode:'draft',liveOperations:false});
+      }
+      if (sslParts[2] && req.method === 'DELETE') {
+        requireRole(auth);
+        const row = (await client.query('DELETE FROM ssl_security_resources WHERE id=$1 AND tenant_id=$2 AND feature_code=$3 RETURNING id,resource_name', [sslParts[2],auth.tenant_id,featureCode])).rows[0];
+        if (!row) return json(res,404,{error:'Resource SSL tidak ditemukan pada workspace ini.'});
+        await audit(client,auth,'ssl.resource.delete','ssl_security_resource',row.id,{featureCode});
+        return json(res,200,{deleted:true,providerMode:'draft',liveOperations:false});
+      }
+    }
+
     if (route === 'activity' && req.method === 'GET') {
       const rows = await client.query('SELECT id,action,resource_type,resource_id,metadata,created_at FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 100',[auth.tenant_id]);
       return json(res,200,{activity:rows.rows});
