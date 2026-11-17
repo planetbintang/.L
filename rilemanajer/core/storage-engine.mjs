@@ -6,7 +6,8 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
 const ROOT = path.resolve(process.env.RILEMANAJER_STORAGE_ROOT || '/srv/planetbintang/rilemanajer/data');
-const MAX_OBJECT_BYTES = Number(process.env.RILEMANAJER_MAX_OBJECT_BYTES || 50 * 1024 * 1024);
+const configuredMaxObjectBytes = Number(process.env.RILEMANAJER_MAX_OBJECT_BYTES || 50 * 1024 * 1024);
+const MAX_OBJECT_BYTES = Number.isSafeInteger(configuredMaxObjectBytes) && configuredMaxObjectBytes > 0 ? configuredMaxObjectBytes : 50 * 1024 * 1024;
 const NAMESPACES = new Set(['planetbintang','reic','snaps','pppppp','bbbbbb','rrppbb','galeri','applications','documents','configuration','archives']);
 
 function namespaceName(value) {
