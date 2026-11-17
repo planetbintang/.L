@@ -1,4 +1,0 @@
-export const feature=Object.freeze({id:125,code:"125",name:"Security Logs",slug:"security-logs"});
-export function validateDraft(input={}){const resourceName=String(input.resourceName||"").trim();if(!resourceName)return{valid:false,errors:["Nama resource wajib diisi."]};if(resourceName.length>253)return{valid:false,errors:["Nama resource melebihi 253 karakter."]};return{valid:true,value:{resourceName,metadata:input.metadata||{},status:"draft"}}}
-export function redactSensitiveMetadata(value={}){const blocked=/private.?key|secret|token|password|credential|pem|pfx/i;return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,blocked.test(k)?"[REDACTED]":v]))}
-export function canEnableLive(providerReady,approvalGranted,tenantAuthorized){return Boolean(providerReady&&approvalGranted&&tenantAuthorized)}

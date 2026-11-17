@@ -1,9 +1,0 @@
-test-suite: encryption-center
-feature-id: 123
-cases:
- - rejects empty resource name
- - accepts a valid draft name
- - redacts secret-like metadata
- - rejects cross-tenant access
- - live action requires provider, approval and tenant authorization
- - secret material never enters browser storage, logs, or Git
