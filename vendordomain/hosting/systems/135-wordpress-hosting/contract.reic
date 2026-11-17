@@ -1,0 +1,41 @@
+{
+  "format": "PLANETBINTANG-REIC",
+  "version": "1.0.0",
+  "id": 135,
+  "code": "135",
+  "name": "WordPress Hosting",
+  "owner": "OWNER",
+  "policy_authority": "SNAPS",
+  "platform": "PLANETBINTANG",
+  "module": "WEB HOSTING",
+  "description": "Instalasi WordPress dan pemeliharaan.",
+  "function": "Mengelola situs, versi, plugin, backup, dan update.",
+  "access": {
+    "default_decision": "DENY",
+    "tenant_scope_required": true,
+    "server_side_authorization": true,
+    "roles": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "MEMBER",
+      "READ_ONLY"
+    ]
+  },
+  "approval": {
+    "required": true,
+    "one_time_token": true
+  },
+  "persistence": {
+    "database": "PostgreSQL",
+    "tenant_scoped": true,
+    "audit_required": true
+  },
+  "integrations": {
+    "hosting_provider": "SERVER_ADAPTER_REQUIRED",
+    "apnic": "REFERENCE_ONLY",
+    "iana": "REFERENCE_ONLY",
+    "id_registry": "AUTHORIZED_ADAPTER_REQUIRED"
+  },
+  "productionReady": false
+}

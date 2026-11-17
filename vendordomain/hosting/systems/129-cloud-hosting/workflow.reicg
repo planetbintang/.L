@@ -1,0 +1,40 @@
+{
+  "format": "PB-REICG",
+  "id": 129,
+  "nodes": [
+    "request",
+    "validate",
+    "authorize-deny-by-default",
+    "one-time-approval",
+    "provider-adapter",
+    "audit",
+    "result"
+  ],
+  "edges": [
+    [
+      "request",
+      "validate"
+    ],
+    [
+      "validate",
+      "authorize-deny-by-default"
+    ],
+    [
+      "authorize-deny-by-default",
+      "one-time-approval"
+    ],
+    [
+      "one-time-approval",
+      "provider-adapter"
+    ],
+    [
+      "provider-adapter",
+      "audit"
+    ],
+    [
+      "audit",
+      "result"
+    ]
+  ],
+  "failure": "deny-and-audit"
+}

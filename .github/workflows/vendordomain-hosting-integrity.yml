@@ -1,0 +1,35 @@
+name: VendorDomain Web Hosting Integrity
+
+on:
+  pull_request:
+    paths:
+      - "vendordomain/**"
+      - "scripts/validate-vendordomain-hosting.mjs"
+      - ".github/workflows/vendordomain-hosting-integrity.yml"
+  push:
+    branches: ["io"]
+    paths:
+      - "vendordomain/**"
+      - "scripts/validate-vendordomain-hosting.mjs"
+      - ".github/workflows/vendordomain-hosting-integrity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vendordomain-hosting-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate menu 126–150
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate registry, physical files, dashboard routes and policies
+        run: node scripts/validate-vendordomain-hosting.mjs
