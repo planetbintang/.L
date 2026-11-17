@@ -98,7 +98,7 @@ async function loadCatalog(){
   catch(e){lastError=e;}
  }
  if(!files)throw lastError||Error('Katalog REIC tidak tersedia');
- entries=files.filter(x=>x&&typeof x.file==='string'&&x.file.toLowerCase().endsWith('.reic')&&!x.file.startsWith('/')&&!x.file.split('/').includes('..'));
+ entries=files.filter(x=>x&&typeof x.file==='string'&&x.file.toLowerCase().endsWith('.reic')&&!x.file.startsWith('/')&&!x.file.split('/').includes('..')&&!x.file.startsWith('osmediavm/'));
  draw();const hash=decodeURIComponent(location.hash.slice(1));if(hash&&entries.some(x=>x.file===hash))openFile(hash);
 }
 loadCatalog().catch(e=>{count.textContent='Katalog gagal dimuat: '+e.message;list.replaceChildren(el('p','runtime-error','Katalog tidak dapat dibaca. Pastikan scripts/html-reic-migration-manifest.txt tersedia dan berisi jalur berkas .reic.'))});
