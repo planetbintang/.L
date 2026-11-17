@@ -27,7 +27,10 @@ test('public feed and public file route expose only published complete media', (
   assert.match(server, /WHERE id=\$1 AND status='published' AND uploaded_at IS NOT NULL/);
 });
 
-test('media files are stored outside the public static repository and MIME-sniffed', () => {
-  assert.match(server, /validMediaSignature\(target,file\.mime_type\)/);
+test('media files use private RILEMANAJER streaming storage and MIME sniffing', () => {
+  assert.match(server, /storageEngine\.putObjectStream\(\{/);
+  assert.match(server, /namespace:'galeri'/);
+  assert.match(server, /validateHeader:kind==='media'\?\(header\)=>validMediaSignature\(header,file\.mime_type\):undefined/);
+  assert.match(server, /storageEngine\.createObjectReadStream\(\{namespace:'galeri',key:file\.storage_key\}\)/);
   assert.match(server, /GALERI_STORAGE_DIR/);
 });
