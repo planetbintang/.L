@@ -99,8 +99,9 @@ async function streamUpload(req,res,{id,userId,kind}) {
    catch(error){console.error('[GALERI] storage rollback failed',error)}
   }else await unlink(target).catch(()=>{});
  };
- const client=await pool.connect();
+ let client;
  try{
+  client=await pool.connect();
   await client.query('BEGIN');
   const quota=await client.query('SELECT quota_bytes,used_bytes FROM galeri.storage_quotas WHERE user_id=$1 FOR UPDATE',[userId]);
   if(!quota.rowCount||BigInt(quota.rows[0].used_bytes)+BigInt(expected)>BigInt(quota.rows[0].quota_bytes)){
@@ -112,10 +113,10 @@ async function streamUpload(req,res,{id,userId,kind}) {
   if(kind==='media')await client.query('UPDATE galeri.media SET uploaded_at=now() WHERE id=$1',[id]);
   await client.query('COMMIT');
  }catch(error){
-  await client.query('ROLLBACK').catch(()=>{});
+  if(client)await client.query('ROLLBACK').catch(()=>{});
   await removeStored();
   throw error;
- }finally{client.release()}
+ }finally{client?.release()}
  await audit(userId,kind==='media'?'media.uploaded':'file.uploaded',{fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
  return json(res,201,{ok:true,fileId:id,bytes:expected,storageProvider:STORAGE_PROVIDER});
 }
