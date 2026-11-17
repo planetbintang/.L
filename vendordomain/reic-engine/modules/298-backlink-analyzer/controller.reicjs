@@ -1,0 +1,4 @@
+export const moduleCode=298;
+export const moduleName="Backlink Analyzer";
+export function validate(input={}){const errors=[];if(input.url){try{const u=new URL(input.url);if(!['http:','https:'].includes(u.protocol))errors.push('URL harus menggunakan HTTP atau HTTPS.')}catch{errors.push('URL tidak valid.')}}if(input.keyword&&String(input.keyword).length>200)errors.push('Keyword maksimal 200 karakter.');return {valid:errors.length===0,errors};}
+export function buildRecord(input={}){const check=validate(input);if(!check.valid)throw new Error(check.errors.join(' '));return {moduleCode,title:String(input.title||moduleName).slice(0,120),payload:{url:String(input.url||''),keyword:String(input.keyword||''),notes:String(input.notes||'').slice(0,12000),data:input.data||{}},status:'draft'};}

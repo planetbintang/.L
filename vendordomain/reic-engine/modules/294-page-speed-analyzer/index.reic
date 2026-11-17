@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 294 "Page Speed Analyzer"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mengukur waktu navigasi lokal yang tersedia di browser; skor Lighthouse memerlukan integrasi terpisah."
+LAYOUT "Panel metrik performa"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

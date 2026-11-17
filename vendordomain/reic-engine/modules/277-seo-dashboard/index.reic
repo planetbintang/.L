@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 277 "SEO Dashboard"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Merangkum performa SEO dari data yang diimpor atau integrasi Search Console."
+LAYOUT "Kartu metrik dan grafik tren"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

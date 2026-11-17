@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 290 "Open Graph Manager"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mengatur metadata Open Graph dan melihat preview kartu berbagi."
+LAYOUT "Editor dan social preview"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

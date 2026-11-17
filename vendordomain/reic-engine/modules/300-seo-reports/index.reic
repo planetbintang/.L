@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 300 "SEO Reports"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Menggabungkan hasil analisis dan data tersimpan menjadi laporan JSON/CSV yang dapat diekspor."
+LAYOUT "Laporan dan ekspor"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

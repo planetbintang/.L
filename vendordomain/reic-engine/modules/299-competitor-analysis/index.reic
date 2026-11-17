@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 299 "Competitor Analysis"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Membandingkan keyword, halaman, dan metrik kompetitor dari data input pengguna."
+LAYOUT "Tabel perbandingan"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

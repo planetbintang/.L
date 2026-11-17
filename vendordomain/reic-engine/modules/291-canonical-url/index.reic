@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 291 "Canonical URL"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Memetakan halaman ke URL kanonis dan memeriksa format URL."
+LAYOUT "Tabel halaman dan canonical"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

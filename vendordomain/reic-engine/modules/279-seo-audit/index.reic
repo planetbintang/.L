@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 279 "SEO Audit"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Memeriksa checklist teknis dan konten dengan prioritas perbaikan."
+LAYOUT "Checklist dan daftar prioritas"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

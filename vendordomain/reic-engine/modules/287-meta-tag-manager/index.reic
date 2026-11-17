@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 287 "Meta Tag Manager"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Menyusun title, description, robots, dan metadata halaman."
+LAYOUT "Form metadata dan preview"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

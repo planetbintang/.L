@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleCode": 277,
+  "slug": "seo-dashboard",
+  "name": "SEO Dashboard",
+  "entry": "index.reic",
+  "assets": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "workspace": "../../../../seo-search/index.html?module=277",
+  "capabilities": [
+    "local-analysis",
+    "tenant-draft",
+    "json-export"
+  ],
+  "externalProviderRequired": [
+    "live-search-data",
+    "external-crawl",
+    "search-console"
+  ],
+  "security": {
+    "secrets": "server-side-only",
+    "tenantScope": true,
+    "defaultStatus": "draft"
+  }
+}

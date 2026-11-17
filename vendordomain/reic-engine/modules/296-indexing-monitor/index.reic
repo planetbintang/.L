@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 296 "Indexing Monitor"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mencatat status pengindeksan berdasarkan data Search Console yang diimpor."
+LAYOUT "Daftar URL dan status indeks"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

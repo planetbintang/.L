@@ -1,0 +1,21 @@
+{
+  "moduleCode": 299,
+  "checks": [
+    {
+      "name": "module identity",
+      "expect": "code=299"
+    },
+    {
+      "name": "schema safety",
+      "expect": "reject credentials and secrets"
+    },
+    {
+      "name": "tenant isolation",
+      "expect": "server session required"
+    },
+    {
+      "name": "provider gate",
+      "expect": "no live claims without verified integration"
+    }
+  ]
+}

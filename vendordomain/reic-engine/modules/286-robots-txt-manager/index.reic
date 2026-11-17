@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 286 "Robots.txt Manager"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Membuat dan mengedit aturan robots.txt untuk crawler."
+LAYOUT "Editor teks dan validator"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

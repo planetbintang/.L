@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 297 "Crawler Management"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mengelola kebijakan crawler, user-agent, allow, disallow, dan crawl-delay sebagai draft."
+LAYOUT "Daftar crawler dan kebijakan"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

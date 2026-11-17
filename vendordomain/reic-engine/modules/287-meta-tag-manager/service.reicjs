@@ -1,0 +1,4 @@
+export const moduleCode=287;
+export const capabilities=['local-analysis','tenant-draft','json-export'];
+export function run(input={}){return {moduleCode,tool:"meta",input,mode:'local-draft',providerStatus:'not-connected',notice:'Hasil lokal; data live memerlukan integrasi provider yang sah.'};}
+export function summarize(rows=[]){return {moduleCode,total:rows.length,byStatus:rows.reduce((a,r)=>(a[r.status||'draft']=(a[r.status||'draft']||0)+1,a),{})};}

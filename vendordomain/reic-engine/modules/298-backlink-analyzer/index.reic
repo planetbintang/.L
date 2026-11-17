@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 298 "Backlink Analyzer"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Menganalisis profil backlink dari file CSV atau data yang diimpor; bukan crawling internet otomatis."
+LAYOUT "Tabel domain dan profil backlink"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

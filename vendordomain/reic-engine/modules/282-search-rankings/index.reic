@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 282 "Search Rankings"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mencatat dan memvisualisasikan posisi keyword berdasarkan data pengukuran yang diimpor."
+LAYOUT "Grafik posisi dan tabel riwayat"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

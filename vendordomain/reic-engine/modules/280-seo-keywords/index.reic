@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 280 "SEO Keywords"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Mengelola daftar kata kunci, intent, target halaman, dan status pemetaan."
+LAYOUT "Tabel kata kunci"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated

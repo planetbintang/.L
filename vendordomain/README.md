@@ -145,3 +145,12 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Dashboard menjadi 250 menu aktif dan 2.500 entri file sistem; REIC Engine menjadi 50 menu dan 500 file.
 - API tenant REIC menerima moduleCode 226–275; tulis owner/admin/operator, viewer hanya baca. Draft AI lokal dan heuristik tersedia; model eksternal, image rendering, crawler server-side, serta aksi provider memerlukan adapter, secret manager, approval, audit, dan tes produksi.
 - IANA RDAP bootstrap untuk domain global, APNIC RDAP untuk IP/ASN, PANDI untuk namespace .id. Registrasi memerlukan registrar terakreditasi.
+
+
+## SEO & Search Engine 276–300
+
+- [SEO & Search Engine Workspace](./seo-search/index.html) — 25 menu SEO 276–300 dengan satu workspace terpadu dan fungsi per menu.
+- 250 file fisik di `reic-engine/modules/276-seo-center` sampai `300-seo-reports`; masing-masing 10 file: dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.
+- Dashboard REIC menambahkan 25 menu SEO; registry dashboard menjadi 275 menu / 2.750 file fisik (API & Developer 201–225 tetap workspace tersendiri).
+- Draft tenant menggunakan endpoint REIC Engine yang diperluas untuk menerima moduleCode 226–300. Akses memerlukan sesi; viewer read-only, owner/admin/operator dapat menulis. Data lokal tetap tersedia sebagai fallback browser.
+- Search Console, data ranking/keyword live, crawler eksternal, backlink discovery, dan indexing status memerlukan OAuth/provider server-side dan tidak diaktifkan hanya oleh frontend.

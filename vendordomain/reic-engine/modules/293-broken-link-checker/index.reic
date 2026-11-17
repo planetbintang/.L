@@ -1,0 +1,12 @@
+REIC/1.0
+MODULE 293 "Broken Link Checker"
+CATEGORY "SEO & Search Engine"
+PURPOSE "Memeriksa format tautan dan menyiapkan daftar pemeriksaan; verifikasi HTTP lintas domain memerlukan crawler server-side."
+LAYOUT "Tabel hasil pemeriksaan"
+ENTRY index.reic
+CONTROLLER controller.reicjs
+SERVICE service.reicjs
+SCHEMA schema.reicdb
+SEED seed.reicdb
+MANIFEST manifest.reicg
+POLICY tenant-isolated; deny-by-default; secrets-server-side; provider-gated
