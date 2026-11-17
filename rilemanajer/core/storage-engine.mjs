@@ -35,7 +35,7 @@ async function persistIndexRecord(record) {
   const indexPath = path.join(indexDir, indexFilename(record.key));
   const indexTemp = `${indexPath}.tmp-${randomUUID()}`;
   try {
-    await fs.writeFile(indexTemp, JSON.stringify(record, null, 2) + '\\n', { mode: 0o600, flag: 'wx' });
+    await fs.writeFile(indexTemp, JSON.stringify(record, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
     await fs.rename(indexTemp, indexPath);
   } finally {
     await fs.unlink(indexTemp).catch(() => {});
