@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "check": "node --check src/server.mjs && node --check src/storage-path.mjs && node --check ../rilemanajer/core/storage-engine.mjs && node --check ../galeri/service-worker.js && node --check src/reicdb/engine.mjs && node --check src/reicdb/schemas.mjs && node --check src/reicdb/snapshot.mjs && node scripts/check-reic-contract.mjs && node scripts/check-frontend.mjs && node scripts/check-navigation.mjs",
+    "check": "bash -n deploy/install.sh && node --check src/server.mjs && node --check src/storage-path.mjs && node --check ../rilemanajer/core/storage-engine.mjs && node --check ../galeri/service-worker.js && node --check src/reicdb/engine.mjs && node --check src/reicdb/schemas.mjs && node --check src/reicdb/snapshot.mjs && node scripts/check-reic-contract.mjs && node scripts/check-frontend.mjs && node scripts/check-navigation.mjs",
     "test": "node --test",
     "set-role": "node scripts/set-role.mjs"
   },
