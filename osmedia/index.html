@@ -181,7 +181,7 @@
       const search = document.getElementById('q');
       document.getElementById('focus-search')?.addEventListener('click', () => { search?.focus(); window.scrollTo({top:0,behavior:'smooth'}); });
       document.getElementById('hero-search-form')?.addEventListener('submit', event => { event.preventDefault(); document.getElementById('catalog')?.scrollIntoView({behavior:'smooth'}); search?.dispatchEvent(new Event('input',{bubbles:true})); });
-      document.getElementById('mobile-menu')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('sidebar-open'));
+      document.getElementById('mobile-menu')?.addEventListener('click', () => document.querySelector('.main-nav')?.classList.toggle('nav-open'));
       document.getElementById('theme-toggle')?.addEventListener('click', () => document.body.classList.toggle('light-mode'));
     })();
   </script>
