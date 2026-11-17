@@ -47,3 +47,10 @@ body{background:radial-gradient(ellipse at 58% -12%,rgba(0,116,255,.23),transpar
 @media(max-width:1120px){.appbar{grid-template-columns:minmax(0,1fr) auto}.tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto}.reber-banner-copy{max-width:62%}}
 @media(max-width:780px){.app-shell{padding:0 8px 14px}.appbar{margin:0 -8px 10px;padding:9px 10px}.workbench{grid-template-columns:1fr}.sidebar{position:static;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.reber-banner-copy{max-width:100%}.reber-banner-art{right:13%;top:15%;transform:none;width:110px;height:110px;opacity:.35}.system-banner{min-height:235px;padding:20px}.banner-meta{display:none}.reber-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reber-launch-card:last-child{grid-column:1/-1}.ai-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.brand-mark{width:34px;height:34px}.brand b{font-size:12px}.appbar-actions{justify-content:flex-start;flex-wrap:wrap}.tabs button{min-width:max-content;padding:0 10px}.system-banner h1{font-size:27px}.system-banner .reber-banner-copy p{font-size:12px}.reber-launch-card{min-height:92px;padding:10px}.aireber-dashboard-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.aireber-distribution{flex-wrap:wrap}.aireber-promo-art{display:none}}
+
+.aireber-feature-checks{position:relative;z-index:3;display:grid;gap:8px;align-content:center;min-width:180px;padding:14px 16px;border:1px solid rgba(63,161,255,.42);border-radius:7px;background:rgba(2,14,34,.76);box-shadow:0 0 20px rgba(0,119,255,.12);color:#e6f4ff;font-size:11px;font-weight:650}
+.aireber-feature-checks span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.aireber-feature-checks span:before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#087ee6;color:white;font-weight:900;box-shadow:0 0 9px rgba(0,143,255,.35)}
+.sidebar .tree-link{font-family:inherit;font-size:12px;font-weight:650}
+.sidebar .tree-link b{font-weight:800}
+@media(max-width:780px){.aireber-feature-checks{display:none}}
