@@ -112,8 +112,14 @@ export async function putObjectStream({
   const limit = Number.isSafeInteger(requestedLimit) && requestedLimit > 0
     ? Math.min(MAX_OBJECT_BYTES, requestedLimit)
     : MAX_OBJECT_BYTES;
-  if (expectedBytes !== undefined && (!Number.isSafeInteger(Number(expectedBytes)) || Number(expectedBytes) < 1 || Number(expectedBytes) > limit)) {
-    throw Object.assign(new Error('Ukuran objek tidak sesuai metadata.'), { status: 400 });
+  if (expectedBytes !== undefined) {
+    const declaredBytes = Number(expectedBytes);
+    if (!Number.isSafeInteger(declaredBytes) || declaredBytes < 1) {
+      throw Object.assign(new Error('Ukuran objek tidak sesuai metadata.'), { status: 400 });
+    }
+    if (declaredBytes > limit) {
+      throw Object.assign(new Error('Ukuran objek melebihi batas upload.'), { status: 413 });
+    }
   }
 
   const target = withinRoot(path.join(ROOT, ns, ...normalizedKey.split('/')));
