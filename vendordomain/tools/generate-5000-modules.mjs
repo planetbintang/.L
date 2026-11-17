@@ -28,8 +28,8 @@ function makeFiles(feature) {
       "# VendorDomain feature definition", "FEATURE " + code + " " + JSON.stringify(title),
       "MODULE " + JSON.stringify(moduleName), "CATEGORY " + JSON.stringify(category),
       "QUERY " + JSON.stringify(title), "PURPOSE " + JSON.stringify(purpose),
-      "VIEW screen-query.reicss", "CONTROLLER controller-query.reicjs",
-      "SCHEMA schema-query.reicdb", "WORKFLOW workflow-query.reicg",
+      "VIEW " + base + "-screen-query.reicss", "CONTROLLER " + base + "-controller-query.reicjs",
+      "SCHEMA " + base + "-schema-query.reicdb", "WORKFLOW " + base + "-workflow-query.reicg",
       "POLICY tenant-isolated deny-by-default", "PROVIDER_ACTIONS server-adapter-required", "END"
     ].join("\n")],
     [base + "-menu-layout.reic", [
@@ -65,11 +65,11 @@ function makeFiles(feature) {
     [base + "-service-query.reicjs", [
       "// Authenticated API boundary. Secrets and provider calls stay server-side.",
       "export const SERVICE_CODE = " + JSON.stringify(code) + ";",
-      "export function createService(api, getSession) {",
-      "  if (!api || typeof api.request !== 'function') throw new TypeError('API adapter required');",
+      "export function createService(api, getSession, endpoint) {",
+      "  if (!api || typeof api.request !== 'function' || typeof endpoint !== 'string' || !endpoint.startsWith('/')) throw new TypeError('Configured API adapter and endpoint required');",
       "  async function authenticated() { const s = await getSession?.(); if (!s?.authenticated) throw new Error('Authentication required'); }",
-      "  return { async list(query = {}) { await authenticated(); return api.request('GET','/api/modules/' + SERVICE_CODE,{query}); },",
-      "    async save(record) { await authenticated(); return api.request('POST','/api/modules/' + SERVICE_CODE,{body:record}); } };",
+      "  return { async list(query = {}) { await authenticated(); return api.request('GET',endpoint,{query}); },",
+      "    async save(record) { await authenticated(); return api.request('POST',endpoint,{body:record}); } };",
       "}"
     ].join("\n")],
     [base + "-schema-query.reicdb", [
@@ -91,9 +91,9 @@ function makeFiles(feature) {
     ].join("\n")],
     [base + "-manifest-query.reicg", JSON.stringify({
       schemaVersion: "1.0.0", ...meta,
-      files: ["menu-query.reic", "menu-layout.reic", "screen-query.reicss",
-        "screen-responsive.reicss", "controller-query.reicjs", "service-query.reicjs",
-        "schema-query.reicdb", "seed-query.reicdb"],
+      files: [base + "-menu-query.reic", base + "-menu-layout.reic", base + "-screen-query.reicss",
+        base + "-screen-responsive.reicss", base + "-controller-query.reicjs", base + "-service-query.reicjs",
+        base + "-schema-query.reicdb", base + "-seed-query.reicdb"],
       security: { tenantIsolation: true, secretsInBrowser: false, providerActions: "server-adapter-required" }
     }, null, 2)],
     [base + "-workflow-query.reicg", JSON.stringify({
