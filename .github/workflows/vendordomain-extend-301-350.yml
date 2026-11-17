@@ -1,0 +1,36 @@
+name: Build VendorDomain systems 301-350
+on:
+  push:
+    branches: [io]
+    paths:
+      - "vendordomain/scripts/build-vendordomain-301-350.mjs"
+      - ".github/workflows/vendordomain-extend-301-350.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vendordomain-extend-301-350
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate 500 REIC files and integrated workspaces
+        run: node vendordomain/scripts/build-vendordomain-301-350.mjs
+      - name: Commit generated system files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendordomain/reic-engine/modules/301-* vendordomain/reic-engine/modules/302-* vendordomain/reic-engine/modules/303-* vendordomain/reic-engine/modules/304-* vendordomain/reic-engine/modules/305-* vendordomain/reic-engine/modules/306-* vendordomain/reic-engine/modules/307-* vendordomain/reic-engine/modules/308-* vendordomain/reic-engine/modules/309-* vendordomain/reic-engine/modules/310-* vendordomain/reic-engine/modules/311-* vendordomain/reic-engine/modules/312-* vendordomain/reic-engine/modules/313-* vendordomain/reic-engine/modules/314-* vendordomain/reic-engine/modules/315-* vendordomain/reic-engine/modules/316-* vendordomain/reic-engine/modules/317-* vendordomain/reic-engine/modules/318-* vendordomain/reic-engine/modules/319-* vendordomain/reic-engine/modules/320-* vendordomain/reic-engine/modules/321-* vendordomain/reic-engine/modules/322-* vendordomain/reic-engine/modules/323-* vendordomain/reic-engine/modules/324-* vendordomain/reic-engine/modules/325-* vendordomain/reic-engine/modules/326-* vendordomain/reic-engine/modules/327-* vendordomain/reic-engine/modules/328-* vendordomain/reic-engine/modules/329-* vendordomain/reic-engine/modules/330-* vendordomain/reic-engine/modules/331-* vendordomain/reic-engine/modules/332-* vendordomain/reic-engine/modules/333-* vendordomain/reic-engine/modules/334-* vendordomain/reic-engine/modules/335-* vendordomain/reic-engine/modules/336-* vendordomain/reic-engine/modules/337-* vendordomain/reic-engine/modules/338-* vendordomain/reic-engine/modules/339-* vendordomain/reic-engine/modules/340-* vendordomain/reic-engine/modules/341-* vendordomain/reic-engine/modules/342-* vendordomain/reic-engine/modules/343-* vendordomain/reic-engine/modules/344-* vendordomain/reic-engine/modules/345-* vendordomain/reic-engine/modules/346-* vendordomain/reic-engine/modules/347-* vendordomain/reic-engine/modules/348-* vendordomain/reic-engine/modules/349-* vendordomain/reic-engine/modules/350-* vendordomain/server-infrastructure vendordomain/user-access vendordomain/dashboard/registry.json vendordomain/dashboard/index.html vendordomain/README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate VendorDomain systems 301-350 (500 REIC files)"
+          git push origin HEAD:io
