@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 
 const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rilemanajer-test-'));
 process.env.RILEMANAJER_STORAGE_ROOT = root;
@@ -63,4 +64,97 @@ test('list prefix matches a namespace folder boundary', async () => {
   await storage.putObject({ namespace: 'galeri', key: 'media-old/item.bin', data: 'other' });
   const listed = await storage.listObjects({ namespace: 'galeri', prefix: 'media' });
   assert.deepEqual(listed.map(item => item.key), ['media/item.bin']);
+});
+
+
+test('streams objects atomically and exposes a bounded read stream', async () => {
+  const key = 'media/stream-user/streamed.bin';
+  const payload = Buffer.from('stream-media');
+  const saved = await storage.putObjectStream({
+    namespace: 'galeri',
+    key,
+    stream: Readable.from([payload.subarray(0, 6), payload.subarray(6)]),
+    contentType: 'application/octet-stream',
+    expectedBytes: payload.length,
+    metadata: { ownerId: 'stream-user' }
+  });
+  assert.equal(saved.bytes, payload.length);
+  assert.equal(saved.sha256, (await import('node:crypto')).createHash('sha256').update(payload).digest('hex'));
+  const opened = await storage.createObjectReadStream({ namespace: 'galeri', key });
+  assert.equal(opened.bytes, payload.length);
+  const chunks = [];
+  for await (const chunk of opened.stream) chunks.push(chunk);
+  assert.equal(Buffer.concat(chunks).toString(), payload.toString());
+});
+
+test('stream upload rejects mismatched lengths and removes its temporary file', async () => {
+  const key = 'media/stream-user/mismatch.bin';
+  await assert.rejects(
+    () => storage.putObjectStream({
+      namespace: 'galeri',
+      key,
+      stream: Readable.from([Buffer.from('short')]),
+      expectedBytes: 20
+    }),
+    error => error.status === 400
+  );
+  await assert.rejects(() => storage.getObject({ namespace: 'galeri', key }), { code: 'ENOENT' });
+  const dir = path.join(root, 'galeri', 'media', 'stream-user');
+  const names = await fs.readdir(dir);
+  assert.equal(names.some(name => name.includes('mismatch.bin.tmp-')), false);
+});
+
+test('stream upload validates the header before making an object visible', async () => {
+  const key = 'media/stream-user/invalid.png';
+  await assert.rejects(
+    () => storage.putObjectStream({
+      namespace: 'galeri',
+      key,
+      stream: Readable.from([Buffer.from('not-an-image')]),
+      expectedBytes: 12,
+      validateHeader: header => header.subarray(0, 4).equals(Buffer.from([137, 80, 78, 71]))
+    }),
+    error => error.status === 415
+  );
+  await assert.rejects(() => storage.getObject({ namespace: 'galeri', key }), { code: 'ENOENT' });
+});
+
+test('stream upload does not replace an existing object', async () => {
+  const key = 'media/stream-user/immutable.bin';
+  await storage.putObjectStream({
+    namespace: 'galeri',
+    key,
+    stream: Readable.from([Buffer.from('original')]),
+    expectedBytes: 8
+  });
+  await assert.rejects(
+    () => storage.putObjectStream({
+      namespace: 'galeri',
+      key,
+      stream: Readable.from([Buffer.from('replacement')]),
+      expectedBytes: 11
+    }),
+    error => error.code === 'EEXIST'
+  );
+  assert.equal((await storage.getObject({ namespace: 'galeri', key })).data.toString(), 'original');
+});
+
+test('stream upload enforces namespace quota before commit', async () => {
+  process.env.RILEMANAJER_QUOTA_SNAPS = '3';
+  await storage.putObjectStream({
+    namespace: 'snaps',
+    key: 'streamed.bin',
+    stream: Readable.from([Buffer.from('123')]),
+    expectedBytes: 3
+  });
+  await assert.rejects(
+    () => storage.putObjectStream({
+      namespace: 'snaps',
+      key: 'second.bin',
+      stream: Readable.from([Buffer.from('4')]),
+      expectedBytes: 1
+    }),
+    error => error.status === 413
+  );
+  assert.equal((await storage.inspectCapacity('snaps')).usedBytes, 3);
 });
