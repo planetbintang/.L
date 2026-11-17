@@ -6,11 +6,15 @@ on:
     paths:
       - "galeri-server/**"
       - "galeri/**"
+      - "rilemanajer/**"
+      - "tests/rilemanajer-storage.test.mjs"
       - ".github/workflows/galeri-backend-ci.yml"
   pull_request:
     branches: [io]
     paths:
       - "galeri-server/**"
+      - "rilemanajer/**"
+      - "tests/rilemanajer-storage.test.mjs"
       - ".github/workflows/galeri-backend-ci.yml"
   workflow_dispatch:
 
@@ -41,3 +45,7 @@ jobs:
         run: npm run check
       - name: Run tests
         run: npm test
+
+      - name: Run shared RILEMANAJER storage regression tests
+        working-directory: .
+        run: node --test tests/rilemanajer-storage.test.mjs tests/galeri-rilemanajer-adapter.test.mjs
