@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./ai-capability-dashboard.css?v=20261104-ai-runtime-v2" />
   <link rel="stylesheet" href="../shared-osmediavm-theme.css?v=20261029-shared-v1" />
  <link rel="stylesheet" href="../planetbintang-reic-grid-theme.css?v=20261113-grid-blue-v1">  <link rel="stylesheet" href="./aireber-unified.css?v=20261116-borderless-v1" />
+  <link rel="stylesheet" href="./aireber-reference-dashboard.css?v=20261118-ai-ecosystem-v1" />
 </head>
 <body>
   <div class="app-shell">
@@ -39,9 +40,12 @@
     </header>
 
     <div class="system-banner">
-      <div class="reber-banner-copy"><span class="eyebrow">RE:Bersama · AI STUDIO</span><h1>Ajukan pertanyaan. Susun ide. Jelajahi sistem.</h1><p>Chat Reber memadukan mesin kata, basis pengetahuan lokal, dan file workspace. Untuk jawaban yang membutuhkan pengetahuan dunia terkini atau penalaran model umum, sambungkan backend AI yang tepercaya.</p><div class="reber-banner-actions"><button type="button" class="reber-open-chat" data-view-tab="chat">Mulai Chat Reber <span aria-hidden="true">↗</span></button><a href="../#control/media-center" target="_top">Media &amp; dokumen ↗</a></div></div>
+      <div class="reber-banner-copy"><span class="eyebrow">RE:Bersama · AI STUDIO</span><h1>AI Chat Prompt Studio &amp; Manajemen AI</h1><p>Berkreasi, berkolaborasi, dan kelola ekosistem AI PlanetBintang dalam satu workspace. Gunakan chat lokal, prompt, fitur AI, proyek, dan pengelolaan data dalam satu platform.</p><div class="reber-banner-actions"><button type="button" class="reber-open-chat" data-view-tab="chat">Mulai Chat Sekarang <span aria-hidden="true">→</span></button><a href="../#control/media-center" target="_top">Media &amp; dokumen ↗</a></div></div>
       <div class="reber-banner-art"><img src="./reber-brand.svg" alt="Logo AI Reber berupa burung jaringan digital" loading="eager" /></div>
       <div class="banner-meta"><b id="kataTotal">—</b><small>virtual kata · paginasi on-demand</small></div>
+      <div class="aireber-feature-checks" aria-label="Modul AI tersedia">
+        <span>✓ Chat Reber Lokal</span><span>✓ Studio Prompt</span><span>✓ Manajemen Fitur AI</span><span>✓ Workspace &amp; File System</span><span>✓ Konfigurasi &amp; Integrasi</span>
+      </div>
     </div>
 
     <section class="reber-launch-grid" aria-label="Akses cepat AI Reber">
@@ -72,21 +76,19 @@
     </section>
     <div class="workbench">
       <aside class="sidebar">
-        <div class="side-label">SYSTEM TREE</div>
-        <button class="tree-link" data-path="/"><img src="../file-manager-icon.png" alt="" /> root /</button>
-        <button class="tree-link indent" data-path="/allunivers_os"><img src="../file-manager-icon.png" alt="" /> allunivers_os/</button>
-        <button class="tree-link indent-2" data-path="/allunivers_os/reber_ai"><img src="../file-manager-icon.png" alt="" /> reber_ai/</button>
-        <button class="tree-link indent-2" data-path="/allunivers_os/kata"><img src="../file-manager-icon.png" alt="" /> kata/</button>
+        <div class="side-label">MENU UTAMA</div>
+        <button class="tree-link" type="button" data-view-tab="dashboard">▦ <b>Beranda AI</b></button>
+        <button class="tree-link" type="button" data-view-tab="chat">▣ AI Chat</button>
+        <button class="tree-link" type="button" data-view-tab="studio">✎ Prompt Studio</button>
+        <button class="tree-link" type="button" data-view-tab="ai-tools">⚙ Manajemen AI &amp; Model</button>
+        <button class="tree-link" type="button" data-view-tab="filesystem">▤ Kelola Dataset &amp; File</button>
+        <button class="tree-link" type="button" data-view-tab="projects">✣ Proyek AI</button>
+        <button class="tree-link" type="button" data-view-tab="config">⌘ API Key &amp; Integrasi</button>
+        <button class="tree-link" type="button" data-view-tab="source">▧ Galeri &amp; Source Archive</button>
         <div class="side-rule"></div>
-        <div class="side-label">FILOSOFI REBER</div>
-        <div class="philosophy"><b>Re:</b> Bertindak dengan tujuan</div>
-        <div class="philosophy"><b>Be:</b> Berdua · Bersama</div>
-        <div class="philosophy"><b>Ber:</b> Bener · Mener</div>
-        <div class="philosophy"><b>Be_r:</b> Integritas</div>
-        <div class="side-rule"></div>
-        <div class="side-label">STATUS RUNTIME</div>
-        <div class="side-note"><b>Client-only + Chat Reber</b><span>Chatbot realtime aktif memakai mesin sistem AI Reber lokal (RAG kata-data). Model cloud/API tetap nonaktif pada Pages.</span></div>
-        <button type="button" class="side-open-fm" data-open-file-manager>Buka di File Manager →</button>
+        <div class="side-label">RINGKASAN AI</div>
+        <div class="side-note"><b id="aireberSidebarRuntime">RUNTIME LOKAL</b><span>Workspace browser aktif. Model cloud dan API eksternal memerlukan konfigurasi backend yang aman.</span></div>
+        <button type="button" class="side-open-fm" data-open-file-manager>Buka File Manager →</button>
       </aside>
 
       <main class="main-area">
