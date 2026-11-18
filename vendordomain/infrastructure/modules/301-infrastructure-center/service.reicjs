@@ -1,0 +1,3 @@
+import {module301} from "./controller.reicjs";
+export function list301(storage=globalThis.localStorage){try{return JSON.parse(storage?.getItem(module301.storageKey)||"[]")}catch{return []}}
+export function save301(record,storage=globalThis.localStorage){const rows=list301(storage);const item={...module301.validate(record),id:record.id||crypto.randomUUID(),module:301,updatedAt:new Date().toISOString()};const next=[item,...rows.filter(x=>x.id!==item.id)];storage?.setItem(module301.storageKey,JSON.stringify(next));return item}
