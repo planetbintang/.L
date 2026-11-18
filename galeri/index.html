@@ -570,7 +570,7 @@ function addRepositoryGalleryPosts(){
 cleanUnavailableGalleryPosts();
 
 addRepositoryGalleryPosts();
-// Sepuluh media demo juga ditampilkan di feed utama GALERI.
+// Konten feed berasal dari media yang tersedia dan publikasi server.
 const demoGallerySamples=[{"title":"Senja di Pantai","file":"sampel-01-senja-pantai.png","num":1},{"title":"Danau Pegunungan","file":"sampel-02-danau-pegunungan.png","num":2},{"title":"Hutan Tropis","file":"sampel-03-hutan-tropis.png","num":3},{"title":"Kota Malam","file":"sampel-04-kota-malam.png","num":4},{"title":"Teknologi Digital","file":"sampel-05-teknologi-digital.png","num":5},{"title":"Galaksi","file":"sampel-06-galaksi.png","num":6},{"title":"Bunga Mekar","file":"sampel-07-bunga-mekar.png","num":7},{"title":"Arsitektur Modern","file":"sampel-08-arsitektur.png","num":8},{"title":"Ombak Laut","file":"sampel-09-ombak-laut.png","num":9},{"title":"Media & Pers","file":"sampel-10-media-pers.png","num":10}];
 function addDemoGallerySamples(){
  const root=$('#feed');if(!root)return;
@@ -677,7 +677,7 @@ $('#galeriLogout').addEventListener('click',async()=>{try{await apiRequest('/api
 $('#refreshGaleriFiles').addEventListener('click',async()=>{try{await loadGaleriProfile();setAccountMessage('Daftar penyimpanan diperbarui.')}catch(error){setAccountMessage(error.message)}});
 async function loadPublishedMedia(){
  const feedStatus=$('#publishedFeedStatus');
- if(!galeriApiBase){if(feedStatus)feedStatus.textContent='API publik belum dikonfigurasi. Koleksi sampel yang diberi label DEMO tetap ditampilkan; konten pengguna tidak disimulasikan.';return}
+ if(!galeriApiBase){if(feedStatus)feedStatus.textContent='API publik belum dikonfigurasi. Belum ada konten publik yang tersedia. Hubungkan API publik untuk memuat media terbit.';return}
  if(feedStatus)feedStatus.textContent='Memuat konten yang sudah dipublikasikan dari server…';
  try{
   const response=await fetch(galeriApiBase+'/api/v1/public/media?limit=100',{credentials:'omit',cache:'no-store'});
@@ -705,11 +705,11 @@ async function loadPublishedMedia(){
   filterItems();
   if(videoFeed.querySelectorAll('.tile').length===0)videoFeed.innerHTML='<div class="empty-state">Belum ada video atau film yang dipublikasikan.</div>';
   if(feedStatus)feedStatus.textContent=published.length
-   ? 'Feed publik aktif · '+published.length+' konten diterbitkan dari server. Sampel DEMO tetap diberi label terpisah.'
-   : 'Feed publik berhasil diakses, tetapi belum ada konten pengguna yang diterbitkan. Sampel DEMO bukan publikasi pengguna.';
+   ? 'Feed publik aktif · '+published.length+' konten diterbitkan dari server. Konten publik ditampilkan sesuai data server.'
+   : 'Feed publik berhasil diakses, tetapi belum ada konten pengguna yang diterbitkan. Belum ada publikasi pengguna.';
  }catch(error){
   console.warn('[GALERI public feed]',error);
-  if(feedStatus)feedStatus.textContent='Feed publik gagal dimuat. Konten server tidak ditampilkan; koleksi DEMO yang tersedia tetap diberi label sampel.';
+  if(feedStatus)feedStatus.textContent='Feed publik gagal dimuat. Konten server tidak ditampilkan; konten dari server belum tersedia.';
  }
 }
 if(galeriApiBase){loadPublishedMedia();window.addEventListener('focus',loadPublishedMedia);setInterval(loadPublishedMedia,60000);apiRequest('/api/v1/health').then(()=>loadGaleriProfile()).catch(()=>setAccountMessage('API publik dimuat bila tersedia; sesi akun belum login.'))}
