@@ -124,9 +124,8 @@ function open(id){
  active=id;const m=registry?.modules.find(x=>x.id===id);if(!m)return;
  menu($('#filter').value);$('#title').textContent=m.name;$('#description').textContent=m.function;
  $('#body').innerHTML=detailContent(m);
- if(m.id>=351&&m.id<=375)$('#body').insertAdjacentHTML('beforeend',card('DATA BILLING TENANT','<div id="billingModuleData">Memuat workspace…</div>','API TENANT'));
  const workspace=m.workspacePath?'<div class="card"><div class="card-head"><h3>WORKSPACE AKTIF · '+esc(m.code)+'</h3><span class="state-tag">FILE REIC</span></div><p class="muted">Layout dan fungsi dijalankan dari file sistem modul. Data server tetap dibatasi ke tenant akun aktif.</p><a class="primary" style="display:inline-block;padding:11px 14px;text-decoration:none" href="'+esc(m.workspacePath)+'">BUKA WORKSPACE '+esc(m.code)+' ↗</a></div>':'';$('#body').insertAdjacentHTML('afterbegin',workspace);
- if(m.id>=351&&m.id<=375)loadBillingModule(m);
+ if(m.id>=351&&m.id<=375)renderBilling(m);
  const form=$('#prefsForm');if(form){let p={};try{p=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{}$('#refreshEvery').value=String(p.refreshEvery??0);$('#compactMode').checked=!!p.compactMode;form.onsubmit=e=>{e.preventDefault();const next={refreshEvery:Number($('#refreshEvery').value),compactMode:$('#compactMode').checked};localStorage.setItem(CONFIG_KEY,JSON.stringify(next));document.body.classList.toggle('compact-dashboard',next.compactMode);$('#prefsResult').textContent='Preferensi tersimpan di perangkat ini.'}}
  $('#body').querySelectorAll('[data-action="refresh"]').forEach(b=>b.onclick=check);
  $('#body').querySelectorAll('[data-action="registry"]').forEach(b=>{$( '#registryQuery').focus();$('#registryQuery').scrollIntoView({behavior:'smooth',block:'center'})});
