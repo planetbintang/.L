@@ -94,3 +94,10 @@ Apply these migrations in this exact order after 009: `010_billing_payment.sql`,
 All write endpoints require Owner/Admin/Operator membership (refund requests require Owner/Admin). Payment credentials are never accepted in module metadata. Midtrans Snap session creation is implemented but remains disabled until `MIDTRANS_SERVER_KEY` is configured in the backend environment. Set `MIDTRANS_IS_PRODUCTION=false` for sandbox or `true` only after merchant production approval. Configure the Midtrans notification URL to `/api/hosting/billing/webhooks/midtrans`. The webhook verifies the provider signature and amount before marking an invoice paid. Refunds are recorded as requests only; no automatic refund is issued. Tax profiles and coupons are tenant configuration records and are not tax filings or applied discounts until an order/pricing workflow explicitly consumes them. No registrar purchase or payout is performed.
 
 Run `npm test` from this backend directory. Apply the migration to the configured Neon/PostgreSQL database before using Billing API routes.
+
+
+## Advanced Systems 401–500 — tenant-scoped records
+
+Apply `migrations/012_advanced_systems_401_500.sql` after migrations 001–011. The authenticated API now accepts feature codes 401–500 at `GET/POST /api/hosting/systems/{401..500}` and `PUT/DELETE /api/hosting/systems/{401..500}/{uuid}`. Records are stored in PostgreSQL, scoped to the active tenant, mirrored to File Manager REIC paths, and audited through the existing route. These endpoints manage metadata and workflow drafts only; they do not perform registrar, DNS, APNIC, IANA, PANDI, payment, or external infrastructure mutations.
+
+For member access, configure `DATABASE_URL` in the backend environment, apply migration 012 after the existing migrations, deploy the Hosting API, and configure the VendorDomain frontend API base. The module pages currently remain browser-local until their UI is wired to the authenticated API; do not treat localStorage records as shared member data. Provider credentials must remain server-side, and each provider adapter requires separate authorization and security review.
