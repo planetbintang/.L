@@ -170,3 +170,10 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Registry menu terpadu: `dashboard/registry.json` (350 menu terdaftar, 3.500 file menu). Dashboard menampilkan 5.500 file terhitung termasuk 2.000 file sistem yang direferensikan oleh registry fitur.
 - Workspace mendukung inventaris dan pencatatan lokal. Penyimpanan lintas perangkat memerlukan backend tenant; kontrol langsung server/cloud, provisioning, deployment, backup/restore, firewall, Kubernetes, dan otomasi provider tetap menunggu adapter backend aman, approval Owner, audit, dan pengujian produksi.
 - IANA mengelola root/TLD dan RDAP bootstrap; APNIC mengelola registri IP/ASN regional Asia Pasifik; PANDI mengelola namespace .id. Ini bukan satu API registrasi domain universal. Pendaftaran .id memerlukan registrar yang berwenang.
+
+
+## Reseller & Partner 376–400
+- 25 menu sistem terdaftar di Dashboard REIC.
+- 250 file fisik: dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG untuk setiap menu.
+- Workspace menyediakan tampilan modul, draf lokal, ekspor JSON, dan tautan berkas.
+- Verifikasi, wallet, billing, komisi, payout, domain provisioning, dan API tetap nonaktif sampai backend multi-tenant, kontrak registrar/provider, rekonsiliasi, audit, dan uji keamanan disiapkan.
