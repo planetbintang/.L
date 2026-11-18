@@ -154,3 +154,13 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Dashboard REIC menambahkan 25 menu SEO; registry dashboard menjadi 300 menu / 3.000 file fisik (API & Developer 201–225 tetap workspace tersendiri).
 - Draft tenant menggunakan endpoint REIC Engine yang diperluas untuk menerima moduleCode 226–300. Akses memerlukan sesi; viewer read-only, owner/admin/operator dapat menulis. Data lokal tetap tersedia sebagai fallback browser.
 - Search Console, data ranking/keyword live, crawler eksternal, backlink discovery, dan indexing status memerlukan OAuth/provider server-side dan tidak diaktifkan hanya oleh frontend.
+
+
+## Server & Infrastructure 301–325
+
+- [Server & Infrastructure Center](./infrastructure/index.html) — 25 workspace: Infrastructure Center, Infrastructure Dashboard, Server Manager, Server Inventory, Server Provisioning, Server Deployment, Server Monitoring, Server Configuration, Server Logs, Server Backup, Server Recovery, Cloud Infrastructure, Virtual Machines, Containers, Kubernetes Management, Load Balancer, Reverse Proxy, CDN Management, Edge Computing, Network Management, Firewall Management, Storage Infrastructure, Database Infrastructure, Resource Allocation, dan Infrastructure Automation.
+- 250 file fisik pada infrastructure/modules/301-* hingga 325-*, masing-masing 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
+- Dashboard registry diperluas menjadi 325 menu / 3.250 file registry. API tenant-scoped: GET/POST /api/hosting/systems/{301..325} dan PUT/DELETE /api/hosting/systems/{301..325}/{uuid}; terapkan migration backend/migrations/010_infrastructure_301_325.sql setelah 001–009.
+- Metadata tenant disimpan di PostgreSQL dan dicerminkan ke File Manager REIC; fallback lokal tersedia pada perangkat.
+- IANA untuk root/TLD dan RDAP bootstrap; APNIC untuk IP/ASN; PANDI untuk namespace .id. Pendaftaran .id melalui registrar anggota PANDI. APNIC bukan registrar domain.
+- Provisioning, restart, firewall, backup/restore, deployment, CDN purge, dan perubahan jaringan live memerlukan adapter provider terverifikasi, secret server-side, approval, monitoring, dan uji produksi. Jangan masukkan password, token, private key, PEM, atau connection string ke metadata.

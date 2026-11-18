@@ -1,0 +1,28 @@
+{
+  "schema": "PB.REIC.MANIFEST/1",
+  "code": "310",
+  "id": 310,
+  "name": "Server Backup",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "data": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "api": "/api/hosting/systems/310",
+  "dependencies": [
+    "VendorDomain dashboard registry",
+    "tenant authentication",
+    "PostgreSQL migration 010"
+  ],
+  "providerMode": "metadata-only"
+}
