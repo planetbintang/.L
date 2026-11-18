@@ -54,6 +54,7 @@ reg.status='extended-reseller-partner-376-400';reg.notice='Reseller & Partner 37
 write(rp,JSON.stringify(reg,null,2));
 const dp='vendordomain/dashboard/index.html';let html=fs.readFileSync(dp,'utf8');
 html=html.replace(/\d+ MENU · [\d.]+ FILE FISIK · REIC/,reg.moduleCount+' MENU · '+(reg.physicalFiles.toLocaleString('id-ID'))+' FILE FISIK · REIC');
+html=html.replace('350 menu registry',reg.moduleCount+' menu registry');
 write(dp,html);
 const rp2='vendordomain/README.md';
 fs.appendFileSync(rp2,'\n\n## Reseller & Partner 376–400\n- 25 sistem operasional terdaftar pada Dashboard REIC dan dapat dibuka melalui menu dashboard.\n- 250 file fisik di `reic-engine/modules/376-*` sampai `400-*`; masing-masing sistem memiliki dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.\n- Controller, service contract, schema tenant, seed kosong, manifest, dan pengujian disediakan per sistem.\n- Billing reseller, wallet, komisi, payout, verifikasi, dan provisioning tetap provider-gated sampai backend, kontrak provider, rekonsiliasi, dan audit diverifikasi.\n');
