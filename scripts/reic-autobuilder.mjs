@@ -12,7 +12,7 @@ const root = process.cwd();
 const outputDir = resolve(root, 'reic-index');
 const ignored = /(^|\/)(\.git|node_modules|vendor|dist|build|coverage|\.next|\.cache)(\/|$)/;
 const sensitive = /(^|\/)(\.env[^/]*|secrets?|credentials?|private|certs?|keys?)(\/|$)/i;
-const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   .split('\0').filter(Boolean).filter(p => !ignored.test(p) && !sensitive.test(p));
 
 const classify = (path) => {
