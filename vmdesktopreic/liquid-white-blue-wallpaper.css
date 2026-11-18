@@ -1,0 +1,66 @@
+/* PlanetBintang REIC — clear white/blue liquid glass desktop wallpaper */
+:root{color-scheme:light}
+body{background:#eaf6ff;color:#10345b}
+.universe{
+ background:
+  radial-gradient(ellipse at 16% 18%,rgba(255,255,255,.98) 0 8%,rgba(255,255,255,0) 34%),
+  radial-gradient(ellipse at 84% 22%,rgba(126,207,255,.72),transparent 38%),
+  radial-gradient(ellipse at 72% 78%,rgba(255,255,255,.9),transparent 32%),
+  radial-gradient(ellipse at 18% 86%,rgba(88,174,241,.42),transparent 42%),
+  linear-gradient(132deg,#f9fdff 0%,#dff2ff 27%,#9fd8fb 57%,#eaf8ff 78%,#b8e2fb 100%);
+ color:#123b63;
+}
+.universe:before{
+ background:
+  radial-gradient(ellipse at 25% 42%,rgba(255,255,255,.46),transparent 34%),
+  radial-gradient(ellipse at 78% 55%,rgba(255,255,255,.38),transparent 28%),
+  linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 48%,transparent 61%);
+ background-size:auto;
+ opacity:.95;
+}
+.brand{border-bottom:1px solid rgba(47,139,205,.42);box-shadow:0 5px 24px rgba(71,157,211,.13)}
+.planet{color:#258fd0;text-shadow:0 3px 18px rgba(43,155,222,.35)}
+.brand-name{color:#174b76;text-shadow:0 2px 12px rgba(255,255,255,.85)}
+.brand-name span{color:#168dcc}
+.brand-reic,.tagline{color:#285d83}
+.system-bar{background:rgba(246,252,255,.72);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(71,151,205,.32);color:#164c75}
+.system-links button{color:#174d75}
+.system-links button:hover,.system-links button:focus-visible{background:rgba(75,166,224,.16);color:#075b99}
+#clock{color:#205d87}
+.desktop-stage{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.38),transparent 55%),
+  linear-gradient(145deg,rgba(255,255,255,.18),rgba(73,166,222,.12) 48%,rgba(255,255,255,.26));
+ backdrop-filter:blur(2px);
+}
+.desktop-stage:after{height:2px;background:linear-gradient(90deg,transparent,#8bdcff,#fff,#8bdcff,transparent);box-shadow:0 0 18px rgba(49,157,220,.42)}
+.launcher button{background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(206,236,252,.66));border:1px solid rgba(66,148,201,.38);box-shadow:inset 0 1px 0 #fff,0 7px 18px rgba(52,119,163,.13);color:#17608f;text-shadow:none}
+.launcher button:hover,.launcher button:focus-visible{filter:brightness(1.04);background:rgba(255,255,255,.96)}
+.launcher small{color:#225b80}
+.caption{color:#174e78;text-shadow:0 1px 8px rgba(255,255,255,.9)}
+.footer{background:radial-gradient(ellipse at 50% -15%,rgba(255,255,255,.9),transparent 58%),linear-gradient(145deg,#d8efff,#f7fcff 52%,#b8e3fb);color:#174d75}
+.footer:before{border-top-color:rgba(255,255,255,.9);box-shadow:0 -7px 22px rgba(75,166,224,.2)}
+.footer em{color:#168dcc}
+.window{background:rgba(248,252,255,.91);border:1px solid rgba(66,148,201,.5);box-shadow:0 18px 48px rgba(42,105,150,.2),0 0 20px rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+.window-title{background:linear-gradient(100deg,rgba(244,251,255,.96),rgba(196,230,250,.92));border-bottom:1px solid rgba(74,151,199,.35);color:#174d75}
+.window-title button{background:rgba(255,255,255,.78);border:1px solid #91c6e7;color:#175b88}
+.file-nav{background:linear-gradient(160deg,rgba(225,243,255,.96),rgba(194,225,247,.94))}
+.file-nav button{color:#205779}
+.file-nav button:hover{background:rgba(103,181,231,.3)}
+.reic-app-window{background:linear-gradient(145deg,rgba(249,253,255,.97),rgba(222,242,253,.96));border:1px solid rgba(70,151,201,.55);box-shadow:0 14px 42px rgba(30,92,138,.24),0 0 22px rgba(255,255,255,.58);color:#17496e;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+.reic-app-title{background:linear-gradient(90deg,rgba(247,252,255,.98),rgba(190,226,249,.96));border-bottom:1px solid rgba(71,149,199,.4);color:#174d75}
+.reic-app-title button{background:rgba(255,255,255,.8);border:1px solid #8abfe0;color:#155b88}
+.reic-eyebrow{color:#267fb2}
+.reic-dashboard h2,.reic-github h2,.reic-settings h2,.reic-monitor h2,.reic-library h2,.reic-module-detail h2{color:#174d75}
+.reic-dashboard p,.reic-github p,.reic-library p,.reic-note,.reic-module-detail p{color:#456f8e}
+.reic-stat-grid article,.reic-repo-card{background:rgba(255,255,255,.68);border:1px solid rgba(100,165,205,.38)}
+.reic-stat-grid b{color:#1684c2}.reic-stat-grid span,.reic-repo-card small{color:#527a96}
+.reic-action-grid button,.reic-toolbar button,.reic-repo-actions button,.reic-repo-actions a,.reic-tree-head button{background:linear-gradient(145deg,#fff,#d9efff);border:1px solid #9ac9e7;color:#175b88}
+.reic-toolbar input,.reic-setting select{background:#fff;border:1px solid #a9cde5;color:#17496e}
+.reic-setting{color:#285b7b;border-bottom-color:#c4dfef}
+.reic-terminal,.terminal-output{color:#236b83}
+.terminal-output{background:#f5fbff;border:1px solid #b5d7ec}
+.reic-tree-head,.reic-tree-row{background:rgba(225,242,253,.85);color:#174d75;border-color:#c2deef}
+.reic-tree-row button{color:#205b80}
+.reic-repo-card>a,.reic-browser a{color:#147bb5}
+@media(prefers-reduced-transparency:reduce){.window,.reic-app-window,.system-bar{backdrop-filter:none;-webkit-backdrop-filter:none}}
