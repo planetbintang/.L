@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "sources": [
+    {
+      "name": "IANA Root Zone",
+      "url": "https://www.iana.org/domains/root",
+      "role": "authoritative-tld-delegation-reference",
+      "writeAccess": false
+    },
+    {
+      "name": "APNIC",
+      "url": "https://www.apnic.net/manage-ip/apnic-services/registration-services/",
+      "role": "ipv4-ipv6-asn-resource-registry-and-rdap-reference",
+      "writeAccess": false
+    },
+    {
+      "name": "PANDI",
+      "url": "https://pandi.id/",
+      "role": "indonesia-id-registry",
+      "writeAccess": false
+    },
+    {
+      "name": "PANDI RDAP",
+      "url": "https://rdap.pandi.id/rdap/",
+      "role": "domain-registration-data-lookup",
+      "writeAccess": false
+    }
+  ],
+  "integrationStatus": "reference-only; no credentials or live provider API connection configured"
+}
