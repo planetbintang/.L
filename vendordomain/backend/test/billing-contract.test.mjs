@@ -18,4 +18,6 @@ test('Billing & Payment 351–375 has physical modules and tenant API contracts'
  for(const term of ['billing/summary','billing/invoices','billing/payments','tenant_id=$1','MIDTRANS_SERVER_KEY',"createHash('sha512')",'timingSafeEqual','ON CONFLICT(tenant_id,source_reference) DO NOTHING'])assert.ok(api.includes(term),'Missing API contract: '+term);
  assert.ok(dashboard.includes('async function renderBilling'));
  assert.ok(dashboard.includes('billingWorkspace'));
+ const serviceAdapter=await readFile(path.resolve(root,'../reic-engine/modules/351-billing-center/service.reicjs'),'utf8');
+ assert.ok(serviceAdapter.includes('request("/billing/351")'));
 });
