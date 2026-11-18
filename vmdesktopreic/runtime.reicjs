@@ -358,44 +358,27 @@ function drawFiles(path='Beranda'){
  status.textContent=items.children.length+' item · '+(match?'paket aplikasi REIC':'File System REIC')+' · data runtime lokal';
 }
 function wireFileManager(){
- if(!items||!fileWindow)return;
+ if(!items||!fileWindow||fileWindow.dataset.windowControlsReady)return;
+ fileWindow.dataset.windowControlsReady='1';
  drawFiles();
- $$('[data-folder]').forEach(b=>b.onclick=()=>drawFiles(b.dataset.folder));
+ $('[data-folder]').forEach(b=>b.onclick=()=>drawFiles(b.dataset.folder));
  $('#search').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase();drawFiles(currentPath)});$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){pendingSearchQuery=e.currentTarget.value.trim();openApp('Pencarian REIC');}});
  $('#back').onclick=()=>drawFiles('Beranda');$('#forward').onclick=()=>drawFiles('Beranda');$('#up').onclick=()=>drawFiles('Beranda');
  $('#grid').onclick=()=>items.classList.remove('list-mode');$('#list').onclick=()=>items.classList.add('list-mode');
  const title=$('.window-title',fileWindow),workspace=$('.workspace');
  let drag=null,restore=null,restoreChip=null;
- title.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button')||fileWindow.classList.contains('file-window-max'))return;
-  const r=fileWindow.getBoundingClientRect(),bounds=workspace.getBoundingClientRect();
-  drag={x:e.clientX-r.left,y:e.clientY-r.top,bounds};
-  title.setPointerCapture(e.pointerId);
- });
- title.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  const r=fileWindow.getBoundingClientRect();
-  const x=Math.max(0,Math.min(drag.bounds.width-r.width,e.clientX-drag.bounds.left-drag.x));
-  const y=Math.max(0,Math.min(drag.bounds.height-r.height,e.clientY-drag.bounds.top-drag.y));
-  fileWindow.style.position='absolute';fileWindow.style.transform='none';fileWindow.style.left=x+'px';fileWindow.style.top=y+'px';
- });
+ const controls={min:$('[data-min]',fileWindow),max:$('[data-max]',fileWindow),close:$('[data-close]',fileWindow)};
+ const focusWindow=()=>{fileWindow.style.zIndex='7';};
+ const restoreWindow=()=>{fileWindow.hidden=false;restoreChip?.remove();restoreChip=null;focusWindow();controls.min?.setAttribute('aria-pressed','false');};
+ const maximize=force=>{const active=fileWindow.classList.contains('file-window-max');if(force===true||(!active&&force!==false)){const r=fileWindow.getBoundingClientRect(),b=workspace.getBoundingClientRect();restore={left:r.left-b.left,top:r.top-b.top,width:r.width,height:r.height};fileWindow.classList.add('file-window-max');fileWindow.style.position='absolute';fileWindow.style.transform='none';fileWindow.style.left='';fileWindow.style.top='';fileWindow.style.width='';fileWindow.style.height='';controls.max?.setAttribute('aria-label','Kembalikan ukuran');controls.max?.setAttribute('aria-pressed','true');}else{fileWindow.classList.remove('file-window-max');if(restore){fileWindow.style.position='absolute';fileWindow.style.left=Math.max(0,Math.min(restore.left,workspace.clientWidth-180))+'px';fileWindow.style.top=Math.max(0,Math.min(restore.top,workspace.clientHeight-100))+'px';fileWindow.style.width=Math.min(restore.width,workspace.clientWidth-8)+'px';fileWindow.style.height=Math.min(restore.height,workspace.clientHeight-8)+'px';}else{fileWindow.style.position='';fileWindow.style.left='';fileWindow.style.top='';fileWindow.style.width='';fileWindow.style.height='';fileWindow.style.transform='';}controls.max?.setAttribute('aria-label','Maksimalkan');controls.max?.setAttribute('aria-pressed','false');}focusWindow();};
+ title.addEventListener('pointerdown',e=>{if(e.target.closest('button')||fileWindow.classList.contains('file-window-max'))return;const r=fileWindow.getBoundingClientRect(),bounds=workspace.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,bounds};title.setPointerCapture(e.pointerId);});
+ title.addEventListener('pointermove',e=>{if(!drag)return;const r=fileWindow.getBoundingClientRect();const x=Math.max(0,Math.min(drag.bounds.width-r.width,e.clientX-drag.bounds.left-drag.x));const y=Math.max(0,Math.min(drag.bounds.height-r.height,e.clientY-drag.bounds.top-drag.y));fileWindow.style.position='absolute';fileWindow.style.transform='none';fileWindow.style.left=x+'px';fileWindow.style.top=y+'px';});
  const stop=()=>{drag=null;};title.addEventListener('pointerup',stop);title.addEventListener('pointercancel',stop);title.addEventListener('lostpointercapture',stop);
- $('[data-close]',fileWindow).onclick=()=>{fileWindow.hidden=true;if(restoreChip)restoreChip.remove();restoreChip=null;};
- $('[data-min]',fileWindow).onclick=()=>{
-  fileWindow.hidden=true;
-  if(!restoreChip){restoreChip=document.createElement('button');restoreChip.type='button';restoreChip.className='reic-restore-chip';restoreChip.textContent='📁 File Manajer';restoreChip.onclick=()=>{fileWindow.hidden=false;restoreChip.remove();restoreChip=null;};apps.append(restoreChip);}
- };
- $('[data-max]',fileWindow).onclick=()=>{
-  if(!fileWindow.classList.contains('file-window-max')){
-   const r=fileWindow.getBoundingClientRect(),b=workspace.getBoundingClientRect();
-   restore={left:r.left-b.left,top:r.top-b.top,width:r.width,height:r.height};
-   fileWindow.classList.add('file-window-max');fileWindow.style.transform='none';fileWindow.style.left='';fileWindow.style.top='';
-  }else{
-   fileWindow.classList.remove('file-window-max');
-   if(restore){fileWindow.style.position='absolute';fileWindow.style.left=restore.left+'px';fileWindow.style.top=restore.top+'px';fileWindow.style.width=Math.min(restore.width,workspace.clientWidth-8)+'px';fileWindow.style.height=restore.height+'px';}
-   else{fileWindow.style.position='';fileWindow.style.left='';fileWindow.style.top='';fileWindow.style.width='';fileWindow.style.height='';fileWindow.style.transform='';}
-  }
- };
+ title.addEventListener('dblclick',e=>{if(!e.target.closest('button'))maximize();});
+ controls.close.onclick=()=>{fileWindow.hidden=true;restoreChip?.remove();restoreChip=null;controls.min?.setAttribute('aria-pressed','false');fileWindow.classList.remove('file-window-max');fileWindow.dataset.windowClosed='true';};
+ controls.min.onclick=()=>{fileWindow.hidden=true;if(!restoreChip){restoreChip=document.createElement('button');restoreChip.type='button';restoreChip.className='reic-restore-chip';restoreChip.textContent='📁 RILE MANAJER';restoreChip.setAttribute('aria-label','Pulihkan RILE MANAJER');restoreChip.onclick=restoreWindow;workspace.append(restoreChip);}controls.min.setAttribute('aria-pressed','true');};
+ controls.max.onclick=()=>maximize();
+ fileWindow.addEventListener('pointerdown',focusWindow);
 }function wireLauncher(){
  $$('[data-open]').forEach(b=>{
   b.type='button';b.setAttribute('aria-label',b.getAttribute('aria-label')||b.dataset.open);
