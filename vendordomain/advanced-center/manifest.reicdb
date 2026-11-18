@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "application": "VendorDomain",
   "range": "401-500",
-  "file_count": 1000,
+  "file_count": 1100,
   "modules": [
     {
       "id": 401,
@@ -10,7 +10,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./analytics-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Analytics Center — Pusat analitik lintas layanan.",
+      "function": "Pusat analitik lintas layanan.",
+      "layout": "Dashboard multi-metrik",
+      "appearance": "Analytics console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 402,
@@ -18,7 +36,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./analytics-dashboard/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Analytics Dashboard — Ringkasan analitik berbasis widget dan grafik.",
+      "function": "Ringkasan analitik berbasis widget dan grafik.",
+      "layout": "Widget dan grafik",
+      "appearance": "Visualisasi data",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 403,
@@ -26,7 +62,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./domain-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Domain Analytics — Analisis portofolio dan tren domain.",
+      "function": "Analisis portofolio dan tren domain.",
+      "layout": "Grafik dan tabel",
+      "appearance": "Tren domain",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 404,
@@ -34,7 +88,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./hosting-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Hosting Analytics — Analisis pemakaian hosting dan resource.",
+      "function": "Analisis pemakaian hosting dan resource.",
+      "layout": "Grafik resource",
+      "appearance": "Penggunaan hosting",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 405,
@@ -42,7 +114,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./website-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Website Analytics — Analisis trafik serta perilaku pengunjung.",
+      "function": "Analisis trafik serta perilaku pengunjung.",
+      "layout": "Grafik trafik",
+      "appearance": "Perilaku pengunjung",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 406,
@@ -50,7 +140,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./dns-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "DNS Analytics — Analisis query dan performa DNS.",
+      "function": "Analisis query dan performa DNS.",
+      "layout": "Grafik query",
+      "appearance": "Statistik DNS",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 407,
@@ -58,7 +166,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./ssl-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "SSL Analytics — Analisis status dan masa aktif sertifikat.",
+      "function": "Analisis status dan masa aktif sertifikat.",
+      "layout": "Grafik masa aktif",
+      "appearance": "Statistik SSL",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 408,
@@ -66,7 +192,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./api-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "API Analytics — Analisis request dan endpoint API.",
+      "function": "Analisis request dan endpoint API.",
+      "layout": "Grafik request",
+      "appearance": "Performa endpoint",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 409,
@@ -74,7 +218,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./server-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Server Analytics — Pemantauan metrik CPU dan RAM server.",
+      "function": "Pemantauan metrik CPU dan RAM server.",
+      "layout": "Grafik CPU dan RAM",
+      "appearance": "Server metrics",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 410,
@@ -82,7 +244,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./infrastructure-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Infrastructure Analytics — Analisis kapasitas infrastruktur.",
+      "function": "Analisis kapasitas infrastruktur.",
+      "layout": "Diagram dan grafik",
+      "appearance": "Resource analytics",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 411,
@@ -90,7 +270,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./customer-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Customer Analytics — Analisis segmentasi dan profil pelanggan.",
+      "function": "Analisis segmentasi dan profil pelanggan.",
+      "layout": "Segmentasi dan grafik",
+      "appearance": "Profil pelanggan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 412,
@@ -98,7 +296,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./user-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "User Analytics — Analisis aktivitas akun pengguna.",
+      "function": "Analisis aktivitas akun pengguna.",
+      "layout": "Tabel dan grafik",
+      "appearance": "Aktivitas akun",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 413,
@@ -106,7 +322,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./revenue-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Revenue Analytics — Analisis tren pendapatan.",
+      "function": "Analisis tren pendapatan.",
+      "layout": "Grafik keuangan",
+      "appearance": "Tren pendapatan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 414,
@@ -114,7 +348,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./sales-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Sales Analytics — Analisis produk dan transaksi penjualan.",
+      "function": "Analisis produk dan transaksi penjualan.",
+      "layout": "Grafik penjualan",
+      "appearance": "Produk dan transaksi",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 415,
@@ -122,7 +374,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./traffic-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Traffic Analytics — Analisis sumber dan volume trafik.",
+      "function": "Analisis sumber dan volume trafik.",
+      "layout": "Grafik kunjungan",
+      "appearance": "Sumber trafik",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 416,
@@ -130,7 +400,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./conversion-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Conversion Analytics — Analisis funnel dan tahapan konversi.",
+      "function": "Analisis funnel dan tahapan konversi.",
+      "layout": "Funnel konversi",
+      "appearance": "Tahapan konversi",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 417,
@@ -138,7 +426,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./performance-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Performance Analytics — Pengukuran performa layanan.",
+      "function": "Pengukuran performa layanan.",
+      "layout": "Grafik metrik",
+      "appearance": "Performa sistem",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 418,
@@ -146,7 +452,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./security-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Security Analytics — Analisis kejadian dan risiko keamanan.",
+      "function": "Analisis kejadian dan risiko keamanan.",
+      "layout": "Grafik risiko",
+      "appearance": "Security overview",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 419,
@@ -154,7 +478,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./usage-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Usage Analytics — Analisis pemakaian layanan.",
+      "function": "Analisis pemakaian layanan.",
+      "layout": "Tabel dan grafik",
+      "appearance": "Penggunaan layanan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 420,
@@ -162,7 +504,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./resource-analytics/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Resource Analytics — Analisis alokasi dan kapasitas resource.",
+      "function": "Analisis alokasi dan kapasitas resource.",
+      "layout": "Grafik kapasitas",
+      "appearance": "Alokasi resource",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 421,
@@ -170,7 +530,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./report-generator/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Report Generator — Pembuatan laporan terfilter.",
+      "function": "Pembuatan laporan terfilter.",
+      "layout": "Editor laporan",
+      "appearance": "Report builder",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 422,
@@ -178,7 +556,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./scheduled-reports/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Scheduled Reports — Penjadwalan laporan berkala.",
+      "function": "Penjadwalan laporan berkala.",
+      "layout": "Kalender dan tabel",
+      "appearance": "Jadwal otomatis",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 423,
@@ -186,7 +582,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./export-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Export Center — Ekspor data berdasarkan filter.",
+      "function": "Ekspor data berdasarkan filter.",
+      "layout": "Filter dan pilihan format",
+      "appearance": "Ekspor file",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 424,
@@ -194,7 +608,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./data-visualization/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Data Visualization — Pembuatan visualisasi dan grafik.",
+      "function": "Pembuatan visualisasi dan grafik.",
+      "layout": "Kanvas grafik",
+      "appearance": "Chart builder",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 425,
@@ -202,7 +634,25 @@
       "group": "analytics-reporting",
       "groupTitle": "ANALYTICS & REPORTING",
       "route": "./analytics-configuration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Analytics Configuration — Pengaturan sumber pengukuran dan analitik.",
+      "function": "Pengaturan sumber pengukuran dan analitik.",
+      "layout": "Panel pengaturan",
+      "appearance": "Konfigurasi pengukuran",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 426,
@@ -210,7 +660,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./support-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Support Center — Pusat dukungan pelanggan.",
+      "function": "Pusat dukungan pelanggan.",
+      "layout": "Dashboard bantuan",
+      "appearance": "Support console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 427,
@@ -218,7 +686,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./support-dashboard/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Support Dashboard — Ringkasan tiket dan statistik support.",
+      "function": "Ringkasan tiket dan statistik support.",
+      "layout": "Kartu tiket",
+      "appearance": "Statistik support",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 428,
@@ -226,7 +712,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./help-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Help Center — Pencarian panduan dan pusat bantuan.",
+      "function": "Pencarian panduan dan pusat bantuan.",
+      "layout": "Kategori dan pencarian",
+      "appearance": "Halaman bantuan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 429,
@@ -234,7 +738,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./knowledge-base/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Knowledge Base — Pengelolaan artikel dokumentasi.",
+      "function": "Pengelolaan artikel dokumentasi.",
+      "layout": "Direktori artikel",
+      "appearance": "Pusat dokumentasi",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 430,
@@ -242,7 +764,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./faq-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "FAQ Center — Pengelolaan pertanyaan umum.",
+      "function": "Pengelolaan pertanyaan umum.",
+      "layout": "Kategori FAQ",
+      "appearance": "Daftar FAQ",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 431,
@@ -250,7 +790,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./ticket-management/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Ticket Management — Pengelolaan siklus tiket dan prioritas.",
+      "function": "Pengelolaan siklus tiket dan prioritas.",
+      "layout": "Tabel tiket",
+      "appearance": "Status dan prioritas",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 432,
@@ -258,7 +816,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./create-ticket/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Create Ticket — Pengajuan tiket bantuan baru.",
+      "function": "Pengajuan tiket bantuan baru.",
+      "layout": "Formulir tiket",
+      "appearance": "Pengajuan bantuan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 433,
@@ -266,7 +842,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./open-tickets/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Open Tickets — Daftar antrean tiket aktif.",
+      "function": "Daftar antrean tiket aktif.",
+      "layout": "Tabel antrean",
+      "appearance": "Daftar tiket",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 434,
@@ -274,7 +868,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./closed-tickets/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Closed Tickets — Arsip tiket yang telah selesai.",
+      "function": "Arsip tiket yang telah selesai.",
+      "layout": "Tabel arsip",
+      "appearance": "Riwayat penyelesaian",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 435,
@@ -282,7 +894,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./priority-tickets/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Priority Tickets — Pengelolaan tiket berdasarkan urgensi.",
+      "function": "Pengelolaan tiket berdasarkan urgensi.",
+      "layout": "Daftar prioritas",
+      "appearance": "Penanda prioritas",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 436,
@@ -290,7 +920,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./live-chat/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Live Chat — Komunikasi langsung pelanggan dan petugas.",
+      "function": "Komunikasi langsung pelanggan dan petugas.",
+      "layout": "Panel percakapan",
+      "appearance": "Antarmuka chat",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 437,
@@ -298,7 +946,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./chat-history/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Chat History — Arsip riwayat percakapan.",
+      "function": "Arsip riwayat percakapan.",
+      "layout": "Daftar percakapan",
+      "appearance": "Arsip komunikasi",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 438,
@@ -306,7 +972,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./customer-complaints/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Customer Complaints — Pencatatan dan penanganan keluhan.",
+      "function": "Pencatatan dan penanganan keluhan.",
+      "layout": "Tabel keluhan",
+      "appearance": "Status penanganan",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 439,
@@ -314,7 +998,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./technical-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Technical Support — Penanganan kasus teknis.",
+      "function": "Penanganan kasus teknis.",
+      "layout": "Tiket dan dokumentasi",
+      "appearance": "Technical desk",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 440,
@@ -322,7 +1024,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./domain-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Domain Support — Penanganan bantuan domain.",
+      "function": "Penanganan bantuan domain.",
+      "layout": "Kategori dan tiket",
+      "appearance": "Layanan domain",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 441,
@@ -330,7 +1050,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./dns-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "DNS Support — Penanganan masalah DNS.",
+      "function": "Penanganan masalah DNS.",
+      "layout": "Formulir masalah dan panduan",
+      "appearance": "DNS helpdesk",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 442,
@@ -338,7 +1076,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./hosting-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Hosting Support — Penanganan layanan hosting.",
+      "function": "Penanganan layanan hosting.",
+      "layout": "Tiket dan panduan",
+      "appearance": "Hosting helpdesk",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 443,
@@ -346,7 +1102,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./ssl-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "SSL Support — Penanganan sertifikat SSL.",
+      "function": "Penanganan sertifikat SSL.",
+      "layout": "Daftar kasus",
+      "appearance": "Sertifikat support",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 444,
@@ -354,7 +1128,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./api-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "API Support — Penanganan API dan developer.",
+      "function": "Penanganan API dan developer.",
+      "layout": "Tiket teknis",
+      "appearance": "Developer support",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 445,
@@ -362,7 +1154,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./billing-support/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Billing Support — Penanganan pembayaran dan tagihan.",
+      "function": "Penanganan pembayaran dan tagihan.",
+      "layout": "Daftar kasus pembayaran",
+      "appearance": "Billing helpdesk",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 446,
@@ -370,7 +1180,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./incident-management/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Incident Management — Pencatatan dan tindak lanjut insiden.",
+      "function": "Pencatatan dan tindak lanjut insiden.",
+      "layout": "Timeline dan daftar insiden",
+      "appearance": "Incident dashboard",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 447,
@@ -378,7 +1206,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./service-status/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Service Status — Publikasi kondisi komponen layanan.",
+      "function": "Publikasi kondisi komponen layanan.",
+      "layout": "Status komponen",
+      "appearance": "Halaman status",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 448,
@@ -386,7 +1232,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./maintenance-schedule/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Maintenance Schedule — Penjadwalan pemeliharaan layanan.",
+      "function": "Penjadwalan pemeliharaan layanan.",
+      "layout": "Kalender pemeliharaan",
+      "appearance": "Agenda maintenance",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 449,
@@ -394,7 +1258,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./customer-feedback/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Customer Feedback — Pengumpulan dan analisis masukan pelanggan.",
+      "function": "Pengumpulan dan analisis masukan pelanggan.",
+      "layout": "Formulir dan grafik",
+      "appearance": "Feedback center",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 450,
@@ -402,7 +1284,25 @@
       "group": "support-customer-service",
       "groupTitle": "SUPPORT & CUSTOMER SERVICE",
       "route": "./support-configuration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Support Configuration — Pengaturan antrean, SLA, dan kanal support.",
+      "function": "Pengaturan antrean, SLA, dan kanal support.",
+      "layout": "Panel konfigurasi",
+      "appearance": "Pengaturan support",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 451,
@@ -410,7 +1310,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Center — Pusat administrasi sistem.",
+      "function": "Pusat administrasi sistem.",
+      "layout": "Dashboard admin",
+      "appearance": "System console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 452,
@@ -418,7 +1336,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-dashboard/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Dashboard — Ringkasan kesehatan sistem.",
+      "function": "Ringkasan kesehatan sistem.",
+      "layout": "Kartu kesehatan",
+      "appearance": "System overview",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 453,
@@ -426,7 +1362,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-settings/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Settings — Pengelolaan pengaturan sistem.",
+      "function": "Pengelolaan pengaturan sistem.",
+      "layout": "Navigasi pengaturan",
+      "appearance": "Settings center",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 454,
@@ -434,7 +1388,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./general-configuration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "General Configuration — Pengaturan konfigurasi global.",
+      "function": "Pengaturan konfigurasi global.",
+      "layout": "Formulir global",
+      "appearance": "Pengaturan global",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 455,
@@ -442,7 +1414,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./environment-variables/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Environment Variables — Pengelolaan metadata variabel lingkungan tanpa menampilkan secret.",
+      "function": "Pengelolaan metadata variabel lingkungan tanpa menampilkan secret.",
+      "layout": "Tabel metadata",
+      "appearance": "Pengaturan aman",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 456,
@@ -450,7 +1440,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./configuration-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Configuration Manager — Pengelolaan konfigurasi aplikasi.",
+      "function": "Pengelolaan konfigurasi aplikasi.",
+      "layout": "Pohon konfigurasi",
+      "appearance": "Config editor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 457,
@@ -458,7 +1466,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./database-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Database Manager — Pengelolaan database dan tabel.",
+      "function": "Pengelolaan database dan tabel.",
+      "layout": "Daftar database dan tabel",
+      "appearance": "Database console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 458,
@@ -466,7 +1492,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./database-backup/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Database Backup — Penjadwalan backup database.",
+      "function": "Penjadwalan backup database.",
+      "layout": "Jadwal dan riwayat",
+      "appearance": "Backup manager",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 459,
@@ -474,7 +1518,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./database-restore/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Database Restore — Validasi dan pemulihan cadangan database.",
+      "function": "Validasi dan pemulihan cadangan database.",
+      "layout": "Daftar cadangan",
+      "appearance": "Restore wizard",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 460,
@@ -482,7 +1544,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./database-migration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Database Migration — Pengelolaan migrasi skema database.",
+      "function": "Pengelolaan migrasi skema database.",
+      "layout": "Daftar migrasi",
+      "appearance": "Status migrasi",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 461,
@@ -490,7 +1570,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./cache-management/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Cache Management — Pengelolaan kapasitas dan status cache.",
+      "function": "Pengelolaan kapasitas dan status cache.",
+      "layout": "Panel cache",
+      "appearance": "Kapasitas dan status",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 462,
@@ -498,7 +1596,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./queue-management/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Queue Management — Pemantauan antrean pekerjaan.",
+      "function": "Pemantauan antrean pekerjaan.",
+      "layout": "Tabel antrean",
+      "appearance": "Status job",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 463,
@@ -506,7 +1622,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./cron-job-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Cron Job Manager — Pengelolaan pekerjaan cron.",
+      "function": "Pengelolaan pekerjaan cron.",
+      "layout": "Tabel jadwal",
+      "appearance": "Konfigurasi cron",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 464,
@@ -514,7 +1648,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./task-scheduler/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Task Scheduler — Penjadwalan tugas sistem.",
+      "function": "Penjadwalan tugas sistem.",
+      "layout": "Kalender dan tugas",
+      "appearance": "Scheduler",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 465,
@@ -522,7 +1674,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./process-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Process Manager — Pemantauan proses sistem.",
+      "function": "Pemantauan proses sistem.",
+      "layout": "Tabel proses",
+      "appearance": "Process monitor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 466,
@@ -530,7 +1700,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-logs/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Logs — Penelusuran log sistem.",
+      "function": "Penelusuran log sistem.",
+      "layout": "Tabel log dan filter",
+      "appearance": "Log explorer",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 467,
@@ -538,7 +1726,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./error-logs/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Error Logs — Penelusuran kesalahan aplikasi.",
+      "function": "Penelusuran kesalahan aplikasi.",
+      "layout": "Daftar error",
+      "appearance": "Error viewer",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 468,
@@ -546,7 +1752,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./audit-trail/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Audit Trail — Pencatatan audit perubahan penting.",
+      "function": "Pencatatan audit perubahan penting.",
+      "layout": "Timeline dan tabel",
+      "appearance": "Audit history",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 469,
@@ -554,7 +1778,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./notification-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Notification Manager — Pengelolaan notifikasi dan template.",
+      "function": "Pengelolaan notifikasi dan template.",
+      "layout": "Daftar dan editor template",
+      "appearance": "Notification center",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 470,
@@ -562,7 +1804,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./alert-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Alert Manager — Pengelolaan aturan peringatan.",
+      "function": "Pengelolaan aturan peringatan.",
+      "layout": "Aturan dan riwayat",
+      "appearance": "Alert console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 471,
@@ -570,7 +1830,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./maintenance-mode/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Maintenance Mode — Pengaturan mode pemeliharaan.",
+      "function": "Pengaturan mode pemeliharaan.",
+      "layout": "Kontrol dan jadwal",
+      "appearance": "Maintenance settings",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 472,
@@ -578,7 +1856,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-updates/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Updates — Pengelolaan pembaruan sistem.",
+      "function": "Pengelolaan pembaruan sistem.",
+      "layout": "Daftar versi",
+      "appearance": "Update center",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 473,
@@ -586,7 +1882,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./version-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Version Manager — Pengelolaan versi aplikasi.",
+      "function": "Pengelolaan versi aplikasi.",
+      "layout": "Tabel versi",
+      "appearance": "Version control",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 474,
@@ -594,7 +1908,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./license-manager/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "License Manager — Pengelolaan metadata lisensi.",
+      "function": "Pengelolaan metadata lisensi.",
+      "layout": "Tabel lisensi",
+      "appearance": "Status dan masa berlaku",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 475,
@@ -602,7 +1934,25 @@
       "group": "system-administration",
       "groupTitle": "SYSTEM & ADMINISTRATION",
       "route": "./system-health/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "System Health — Pemeriksaan indikator kesehatan sistem.",
+      "function": "Pemeriksaan indikator kesehatan sistem.",
+      "layout": "Panel pemeriksaan",
+      "appearance": "Health monitor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 476,
@@ -610,7 +1960,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./integration-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Integration Center — Pusat integrasi layanan eksternal.",
+      "function": "Pusat integrasi layanan eksternal.",
+      "layout": "Katalog integrasi",
+      "appearance": "Integration console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 477,
@@ -618,7 +1986,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./integration-dashboard/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Integration Dashboard — Ringkasan koneksi dan status integrasi.",
+      "function": "Ringkasan koneksi dan status integrasi.",
+      "layout": "Kartu koneksi",
+      "appearance": "Status konektor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 478,
@@ -626,7 +2012,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./github-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "GitHub Integration — Koneksi repositori GitHub.",
+      "function": "Koneksi repositori GitHub.",
+      "layout": "Repositori dan pengaturan",
+      "appearance": "GitHub connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 479,
@@ -634,7 +2038,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./git-repository/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Git Repository — Pengelolaan repositori dan riwayat Git.",
+      "function": "Pengelolaan repositori dan riwayat Git.",
+      "layout": "File tree dan riwayat commit",
+      "appearance": "Repository manager",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 480,
@@ -642,7 +2064,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./github-pages/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "GitHub Pages — Pengelolaan publikasi GitHub Pages.",
+      "function": "Pengelolaan publikasi GitHub Pages.",
+      "layout": "Repositori, branch, dan deployment",
+      "appearance": "Pages console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 481,
@@ -650,7 +2090,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./vercel-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Vercel Integration — Koneksi proyek dan deployment Vercel.",
+      "function": "Koneksi proyek dan deployment Vercel.",
+      "layout": "Proyek dan deployment",
+      "appearance": "Vercel connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 482,
@@ -658,7 +2116,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./cloudflare-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Cloudflare Integration — Koneksi zona dan konfigurasi Cloudflare.",
+      "function": "Koneksi zona dan konfigurasi Cloudflare.",
+      "layout": "Zona dan pengaturan",
+      "appearance": "Cloudflare console",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 483,
@@ -666,7 +2142,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./external-dns/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "External DNS — Koneksi penyedia DNS eksternal.",
+      "function": "Koneksi penyedia DNS eksternal.",
+      "layout": "Daftar provider",
+      "appearance": "Koneksi DNS",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 484,
@@ -674,7 +2168,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./external-hosting/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "External Hosting — Koneksi penyedia hosting.",
+      "function": "Koneksi penyedia hosting.",
+      "layout": "Daftar koneksi",
+      "appearance": "Hosting connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 485,
@@ -682,7 +2194,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./third-party-api/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Third-Party API — Pengelolaan konektor API pihak ketiga.",
+      "function": "Pengelolaan konektor API pihak ketiga.",
+      "layout": "Katalog API",
+      "appearance": "Konfigurasi konektor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 486,
@@ -690,7 +2220,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./oauth-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "OAuth Integration — Pengelolaan aplikasi dan izin OAuth.",
+      "function": "Pengelolaan aplikasi dan izin OAuth.",
+      "layout": "Aplikasi dan izin",
+      "appearance": "Authorization settings",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 487,
@@ -698,7 +2246,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./webhook-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Webhook Integration — Pengelolaan endpoint dan event webhook.",
+      "function": "Pengelolaan endpoint dan event webhook.",
+      "layout": "Endpoint dan event",
+      "appearance": "Webhook manager",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 488,
@@ -706,7 +2272,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./payment-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Payment Integration — Koneksi gateway pembayaran.",
+      "function": "Koneksi gateway pembayaran.",
+      "layout": "Katalog gateway",
+      "appearance": "Payment connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 489,
@@ -714,7 +2298,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./analytics-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Analytics Integration — Koneksi layanan analitik.",
+      "function": "Koneksi layanan analitik.",
+      "layout": "Daftar provider",
+      "appearance": "Analytics connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 490,
@@ -722,7 +2324,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./email-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Email Integration — Koneksi penyedia email.",
+      "function": "Koneksi penyedia email.",
+      "layout": "Konfigurasi provider",
+      "appearance": "Email connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 491,
@@ -730,7 +2350,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./storage-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Storage Integration — Koneksi penyimpanan eksternal.",
+      "function": "Koneksi penyimpanan eksternal.",
+      "layout": "Daftar provider",
+      "appearance": "Storage connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 492,
@@ -738,7 +2376,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./database-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Database Integration — Koneksi database eksternal.",
+      "function": "Koneksi database eksternal.",
+      "layout": "Formulir koneksi",
+      "appearance": "Database connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 493,
@@ -746,7 +2402,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./ai-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "AI Integration — Koneksi model dan provider AI.",
+      "function": "Koneksi model dan provider AI.",
+      "layout": "Model dan provider",
+      "appearance": "AI connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 494,
@@ -754,7 +2428,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./cdn-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "CDN Integration — Koneksi zona CDN.",
+      "function": "Koneksi zona CDN.",
+      "layout": "Zona dan provider",
+      "appearance": "CDN connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 495,
@@ -762,7 +2454,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./domain-registrar-integration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Domain Registrar Integration — Koneksi registrar domain terakreditasi.",
+      "function": "Koneksi registrar domain terakreditasi.",
+      "layout": "Registrar dan konfigurasi API",
+      "appearance": "Registrar connector",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 496,
@@ -770,7 +2480,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./import-center/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Import Center — Impor data dan pemetaan kolom.",
+      "function": "Impor data dan pemetaan kolom.",
+      "layout": "Unggah dan pemetaan kolom",
+      "appearance": "Import wizard",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 497,
@@ -779,7 +2507,25 @@
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./export-center-integration/",
       "status": "ui-active; backend-and-provider-credentials-required-for-production",
-      "slug": "export-center-integration"
+      "slug": "export-center-integration",
+      "description": "Export Center — Ekspor data berdasarkan filter.",
+      "function": "Ekspor data berdasarkan filter.",
+      "layout": "Filter dan format",
+      "appearance": "Export wizard",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 498,
@@ -787,7 +2533,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./data-synchronization/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Data Synchronization — Sinkronisasi data antar sistem.",
+      "function": "Sinkronisasi data antar sistem.",
+      "layout": "Diagram sumber dan tujuan",
+      "appearance": "Sync monitor",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 499,
@@ -795,7 +2559,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./integration-logs/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Integration Logs — Penelusuran aktivitas konektor.",
+      "function": "Penelusuran aktivitas konektor.",
+      "layout": "Tabel log",
+      "appearance": "Integration history",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     },
     {
       "id": 500,
@@ -803,7 +2585,25 @@
       "group": "integration-advanced-services",
       "groupTitle": "INTEGRATION & ADVANCED SERVICES",
       "route": "./integration-configuration/",
-      "status": "ui-active; backend-and-provider-credentials-required-for-production"
+      "status": "ui-active; backend-and-provider-credentials-required-for-production",
+      "description": "Integration Configuration — Pengaturan seluruh koneksi eksternal.",
+      "function": "Pengaturan seluruh koneksi eksternal.",
+      "layout": "Panel konfigurasi",
+      "appearance": "Integration settings",
+      "moduleFiles": 11,
+      "requiredFiles": [
+        "index.html",
+        "module.reicss",
+        "module.reicjs",
+        "module.reicdb",
+        "module.reicg",
+        "module.reic",
+        "api.reic",
+        "permissions.reic",
+        "tests.reic",
+        "README.md",
+        "migration.sql"
+      ]
     }
   ],
   "providers": {
@@ -815,15 +2615,17 @@
   "production_note": "Backend authentication, multi-tenant database, RBAC, audit, backup and authorized provider APIs are required for production.",
   "updated_at": "2026-11-18",
   "file_contract": [
-    "module.reic",
+    "index.html",
     "module.reicss",
     "module.reicjs",
     "module.reicdb",
     "module.reicg",
+    "module.reic",
     "api.reic",
     "permissions.reic",
     "tests.reic",
     "README.md",
     "migration.sql"
-  ]
+  ],
+  "note": "100 modules; 11 physical files per module (including the module page) = 1,100 module files. Generator creates missing per-module implementation contracts."
 }
