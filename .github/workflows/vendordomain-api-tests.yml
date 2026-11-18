@@ -37,6 +37,26 @@ jobs:
         run: |
           node --check vendordomain/seo-search/seo.js
           node vendordomain/seo-search/verify-seo.mjs
+      - name: Verify User & Access Management 326–350 physical files
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const root='vendordomain/user-access/modules';
+          const dirs=fs.readdirSync(root,{withFileTypes:true}).filter(x=>x.isDirectory());
+          if(dirs.length!==25) throw new Error('Expected 25 module folders, got '+dirs.length);
+          let total=0;
+          for(const d of dirs){
+            const files=fs.readdirSync(root+'/'+d.name);
+            if(files.length!==10) throw new Error(d.name+' must contain 10 files, got '+files.length);
+            for(const ext of ['.reic','.reicss','.reicjs','.reicdb','.reicg']){
+              if(files.filter(f=>f.endsWith(ext)).length!==2) throw new Error(d.name+' missing pair '+ext);
+            }
+            total+=files.length;
+          }
+          const r=JSON.parse(fs.readFileSync('vendordomain/user-access/registry.json','utf8'));
+          if(total!==250||r.modules.length!==25||r.physicalFiles!==250) throw new Error('User Access registry/file count mismatch');
+          console.log('Verified 25 menus / 250 physical REIC files.');
+          NODE
       - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/user-access/app.js
