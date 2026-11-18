@@ -57,6 +57,11 @@ jobs:
           if(total!==250||r.modules.length!==25||r.physicalFiles!==250) throw new Error('User Access registry/file count mismatch');
           console.log('Verified 25 menus / 250 physical REIC files.');
           NODE
+      - name: Validate Billing & Payment 351–375 tenant API and 250 physical files
+        working-directory: vendordomain/backend
+        run: |
+          npm run verify:billing
+          node --check billing-routes.mjs
       - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/user-access/app.js
@@ -65,6 +70,7 @@ jobs:
           node --check vendordomain/email-communication/verify-email-system.mjs
           node --check vendordomain/dashboard/dashboard.js
           node --check 'vendordomain/backend/api/hosting/[...route].mjs'
+          node --check vendordomain/backend/billing-routes.mjs
           node --check vendordomain/backend/server.mjs
       - name: Run API integration tests
         working-directory: vendordomain/backend
