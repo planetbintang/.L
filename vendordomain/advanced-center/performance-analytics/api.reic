@@ -1,16 +1,16 @@
 {
   "module_id": 417,
-  "authentication": "required",
-  "tenantScoped": true,
-  "read": {
-    "method": "GET",
-    "path": "/api/v1/vendordomain/analytics/performance-analytics",
-    "query": [
-      "period",
-      "q"
-    ]
+  "base": "/api/hosting",
+  "endpoint": "/systems/417",
+  "methods": {
+    "GET": "List tenant-scoped records",
+    "POST": "Create tenant-scoped record",
+    "PUT": "Update tenant-scoped record by UUID",
+    "DELETE": "Delete tenant-scoped record by UUID"
   },
-  "write": null,
-  "rateLimit": "server-enforced",
-  "audit": "append-only for privileged writes"
+  "auth": "Bearer session token",
+  "tenant_isolation": true,
+  "role_guard": "server-side",
+  "audit": true,
+  "provider_mutation": false
 }

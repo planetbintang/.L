@@ -2,26 +2,18 @@
   "module_id": 423,
   "name": "Export Center",
   "slug": "export-center",
-  "data_source": "authenticated-vendordomain-api",
-  "api_endpoint": "/api/v1/vendordomain/analytics/export-center",
-  "periods": [
-    "24h",
-    "7d",
-    "30d",
-    "90d"
+  "storage": "vendordomain_system_records",
+  "tenant_scoped": true,
+  "api_endpoint": "/api/hosting/systems/423",
+  "auth": "Bearer token from sessionStorage vd-account-session",
+  "api_base": "localStorage vd-portal-api",
+  "fields": [
+    "resourceName",
+    "detail",
+    "status",
+    "metadata",
+    "createdAt",
+    "updatedAt"
   ],
-  "metrics": [
-    "export_count",
-    "export_failures",
-    "export_bytes"
-  ],
-  "response_schema": {
-    "metrics": "array of {key,label,value}",
-    "series": "array of {label,value}",
-    "rows": "array of records",
-    "updatedAt": "ISO-8601",
-    "source": "provider identifier"
-  },
-  "synthetic_data": false,
-  "browser_storage": false
+  "analytics_scope": "record inventory and status counts; live telemetry requires separate verified provider source"
 }

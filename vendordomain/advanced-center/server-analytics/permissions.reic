@@ -3,24 +3,29 @@
   "roles": {
     "owner": [
       "read",
-      "export",
-      "configure",
-      "schedule"
+      "create",
+      "update",
+      "delete",
+      "export"
     ],
-    "administrator": [
+    "admin": [
       "read",
-      "export",
-      "configure",
-      "schedule"
+      "create",
+      "update",
+      "delete",
+      "export"
     ],
-    "analyst": [
+    "operator": [
       "read",
-      "export",
-      "create-report"
+      "create",
+      "update",
+      "delete",
+      "export"
     ],
-    "member": [
-      "read"
+    "viewer": [
+      "read",
+      "export"
     ]
   },
-  "enforcement": "server-side"
+  "enforcement": "existing Hosting API server-side role guard"
 }

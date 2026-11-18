@@ -1,9 +1,23 @@
 {
   "module_id": 422,
   "route": "/vendordomain/advanced-center/scheduled-reports/",
-  "authentication": "session-cookie-required",
+  "auth_required": true,
+  "session_key": "vd-account-session",
+  "api_base_key": "vd-portal-api",
   "tenant_scope": "server-enforced",
-  "csrf_required": true,
-  "provider_status": "verify-before-enable",
-  "production_write": false
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ]
+  },
+  "database": "PostgreSQL via existing VendorDomain Hosting API",
+  "provider_live": false
 }

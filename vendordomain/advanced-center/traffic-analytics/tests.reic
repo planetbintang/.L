@@ -1,13 +1,13 @@
 {
   "module_id": 415,
   "checks": [
-    "authenticated API required",
-    "tenant isolation enforced",
-    "empty provider response stays empty",
-    "no synthetic metrics rendered",
-    "period filter passed to API",
-    "export uses API response only",
-    "unauthorized writes rejected",
-    "CSRF verified for writes"
+    "existing portal session required",
+    "API base configured",
+    "tenant-scoped GET systems endpoint",
+    "POST writes to PostgreSQL through API",
+    "role guard enforced by backend",
+    "audit event emitted by backend",
+    "secret metadata rejected by backend",
+    "empty tenant state not fabricated"
   ]
 }

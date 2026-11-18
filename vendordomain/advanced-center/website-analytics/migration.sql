@@ -1,3 +1,4 @@
--- VendorDomain Analytics 405
-CREATE TABLE IF NOT EXISTS vendordomain_analytics_405_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, actor_id uuid, event_key text NOT NULL, event_value numeric, dimensions jsonb NOT NULL DEFAULT '{}'::jsonb, occurred_at timestamptz NOT NULL DEFAULT now());
-CREATE INDEX IF NOT EXISTS idx_vd_analytics_405_tenant_time ON vendordomain_analytics_405_events (tenant_id, occurred_at DESC);
+-- 405 Website Analytics
+-- Uses shared vendordomain_system_records; do not create a parallel per-module table.
+-- Apply backend migrations 010_analytics_reporting_401_425.sql and 012_advanced_systems_401_500.sql
+-- in the documented order before enabling Analytics 401-425 for production tenants.

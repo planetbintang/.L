@@ -2,28 +2,18 @@
   "module_id": 415,
   "name": "Traffic Analytics",
   "slug": "traffic-analytics",
-  "data_source": "authenticated-vendordomain-api",
-  "api_endpoint": "/api/v1/vendordomain/analytics/traffic-analytics",
-  "periods": [
-    "24h",
-    "7d",
-    "30d",
-    "90d"
+  "storage": "vendordomain_system_records",
+  "tenant_scoped": true,
+  "api_endpoint": "/api/hosting/systems/415",
+  "auth": "Bearer token from sessionStorage vd-account-session",
+  "api_base": "localStorage vd-portal-api",
+  "fields": [
+    "resourceName",
+    "detail",
+    "status",
+    "metadata",
+    "createdAt",
+    "updatedAt"
   ],
-  "metrics": [
-    "sessions",
-    "visits",
-    "referrals",
-    "organic_visits",
-    "direct_visits"
-  ],
-  "response_schema": {
-    "metrics": "array of {key,label,value}",
-    "series": "array of {label,value}",
-    "rows": "array of records",
-    "updatedAt": "ISO-8601",
-    "source": "provider identifier"
-  },
-  "synthetic_data": false,
-  "browser_storage": false
+  "analytics_scope": "record inventory and status counts; live telemetry requires separate verified provider source"
 }

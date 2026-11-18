@@ -1,21 +1,16 @@
 {
   "module_id": 425,
-  "authentication": "required",
-  "tenantScoped": true,
-  "read": {
-    "method": "GET",
-    "path": "/api/v1/vendordomain/analytics/analytics-configuration",
-    "query": [
-      "period",
-      "q"
-    ]
+  "base": "/api/hosting",
+  "endpoint": "/systems/425",
+  "methods": {
+    "GET": "List tenant-scoped records",
+    "POST": "Create tenant-scoped record",
+    "PUT": "Update tenant-scoped record by UUID",
+    "DELETE": "Delete tenant-scoped record by UUID"
   },
-  "write": {
-    "method": "PUT",
-    "path": "/api/v1/vendordomain/analytics/configuration",
-    "csrf": true,
-    "audit": true
-  },
-  "rateLimit": "server-enforced",
-  "audit": "append-only for privileged writes"
+  "auth": "Bearer session token",
+  "tenant_isolation": true,
+  "role_guard": "server-side",
+  "audit": true,
+  "provider_mutation": false
 }
