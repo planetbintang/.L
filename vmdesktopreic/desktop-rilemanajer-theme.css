@@ -1,0 +1,77 @@
+/* VMDESKTOPREIC — desktop controls matched to RILEMANAJER navigation */
+:root{color-scheme:light}
+.brand,.system-bar,.footer{display:none!important}
+.universe{min-height:100svh;height:100svh;overflow:hidden}
+.desktop-stage{
+ height:100svh!important;min-height:0!important;
+ grid-template-columns:clamp(62px,7vw,104px) minmax(0,1fr) clamp(62px,7vw,104px)!important;
+ gap:clamp(6px,1.4vw,18px)!important;
+ padding:76px clamp(8px,2vw,26px) 22px!important;
+ background:
+  radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.86),transparent 43%),
+  linear-gradient(145deg,rgba(244,251,255,.66),rgba(180,220,247,.38) 48%,rgba(239,249,255,.72))!important;
+}
+.desktop-stage:after{display:none!important}
+.desktop-stage:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 18% 70%,rgba(255,255,255,.54),transparent 38%),radial-gradient(ellipse at 82% 28%,rgba(91,177,228,.22),transparent 40%);
+}
+.desktop-search{
+ position:absolute;z-index:4;top:16px;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:8px;width:min(560px,calc(100% - 150px));
+ min-height:44px;padding:4px 5px 4px 14px;
+ background:rgba(255,255,255,.88);border:1px solid #9fc9e4;
+ box-shadow:inset 0 1px 0 #fff,0 5px 18px rgba(34,103,148,.12);
+}
+.desktop-search span{color:#4386b9;font-size:20px}
+.desktop-search input{flex:1;min-width:0;height:34px;border:0;outline:0;background:transparent;color:#173f60;font-size:13px}
+.desktop-search input::placeholder{color:#6b8ca5}
+.desktop-search button{
+ min-height:34px;padding:0 14px;border:1px solid #9fc9e4;
+ background:linear-gradient(#f8fcff,#e2f1fb);color:#245779;font-weight:800;cursor:pointer;
+}
+.launcher{position:relative;z-index:2;justify-content:center;gap:8px;min-width:0}
+.launcher button{
+ width:100%;min-width:0;min-height:58px;padding:7px 4px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ border:1px solid #c9ddeb!important;border-radius:0!important;
+ background:linear-gradient(180deg,#fff 0%,#f1f7fc 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(27,74,107,.08)!important;
+ color:#5b9fd8!important;text-shadow:none!important;
+ transition:background .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.launcher button:hover,.launcher button:focus-visible{
+ transform:none!important;background:#dcecfb!important;border-color:#8bb9dc!important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(27,74,107,.12)!important;
+ outline:2px solid #8bb9dc;outline-offset:1px;
+}
+.launcher button:active{background:#cfe5f7!important;transform:translateY(1px)!important}
+.launcher small{max-width:100%;padding:0 2px;color:#294c70!important;font-size:clamp(7px,.75vw,10px);font-weight:700;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.workspace{z-index:1;align-self:stretch;min-height:0;padding:8px 0 22px}
+.workspace>.window{width:min(100%,1080px);height:min(100%,680px);min-height:0;border-radius:0!important;border:1px solid #a9c9df!important;background:rgba(255,255,255,.94)!important;box-shadow:0 14px 38px rgba(34,91,130,.16)!important}
+#file-window .window-title{background:linear-gradient(180deg,#f8fcff,#e8f3fb)!important;color:#294c70!important;border-bottom:1px solid #c9d7e5!important}
+#file-window .window-title button{border:0!important;border-radius:0!important;background:#f4f8fc!important;color:#416d98!important}
+#file-window .window-title button:hover{background:#dcecfb!important}
+.caption{display:none!important}
+#apps{z-index:6!important}
+.reic-app-window{border-radius:0!important;border-color:#a9c9df!important;box-shadow:0 14px 38px rgba(34,91,130,.2)!important}
+.reic-app-title{background:linear-gradient(180deg,#f8fcff,#e8f3fb)!important;color:#294c70!important;border-bottom:1px solid #c9d7e5!important}
+.reic-app-title button{border:0!important;border-radius:0!important;background:#f4f8fc!important;color:#416d98!important}
+.reic-app-title button:hover{background:#dcecfb!important}
+.reic-restore-chip{border-radius:0!important;background:#eaf5ff!important;border:1px solid #9fc9e4!important;color:#245779!important}
+@media(max-width:650px){
+ .desktop-stage{grid-template-columns:48px minmax(0,1fr) 48px!important;gap:4px!important;padding:68px 5px 8px!important}
+ .desktop-search{top:10px;width:calc(100% - 104px);min-height:42px;padding-left:9px}
+ .desktop-search button{padding:0 8px;font-size:11px}
+ .launcher{gap:5px}
+ .launcher button{min-height:48px;padding:4px 2px}
+ .launcher small{font-size:7px}
+ .workspace{padding:4px 0 10px}
+ .workspace>.window{height:100%;width:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .desktop-stage{padding-top:62px!important}
+ .launcher{gap:3px}
+ .launcher button{min-height:40px}
+ .launcher small{font-size:7px}
+}
