@@ -55,13 +55,15 @@ export async function handleBillingRoute(ctx){
  if(!auth)return false;
  if(await handleBillingExtras(ctx))return true;
  if(route==='billing/summary'&&req.method==='GET'){
-  const [invoices,payments,ledger,records]=await Promise.all([
-   client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status='paid')::int AS paid,count(*) FILTER(WHERE status IN ('issued','pending','overdue'))::int AS open,coalesce(sum(total_minor) FILTER(WHERE status='paid'),0)::bigint AS paid_total,coalesce(sum(total_minor) FILTER(WHERE status IN ('issued','pending','overdue')),0)::bigint AS open_total FROM billing_invoices WHERE tenant_id=$1",[auth.tenant_id]),
-   client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status='pending')::int AS pending FROM billing_payments WHERE tenant_id=$1",[auth.tenant_id]),
+  const [invoices,payments,ledger,records,refunds,prices]=await Promise.all([
+   client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status='issued')::int AS issued,count(*) FILTER(WHERE status='paid')::int AS paid,count(*) FILTER(WHERE status IN ('issued','pending','overdue'))::int AS open,coalesce(sum(total_minor) FILTER(WHERE status='paid'),0)::bigint AS paid_total,coalesce(sum(total_minor) FILTER(WHERE status IN ('issued','pending','overdue')),0)::bigint AS open_total FROM billing_invoices WHERE tenant_id=$1",[auth.tenant_id]),
+   client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status='pending')::int AS pending,count(*) FILTER(WHERE status IN ('settlement','capture'))::int AS settled FROM billing_payments WHERE tenant_id=$1",[auth.tenant_id]),
    client.query("SELECT coalesce(sum(amount_minor),0)::bigint AS received FROM billing_ledger_entries WHERE tenant_id=$1 AND entry_type='payment_received'",[auth.tenant_id]),
-   client.query('SELECT count(*)::int AS total FROM billing_workspace_records WHERE tenant_id=$1',[auth.tenant_id])
+   client.query('SELECT count(*)::int AS total FROM billing_workspace_records WHERE tenant_id=$1',[auth.tenant_id]),
+   client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status IN ('requested','approved','processing'))::int AS pending FROM billing_refund_requests WHERE tenant_id=$1",[auth.tenant_id]),
+   client.query("SELECT count(*)::int AS total FROM billing_price_catalog WHERE tenant_id=$1 AND status='active'",[auth.tenant_id])
   ]);
-  json(res,200,{currency:'IDR',invoices:invoices.rows[0],payments:payments.rows[0],ledger:ledger.rows[0],records:records.rows[0],source:'tenant_postgresql'});return true;
+  json(res,200,{currency:'IDR',invoices:invoices.rows[0],payments:payments.rows[0],ledger:ledger.rows[0],records:records.rows[0],refunds:refunds.rows[0],activePriceItems:prices.rows[0].total,provider:{name:'Midtrans',configured:Boolean(process.env.MIDTRANS_SERVER_KEY),environment:process.env.MIDTRANS_IS_PRODUCTION==='true'?'production':'sandbox'},source:'tenant_postgresql'});return true;
  }
  if(route==='billing/invoices'&&req.method==='GET'){
   const rows=await client.query('SELECT id,invoice_number AS "invoiceNumber",customer_name AS "customerName",customer_email AS "customerEmail",status,currency,subtotal_minor AS "subtotalMinor",tax_minor AS "taxMinor",total_minor AS "totalMinor",due_at AS "dueAt",issued_at AS "issuedAt",paid_at AS "paidAt",created_at AS "createdAt" FROM billing_invoices WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500',[auth.tenant_id]);
