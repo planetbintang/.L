@@ -57,6 +57,13 @@ jobs:
           node --check ../support-customer-service/support.js
           node ../support-customer-service/verify-support.mjs
 
+      - name: Verify Support & Customer Service 426–450
+        working-directory: vendordomain/backend
+        run: |
+          npm run verify:support
+          node --check ../support-customer-service/support.js
+          node ../support-customer-service/verify-support.mjs
+
       - name: Validate VendorDomain feature routes and layer bundles
         run: node vendordomain/features/verify-feature-system.mjs --require-html
 
