@@ -37,10 +37,10 @@
   function selectFeature(item) {
     state.selected = item;
     $('#featureInspectorTitle').textContent = item.file;
-    $('#featureInspectorData').innerHTML = `<div><b>ID</b><span>${item.id}</span></div><div><b>Domain</b><span>${item.domain}</span></div><div><b>Ekstensi</b><span>.${item.extension}</span></div><div><b>Bucket</b><span>f${String(item.bucket).padStart(3, '0')}</span></div><div><b>Path</b><span>/${item.path}</span></div><div><b>Runtime</b><span>Simulasi aman · tidak dieksekusi</span></div>`;
+    $('#featureInspectorData').innerHTML = `<div><b>ID</b><span>${item.id}</span></div><div><b>Domain</b><span>${item.domain}</span></div><div><b>Ekstensi</b><span>.${item.extension}</span></div><div><b>Bucket</b><span>f${String(item.bucket).padStart(3, '0')}</span></div><div><b>Path</b><span>/${item.path}</span></div><div><b>Runtime</b><span>Informasi fitur · kode tidak dieksekusi</span></div>`;
     const preview = $('#featurePreview'); preview.hidden = false; preview.textContent = codeFor(item);
-    $('#featureSimulate').disabled = false; $('#featureOpenFs').disabled = false;
-    $('#featureActionStatus').textContent = 'Fitur terpilih. Gunakan Simulasikan untuk menjalankan handler aman lokal.';
+    $('#featureSimulate').disabled = true; $('#featureOpenFs').disabled = false;
+    $('#featureActionStatus').textContent = 'Fitur terpilih. Buka detail fitur untuk melihat spesifikasi dan lokasi berkas.';
   }
   function renderList() {
     const list = $('#featureList'); if (!list) return;
@@ -85,7 +85,7 @@
   $('#featureExtensionFilter')?.addEventListener('change', (event) => { state.extension = event.target.value; renderList(); });
   $('#featureQuery')?.addEventListener('input', (event) => { state.query = event.target.value.trim(); renderList(); });
   $('#featureReset')?.addEventListener('click', () => { state.domain = 'all'; state.extension = 'all'; state.query = ''; $('#featureDomainFilter').value = 'all'; $('#featureExtensionFilter').value = 'all'; $('#featureQuery').value = ''; renderList(); });
-  $('#featureSimulate')?.addEventListener('click', () => { if (!state.selected) return; $('#featureActionStatus').textContent = `Simulasi selesai: ${state.selected.id} · handler lokal tervalidasi · tidak ada kode yang dijalankan.`; });
+  $('#featureSimulate')?.addEventListener('click', () => { if (!state.selected) return; $('#featureActionStatus').textContent = `Detail fitur ${state.selected.id} tersedia sebagai informasi katalog. Handler fitur belum diimplementasikan.`; });
   $('#featureOpenFs')?.addEventListener('click', () => { if (!state.selected) return; window.location.hash = `#fileManager/${state.selected.path}`; });
   window.PBFeatureCatalog = { refresh: renderList, select: selectFeature };
   void init();
