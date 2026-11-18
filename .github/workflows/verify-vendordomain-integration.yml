@@ -1,0 +1,22 @@
+name: Verify VendorDomain Integration 476-500
+on:
+  push:
+    branches: [io]
+    paths:
+      - 'vendordomain/advanced-center/**'
+      - '.github/workflows/verify-vendordomain-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify 25 module workspaces and 250 physical files
+        run: node vendordomain/scripts/verify-integration-center-476-500.mjs
+      - name: Check shared runtime syntax
+        run: node --check vendordomain/advanced-center/integration-runtime.reicjs

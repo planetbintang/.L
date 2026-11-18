@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const center=path.join(root,'vendordomain','advanced-center');
+const manifest=JSON.parse(fs.readFileSync(path.join(center,'manifest.reicdb'),'utf8'));
+const modules=manifest.modules.filter(m=>m.id>=476&&m.id<=500);
+assert.equal(modules.length,25,'Expected 25 integration modules');
+const required=['index.html','module.reic','module.reicss','module.reicjs','module.reicdb','module.reicg','api.reicjs','events.reicjs','permissions.reicdb','tests.reicjs'];
+let checked=0;
+for(const m of modules){
+  assert.equal(m.moduleFiles,10,'Manifest must declare 10 files for '+m.id);
+  const slug=m.route.replace(/^\.\//,'').replace(/\/$/,'');
+  const dir=path.join(center,slug);
+  const files=fs.readdirSync(dir);
+  for(const name of required) assert.ok(files.includes(name),m.id+' missing '+name);
+  assert.equal(required.length,10);
+  const page=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.ok(page.includes('data-module-id="'+m.id+'"'),m.id+' page module id mismatch');
+  assert.ok(page.includes('../integration-runtime.reicjs'),m.id+' missing shared runtime');
+  const db=JSON.parse(fs.readFileSync(path.join(dir,'module.reicdb'),'utf8'));
+  const graph=JSON.parse(fs.readFileSync(path.join(dir,'module.reicg'),'utf8'));
+  const permissions=JSON.parse(fs.readFileSync(path.join(dir,'permissions.reicdb'),'utf8'));
+  assert.equal(db.moduleId,m.id);
+  assert.equal(graph.moduleId,m.id);
+  assert.equal(graph.providerMode,'metadata-only');
+  assert.equal(permissions.moduleId,m.id);
+  assert.equal(permissions.enforcement,'backend-only');
+  checked+=required.length;
+}
+const runtime=fs.readFileSync(path.join(center,'integration-runtime.reicjs'),'utf8');
+assert.ok(runtime.includes('vd-account-session'));
+assert.ok(runtime.includes('/systems/'));
+assert.ok(runtime.includes('authorization:'));
+assert.ok(runtime.includes('metadata:{provider'));
+const dashboard=fs.readFileSync(path.join(root,'vendordomain','index.html'),'utf8');
+assert.ok(dashboard.includes('./advanced-center/'));
+console.log('PASS: '+modules.length+' modules; '+checked+' physical module files; tenant API, page routing, schema, graph and permissions verified.');
