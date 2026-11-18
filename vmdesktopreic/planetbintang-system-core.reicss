@@ -24,3 +24,8 @@
 .pb-system-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700}.pb-system-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#18a66a}
 @media(max-width:760px){.pb-system-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-system-content{padding:12px}.pb-system-head{padding:12px}.pb-system-fields{grid-template-columns:1fr}}
 @media(max-width:420px){.pb-system-grid{grid-template-columns:1fr}.pb-system-shell{padding:5px}.pb-system-panel{max-height:98vh}}
+
+/* Keep the desktop launcher compact and square */
+.desktop-stage .launcher .pb-system-launch{width:42px;min-width:42px;height:42px;min-height:42px;padding:4px;justify-content:center;overflow:hidden}
+.desktop-stage .launcher .pb-system-launch>span:last-child{display:none}
+.desktop-stage .launcher .pb-system-launch .pb-system-mark{flex:0 0 24px}
