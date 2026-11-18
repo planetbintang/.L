@@ -65,5 +65,5 @@ test('REIC Engine records are tenant-scoped and role-gated',async(t)=>{
  const listedA=await fetch(base+'/api/reic-engine/records',{headers:authA});assert.equal((await listedA.json()).records.length,2);
  const listedB=await fetch(base+'/api/reic-engine/records',{headers:authB});assert.equal((await listedB.json()).records.length,0);
  const blocked=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:226,title:'Jangan simpan secret',payload:{apiToken:'must-not-persist'}})});assert.equal(blocked.status,400);
- const invalid=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:276,title:'invalid',payload:{}})});assert.equal(invalid.status,400);
+ const invalid=await fetch(base+'/api/reic-engine/records',{method:'POST',headers:authA,body:JSON.stringify({moduleCode:301,title:'invalid',payload:{}})});assert.equal(invalid.status,400);
 });
