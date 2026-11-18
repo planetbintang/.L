@@ -8,6 +8,7 @@ on:
       - 'vendordomain/advanced-center/center.reicss'
       - 'vendordomain/advanced-center/manifest.reicdb'
       - 'scripts/generate-vendordomain-advanced-center.mjs'
+      - 'scripts/generate-vendordomain-analytics-401-425.mjs'
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +25,8 @@ jobs:
           node-version: 22
       - name: Generate module files
         run: node scripts/generate-vendordomain-advanced-center.mjs
+      - name: Generate dedicated Analytics 401-425 workspaces
+        run: node scripts/generate-vendordomain-analytics-401-425.mjs
       - name: Commit generated module files
         run: |
           git config user.name "github-actions[bot]"
