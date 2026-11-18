@@ -1,0 +1,29 @@
+{
+  "id": 350,
+  "code": "350",
+  "name": "Access Logs",
+  "slug": "access-logs",
+  "function": "Mencatat akses",
+  "description": "Mencatat akses",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel log",
+  "view": "identitas dan aktivitas",
+  "path": "./modules/350-access-logs/",
+  "workspacePath": "./index.html?module=350",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js",
+  "status": "registered-provider-gated"
+}

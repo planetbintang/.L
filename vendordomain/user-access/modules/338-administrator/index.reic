@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 338,
+  "code": "338",
+  "name": "Administrator",
+  "slug": "administrator",
+  "function": "Mengelola akun admin",
+  "description": "Mengelola akun admin",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel administrator",
+  "view": "status dan kewenangan",
+  "path": "./modules/338-administrator/",
+  "workspacePath": "./index.html?module=338",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

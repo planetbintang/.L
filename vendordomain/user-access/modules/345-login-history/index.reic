@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 345,
+  "code": "345",
+  "name": "Login History",
+  "slug": "login-history",
+  "function": "Melihat riwayat login",
+  "description": "Melihat riwayat login",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel aktivitas",
+  "view": "waktu dan hasil login",
+  "path": "./modules/345-login-history/",
+  "workspacePath": "./index.html?module=345",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 346,
+  "code": "346",
+  "name": "Authentication",
+  "slug": "authentication",
+  "function": "Mengatur autentikasi",
+  "description": "Mengatur autentikasi",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Panel metode login",
+  "view": "pengaturan keamanan",
+  "path": "./modules/346-authentication/",
+  "workspacePath": "./index.html?module=346",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

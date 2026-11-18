@@ -154,3 +154,10 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Dashboard REIC menambahkan 25 menu SEO; registry dashboard menjadi 300 menu / 3.000 file fisik (API & Developer 201–225 tetap workspace tersendiri).
 - Draft tenant menggunakan endpoint REIC Engine yang diperluas untuk menerima moduleCode 226–300. Akses memerlukan sesi; viewer read-only, owner/admin/operator dapat menulis. Data lokal tetap tersedia sebagai fallback browser.
 - Search Console, data ranking/keyword live, crawler eksternal, backlink discovery, dan indexing status memerlukan OAuth/provider server-side dan tidak diaktifkan hanya oleh frontend.
+
+
+## User & Access Management 326–350
+
+- [User & Access Management](./user-access/index.html) — 25 menu identitas, profil, direktori, role, autentikasi, dan kontrol akses.
+- 250 file fisik di `user-access/modules/326-user-center` sampai `350-access-logs`; tiap menu memiliki 10 file (2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, 2 REICG).
+- Workspace memakai sesi dan endpoint akun VendorDomain yang sudah ada. MFA, recovery, audit logs, riwayat login, sesi perangkat, verifikasi, grup, dan tipe akun tambahan menunggu endpoint backend khusus.

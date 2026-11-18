@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 335,
+  "code": "335",
+  "name": "Role Management",
+  "slug": "role-management",
+  "function": "Mengatur hak berdasarkan role",
+  "description": "Mengatur hak berdasarkan role",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Permission matrix",
+  "view": "kontrol peran",
+  "path": "./modules/335-role-management/",
+  "workspacePath": "./index.html?module=335",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

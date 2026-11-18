@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 341,
+  "code": "341",
+  "name": "Reseller Accounts",
+  "slug": "reseller-accounts",
+  "function": "Mengelola akun reseller",
+  "description": "Mengelola akun reseller",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel akun",
+  "view": "status reseller",
+  "path": "./modules/341-reseller-accounts/",
+  "workspacePath": "./index.html?module=341",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

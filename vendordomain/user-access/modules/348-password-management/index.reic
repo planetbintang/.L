@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 348,
+  "code": "348",
+  "name": "Password Management",
+  "slug": "password-management",
+  "function": "Mengatur kebijakan kata sandi",
+  "description": "Mengatur kebijakan kata sandi",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Formulir kebijakan",
+  "view": "aturan password",
+  "path": "./modules/348-password-management/",
+  "workspacePath": "./index.html?module=348",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

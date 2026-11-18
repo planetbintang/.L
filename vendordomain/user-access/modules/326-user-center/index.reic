@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 326,
+  "code": "326",
+  "name": "User Center",
+  "slug": "user-center",
+  "function": "Pusat pengelolaan pengguna",
+  "description": "Pusat pengelolaan pengguna",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Dashboard pengguna",
+  "view": "user console",
+  "path": "./modules/326-user-center/",
+  "workspacePath": "./index.html?module=326",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

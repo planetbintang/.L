@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 337,
+  "code": "337",
+  "name": "Access Control",
+  "slug": "access-control",
+  "function": "Membatasi akses sistem",
+  "description": "Membatasi akses sistem",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Kebijakan akses",
+  "view": "access rules",
+  "path": "./modules/337-access-control/",
+  "workspacePath": "./index.html?module=337",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

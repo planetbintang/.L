@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 327,
+  "code": "327",
+  "name": "User Dashboard",
+  "slug": "user-dashboard",
+  "function": "Ringkasan akun",
+  "description": "Ringkasan akun",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Kartu dan grafik",
+  "view": "statistik pengguna",
+  "path": "./modules/327-user-dashboard/",
+  "workspacePath": "./index.html?module=327",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

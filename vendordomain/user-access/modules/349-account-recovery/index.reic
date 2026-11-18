@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 349,
+  "code": "349",
+  "name": "Account Recovery",
+  "slug": "account-recovery",
+  "function": "Membantu pemulihan akun",
+  "description": "Membantu pemulihan akun",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Formulir pemulihan",
+  "view": "tahapan verifikasi",
+  "path": "./modules/349-account-recovery/",
+  "workspacePath": "./index.html?module=349",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

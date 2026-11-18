@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 347,
+  "code": "347",
+  "name": "Two-Factor Authentication",
+  "slug": "two-factor-authentication",
+  "function": "Mengatur verifikasi dua langkah",
+  "description": "Mengatur verifikasi dua langkah",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Wizard pengaturan",
+  "view": "status 2FA",
+  "path": "./modules/347-two-factor-authentication/",
+  "workspacePath": "./index.html?module=347",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

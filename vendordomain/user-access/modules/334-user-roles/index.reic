@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 334,
+  "code": "334",
+  "name": "User Roles",
+  "slug": "user-roles",
+  "function": "Mengelola peran pengguna",
+  "description": "Mengelola peran pengguna",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel role",
+  "view": "daftar peran",
+  "path": "./modules/334-user-roles/",
+  "workspacePath": "./index.html?module=334",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

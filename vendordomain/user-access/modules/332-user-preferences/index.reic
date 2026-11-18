@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 332,
+  "code": "332",
+  "name": "User Preferences",
+  "slug": "user-preferences",
+  "function": "Mengatur preferensi",
+  "description": "Mengatur preferensi",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Formulir pengaturan",
+  "view": "pilihan pengguna",
+  "path": "./modules/332-user-preferences/",
+  "workspacePath": "./index.html?module=332",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}

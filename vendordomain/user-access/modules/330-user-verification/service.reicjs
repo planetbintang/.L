@@ -1,0 +1,1 @@
+export const accountApi={identity:'/api/auth/me',members:'/api/account/members',profile:'/api/account/profile',password:'/api/account/password',role:id=>'/api/account/members/'+encodeURIComponent(id)+'/role'};export const tenantScoped=true;

@@ -1,0 +1,29 @@
+{
+  "id": 343,
+  "code": "343",
+  "name": "Enterprise Accounts",
+  "slug": "enterprise-accounts",
+  "function": "Mengelola akun perusahaan",
+  "description": "Mengelola akun perusahaan",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Kartu organisasi",
+  "view": "informasi enterprise",
+  "path": "./modules/343-enterprise-accounts/",
+  "workspacePath": "./index.html?module=343",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js",
+  "status": "registered-provider-gated"
+}

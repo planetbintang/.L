@@ -1,0 +1,1 @@
+export function mount(root,meta){if(!root||!meta)throw new Error('Root dan metadata wajib ada');root.dataset.module=String(meta.id);return {moduleId:meta.id,ready:true};}

@@ -1,0 +1,29 @@
+REIC/1.0
+{
+  "id": 328,
+  "code": "328",
+  "name": "User Directory",
+  "slug": "user-directory",
+  "function": "Menampilkan direktori pengguna",
+  "description": "Menampilkan direktori pengguna",
+  "category": "User & Access Management",
+  "module": "User & Access Management",
+  "layout": "Tabel dan filter",
+  "view": "profil akun",
+  "path": "./modules/328-user-directory/",
+  "workspacePath": "./index.html?module=328",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "tenantScope": "authenticated-tenant",
+  "runtime": "../../app.js"
+}
