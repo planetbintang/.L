@@ -1,0 +1,28 @@
+{
+  "format": "VENDORDOMAIN-REIC-MODULE",
+  "version": "1.0.0",
+  "id": 382,
+  "name": "Reseller Domains",
+  "slug": "reseller-domains",
+  "function": "Mengelola inventaris domain reseller dan status registrar.",
+  "category": "Reseller & Partner",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantIsolation": true,
+    "denyByDefault": true,
+    "providerGated": true,
+    "approvalRequired": true,
+    "auditRequired": true
+  }
+}
