@@ -31,7 +31,7 @@ async function webhook({route,req,res,db,readBody,json}){
   if(!invoice)return {missing:true};
   if(Number(gross)!==Number(p.amount_minor))return {amountMismatch:true};
   const status=String(e.transaction_status||'pending').toLowerCase(),fraud=String(e.fraud_status||'').toLowerCase();
-  const next=['settlement'].includes(status)||(status==='capture'&&fraud==='accept')?status:['pending','capture','deny','cancel','expire'].includes(status)?status:'failure';
+  const next=status==='settlement'?'settlement':status==='capture'&&fraud==='accept'?'capture':status==='capture'?'pending':['pending','deny','cancel','expire'].includes(status)?status:'failure';
   await tx.query('UPDATE billing_payments SET status=$1,provider_transaction_id=$2,payment_type=$3,provider_payload=$4::jsonb,updated_at=now() WHERE id=$5',[next,e.transaction_id||null,e.payment_type||null,JSON.stringify(e),p.id]);
   if(next==='settlement'||next==='capture'){
    await tx.query("UPDATE billing_invoices SET status='paid',paid_at=coalesce(paid_at,now()),updated_at=now() WHERE id=$1 AND tenant_id=$2",[invoice.id,p.tenant_id]);
