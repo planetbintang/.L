@@ -1,0 +1,17 @@
+{
+  "moduleId": 403,
+  "name": "Domain Analytics",
+  "group": "analytics-reporting",
+  "description": "Domain Analytics — Analisis portofolio dan tren domain.",
+  "function": "Analisis portofolio dan tren domain.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "checks": [
+    "module route resolves",
+    "required assets load",
+    "input validation",
+    "tenant isolation",
+    "unauthorized writes rejected",
+    "audit event recorded",
+    "export permission enforced"
+  ]
+}
