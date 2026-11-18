@@ -1,0 +1,4 @@
+export const endpoint="/api/hosting/systems/302";
+export const providerMode="metadata-only";
+export const capabilities=["tenant-read","tenant-metadata-create","tenant-metadata-update","tenant-metadata-delete","audit"];
+export function assertProviderReady(adapter){if(!adapter||adapter.verified!==true||!adapter.serverSideSecrets||!adapter.approvalFlow)throw new Error("Provider adapter belum lolos gerbang produksi");return true;}
