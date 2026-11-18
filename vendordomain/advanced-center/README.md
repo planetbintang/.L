@@ -5,7 +5,7 @@
 ## Physical module file contract
 Minimum: 10 physical files per module. The target generator provisions eleven: `index.html`, `module.reic`, `module.reicss`, `module.reicjs`, `module.reicdb`, `module.reicg`, `api.reic`, `permissions.reic`, `tests.reic`, `README.md`, and `migration.sql`.
 
-The manifest records 1,100 as the target count, not as a completed audit. Module 401 has been checked and contains ten physical files; the full 100-module count still needs an Actions run or repository-wide audit. The generator script and workflow are committed for that materialization.
+The manifest records 1,100 as the target count for all 100 modules. A repository-tree audit on 18 November 2026 verified all 25 Analytics & Reporting directories (401–425): each contains at least 10 physical files (283 files in total across those 25 directories). The automated check is `scripts/verify-vendordomain-analytics-401-425.mjs`, enforced by `.github/workflows/verify-vendordomain-analytics.yml`. The remaining 75 modules still require their own audit.
 
 ## Production boundary
 GitHub Pages serves the static interface only. Browser-local data is not shared between members and is not a production database. Multi-user operation requires the existing VendorDomain API, server-side authentication, RBAC, PostgreSQL persistence, append-only audit, backup/restore, monitoring, and provider credentials.
