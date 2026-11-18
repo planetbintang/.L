@@ -1,0 +1,38 @@
+{
+  "moduleId": 401,
+  "name": "Analytics Center",
+  "group": "analytics-reporting",
+  "description": "Analytics Center — Pusat analitik lintas layanan.",
+  "function": "Pusat analitik lintas layanan.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "roles": {
+    "owner": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "configure",
+      "export"
+    ],
+    "administrator": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export"
+    ],
+    "operator": [
+      "read",
+      "create",
+      "update"
+    ],
+    "support": [
+      "read",
+      "create"
+    ],
+    "member": [
+      "read"
+    ]
+  },
+  "enforcement": "server-side RBAC"
+}
