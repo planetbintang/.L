@@ -1,0 +1,28 @@
+{
+  "schema": "PB.REIC.MANIFEST/1",
+  "code": "316",
+  "id": 316,
+  "name": "Load Balancer",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "data": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "api": "/api/hosting/systems/316",
+  "dependencies": [
+    "VendorDomain dashboard registry",
+    "tenant authentication",
+    "PostgreSQL migration 010"
+  ],
+  "providerMode": "metadata-only"
+}

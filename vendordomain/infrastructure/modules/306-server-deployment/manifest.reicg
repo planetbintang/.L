@@ -1,0 +1,28 @@
+{
+  "schema": "PB.REIC.MANIFEST/1",
+  "code": "306",
+  "id": 306,
+  "name": "Server Deployment",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "data": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "api": "/api/hosting/systems/306",
+  "dependencies": [
+    "VendorDomain dashboard registry",
+    "tenant authentication",
+    "PostgreSQL migration 010"
+  ],
+  "providerMode": "metadata-only"
+}
