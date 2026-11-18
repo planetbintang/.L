@@ -83,7 +83,7 @@ For production mail operations, configure an approved server-side email provider
 
 ## Billing & Payment 351–375
 
-Apply these migrations in this exact order after 009: `010_billing_payment_351_375.sql`, then `011_billing_payment_runtime_reconcile.sql`. `010_billing_payment.sql` is a legacy schema and must not be applied alongside the active runtime schema because it defines incompatible invoice and ledger columns. The authenticated tenant-scoped API is:
+Apply these migrations in this exact order after 009: `010_billing_payment.sql`, `010_billing_payment_351_375.sql`, then `011_billing_payment_runtime_reconcile.sql`. The final migration reconciles the legacy invoice and ledger columns with the active tenant API schema. The authenticated tenant-scoped API is:
 - `GET /api/hosting/billing/summary`
 - `GET/POST /api/hosting/billing/invoices` — invoice drafts; line totals are calculated server-side.
 - `GET/POST /api/hosting/billing/payments` — creates an idempotent pending attempt only; it does not charge a customer.

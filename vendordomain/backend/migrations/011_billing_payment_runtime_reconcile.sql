@@ -1,4 +1,4 @@
--- Runtime reconciliation for Billing & Payment; apply after 010_billing_payment_351_375.sql only. Do not apply the legacy 010_billing_payment.sql migration.
+-- Runtime reconciliation for Billing & Payment; apply after both 010 migrations.
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS customer_name text NOT NULL DEFAULT 'Pelanggan';
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS customer_email text NOT NULL DEFAULT '';
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS paid_at timestamptz;
@@ -23,3 +23,18 @@ CREATE UNIQUE INDEX IF NOT EXISTS billing_ledger_tenant_source_unique ON billing
 CREATE INDEX IF NOT EXISTS billing_ledger_tenant_created_idx ON billing_ledger_entries(tenant_id,created_at DESC);
 CREATE TABLE IF NOT EXISTS billing_refunds(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,payment_id uuid NOT NULL REFERENCES billing_payments(id) ON DELETE RESTRICT,created_by uuid NOT NULL REFERENCES users(id),amount_minor bigint NOT NULL CHECK(amount_minor>0),currency char(3) NOT NULL DEFAULT 'IDR' CHECK(currency='IDR'),reason text NOT NULL CHECK(length(reason) BETWEEN 5 AND 500),status text NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','approved','rejected','processing','refunded')),created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS billing_refunds_tenant_status_idx ON billing_refunds(tenant_id,status,created_at DESC);
+
+-- Prevent concurrent requests from opening multiple pending payment sessions for one invoice.
+CREATE UNIQUE INDEX IF NOT EXISTS billing_payments_one_pending_invoice_idx
+ ON billing_payments(tenant_id,invoice_id) WHERE status='pending';
+-- Financial ledger rows are append-only; corrections use compensating entries.
+CREATE OR REPLACE FUNCTION billing_ledger_entries_reject_mutation()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ RAISE EXCEPTION 'billing ledger entries are append-only; create a compensating entry';
+END;
+$$;
+DROP TRIGGER IF EXISTS billing_ledger_entries_no_mutation ON billing_ledger_entries;
+CREATE TRIGGER billing_ledger_entries_no_mutation
+ BEFORE UPDATE OR DELETE ON billing_ledger_entries
+ FOR EACH ROW EXECUTE FUNCTION billing_ledger_entries_reject_mutation();
