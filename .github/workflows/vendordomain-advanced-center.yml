@@ -27,6 +27,8 @@ jobs:
         run: node scripts/generate-vendordomain-advanced-center.mjs
       - name: Generate dedicated Analytics 401-425 workspaces
         run: node scripts/generate-vendordomain-analytics-401-425.mjs
+      - name: Verify all Analytics module artifacts
+        run: node scripts/verify-vendordomain-analytics-401-425.mjs
       - name: Commit generated module files
         run: |
           git config user.name "github-actions[bot]"
