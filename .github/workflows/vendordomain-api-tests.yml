@@ -4,6 +4,8 @@ on:
     branches: [io]
     paths:
       - 'vendordomain/backend/**'
+      - 'vendordomain/email-communication/**'
+      - 'vendordomain/features/index.json'
       - 'vendordomain/blueprints/**'
       - 'vendordomain/reic/**'
       - '.github/workflows/vendordomain-api-tests.yml'
@@ -22,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate Email & Communication 176–200 (25 modules / 250 files)
+        working-directory: vendordomain/backend
+        run: npm run verify:email
       - name: Validate 51 REIC blueprints and 2,601 binary formula rows
         run: node vendordomain/blueprints/verify-blueprints.mjs
       - name: Validate 36 manual REIC platform components
@@ -29,6 +34,8 @@ jobs:
       - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/account.js
+          node --check vendordomain/email-communication/email.js
+          node --check vendordomain/email-communication/verify-email-system.mjs
           node --check vendordomain/dashboard/dashboard.js
           node --check 'vendordomain/backend/api/hosting/[...route].mjs'
           node --check vendordomain/backend/server.mjs
