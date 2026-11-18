@@ -1,0 +1,17 @@
+{
+  "moduleId": 401,
+  "name": "Analytics Center",
+  "group": "analytics-reporting",
+  "description": "Analytics Center — Pusat analitik lintas layanan.",
+  "function": "Pusat analitik lintas layanan.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "checks": [
+    "module route resolves",
+    "required assets load",
+    "input validation",
+    "tenant isolation",
+    "unauthorized writes rejected",
+    "audit event recorded",
+    "export permission enforced"
+  ]
+}
