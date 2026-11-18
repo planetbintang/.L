@@ -4,15 +4,21 @@
  * It never executes discovered source files and never overwrites source assets.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { dirname, extname, relative, resolve } from 'node:path';
+import { extname, resolve } from 'node:path';
 
 const root = process.cwd();
 const outputDir = resolve(root, 'reic-index');
 const ignored = /(^|\/)(\.git|node_modules|vendor|dist|build|coverage|\.next|\.cache)(\/|$)/;
 const sensitive = /(^|\/)(\.env[^/]*|secrets?|credentials?|private|certs?|keys?)(\/|$)/i;
-const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+// Limit the default inventory to VendorDomain. The full repository contains a
+// very large generated tree and is not safe to buffer as one git ls-files result.
+const inventoryRoots = (process.env.REIC_INVENTORY_ROOTS || 'vendordomain').split(',').map(x => x.trim()).filter(Boolean);
+if (!inventoryRoots.length || inventoryRoots.some(p => p.startsWith('/') || p.split('/').includes('..') || !/^[A-Za-z0-9._/-]+$/.test(p))) {
+  throw new Error('REIC_INVENTORY_ROOTS contains an invalid repository-relative path.');
+}
+const files = execFileSync('git', ['ls-files', '-z', '--', ...inventoryRoots], { cwd: root, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 })
   .split('\0').filter(Boolean).filter(p => !ignored.test(p) && !sensitive.test(p));
 
 const classify = (path) => {
@@ -39,7 +45,7 @@ const manifest = {
   generatedAt:new Date().toISOString(),
   repository:process.env.GITHUB_REPOSITORY || 'local',
   revision:process.env.GITHUB_SHA || execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  policy:{ originalsPreserved:true, executeDiscoveredCode:false, includeSensitivePaths:false, conversionRequiresReview:true },
+  inventoryRoots,\n  policy:{ originalsPreserved:true, executeDiscoveredCode:false, includeSensitivePaths:false, conversionRequiresReview:true, scopedInventory:true },
   totalTrackedFiles:entries.length,
   counts,
   entries
@@ -56,4 +62,4 @@ await writeFile(resolve(outputDir,'build-queue.json'),JSON.stringify({
   schema:'planetbintang.reic.queue.v1', generatedAt:manifest.generatedAt,
   revision:manifest.revision, total:tasks.length, tasks
 },null,2)+'\n');
-console.log(JSON.stringify({revision:manifest.revision,total:entries.length,counts,plannedConversions:tasks.length},null,2));
+console.log(JSON.stringify({revision:manifest.revision,inventoryRoots,total:entries.length,counts,plannedConversions:tasks.length},null,2));
