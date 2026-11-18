@@ -571,26 +571,6 @@ cleanUnavailableGalleryPosts();
 
 addRepositoryGalleryPosts();
 // Konten feed berasal dari media yang tersedia dan publikasi server.
-const demoGallerySamples=[{"title":"Senja di Pantai","file":"sampel-01-senja-pantai.png","num":1},{"title":"Danau Pegunungan","file":"sampel-02-danau-pegunungan.png","num":2},{"title":"Hutan Tropis","file":"sampel-03-hutan-tropis.png","num":3},{"title":"Kota Malam","file":"sampel-04-kota-malam.png","num":4},{"title":"Teknologi Digital","file":"sampel-05-teknologi-digital.png","num":5},{"title":"Galaksi","file":"sampel-06-galaksi.png","num":6},{"title":"Bunga Mekar","file":"sampel-07-bunga-mekar.png","num":7},{"title":"Arsitektur Modern","file":"sampel-08-arsitektur.png","num":8},{"title":"Ombak Laut","file":"sampel-09-ombak-laut.png","num":9},{"title":"Media & Pers","file":"sampel-10-media-pers.png","num":10}];
-function addDemoGallerySamples(){
- const root=$('#feed');if(!root)return;
- demoGallerySamples.forEach(sample=>{
-  if(root.querySelector('[data-demo-sample="'+sample.num+'"]'))return;
-  const card=document.createElement('article');card.className='tile';card.dataset.demoSample=String(sample.num);
-  card.dataset.category='image demo';card.dataset.title=(sample.title+' galeri demo planetbintang').toLocaleLowerCase('id');
-  const img=document.createElement('img');img.src='../rileon/demo/'+sample.file;img.alt=sample.title+' — gambar sampel GALERI';img.loading='lazy';img.decoding='async';
-  const body=document.createElement('div');body.className='tile-body';
-  const heading=document.createElement('h3');heading.textContent=sample.title;
-  const desc=document.createElement('p');desc.textContent='Gambar sampel · demo@planetbintang.rrppbb';
-  const footer=document.createElement('div');footer.className='tile-footer';
-  const label=document.createElement('span');label.textContent='GALERI · DEMO';
-  const open=document.createElement('button');open.className='tile-open';open.type='button';open.textContent='Lihat detail ↗';
-  footer.append(label,open);body.append(heading,desc,footer);card.append(img,body);root.append(card);wireCard(card);
- });
-}
-addDemoGallerySamples();
-filterItems();
-
 const API_KEY='planetbintang.galeri.api.v1';
 let galeriApiBase='',galeriUser=null;
 const accountState=$('#accountState'),accountStatus=$('#galeriAccountStatus');
