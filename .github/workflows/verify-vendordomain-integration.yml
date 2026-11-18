@@ -19,4 +19,4 @@ jobs:
       - name: Verify 25 module workspaces and 250 physical files
         run: node vendordomain/scripts/verify-integration-center-476-500.mjs
       - name: Check shared runtime syntax
-        run: node --check vendordomain/advanced-center/integration-runtime.reicjs
+        run: node --check < vendordomain/advanced-center/integration-runtime.reicjs
