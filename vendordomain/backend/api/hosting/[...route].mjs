@@ -205,6 +205,7 @@ export default async function handler(req, res) {
       return json(res, 200, { tenant: { id: auth.tenant_id, name: auth.tenant_name, slug: auth.slug }, role: auth.role, counts: { services: services.rows[0].total, activeServices: services.rows[0].active, domains: domains.rows[0].total, activeDomains: domains.rows[0].active, members: memberships.rows[0].total, files: files.rows[0].total, bytes: Number(files.rows[0].bytes) }, recentActivity: activity.rows });
     }
     if (route === 'account/members' && req.method === 'GET') {
+      await requirePermission(client, auth, 'users_read');
       const result = await client.query('SELECT u.id,u.email,u.display_name,u.status,u.email_verified_at,m.role,m.created_at AS joined_at FROM tenant_memberships m JOIN users u ON u.id=m.user_id WHERE m.tenant_id=$1 ORDER BY m.created_at ASC', [auth.tenant_id]);
       const members = result.rows.map(row => ({ id: row.id, email: row.email, displayName: row.display_name, status: row.status, emailVerified: Boolean(row.email_verified_at), role: row.role, joinedAt: row.joined_at }));
       return json(res, 200, { members, canManage: ['owner','admin'].includes(auth.role) });
@@ -222,6 +223,7 @@ export default async function handler(req, res) {
       return json(res, 200, { updated: true, role: nextRole });
     }
     if (route === 'account/groups' && req.method === 'GET') {
+      await requirePermission(client, auth, 'users_read');
       const result = await client.query('SELECT g.id,g.name,g.description,g.created_at AS "createdAt",count(gm.user_id)::int AS "memberCount" FROM tenant_user_groups g LEFT JOIN tenant_user_group_members gm ON gm.group_id=g.id AND gm.tenant_id=g.tenant_id WHERE g.tenant_id=$1 GROUP BY g.id ORDER BY g.name', [auth.tenant_id]);
       return json(res, 200, { groups: result.rows, canManage: ['owner','admin'].includes(auth.role) });
     }
@@ -255,6 +257,7 @@ export default async function handler(req, res) {
       return json(res, 200, { deleted: true });
     }
     if (route === 'account/roles' && req.method === 'GET') {
+      await requirePermission(client, auth, 'users_read');
       const defaults = { admin: { users_read:true, users_write:true, roles_write:false, billing_read:true, systems_write:true }, operator: { users_read:true, users_write:false, roles_write:false, billing_read:false, systems_write:true }, viewer: { users_read:true, users_write:false, roles_write:false, billing_read:false, systems_write:false } };
       for (const role of Object.keys(defaults)) await client.query('INSERT INTO tenant_role_permissions (tenant_id,role,permissions) VALUES ($1,$2,$3::jsonb) ON CONFLICT (tenant_id,role) DO NOTHING', [auth.tenant_id,role,JSON.stringify(defaults[role])]);
       const rows = await client.query('SELECT role,permissions,updated_at AS "updatedAt" FROM tenant_role_permissions WHERE tenant_id=$1 ORDER BY role', [auth.tenant_id]);
@@ -269,6 +272,7 @@ export default async function handler(req, res) {
       return json(res, 200, { role: row });
     }
     if (route === 'account/sessions' && req.method === 'GET') {
+      await requirePermission(client, auth, 'users_read');
       const rows = await client.query('SELECT s.id,s.created_at AS "createdAt",s.expires_at AS "expiresAt",s.revoked_at AS "revokedAt",(s.id=$2) AS current,u.email,u.display_name AS "displayName" FROM auth_sessions s JOIN tenant_memberships m ON m.user_id=s.user_id AND m.tenant_id=$1 JOIN users u ON u.id=s.user_id WHERE s.expires_at>now() ORDER BY s.created_at DESC LIMIT 100', [auth.tenant_id,auth.session_id]);
       return json(res, 200, { sessions: rows.rows });
     }
