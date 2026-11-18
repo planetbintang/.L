@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 424,
+  "code": "424",
+  "name": "Data Visualization",
+  "slug": "data-visualization",
+  "entry": "index.reic",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "api": {
+    "list": "GET /api/hosting/systems/424",
+    "create": "POST /api/hosting/systems/424"
+  },
+  "auth": "bearer-session",
+  "scope": "tenant",
+  "providerActions": "disabled-until-verified"
+}

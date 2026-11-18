@@ -1,0 +1,9 @@
+REIC/1
+module: 409
+name: Server Analytics
+function: Analisis CPU, RAM, storage, uptime, dan heartbeat.
+entry: view.reic
+controller: controller.reicjs
+service: service.reicjs
+schema: schema.reicdb
+scope: authenticated-tenant

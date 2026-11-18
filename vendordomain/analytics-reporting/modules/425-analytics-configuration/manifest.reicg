@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 425,
+  "code": "425",
+  "name": "Analytics Configuration",
+  "slug": "analytics-configuration",
+  "entry": "index.reic",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "api": {
+    "list": "GET /api/hosting/systems/425",
+    "create": "POST /api/hosting/systems/425"
+  },
+  "auth": "bearer-session",
+  "scope": "tenant",
+  "providerActions": "disabled-until-verified"
+}

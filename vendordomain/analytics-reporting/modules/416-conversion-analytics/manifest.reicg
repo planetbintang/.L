@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 416,
+  "code": "416",
+  "name": "Conversion Analytics",
+  "slug": "conversion-analytics",
+  "entry": "index.reic",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "api": {
+    "list": "GET /api/hosting/systems/416",
+    "create": "POST /api/hosting/systems/416"
+  },
+  "auth": "bearer-session",
+  "scope": "tenant",
+  "providerActions": "disabled-until-verified"
+}

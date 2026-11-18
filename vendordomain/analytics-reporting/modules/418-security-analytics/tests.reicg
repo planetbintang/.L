@@ -1,0 +1,9 @@
+suite: 418
+checks:
+ - schema valid
+ - session required
+ - tenant isolation enforced server-side
+ - viewer cannot write
+ - secret fields rejected
+ - empty dataset is not rendered as zero
+ - exports restricted to authorized tenant records

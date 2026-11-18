@@ -1,0 +1,1 @@
+export const moduleId=422;export const moduleName="Scheduled Reports";export function validateFilters(x={}){return {period:["24h","7d","30d","90d","365d"].includes(x.period)?x.period:"30d",domain:String(x.domain||"").trim().slice(0,253)}}

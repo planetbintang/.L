@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": 422,
+  "code": "422",
+  "name": "Scheduled Reports",
+  "slug": "scheduled-reports",
+  "entry": "index.reic",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "api": {
+    "list": "GET /api/hosting/systems/422",
+    "create": "POST /api/hosting/systems/422"
+  },
+  "auth": "bearer-session",
+  "scope": "tenant",
+  "providerActions": "disabled-until-verified"
+}
