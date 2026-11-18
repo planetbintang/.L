@@ -1,1 +1,67 @@
-{"module_id":475,"name":"System Health","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 475,
+  "name": "System Health",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "component",
+      "label": "Komponen",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "checkType",
+      "label": "Jenis pemeriksaan",
+      "type": "select",
+      "options": [
+        "api",
+        "database",
+        "queue",
+        "storage",
+        "provider"
+      ]
+    },
+    {
+      "key": "healthStatus",
+      "label": "Status",
+      "type": "select",
+      "options": [
+        "unknown",
+        "healthy",
+        "degraded",
+        "unavailable"
+      ]
+    },
+    {
+      "key": "observedAt",
+      "label": "Waktu pemeriksaan",
+      "type": "datetime-local",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

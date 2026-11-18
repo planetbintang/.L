@@ -1,1 +1,56 @@
-{"module_id":473,"name":"Version Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 473,
+  "name": "Version Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "component",
+      "label": "Komponen",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "version",
+      "label": "Versi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "releasedAt",
+      "label": "Tanggal rilis",
+      "type": "date",
+      "options": []
+    },
+    {
+      "key": "releaseNote",
+      "label": "Catatan rilis",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

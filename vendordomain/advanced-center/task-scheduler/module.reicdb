@@ -1,1 +1,61 @@
-{"module_id":464,"name":"Task Scheduler","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 464,
+  "name": "Task Scheduler",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "taskName",
+      "label": "Nama tugas",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "scheduledAt",
+      "label": "Waktu terjadwal",
+      "type": "datetime-local",
+      "options": []
+    },
+    {
+      "key": "timezone",
+      "label": "Zona waktu",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "recurrence",
+      "label": "Pengulangan",
+      "type": "select",
+      "options": [
+        "once",
+        "daily",
+        "weekly",
+        "monthly"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

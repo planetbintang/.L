@@ -1,0 +1,6 @@
+PERMISSION MATRIX · MODULE 452
+- Active tenant member / viewer: GET only; records filtered by tenant_id.
+- Owner, Admin, Operator: GET, POST, PUT, DELETE according to backend role guard.
+- Unauthenticated: 401. Cross-tenant resource ID: 404.
+- Secret/token/password/private-key/PEM/PFX values: rejected by API.
+- Provider mutation: disabled pending a separately authorized backend adapter and approval flow.

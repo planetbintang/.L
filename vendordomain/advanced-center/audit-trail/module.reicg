@@ -1,1 +1,19 @@
-{"module_id":468,"route":"/vendordomain/advanced-center/audit-trail/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 468,
+  "name": "Audit Trail",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

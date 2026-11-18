@@ -1,1 +1,68 @@
-{"module_id":455,"name":"Environment Variables","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 455,
+  "name": "Environment Variables",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "variableName",
+      "label": "Nama variabel",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "environment",
+      "label": "Lingkungan",
+      "type": "select",
+      "options": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    {
+      "key": "classification",
+      "label": "Klasifikasi",
+      "type": "select",
+      "options": [
+        "public",
+        "internal",
+        "secret-reference"
+      ]
+    },
+    {
+      "key": "configured",
+      "label": "Sudah diatur",
+      "type": "select",
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

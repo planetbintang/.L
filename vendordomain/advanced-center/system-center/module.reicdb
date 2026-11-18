@@ -1,1 +1,50 @@
-{"module_id":451,"name":"System Center","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 451,
+  "name": "System Center",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "scope",
+      "label": "Cakupan sistem",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "service",
+      "label": "Layanan",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "owner",
+      "label": "Penanggung jawab",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

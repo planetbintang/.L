@@ -1,1 +1,56 @@
-{"module_id":468,"name":"Audit Trail","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 468,
+  "name": "Audit Trail",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "action",
+      "label": "Aksi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "actorReference",
+      "label": "Referensi aktor",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "resourceReference",
+      "label": "Referensi resource",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "changeReference",
+      "label": "Referensi perubahan",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

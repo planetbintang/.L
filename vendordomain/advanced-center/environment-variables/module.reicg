@@ -1,1 +1,19 @@
-{"module_id":455,"route":"/vendordomain/advanced-center/environment-variables/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 455,
+  "name": "Environment Variables",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

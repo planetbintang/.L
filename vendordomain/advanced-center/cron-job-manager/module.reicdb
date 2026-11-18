@@ -1,1 +1,59 @@
-{"module_id":463,"name":"Cron Job Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 463,
+  "name": "Cron Job Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "jobName",
+      "label": "Nama job",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "cronExpression",
+      "label": "Ekspresi cron",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "timezone",
+      "label": "Zona waktu",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "enabled",
+      "label": "Status jadwal",
+      "type": "select",
+      "options": [
+        "enabled",
+        "disabled"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

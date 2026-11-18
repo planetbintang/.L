@@ -1,1 +1,19 @@
-{"module_id":461,"route":"/vendordomain/advanced-center/cache-management/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 461,
+  "name": "Cache Management",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

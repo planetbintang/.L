@@ -1,1 +1,64 @@
-{"module_id":469,"name":"Notification Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 469,
+  "name": "Notification Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "templateName",
+      "label": "Nama template",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "channel",
+      "label": "Kanal",
+      "type": "select",
+      "options": [
+        "email",
+        "in-app",
+        "webhook-reference"
+      ]
+    },
+    {
+      "key": "locale",
+      "label": "Bahasa",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "templateStatus",
+      "label": "Status template",
+      "type": "select",
+      "options": [
+        "draft",
+        "active",
+        "archived"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

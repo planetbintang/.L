@@ -1,1 +1,60 @@
-{"module_id":470,"name":"Alert Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 470,
+  "name": "Alert Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "ruleName",
+      "label": "Nama aturan",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "metric",
+      "label": "Metrik",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "threshold",
+      "label": "Ambang batas",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "severity",
+      "label": "Tingkat",
+      "type": "select",
+      "options": [
+        "info",
+        "warning",
+        "critical"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

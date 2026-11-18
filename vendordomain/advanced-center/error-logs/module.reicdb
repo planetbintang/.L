@@ -1,1 +1,64 @@
-{"module_id":467,"name":"Error Logs","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 467,
+  "name": "Error Logs",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "errorCode",
+      "label": "Kode error",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "component",
+      "label": "Komponen",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "severity",
+      "label": "Tingkat",
+      "type": "select",
+      "options": [
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    {
+      "key": "resolved",
+      "label": "Status penyelesaian",
+      "type": "select",
+      "options": [
+        "open",
+        "investigating",
+        "resolved"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

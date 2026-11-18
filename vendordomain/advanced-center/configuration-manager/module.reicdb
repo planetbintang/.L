@@ -1,1 +1,50 @@
-{"module_id":456,"name":"Configuration Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 456,
+  "name": "Configuration Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "configPath",
+      "label": "Path konfigurasi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "version",
+      "label": "Versi konfigurasi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "changeSummary",
+      "label": "Ringkasan perubahan",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

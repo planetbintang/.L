@@ -1,0 +1,4 @@
+-- 473 Version Manager
+-- Shared schema is provisioned by vendordomain/backend/migrations/012_advanced_systems_401_500.sql.
+-- Do not create a second module-specific table. This file records the shared migration dependency.
+-- Constraint: vendordomain_system_records.feature_code BETWEEN 1 AND 500.

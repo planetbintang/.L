@@ -1,1 +1,61 @@
-{"module_id":474,"name":"License Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 474,
+  "name": "License Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "licenseName",
+      "label": "Nama lisensi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "licenseType",
+      "label": "Jenis lisensi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "expiresAt",
+      "label": "Tanggal berakhir",
+      "type": "date",
+      "options": []
+    },
+    {
+      "key": "licenseStatus",
+      "label": "Status lisensi",
+      "type": "select",
+      "options": [
+        "unknown",
+        "active",
+        "expiring",
+        "expired"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

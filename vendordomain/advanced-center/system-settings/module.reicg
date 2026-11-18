@@ -1,1 +1,19 @@
-{"module_id":453,"route":"/vendordomain/advanced-center/system-settings/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 453,
+  "name": "System Settings",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

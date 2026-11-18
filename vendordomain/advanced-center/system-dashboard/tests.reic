@@ -1,0 +1,8 @@
+TEST CONTRACT · MODULE 452
+1. GET requires active bearer session and returns only current tenant records for featureCode 452.
+2. POST rejects blank resourceName, invalid status, oversized detail and secret-like fields.
+3. POST stores metadata and writes audit/File Manager mirror.
+4. PUT updates only a record belonging to current tenant and feature code 452.
+5. DELETE cannot remove a record belonging to another tenant.
+6. Viewer cannot write; Owner/Admin/Operator can write.
+7. Provider/system-level side effects remain disabled in this UI.

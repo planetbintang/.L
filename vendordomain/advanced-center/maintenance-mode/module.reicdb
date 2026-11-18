@@ -1,1 +1,56 @@
-{"module_id":471,"name":"Maintenance Mode","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 471,
+  "name": "Maintenance Mode",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "windowStart",
+      "label": "Mulai pemeliharaan",
+      "type": "datetime-local",
+      "options": []
+    },
+    {
+      "key": "windowEnd",
+      "label": "Selesai pemeliharaan",
+      "type": "datetime-local",
+      "options": []
+    },
+    {
+      "key": "scope",
+      "label": "Cakupan",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "announcement",
+      "label": "Pengumuman",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

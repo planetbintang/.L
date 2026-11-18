@@ -1,1 +1,60 @@
-{"module_id":461,"name":"Cache Management","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 461,
+  "name": "Cache Management",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "namespace",
+      "label": "Namespace cache",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "capacityMb",
+      "label": "Kapasitas (MB)",
+      "type": "number",
+      "options": []
+    },
+    {
+      "key": "ttlSeconds",
+      "label": "TTL (detik)",
+      "type": "number",
+      "options": []
+    },
+    {
+      "key": "health",
+      "label": "Status cache",
+      "type": "select",
+      "options": [
+        "unknown",
+        "healthy",
+        "degraded"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

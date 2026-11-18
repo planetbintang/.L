@@ -1,1 +1,54 @@
-{"module_id":453,"name":"System Settings","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 453,
+  "name": "System Settings",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "settingKey",
+      "label": "Kunci pengaturan",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "settingValue",
+      "label": "Nilai non-rahasia",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "scope",
+      "label": "Cakupan",
+      "type": "select",
+      "options": [
+        "global",
+        "tenant",
+        "module"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

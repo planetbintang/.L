@@ -1,1 +1,19 @@
-{"module_id":459,"route":"/vendordomain/advanced-center/database-restore/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 459,
+  "name": "Database Restore",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

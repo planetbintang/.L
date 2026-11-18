@@ -1,1 +1,59 @@
-{"module_id":472,"name":"System Updates","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 472,
+  "name": "System Updates",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "releaseVersion",
+      "label": "Versi rilis",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "channel",
+      "label": "Kanal rilis",
+      "type": "select",
+      "options": [
+        "stable",
+        "preview",
+        "security"
+      ]
+    },
+    {
+      "key": "rollout",
+      "label": "Tahap rollout",
+      "type": "select",
+      "options": [
+        "planned",
+        "staged",
+        "approved",
+        "completed"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

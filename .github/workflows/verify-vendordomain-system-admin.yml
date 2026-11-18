@@ -1,0 +1,22 @@
+name: Verify VendorDomain System Administration 451-475
+on:
+  push:
+    branches: [io]
+    paths:
+      - 'vendordomain/advanced-center/**'
+      - 'vendordomain/features/index.json'
+      - '.github/workflows/verify-vendordomain-system-admin.yml'
+  pull_request:
+    paths:
+      - 'vendordomain/advanced-center/**'
+      - 'vendordomain/features/index.json'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify 25 module workspaces and 275 files
+        run: node vendordomain/advanced-center/verify-system-admin.mjs

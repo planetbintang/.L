@@ -1,1 +1,65 @@
-{"module_id":460,"name":"Database Migration","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 460,
+  "name": "Database Migration",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "migrationName",
+      "label": "Nama migrasi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "version",
+      "label": "Versi migrasi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "environment",
+      "label": "Lingkungan",
+      "type": "select",
+      "options": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    {
+      "key": "result",
+      "label": "Hasil",
+      "type": "select",
+      "options": [
+        "planned",
+        "applied",
+        "failed",
+        "rolled-back"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

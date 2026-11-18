@@ -1,1 +1,19 @@
-{"module_id":458,"route":"/vendordomain/advanced-center/database-backup/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 458,
+  "name": "Database Backup",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

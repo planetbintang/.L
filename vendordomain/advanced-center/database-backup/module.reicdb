@@ -1,1 +1,60 @@
-{"module_id":458,"name":"Database Backup","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 458,
+  "name": "Database Backup",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "backupName",
+      "label": "Nama backup",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "schedule",
+      "label": "Jadwal",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "retentionDays",
+      "label": "Retensi (hari)",
+      "type": "number",
+      "options": []
+    },
+    {
+      "key": "lastResult",
+      "label": "Hasil terakhir",
+      "type": "select",
+      "options": [
+        "unknown",
+        "success",
+        "failed"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

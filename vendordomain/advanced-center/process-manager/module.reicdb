@@ -1,1 +1,65 @@
-{"module_id":465,"name":"Process Manager","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 465,
+  "name": "Process Manager",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "processName",
+      "label": "Nama proses",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "serviceName",
+      "label": "Layanan",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "desiredState",
+      "label": "Kondisi target",
+      "type": "select",
+      "options": [
+        "running",
+        "stopped",
+        "paused"
+      ]
+    },
+    {
+      "key": "observedState",
+      "label": "Kondisi teramati",
+      "type": "select",
+      "options": [
+        "unknown",
+        "running",
+        "stopped",
+        "failed"
+      ]
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

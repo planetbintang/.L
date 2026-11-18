@@ -1,1 +1,19 @@
-{"module_id":456,"route":"/vendordomain/advanced-center/configuration-manager/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 456,
+  "name": "Configuration Manager",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

@@ -1,0 +1,8 @@
+API CONTRACT PB.VENDORDOMAIN.SYSTEM/459
+GET    /api/hosting/systems/459             -> { resources, featureCode, source, providerMode }
+POST   /api/hosting/systems/459             -> create tenant record (Owner/Admin/Operator)
+PUT    /api/hosting/systems/459/{uuid}      -> update tenant record (Owner/Admin/Operator)
+DELETE /api/hosting/systems/459/{uuid}      -> delete tenant record (Owner/Admin/Operator)
+Authorization: Bearer <Portal member session>
+Storage: PostgreSQL vendordomain_system_records; File Manager REIC mirror; hosting_audit_events.
+Provider operations are NOT executed by this metadata API.

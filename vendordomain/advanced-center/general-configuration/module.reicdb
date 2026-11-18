@@ -1,1 +1,54 @@
-{"module_id":454,"name":"General Configuration","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 454,
+  "name": "General Configuration",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "configKey",
+      "label": "Kunci konfigurasi",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "environment",
+      "label": "Lingkungan",
+      "type": "select",
+      "options": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    {
+      "key": "changeNote",
+      "label": "Ringkasan perubahan",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

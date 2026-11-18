@@ -1,1 +1,50 @@
-{"module_id":452,"name":"System Dashboard","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
+  "featureCode": 452,
+  "name": "System Dashboard",
+  "tenantScoped": true,
+  "storage": "vendordomain_system_records",
+  "fields": [
+    {
+      "key": "resourceName",
+      "type": "string",
+      "required": true,
+      "maxLength": 253
+    },
+    {
+      "key": "detail",
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "key": "status",
+      "type": "enum",
+      "values": [
+        "draft",
+        "pending",
+        "review",
+        "archived"
+      ]
+    },
+    {
+      "key": "metric",
+      "label": "Nama indikator",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "value",
+      "label": "Nilai teramati",
+      "type": "text",
+      "options": []
+    },
+    {
+      "key": "source",
+      "label": "Sumber data",
+      "type": "text",
+      "options": []
+    }
+  ],
+  "secretValuesAllowed": false,
+  "providerMutations": false
+}

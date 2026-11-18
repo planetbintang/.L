@@ -1,1 +1,19 @@
-{"module_id":463,"route":"/vendordomain/advanced-center/cron-job-manager/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module": 463,
+  "name": "Cron Job Manager",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}
