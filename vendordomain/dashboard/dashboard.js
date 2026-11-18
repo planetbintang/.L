@@ -8,11 +8,11 @@ const num=v=>Number.isFinite(Number(v))?Number(v).toLocaleString('id-ID'):'—';
 const card=(title,body,tag='')=>'<article class="card"><div class="card-head"><h3>'+esc(title)+'</h3>'+(tag?'<span class="state-tag">'+esc(tag)+'</span>':'')+'</div>'+body+'</article>';
 const metric=(label,value,note='')=>'<div class="detail-metric"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong><span>'+esc(note)+'</span></div>';
 const link=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>';
-async function api(path,authenticated=true){
+async function api(path,authenticated=true,options={}){
  const b=base();if(!b)throw Error('Backend belum dikonfigurasi. Hubungkan API HTTPS dari Portal VendorDomain.');
- const headers={accept:'application/json'};if(authenticated&&token())headers.authorization='Bearer '+token();
+ const headers={accept:'application/json',...(options.body?{'content-type':'application/json'}:{})};if(authenticated&&token())headers.authorization='Bearer '+token();
  const hostingBase=b.toLowerCase().endsWith('/api/hosting'),apiPath=hostingBase&&String(path).startsWith('/api/')?String(path).slice(4):path;
- const r=await fetch(b+apiPath,{headers,cache:'no-store'}),d=await r.json().catch(()=>({error:'Respons API tidak valid.'}));
+ const r=await fetch(b+apiPath,{...options,headers,cache:'no-store'}),d=await r.json().catch(()=>({error:'Respons API tidak valid.'}));
  if(!r.ok)throw Error(d.error||'HTTP '+r.status);return d;
 }
 function metricCards(){
@@ -81,11 +81,25 @@ function detailContent(m){
  body+=card('SUMBER DATA & STATUS INTEGRASI','<p><b>'+esc(s.state)+'</b></p><p class="muted">'+esc(s.source)+'</p><p class="muted">'+(account?'Sesi akun tersedia untuk tenant yang sedang login.':'Login melalui Portal VendorDomain untuk mengakses data tenant.')+'</p>');
  return body;
 }
+async function loadBillingModule(module){
+ const host=$('#billingModuleData');if(!host)return;
+ if(!token()){host.innerHTML='<p class="muted">Login diperlukan untuk melihat data keuangan tenant.</p>';return}
+ host.textContent='Memuat data tenant…';
+ try{
+  const data=await api('/billing/'+module.id),rows=data.records||[];
+  host.innerHTML='<div class="table-scroll"><table><thead><tr><th>CATATAN</th><th>STATUS</th><th>NOMINAL</th><th>DIPERBARUI</th></tr></thead><tbody>'+
+   (rows.map(r=>'<tr><td><b>'+esc(r.title)+'</b><small>'+esc(r.detail||'')+'</small></td><td>'+esc(r.status)+'</td><td>'+(r.amountMinor===null?'—':esc(Number(r.amountMinor).toLocaleString('id-ID',{style:'currency',currency:r.currency||'IDR'})))+'</td><td>'+esc(r.updatedAt?new Date(r.updatedAt).toLocaleString('id-ID'):'')+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada catatan pada modul ini.</td></tr>')+'</tbody></table></div>';
+  host.insertAdjacentHTML('beforeend','<form id="billingRecordForm" class="prefs-form"><h4>TAMBAH CATATAN MODUL</h4><label>Judul</label><input name="title" required maxlength="180"><label>Detail</label><input name="detail" maxlength="3000"><label>Nominal (IDR)</label><input name="amount" type="number" min="0" step="1"><button class="primary" type="submit">SIMPAN KE WORKSPACE TENANT</button><output id="billingRecordResult"></output></form>');
+  $('#billingRecordForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,fd=new FormData(form),amount=String(fd.get('amount')||'').trim();try{await api('/billing/'+module.id,true,{method:'POST',body:JSON.stringify({title:fd.get('title'),detail:fd.get('detail'),...(amount?{amountMinor:Number(amount)}:{}),currency:'IDR',status:'draft'})});$('#billingRecordResult').textContent='Catatan tersimpan pada tenant aktif.';await loadBillingModule(module)}catch(err){$('#billingRecordResult').textContent=err.message}};
+ }catch(error){host.textContent='Tidak dapat memuat data billing: '+error.message}
+}
 function open(id){
  active=id;const m=registry?.modules.find(x=>x.id===id);if(!m)return;
  menu($('#filter').value);$('#title').textContent=m.name;$('#description').textContent=m.function;
  $('#body').innerHTML=detailContent(m);
+ if(m.id>=351&&m.id<=375)$('#body').insertAdjacentHTML('beforeend',card('DATA BILLING TENANT','<div id="billingModuleData">Memuat workspace…</div>','API TENANT'));
  const workspace=m.workspacePath?'<div class="card"><div class="card-head"><h3>WORKSPACE AKTIF · '+esc(m.code)+'</h3><span class="state-tag">FILE REIC</span></div><p class="muted">Layout dan fungsi dijalankan dari file sistem modul. Data server tetap dibatasi ke tenant akun aktif.</p><a class="primary" style="display:inline-block;padding:11px 14px;text-decoration:none" href="'+esc(m.workspacePath)+'">BUKA WORKSPACE '+esc(m.code)+' ↗</a></div>':'';$('#body').insertAdjacentHTML('afterbegin',workspace);
+ if(m.id>=351&&m.id<=375)loadBillingModule(m);
  const form=$('#prefsForm');if(form){let p={};try{p=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{}$('#refreshEvery').value=String(p.refreshEvery??0);$('#compactMode').checked=!!p.compactMode;form.onsubmit=e=>{e.preventDefault();const next={refreshEvery:Number($('#refreshEvery').value),compactMode:$('#compactMode').checked};localStorage.setItem(CONFIG_KEY,JSON.stringify(next));document.body.classList.toggle('compact-dashboard',next.compactMode);$('#prefsResult').textContent='Preferensi tersimpan di perangkat ini.'}}
  $('#body').querySelectorAll('[data-action="refresh"]').forEach(b=>b.onclick=check);
  $('#body').querySelectorAll('[data-action="registry"]').forEach(b=>{$( '#registryQuery').focus();$('#registryQuery').scrollIntoView({behavior:'smooth',block:'center'})});

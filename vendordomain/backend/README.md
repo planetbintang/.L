@@ -79,3 +79,18 @@ Each record is isolated by `tenant_id`, requires the existing bearer session, ch
 The 25 module workspaces and their 250 physical REIC files are in `vendordomain/email-communication/modules/`. Run `npm run verify:email` from this backend directory before release. The verifier checks every module file, dashboard feature links, API route, and migration.
 
 For production mail operations, configure an approved server-side email provider adapter, domain ownership verification, SPF/DKIM/DMARC validation, secret manager, rate/abuse controls, bounce/complaint processing, and monitoring. Provider credentials must never be stored in browser storage or module metadata. Keep sending and mailbox provisioning disabled until those controls and provider tests pass.
+
+
+## Billing & Payment 351–375
+
+Apply \`migrations/010_billing_payment.sql\` after migrations 001–009. The authenticated tenant-scoped API is:
+- \`GET /api/hosting/billing/summary\`
+- \`GET/POST /api/hosting/billing/invoices\` — invoice drafts; line totals are calculated server-side.
+- \`GET/POST /api/hosting/billing/payments\` — creates an idempotent pending attempt only; it does not charge a customer.
+- \`GET/POST /api/hosting/billing/refunds\` — refund requests are allowed only against a verified settled payment and remain requests until a provider adapter is configured.
+- \`GET/POST /api/hosting/billing/prices\`, \`/tax\`, and \`/coupons\`.
+- \`GET/POST /api/hosting/billing/{351..375}\` — tenant-scoped module records mirrored to File Manager REIC.
+
+All write endpoints require Owner/Admin/Operator membership (refund requests require Owner/Admin). Payment credentials are never accepted in module metadata. The payment provider is deliberately marked \`not_configured\`; no payment is reported as settled and no live charge, payout, tax filing, or registrar purchase is performed. Configure a supported provider adapter, server-side secrets, signed webhook verification, replay protection, reconciliation and finance approval before enabling live money movement.
+
+Run \`npm test\` from this backend directory. Apply the migration to the configured Neon/PostgreSQL database before using Billing API routes.
