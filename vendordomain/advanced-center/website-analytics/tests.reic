@@ -1,0 +1,17 @@
+{
+  "moduleId": 405,
+  "name": "Website Analytics",
+  "group": "analytics-reporting",
+  "description": "Website Analytics — Analisis trafik serta perilaku pengunjung.",
+  "function": "Analisis trafik serta perilaku pengunjung.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "checks": [
+    "module route resolves",
+    "required assets load",
+    "input validation",
+    "tenant isolation",
+    "unauthorized writes rejected",
+    "audit event recorded",
+    "export permission enforced"
+  ]
+}
