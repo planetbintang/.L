@@ -1,0 +1,3 @@
+import {module302} from "./controller.reicjs";
+export function list302(storage=globalThis.localStorage){try{return JSON.parse(storage?.getItem(module302.storageKey)||"[]")}catch{return []}}
+export function save302(record,storage=globalThis.localStorage){const rows=list302(storage);const item={...module302.validate(record),id:record.id||crypto.randomUUID(),module:302,updatedAt:new Date().toISOString()};const next=[item,...rows.filter(x=>x.id!==item.id)];storage?.setItem(module302.storageKey,JSON.stringify(next));return item}
