@@ -39,7 +39,7 @@
     $('#featureInspectorTitle').textContent = item.file;
     $('#featureInspectorData').innerHTML = `<div><b>ID</b><span>${item.id}</span></div><div><b>Domain</b><span>${item.domain}</span></div><div><b>Ekstensi</b><span>.${item.extension}</span></div><div><b>Bucket</b><span>f${String(item.bucket).padStart(3, '0')}</span></div><div><b>Path</b><span>/${item.path}</span></div><div><b>Runtime</b><span>Informasi fitur · kode tidak dieksekusi</span></div>`;
     const preview = $('#featurePreview'); preview.hidden = false; preview.textContent = codeFor(item);
-    $('#featureSimulate').disabled = true; $('#featureOpenFs').disabled = false;
+    $('#featureSimulate').disabled = false; $('#featureOpenFs').disabled = false;
     $('#featureActionStatus').textContent = 'Fitur terpilih. Buka detail fitur untuk melihat spesifikasi dan lokasi berkas.';
   }
   function renderList() {
