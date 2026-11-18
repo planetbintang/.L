@@ -38,4 +38,4 @@ for(const m of manifest.modules.filter(x=>x.id>=401&&x.id<=425)){
  };
  for(const [name,content] of Object.entries(files))fs.writeFileSync(path.join(dir,name),content,"utf8");
 }
-console.log("Generated 25 API-first Analytics workspaces and 275 module artifacts.");
+console.log("Generated 25 tenant-API Analytics workspaces; verifier enforces 11 physical artifacts per module.");
