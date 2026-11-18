@@ -2666,8 +2666,11 @@
     "target_physical_files": 275,
     "generator": "scripts/generate-vendordomain-analytics-401-425.mjs",
     "workflow": "vendordomain-advanced-center.yml",
-    "materialization_status": "275 required module artifacts committed; 283 physical files audited across 25 module directories; API wired to existing tenant-scoped PostgreSQL system records; final CI verification in progress",
+    "materialization_status": "verified: all 25 modules have the 11 required physical artifacts; 283 physical files audited across the 25 module directories; authenticated tenant API wiring committed",
     "api": "/api/hosting/systems/{401..425}",
-    "storage": "vendordomain_system_records"
+    "storage": "vendordomain_system_records",
+    "verification_workflow": "Verify VendorDomain Analytics 401-425",
+    "last_successful_run": 44235143722,
+    "production_activation": "requires deployed Hosting API, DATABASE_URL, and migrations 010 and 012 applied"
   }
 }
