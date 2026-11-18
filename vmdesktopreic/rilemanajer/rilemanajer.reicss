@@ -30,3 +30,12 @@
 .rm-dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .rm-dialog button{border:1px solid #b6c9db;background:#edf5fc;color:#245984;padding:8px 14px;cursor:pointer}
 @media(max-width:600px){#file-window .file-layout{grid-template-columns:80px minmax(0,1fr)!important}#file-window .rm-topbar{gap:2px;padding:3px}#file-window .rm-topbar button{font-size:10px;padding:4px}#file-window #items{grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;gap:2px}#file-window #items button{min-height:78px;font-size:9px}.rm-context .rm-sub{left:auto;right:100%}}
+
+/* Keep every RILEMANAJER popup inside its desktop application window. */
+#file-window{position:relative;min-width:0;min-height:0;}
+#file-window .rm-overlay-root{position:absolute;inset:0;z-index:120;overflow:hidden;pointer-events:none;contain:layout paint;}
+#file-window .rm-context{position:absolute;z-index:2;left:0;top:0;max-width:calc(100% - 8px);max-height:calc(100% - 8px);overflow:auto;pointer-events:auto;}
+#file-window .rm-context .rm-sub{max-width:min(220px,calc(100vw - 48px));max-height:260px;overflow:auto;}
+#file-window .rm-dialog{position:absolute;z-index:3;inset:0;display:grid;place-items:center;overflow:auto;background:#071b3380;padding:clamp(8px,2vw,18px);pointer-events:auto;}
+#file-window .rm-dialog section{width:min(520px,100%);max-height:100%;}
+@media(max-width:600px){#file-window .rm-context .rm-sub{left:auto;right:100%;max-width:calc(100vw - 40px);}}
