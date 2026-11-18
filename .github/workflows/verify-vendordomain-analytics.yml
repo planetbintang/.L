@@ -1,0 +1,25 @@
+name: Verify VendorDomain Analytics 401-425
+on:
+  push:
+    branches: [io]
+    paths:
+      - 'vendordomain/advanced-center/**'
+      - 'scripts/verify-vendordomain-analytics-401-425.mjs'
+      - '.github/workflows/verify-vendordomain-analytics.yml'
+  pull_request:
+    paths:
+      - 'vendordomain/advanced-center/**'
+      - 'scripts/verify-vendordomain-analytics-401-425.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-analytics-modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify 401-425 module assets
+        run: node scripts/verify-vendordomain-analytics-401-425.mjs
