@@ -8,6 +8,8 @@ on:
       - 'vendordomain/features/index.json'
       - 'vendordomain/blueprints/**'
       - 'vendordomain/reic/**'
+      - 'vendordomain/user-access/**'
+      - 'vendordomain/dashboard/index.html'
       - '.github/workflows/vendordomain-api-tests.yml'
   pull_request:
     paths:
@@ -37,6 +39,7 @@ jobs:
           node vendordomain/seo-search/verify-seo.mjs
       - name: Check account frontend and API JavaScript syntax
         run: |
+          node --check vendordomain/user-access/app.js
           node --check vendordomain/account.js
           node --check vendordomain/email-communication/email.js
           node --check vendordomain/email-communication/verify-email-system.mjs
