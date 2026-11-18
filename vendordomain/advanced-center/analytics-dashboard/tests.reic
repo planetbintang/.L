@@ -1,0 +1,17 @@
+{
+  "moduleId": 402,
+  "name": "Analytics Dashboard",
+  "group": "analytics-reporting",
+  "description": "Analytics Dashboard — Ringkasan analitik berbasis widget dan grafik.",
+  "function": "Ringkasan analitik berbasis widget dan grafik.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "checks": [
+    "module route resolves",
+    "required assets load",
+    "input validation",
+    "tenant isolation",
+    "unauthorized writes rejected",
+    "audit event recorded",
+    "export permission enforced"
+  ]
+}
