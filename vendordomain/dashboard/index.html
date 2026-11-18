@@ -63,7 +63,7 @@ html,body{background:#edf4fc;color:#102747}
  <div class="sidebar-foot">VENDORDOMAIN REIC · 20 CORE SYSTEMS<br>500 FEATURE REGISTRY · PLANETBINTANG</div>
 </aside>
 <div class="main">
- <header class="topbar"><div class="crumb">PLANETBINTANG / <b id="crumb">DASHBOARD</b></div><div class="top-actions"><label class="global-search"><input id="globalSearch" type="search" placeholder="Cari 500 fitur…"></label><button class="iconbtn" id="refresh" title="Muat ulang registry">↻</button><button class="userbtn" id="apiSettings">KONEKSI API</button></div></header>
+ <header class="topbar"><div class="crumb">PLANETBINTANG / <b id="crumb">DASHBOARD</b></div><div class="top-actions"><label class="global-search"><input id="globalSearch" type="search" placeholder="Cari 500 fitur…"></label><button class="iconbtn" id="refresh" title="Muat ulang registry">↻</button><a class="userbtn" href="../email-communication/index.html">EMAIL CENTER</a><button class="userbtn" id="apiSettings">KONEKSI API</button></div></header>
  <main class="content">
   <section id="overview" class="view active">
    <div class="pagehead"><div><div class="eyebrow">ENTERPRISE DOMAIN CONTROL CENTER</div><h1>Dashboard VendorDomain</h1><p>Pusat kendali domain, DNS, hosting, keamanan, transaksi, dan seluruh sistem REIC.</p></div><div class="actions"><button class="btn" id="openFeatures">JELAJAHI 500 FITUR</button><button class="btn primary" id="checkApi">UJI KONEKSI</button></div></div>
@@ -117,7 +117,7 @@ html,body{background:#edf4fc;color:#102747}
  </main>
 </div>
 </div>
-<dialog id="apiDialog" style="border:1px solid #dfe4ed;border-radius:10px;padding:22px;width:min(440px,calc(100% - 24px));box-shadow:0 20px 70px #1114"><form id="apiForm"><h2 style="font-size:18px;margin:0 0 8px">Konfigurasi backend</h2><p style="font-size:11px;color:#78849a">Gunakan URL HTTPS API VendorDomain. Token rahasia dan kredensial provider hanya disimpan di server.</p><label style="display:block;font-size:11px;margin:13px 0 5px">URL dasar API</label><input id="apiUrl" type="url" placeholder="https://api.example.id" required style="width:100%;padding:11px;border:1px solid #dfe4ed;border-radius:7px"><output id="apiResult" style="display:block;font-size:10px;margin:8px 0;color:#7447dc"></output><div class="actions" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="cancelApi">BATAL</button><button class="btn primary">SIMPAN & UJI</button></div></form></dialog>
+<dialog id="apiDialog" style="border:1px solid #dfe4ed;border-radius:10px;padding:22px;width:min(440px,calc(100% - 24px));box-shadow:0 20px 70px #1114"><form id="apiForm"><h2 style="font-size:18px;margin:0 0 8px">Konfigurasi backend</h2><p style="font-size:11px;color:#78849a">Gunakan URL HTTPS API VendorDomain. Token rahasia dan kredensial provider hanya disimpan di server.</p><label style="display:block;font-size:11px;margin:13px 0 5px">URL dasar API</label><input id="apiUrl" type="url" placeholder="https://api.example.id/api/hosting" required style="width:100%;padding:11px;border:1px solid #dfe4ed;border-radius:7px"><output id="apiResult" style="display:block;font-size:10px;margin:8px 0;color:#7447dc"></output><div class="actions" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="cancelApi">BATAL</button><button class="btn primary">SIMPAN & UJI</button></div></form></dialog>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],API_KEY='vd-portal-api',TOKEN_KEY='vd-account-session';

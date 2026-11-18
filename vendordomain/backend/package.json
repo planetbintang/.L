@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "validate:reic": "node ../reic/verify-reic.mjs"
+    "validate:reic": "node ../reic/verify-reic.mjs",
+    "verify:email": "node ../email-communication/verify-email-system.mjs"
   },
   "dependencies": {
     "pg": "^8.16.3"

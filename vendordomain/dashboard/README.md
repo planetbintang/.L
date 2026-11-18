@@ -30,3 +30,10 @@ No sales, revenue, traffic, server, DNS, SSL, or registrar figures are fabricate
 ## Release gate
 
 Do not advertise this dashboard as a fully operational domain registrar until the production backend is deployed, tenant/RBAC and security checks pass, a registrar partner and provider credentials are configured server-side, sandbox transactions pass, and operational monitoring plus backup/restore drills are complete. IANA RDAP and APNIC RDAP lookups are informational registry lookups; PANDI WHOIS is an external registry lookup path. They do not provide domain purchase or transfer capability.
+
+
+## Email & Communication 176–200
+
+Email & Communication terdaftar sebagai grup fitur di `features/index.json` dan ditampilkan pada navigasi/hasil pencarian dashboard. Fitur 176–200 membuka `../email-communication/index.html?module={id}`; tautan langsung Email Center juga tersedia di topbar. Workspace menyediakan 25 modul dan 250 file REIC fisik.
+
+Data modul menggunakan sesi Portal VendorDomain dan API backend dengan base URL yang berakhir pada `/api/hosting`. Terapkan migration 007 dan jalankan `npm run verify:email` sebelum rilis. Dashboard tidak mengklaim SMTP delivery, mailbox provisioning, IMAP/POP3, atau kampanye live sebelum provider server-side terhubung dan lulus pengujian.

@@ -66,3 +66,16 @@ Apply `migrations/006_active_systems_001_125.sql`. Authenticated tenant-scoped e
 ## API & Developer 201–225
 
 Apply `migrations/009_api_developer_201_225.sql` after migration 008. This expands the tenant-scoped system registry to feature codes 001–225. API & Developer modules 201–225 use the existing authenticated `/api/hosting/systems/{code}` routes; records are stored in PostgreSQL and mirrored into the tenant REIC File Manager. These routes manage metadata/drafts only and do not execute registrar, IANA, APNIC, PANDI, gateway, or provider-side changes.
+
+
+## Email & Communication 176–200
+
+Apply `migrations/007_email_communication_176_200.sql` after migrations 001–006 before enabling the Email & Communication workspace. The authenticated tenant-scoped API is:
+- `GET/POST /api/hosting/email/{176..200}`
+- `PUT/DELETE /api/hosting/email/{176..200}/{uuid}`
+
+Each record is isolated by `tenant_id`, requires the existing bearer session, checks Owner/Admin/Operator write roles, rejects credential-like metadata, mirrors a REIC record into the tenant File Manager, and writes an audit event. This API is metadata/workspace CRUD; it does not create mailboxes, deliver messages, migrate mail, or operate an SMTP/IMAP/POP3 server.
+
+The 25 module workspaces and their 250 physical REIC files are in `vendordomain/email-communication/modules/`. Run `npm run verify:email` from this backend directory before release. The verifier checks every module file, dashboard feature links, API route, and migration.
+
+For production mail operations, configure an approved server-side email provider adapter, domain ownership verification, SPF/DKIM/DMARC validation, secret manager, rate/abuse controls, bounce/complaint processing, and monitoring. Provider credentials must never be stored in browser storage or module metadata. Keep sending and mailbox provisioning disabled until those controls and provider tests pass.
