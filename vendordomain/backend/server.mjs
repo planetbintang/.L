@@ -101,20 +101,20 @@ if(req.method==='POST'&&p==='/api/auth/login'){
  const issued=await createSession(user),membership=db.memberships.find(x=>x.userId===user.id),tenant=membership&&db.tenants.find(x=>x.id===membership.tenantId);
  return send(res,200,{token:issued.token,expiresAt:issued.expiresAt,user:safeUser(user),tenant,role:membership?.role||'viewer'});
 }
-const accountRoute=p.startsWith('/api/account/')||p.startsWith('/api/reic-engine/')||p==='/api/auth/me'||p==='/api/auth/logout';
+const accountRoute=p.startsWith('/api/account/')||p.startsWith('/api/reic-engine/')||p.startsWith('/api/ai/')||p==='/api/auth/me'||p==='/api/auth/logout';
 if(accountRoute){
  const auth=sessionFor(req);if(!auth)return send(res,401,{error:'Sesi akun tidak aktif. Silakan login kembali.',requestId});
  if(req.method==='GET'&&p==='/api/auth/me')return send(res,200,{user:safeUser(auth.user),tenant:auth.tenant,role:tenantRole(auth),expiresAt:auth.session.expiresAt});
  if(req.method==='GET'&&p==='/api/ai/status')return send(res,200,{configured:Boolean(AI_API_KEY&&AI_MODEL),provider:AI_API_KEY?'configured':'not-configured',model:AI_MODEL||null,execution:'server-side-only',roles:['owner','admin','operator']});
  if(req.method==='POST'&&p==='/api/ai/generate'){
   if(!['owner','admin','operator'].includes(tenantRole(auth)))return send(res,403,{error:'Peran viewer tidak dapat menjalankan AI.'});
-  if(!AI_API_KEY||!AI_MODEL)return send(res,503,{error:'AI provider belum dikonfigurasi. Atur AI_API_KEY dan AI_MODEL pada secret environment backend.'});
-  let endpoint;try{endpoint=new URL(AI_API_BASE_URL);}catch{return send(res,503,{error:'AI provider base URL tidak valid.'});}
-  if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)return send(res,503,{error:'AI provider harus menggunakan HTTPS dan URL tanpa kredensial.'});
   const b=await body(req),moduleCode=Number(b.moduleCode),prompt=String(b.prompt||'').trim(),context=String(b.context||'');
   if(!Number.isInteger(moduleCode)||moduleCode<251||moduleCode>275)return send(res,400,{error:'moduleCode AI harus berada pada rentang 251–275.'});
   if(!prompt||prompt.length>12000||context.length>20000)return send(res,400,{error:'Prompt wajib 1–12.000 karakter; konteks maksimal 20.000 karakter.'});
   if(/(?:api[_-]?key|password|secret|private[_ -]?key|bearer\s+[a-z0-9._-]{12,})/i.test(prompt+' '+context))return send(res,400,{error:'Hapus kredensial atau rahasia dari prompt sebelum mengirim.'});
+  if(!AI_API_KEY||!AI_MODEL)return send(res,503,{error:'AI provider belum dikonfigurasi. Atur AI_API_KEY dan AI_MODEL pada secret environment backend.'});
+  let endpoint;try{endpoint=new URL(AI_API_BASE_URL);}catch{return send(res,503,{error:'AI provider base URL tidak valid.'});}
+  if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)return send(res,503,{error:'AI provider harus menggunakan HTTPS dan URL tanpa kredensial.'});
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),AI_TIMEOUT_MS);
   let upstream;
   try{upstream=await fetch(new URL('chat/completions',endpoint.toString().replace(/\/$/, '')+'/'),{method:'POST',headers:{authorization:'Bearer '+AI_API_KEY,'content-type':'application/json'},body:JSON.stringify({model:AI_MODEL,messages:[{role:'system',content:'Anda adalah asisten VendorDomain. Berikan jawaban akurat, tandai asumsi, jangan mengklaim tindakan eksternal telah dilakukan. Jangan melakukan registrasi domain, perubahan DNS, publikasi, crawling, pengiriman pesan, atau perubahan keamanan; hanya berikan analisis/draft dan minta persetujuan manusia.'},{role:'user',content:'Modul '+moduleCode+'. Instruksi: '+prompt+'\\n\\nKonteks: '+context}],temperature:0.2}),signal:controller.signal});}
