@@ -1,0 +1,39 @@
+{
+  "moduleId": 408,
+  "name": "API Analytics",
+  "group": "analytics-reporting",
+  "description": "API Analytics — Analisis request dan endpoint API.",
+  "version": "1.0.0",
+  "authentication": "required",
+  "tenantScoped": true,
+  "rateLimit": "server-enforced",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/vendordomain/modules/408",
+      "purpose": "Read authorized module records"
+    },
+    {
+      "method": "POST",
+      "path": "/api/vendordomain/modules/408",
+      "purpose": "Create validated record",
+      "csrf": true,
+      "audit": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/vendordomain/modules/408/:recordId",
+      "purpose": "Update authorized record",
+      "csrf": true,
+      "audit": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/vendordomain/modules/408/:recordId",
+      "purpose": "Delete authorized record",
+      "csrf": true,
+      "audit": true
+    }
+  ],
+  "productionBoundary": "API contract only; no live endpoint or provider connection is implied."
+}
