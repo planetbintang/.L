@@ -1,0 +1,4 @@
+export const moduleId=319;
+export const moduleName="Edge Computing";
+export function validate(input){if(!input||typeof input!=="object"||Array.isArray(input))throw new TypeError("Input harus objek");if(!String(input.resourceName||"").trim())throw new Error("Nama resource wajib diisi");if(/private.?key|secret|token|password|credential|pem|pfx/i.test(JSON.stringify(input)))throw new Error("Rahasia tidak boleh disimpan");return {...input,featureCode:moduleId};}
+export const endpoint="/api/hosting/systems/319";

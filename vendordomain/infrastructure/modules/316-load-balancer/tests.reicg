@@ -1,0 +1,22 @@
+{
+  "schema": "PB.REIC.TEST/1",
+  "module": 316,
+  "cases": [
+    {
+      "name": "resource name required",
+      "expect": "reject empty resourceName"
+    },
+    {
+      "name": "secret material blocked",
+      "expect": "reject secret/token/password/private key"
+    },
+    {
+      "name": "tenant isolation",
+      "expect": "API only returns current tenant records"
+    },
+    {
+      "name": "provider actions gated",
+      "expect": "no live mutation without verified adapter and approval"
+    }
+  ]
+}

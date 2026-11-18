@@ -1,0 +1,28 @@
+{
+  "schema": "PB.REIC.MANIFEST/1",
+  "code": "322",
+  "id": 322,
+  "name": "Storage Infrastructure",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "data": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "api": "/api/hosting/systems/322",
+  "dependencies": [
+    "VendorDomain dashboard registry",
+    "tenant authentication",
+    "PostgreSQL migration 010"
+  ],
+  "providerMode": "metadata-only"
+}

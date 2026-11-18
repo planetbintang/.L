@@ -1,0 +1,28 @@
+{
+  "schema": "PB.REIC.MANIFEST/1",
+  "code": "305",
+  "id": 305,
+  "name": "Server Provisioning",
+  "entry": "index.reic",
+  "layout": "layout.reic",
+  "styles": [
+    "screen.reicss",
+    "tokens.reicss"
+  ],
+  "runtime": [
+    "controller.reicjs",
+    "service.reicjs"
+  ],
+  "data": [
+    "schema.reicdb",
+    "seed.reicdb"
+  ],
+  "tests": "tests.reicg",
+  "api": "/api/hosting/systems/305",
+  "dependencies": [
+    "VendorDomain dashboard registry",
+    "tenant authentication",
+    "PostgreSQL migration 010"
+  ],
+  "providerMode": "metadata-only"
+}

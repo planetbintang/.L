@@ -1,0 +1,14 @@
+REIC/1
+{
+  "schema": "PB.VENDORDOMAIN.INFRASTRUCTURE/1",
+  "id": 302,
+  "code": "302",
+  "name": "Infrastructure Dashboard",
+  "slug": "infrastructure-dashboard",
+  "function": "Ringkasan kapasitas, status resource, insiden, dan tren dari telemetry yang terhubung.",
+  "layout": "Kartu metrik + grafik time series",
+  "category": "Server & Infrastructure",
+  "api": "/api/hosting/systems/302",
+  "providerMode": "metadata-only",
+  "productionGate": "Requires verified provider adapter, server-side credentials, approval, audit and tests."
+}
