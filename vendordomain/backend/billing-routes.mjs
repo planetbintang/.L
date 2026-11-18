@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { handleBillingExtras } from './billing-extra-routes.mjs';
 
 const now = () => new Date().toISOString();
 const uuid = /^[0-9a-f-]{36}$/i;
@@ -52,6 +53,7 @@ export async function handleBillingRoute(ctx){
  const {route,req,res,client,db,auth,readBody,json,writeFileRecord,audit}=ctx;
  if(await webhook(ctx))return true;
  if(!auth)return false;
+ if(await handleBillingExtras(ctx))return true;
  if(route==='billing/summary'&&req.method==='GET'){
   const [invoices,payments,ledger,records]=await Promise.all([
    client.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE status='paid')::int AS paid,count(*) FILTER(WHERE status IN ('issued','pending','overdue'))::int AS open,coalesce(sum(total_minor) FILTER(WHERE status='paid'),0)::bigint AS paid_total,coalesce(sum(total_minor) FILTER(WHERE status IN ('issued','pending','overdue')),0)::bigint AS open_total FROM billing_invoices WHERE tenant_id=$1",[auth.tenant_id]),
