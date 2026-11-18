@@ -14,12 +14,16 @@ const ADMIN_TOKEN=process.env.ADMIN_TOKEN||'';
 const ALLOWED_ORIGIN=process.env.ALLOWED_ORIGIN||'';
 const CF_TOKEN=process.env.CLOUDFLARE_API_TOKEN||'';
 const CF_ZONE=process.env.CLOUDFLARE_ZONE_ID||'';
+const AI_API_KEY=process.env.AI_API_KEY||'';
+const AI_API_BASE_URL=process.env.AI_API_BASE_URL||'https://api.openai.com/v1';
+const AI_MODEL=process.env.AI_MODEL||'';
+const AI_TIMEOUT_MS=Math.min(90000,Math.max(5000,Number(process.env.AI_TIMEOUT_MS||45000)));
 const MAX_BODY=1024*1024;
 const RATE_WINDOW_MS=60_000;
 const RATE_LIMIT_MAX=Math.max(10,Number(process.env.RATE_LIMIT_MAX||120));
 const rateBuckets=new Map();
 const authRateBuckets=new Map();
-let db={records:[],audit:[],sales:[],users:[],tenants:[],memberships:[],sessions:[],accountDomains:[],accountFiles:[],accountAudit:[],reicEngineRecords:[]};
+let db={records:[],audit:[],sales:[],users:[],tenants:[],memberships:[],sessions:[],accountDomains:[],accountFiles:[],accountAudit:[],reicEngineRecords:[],aiUsage:[]};
 if(ADMIN_TOKEN && ADMIN_TOKEN.length<32)throw new Error('ADMIN_TOKEN harus minimal 32 karakter.');
 if(!ADMIN_TOKEN)console.warn('ADMIN_TOKEN belum diatur; endpoint /api/* akan menolak seluruh permintaan.');
 await mkdir(DATA_DIR,{recursive:true});
@@ -101,6 +105,31 @@ const accountRoute=p.startsWith('/api/account/')||p.startsWith('/api/reic-engine
 if(accountRoute){
  const auth=sessionFor(req);if(!auth)return send(res,401,{error:'Sesi akun tidak aktif. Silakan login kembali.',requestId});
  if(req.method==='GET'&&p==='/api/auth/me')return send(res,200,{user:safeUser(auth.user),tenant:auth.tenant,role:tenantRole(auth),expiresAt:auth.session.expiresAt});
+ if(req.method==='GET'&&p==='/api/ai/status')return send(res,200,{configured:Boolean(AI_API_KEY&&AI_MODEL),provider:AI_API_KEY?'configured':'not-configured',model:AI_MODEL||null,execution:'server-side-only',roles:['owner','admin','operator']});
+ if(req.method==='POST'&&p==='/api/ai/generate'){
+  if(!['owner','admin','operator'].includes(tenantRole(auth)))return send(res,403,{error:'Peran viewer tidak dapat menjalankan AI.'});
+  if(!AI_API_KEY||!AI_MODEL)return send(res,503,{error:'AI provider belum dikonfigurasi. Atur AI_API_KEY dan AI_MODEL pada secret environment backend.'});
+  let endpoint;try{endpoint=new URL(AI_API_BASE_URL);}catch{return send(res,503,{error:'AI provider base URL tidak valid.'});}
+  if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)return send(res,503,{error:'AI provider harus menggunakan HTTPS dan URL tanpa kredensial.'});
+  const b=await body(req),moduleCode=Number(b.moduleCode),prompt=String(b.prompt||'').trim(),context=String(b.context||'');
+  if(!Number.isInteger(moduleCode)||moduleCode<251||moduleCode>275)return send(res,400,{error:'moduleCode AI harus berada pada rentang 251–275.'});
+  if(!prompt||prompt.length>12000||context.length>20000)return send(res,400,{error:'Prompt wajib 1–12.000 karakter; konteks maksimal 20.000 karakter.'});
+  if(/(?:api[_-]?key|password|secret|private[_ -]?key|bearer\s+[a-z0-9._-]{12,})/i.test(prompt+' '+context))return send(res,400,{error:'Hapus kredensial atau rahasia dari prompt sebelum mengirim.'});
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),AI_TIMEOUT_MS);
+  let upstream;
+  try{upstream=await fetch(new URL('chat/completions',endpoint.toString().replace(/\/$/, '')+'/'),{method:'POST',headers:{authorization:'Bearer '+AI_API_KEY,'content-type':'application/json'},body:JSON.stringify({model:AI_MODEL,messages:[{role:'system',content:'Anda adalah asisten VendorDomain. Berikan jawaban akurat, tandai asumsi, jangan mengklaim tindakan eksternal telah dilakukan. Jangan melakukan registrasi domain, perubahan DNS, publikasi, crawling, pengiriman pesan, atau perubahan keamanan; hanya berikan analisis/draft dan minta persetujuan manusia.'},{role:'user',content:'Modul '+moduleCode+'. Instruksi: '+prompt+'\\n\\nKonteks: '+context}],temperature:0.2}),signal:controller.signal});}
+  catch(e){clearTimeout(timeout);return send(res,e.name==='AbortError'?504:502,{error:e.name==='AbortError'?'AI provider timeout.':'AI provider tidak dapat dijangkau.'});}
+  clearTimeout(timeout);
+  if(!upstream.ok){const status=upstream.status===429?429:502;return send(res,status,{error:upstream.status===429?'Batas penggunaan AI provider tercapai.':'AI provider menolak permintaan; periksa konfigurasi backend.'});}
+  let data;try{data=await upstream.json();}catch{return send(res,502,{error:'Respons AI provider bukan JSON yang valid.'});}
+  const output=String(data.choices?.[0]?.message?.content||'').trim();if(!output)return send(res,502,{error:'AI provider tidak mengembalikan konten.'});
+  const usage={id:crypto.randomUUID(),tenantId:auth.tenant.id,userId:auth.user.id,moduleCode,model:AI_MODEL,promptTokens:Number(data.usage?.prompt_tokens)||0,completionTokens:Number(data.usage?.completion_tokens)||0,totalTokens:Number(data.usage?.total_tokens)||0,createdAt:iso()};
+  db.aiUsage.unshift(usage);db.aiUsage=db.aiUsage.slice(0,10000);
+  await accountAudit(auth,'ai.generate','ai-module',String(moduleCode),{model:AI_MODEL,totalTokens:usage.totalTokens});
+  return send(res,200,{output,model:AI_MODEL,usage:{promptTokens:usage.promptTokens,completionTokens:usage.completionTokens,totalTokens:usage.totalTokens},requiresHumanReview:true});
+ }
+ if(req.method==='GET'&&p==='/api/ai/usage'){const rows=db.aiUsage.filter(x=>x.tenantId===auth.tenant.id);return send(res,200,{total:rows.length,usage:rows.slice(0,100).map(({tenantId,...x})=>x)});}
+
  if(req.method==='POST'&&p==='/api/auth/logout'){db.sessions=db.sessions.filter(x=>x.id!==auth.session.id);await accountAudit(auth,'account.logout','session',auth.session.id);return send(res,200,{loggedOut:true});}
  if(req.method==='GET'&&p==='/api/account/overview'){const domains=db.accountDomains.filter(x=>x.tenantId===auth.tenant.id),files=db.accountFiles.filter(x=>x.tenantId===auth.tenant.id),members=db.memberships.filter(x=>x.tenantId===auth.tenant.id);return send(res,200,{tenant:auth.tenant,role:tenantRole(auth),counts:{domains:domains.length,activeDomains:domains.filter(x=>x.status==='active').length,files:files.length,members:members.length,sessions:db.sessions.filter(x=>x.userId===auth.user.id&&Date.parse(x.expiresAt)>Date.now()).length},recentActivity:db.accountAudit.filter(x=>x.tenantId===auth.tenant.id).slice(0,8)});}
  if(req.method==='GET'&&p==='/api/account/profile')return send(res,200,{user:safeUser(auth.user),tenant:auth.tenant,role:tenantRole(auth)});
