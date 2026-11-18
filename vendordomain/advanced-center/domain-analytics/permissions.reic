@@ -1,38 +1,26 @@
 {
-  "moduleId": 403,
-  "name": "Domain Analytics",
-  "group": "analytics-reporting",
-  "description": "Domain Analytics — Analisis portofolio dan tren domain.",
-  "function": "Analisis portofolio dan tren domain.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 403,
   "roles": {
     "owner": [
       "read",
-      "create",
-      "update",
-      "delete",
+      "export",
       "configure",
-      "export"
+      "schedule"
     ],
     "administrator": [
       "read",
-      "create",
-      "update",
-      "delete",
-      "export"
+      "export",
+      "configure",
+      "schedule"
     ],
-    "operator": [
+    "analyst": [
       "read",
-      "create",
-      "update"
-    ],
-    "support": [
-      "read",
-      "create"
+      "export",
+      "create-report"
     ],
     "member": [
       "read"
     ]
   },
-  "enforcement": "server-side RBAC"
+  "enforcement": "server-side"
 }

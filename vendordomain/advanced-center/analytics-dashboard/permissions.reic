@@ -1,38 +1,26 @@
 {
-  "moduleId": 402,
-  "name": "Analytics Dashboard",
-  "group": "analytics-reporting",
-  "description": "Analytics Dashboard — Ringkasan analitik berbasis widget dan grafik.",
-  "function": "Ringkasan analitik berbasis widget dan grafik.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 402,
   "roles": {
     "owner": [
       "read",
-      "create",
-      "update",
-      "delete",
+      "export",
       "configure",
-      "export"
+      "schedule"
     ],
     "administrator": [
       "read",
-      "create",
-      "update",
-      "delete",
-      "export"
+      "export",
+      "configure",
+      "schedule"
     ],
-    "operator": [
+    "analyst": [
       "read",
-      "create",
-      "update"
-    ],
-    "support": [
-      "read",
-      "create"
+      "export",
+      "create-report"
     ],
     "member": [
       "read"
     ]
   },
-  "enforcement": "server-side RBAC"
+  "enforcement": "server-side"
 }

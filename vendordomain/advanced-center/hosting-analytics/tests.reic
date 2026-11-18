@@ -1,17 +1,13 @@
 {
-  "moduleId": 404,
-  "name": "Hosting Analytics",
-  "group": "analytics-reporting",
-  "description": "Hosting Analytics — Analisis pemakaian hosting dan resource.",
-  "function": "Analisis pemakaian hosting dan resource.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 404,
   "checks": [
-    "module route resolves",
-    "required assets load",
-    "input validation",
-    "tenant isolation",
+    "authenticated API required",
+    "tenant isolation enforced",
+    "empty provider response stays empty",
+    "no synthetic metrics rendered",
+    "period filter passed to API",
+    "export uses API response only",
     "unauthorized writes rejected",
-    "audit event recorded",
-    "export permission enforced"
+    "CSRF verified for writes"
   ]
 }

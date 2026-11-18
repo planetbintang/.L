@@ -1,17 +1,13 @@
 {
-  "moduleId": 402,
-  "name": "Analytics Dashboard",
-  "group": "analytics-reporting",
-  "description": "Analytics Dashboard — Ringkasan analitik berbasis widget dan grafik.",
-  "function": "Ringkasan analitik berbasis widget dan grafik.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 402,
   "checks": [
-    "module route resolves",
-    "required assets load",
-    "input validation",
-    "tenant isolation",
+    "authenticated API required",
+    "tenant isolation enforced",
+    "empty provider response stays empty",
+    "no synthetic metrics rendered",
+    "period filter passed to API",
+    "export uses API response only",
     "unauthorized writes rejected",
-    "audit event recorded",
-    "export permission enforced"
+    "CSRF verified for writes"
   ]
 }

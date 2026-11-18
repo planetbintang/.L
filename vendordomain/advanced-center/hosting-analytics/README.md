@@ -1,8 +1,8 @@
 # 404 · Hosting Analytics
 
-Hosting Analytics — Analisis pemakaian hosting dan resource.
+Analisis pemakaian hosting dan resource.
 
 Layout: Grafik resource
 Appearance: Penggunaan hosting
 
-Browser drafts are local only; production writes require the authenticated API.
+API: /api/v1/vendordomain/analytics/hosting-analytics. Only verified API responses are displayed; no synthetic metrics are included.

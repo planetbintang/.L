@@ -1,1 +1,9 @@
-{"module_id":412,"route":"/vendordomain/advanced-center/user-analytics/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module_id": 412,
+  "route": "/vendordomain/advanced-center/user-analytics/",
+  "authentication": "session-cookie-required",
+  "tenant_scope": "server-enforced",
+  "csrf_required": true,
+  "provider_status": "verify-before-enable",
+  "production_write": false
+}

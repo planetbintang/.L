@@ -1,8 +1,8 @@
 # 401 · Analytics Center
 
-Analytics Center — Pusat analitik lintas layanan.
+Pusat analitik lintas layanan.
 
 Layout: Dashboard multi-metrik
 Appearance: Analytics console
 
-Browser drafts are local only; production writes require the authenticated API.
+API: /api/v1/vendordomain/analytics/analytics-center. Only verified API responses are displayed; no synthetic metrics are included.

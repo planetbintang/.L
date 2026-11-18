@@ -1,38 +1,26 @@
 {
-  "moduleId": 405,
-  "name": "Website Analytics",
-  "group": "analytics-reporting",
-  "description": "Website Analytics — Analisis trafik serta perilaku pengunjung.",
-  "function": "Analisis trafik serta perilaku pengunjung.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 405,
   "roles": {
     "owner": [
       "read",
-      "create",
-      "update",
-      "delete",
+      "export",
       "configure",
-      "export"
+      "schedule"
     ],
     "administrator": [
       "read",
-      "create",
-      "update",
-      "delete",
-      "export"
+      "export",
+      "configure",
+      "schedule"
     ],
-    "operator": [
+    "analyst": [
       "read",
-      "create",
-      "update"
-    ],
-    "support": [
-      "read",
-      "create"
+      "export",
+      "create-report"
     ],
     "member": [
       "read"
     ]
   },
-  "enforcement": "server-side RBAC"
+  "enforcement": "server-side"
 }

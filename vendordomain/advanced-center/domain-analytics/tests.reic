@@ -1,17 +1,13 @@
 {
-  "moduleId": 403,
-  "name": "Domain Analytics",
-  "group": "analytics-reporting",
-  "description": "Domain Analytics — Analisis portofolio dan tren domain.",
-  "function": "Analisis portofolio dan tren domain.",
-  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "module_id": 403,
   "checks": [
-    "module route resolves",
-    "required assets load",
-    "input validation",
-    "tenant isolation",
+    "authenticated API required",
+    "tenant isolation enforced",
+    "empty provider response stays empty",
+    "no synthetic metrics rendered",
+    "period filter passed to API",
+    "export uses API response only",
     "unauthorized writes rejected",
-    "audit event recorded",
-    "export permission enforced"
+    "CSRF verified for writes"
   ]
 }
