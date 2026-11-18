@@ -1,0 +1,69 @@
+/* PlanetBintang REIC System Core — image-derived executable control surface */
+(()=>{'use strict';
+if(window.PlanetBintangSystemCore)return;
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modules=[
+['digital','DIGITAL','◈','Identitas digital, data, format, dan interoperabilitas'],
+['layout','LAYOUT','▦','Grid, struktur halaman, layout border, dan breakpoint'],
+['design','DESAIN','✧','Token desain, style, warna, dan komponen visual'],
+['position','POSISI','⌖','Koordinat, alignment, urutan, dan posisi border'],
+['monitor','MONITOR','◉','Pemantauan sistem, sensor, deteksi, dan log'],
+['display','LAYAR','▣','Viewport, resolusi, orientasi, dan skala layar'],
+['keyboard','KEYBOARD','⌨','Input keyboard, shortcut, dan pemetaan tombol'],
+['devices','PERANGKAT','▤','Perangkat, konektivitas, status, dan konfigurasi'],
+['media','MEDIA','▧','Aset, gambar, dokumen, dan media'],
+['domain','DOMAIN','◎','Domain, host, alamat IP, dan DNS'],
+['network','JARINGAN','⌁','HTTP, HTTPS, FTP, SMB, Git, Content, dan REIC'],
+['size','UKURAN','↔','Ukuran, satuan, dimensi, dan rasio'],
+['border','BORDER & KERANGKA','□','Kolom border, layout border, posisi border, dan statik border'],
+['scanner','SCANNER & SENSOR','⌕','Scanner, sensors, deteksi, dan penyesuaian'],
+['print','CETAK & MONITOR','▤','Cetak, monitor, kapital, leter, dan standard'],
+['core','INTI DATA','◉','Inti, inti nama, nama produk, nomor, teks, bahasa, linez/folder, dan sumber'],
+['table','TABEL & PARAGRAF','▦','Style, fungsi, tabel, kolom, baris, jumlah, dan paragraf'],
+['protocol','TUNEL & PROTOKOL','⇄','HTTP, HTTPS, FTP, SMB, Git, Content, dan REIC'],
+['dns','DNS RECORD','⌁','HOST, IP, DNS, CNAME, MX, A RECORD, dan TXT']
+];
+const STORE='planetbintang.reic.system.v1';
+let active='digital',query='',records=[];
+const defaults={mode:'ONLINE',host:'',ip:'',protocols:['http','https','ftp','smb','git','content','reic'],dns:[]};
+const load=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{return {...defaults}}};
+let state=load();
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch{return false}};
+function addLaunchers(){
+ const btn='<button type="button" class="pb-system-launch" data-pb-system-open><span class="pb-system-mark">R.</span><span>PLANETBINTANG SYSTEM</span></button>';
+ const nav=$('.system-bar .system-links');
+ if(nav&&!nav.querySelector('[data-pb-system-open]'))nav.insertAdjacentHTML('beforeend',btn);
+ const launchers=[...document.querySelectorAll('.desktop-stage .launcher')];
+ if(launchers.length&&!launchers.at(-1).querySelector('[data-pb-system-open]'))launchers.at(-1).insertAdjacentHTML('beforeend',btn);
+ const top=$('.topbar .top-actions');
+ if(top&&!top.querySelector('[data-pb-system-open]'))top.insertAdjacentHTML('afterbegin',btn);
+}
+function mount(){
+ const root=document.createElement('div');root.className='pb-system-shell';root.hidden=true;root.innerHTML='<section class="pb-system-panel" role="dialog" aria-modal="true" aria-labelledby="pb-system-title"><header class="pb-system-head"><div class="pb-system-brand"><span class="pb-system-mark">R.</span><div><strong id="pb-system-title">PLANETBINTANG REIC SYSTEM</strong><small>DIGITAL • DESIGN • INFRASTRUCTURE • DATA</small></div></div><button class="pb-system-close" type="button" data-pb-system-close aria-label="Tutup">×</button></header><div class="pb-system-content"><div class="pb-system-summary"><div class="pb-system-stat"><small>STATUS KONEKSI</small><strong id="pb-status">ONLINE</strong></div><div class="pb-system-stat"><small>MODUL TERDAFTAR</small><strong>19</strong></div><div class="pb-system-stat"><small>PROTOKOL</small><strong>7</strong></div><div class="pb-system-stat"><small>DNS RECORD</small><strong id="pb-dns-count">0</strong></div></div><input class="pb-system-search" type="search" placeholder="Cari sistem, modul, atau fungsi…" aria-label="Cari modul PlanetBintang" data-pb-search><div class="pb-system-grid" data-pb-grid></div><section class="pb-system-detail" data-pb-detail aria-live="polite"></section><p class="pb-system-note">Konfigurasi pada panel ini disimpan secara lokal di browser. Pengaturan DNS, host, IP, dan protokol belum mengubah DNS publik atau server tanpa backend/provider yang terhubung.</p></div></section>';
+ document.body.append(root);root.addEventListener('click',e=>{if(e.target===root||e.target.closest('[data-pb-system-close]'))close()});
+ root.addEventListener('click',e=>{const c=e.target.closest('[data-pb-module]');if(c){active=c.dataset.pbModule;render() }});
+ root.addEventListener('input',e=>{if(e.target.matches('[data-pb-search]')){query=e.target.value;renderGrid()}});
+ root.addEventListener('click',e=>{if(e.target.closest('[data-pb-save]'))saveSettings();if(e.target.closest('[data-pb-add-dns]'))addDns();if(e.target.closest('[data-pb-delete-dns]'))deleteDns(e.target.closest('[data-pb-delete-dns]').dataset.pbDeleteDns)});
+ root.addEventListener('change',e=>{if(e.target.matches('[data-pb-mode]')){state.mode=e.target.value;save();updateStatus()}if(e.target.matches('[data-pb-protocol]')){const v=e.target.value;if(e.target.checked&&!state.protocols.includes(v))state.protocols.push(v);if(!e.target.checked)state.protocols=state.protocols.filter(x=>x!==v);save()}});
+ render();
+}
+function open(){const root=$('.pb-system-shell');if(root){root.hidden=false;document.body.style.overflow='hidden';$('.pb-system-close',root).focus()}}
+function close(){const root=$('.pb-system-shell');if(root){root.hidden=true;document.body.style.overflow=''}}
+function renderGrid(){const grid=$('[data-pb-grid]');if(!grid)return;grid.innerHTML=modules.filter(m=>(m[1]+' '+m[3]).toLowerCase().includes(query.toLowerCase())).map(m=>'<button class="pb-system-card" type="button" data-pb-module="'+m[0]+'" aria-pressed="'+(m[0]===active)+'"><b><i>'+m[2]+'</i>'+m[1]+'</b><small>'+m[3]+'</small></button>').join('')}
+function render(){renderGrid();const m=modules.find(x=>x[0]===active)||modules[0];const d=$('[data-pb-detail]');if(!d)return;
+ const protocol=['http','https','ftp','smb','git','content','reic'];
+ d.innerHTML='<h3>'+m[1]+'</h3><p>'+m[3]+'</p>'+((active==='dns'||active==='domain'||active==='network'||active==='protocol')?networkForm(protocol):'<div class="pb-system-fields"><label>Mode sistem<select data-pb-mode><option value="ONLINE" '+(state.mode==='ONLINE'?'selected':'')+'>ONLINE</option><option value="OFFLINE" '+(state.mode==='OFFLINE'?'selected':'')+'>OFFLINE</option></select></label><label>Nama host<input id="pb-host" value="'+esc(state.host)+'" placeholder="host.example"></label><label>Alamat IP<input id="pb-ip" value="'+esc(state.ip)+'" placeholder="192.0.2.10"></label><label>Standar teks<select id="pb-standard"><option>STANDARD</option><option>KAPITAL</option><option>LETER</option></select></label></div><div class="pb-system-actions"><button type="button" data-pb-save>Simpan konfigurasi lokal</button><button type="button" class="secondary" data-pb-module="dns">Buka DNS & jaringan</button></div>')+
+ (active==='border'?'<p>Border: kolom, layout, posisi, dan statik. Kontrol ini menjadi preset tata letak dan tidak menggambar ulang seluruh halaman secara otomatis.</p>':'');
+ updateStatus();$('#pb-dns-count').textContent=state.dns.length;
+}
+function networkForm(protocol){return '<div class="pb-system-fields"><label>Mode koneksi<select data-pb-mode><option value="ONLINE" '+(state.mode==='ONLINE'?'selected':'')+'>ONLINE</option><option value="OFFLINE" '+(state.mode==='OFFLINE'?'selected':'')+'>OFFLINE</option></select></label><label>HOST<input id="pb-host" value="'+esc(state.host)+'" placeholder="example.com"></label><label>IP<input id="pb-ip" value="'+esc(state.ip)+'" placeholder="192.0.2.10"></label><label>Tambah DNS record<input id="pb-dns-name" placeholder="www.example.com"></label><label>Jenis record<select id="pb-dns-type"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option></select></label><label>Nilai record<input id="pb-dns-value" placeholder="Target / alamat / nilai"></label></div><div class="pb-system-actions"><button type="button" data-pb-add-dns>Tambah record lokal</button><button type="button" data-pb-save>Simpan konfigurasi</button></div><div class="pb-system-fields" style="margin-top:12px">'+protocol.map(p=>'<label><span><input type="checkbox" data-pb-protocol value="'+p+'" '+(state.protocols.includes(p)?'checked':'')+'> '+p.toUpperCase()+'</span></label>').join('')+'</div><div class="pb-system-records">'+(state.dns.length?'<table><thead><tr><th>HOST</th><th>TYPE</th><th>VALUE</th><th></th></tr></thead><tbody>'+state.dns.map((r,i)=>'<tr><td>'+esc(r.name)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.value)+'</td><td><button type="button" class="secondary" data-pb-delete-dns="'+i+'">Hapus</button></td></tr>').join('')+'</tbody></table>':'Belum ada DNS record lokal.')+'</div>'}
+function saveSettings(){state.host=$('#pb-host')?.value.trim()||'';state.ip=$('#pb-ip')?.value.trim()||'';const ok=save();const d=$('[data-pb-detail]');let n=$('.pb-system-save-note',d);if(!n){n=document.createElement('p');n.className='pb-system-save-note';d.append(n)}n.textContent=ok?'Konfigurasi berhasil disimpan di browser ini.':'Penyimpanan lokal tidak tersedia.'}
+function addDns(){const name=$('#pb-dns-name')?.value.trim(),type=$('#pb-dns-type')?.value,value=$('#pb-dns-value')?.value.trim();if(!name||!value){alert('Isi HOST dan nilai DNS terlebih dahulu.');return}state.dns.push({name,type,value});save();render()}
+function deleteDns(i){state.dns.splice(Number(i),1);save();render()}
+function updateStatus(){const online=navigator.onLine&&state.mode==='ONLINE';const el=$('#pb-status');if(el)el.textContent=online?'ONLINE':'OFFLINE'}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pb-system-open]'))open()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('online',updateStatus);addEventListener('offline',updateStatus);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{addLaunchers();mount()},{once:true});else{addLaunchers();mount()}
+window.PlanetBintangSystemCore={open,close,modules,version:'1.0.0'};
+})();
