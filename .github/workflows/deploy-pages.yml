@@ -46,6 +46,10 @@ jobs:
         with:
           node-version: 20
 
+      - name: Verify VendorDomain Billing & Payment 351–375
+        working-directory: vendordomain/backend
+        run: npm run verify:billing
+
       - name: Validate VendorDomain feature routes and layer bundles
         run: node vendordomain/features/verify-feature-system.mjs --require-html
 
