@@ -1,43 +1,17 @@
-name: VendorDomain Advanced Center module artifacts
+name: VendorDomain Advanced Center manual verification
 on:
-  push:
-    branches: [io]
-    paths:
-      - 'vendordomain/advanced-center/index.html'
-      - 'vendordomain/advanced-center/center.reicjs'
-      - 'vendordomain/advanced-center/center.reicss'
-      - 'vendordomain/advanced-center/manifest.reicdb'
-      - 'scripts/generate-vendordomain-advanced-center.mjs'
-      - 'scripts/generate-vendordomain-analytics-401-425.mjs'
-      - '.github/workflows/vendordomain-advanced-center.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  generate-module-artifacts:
+  verify-analytics:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: io
-          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate module files
-        run: node scripts/generate-vendordomain-advanced-center.mjs
-      - name: Generate dedicated Analytics 401-425 workspaces
-        run: node scripts/generate-vendordomain-analytics-401-425.mjs
-      - name: Verify all Analytics module artifacts
+      - name: Verify Analytics 401-425 physical artifacts
         run: node scripts/verify-vendordomain-analytics-401-425.mjs
-      - name: Commit generated module files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vendordomain/advanced-center
-          if git diff --cached --quiet; then
-            echo "All module artifacts already exist."
-          else
-            git commit -m "Generate physical REIC artifacts for VendorDomain modules 401-500"
-            git push origin io
-          fi
