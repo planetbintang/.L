@@ -39,3 +39,11 @@
 #file-window .rm-dialog{position:absolute;z-index:3;inset:0;display:grid;place-items:center;overflow:auto;background:#071b3380;padding:clamp(8px,2vw,18px);pointer-events:auto;}
 #file-window .rm-dialog section{width:min(520px,100%);max-height:100%;}
 @media(max-width:600px){#file-window .rm-context .rm-sub{left:auto;right:100%;max-width:calc(100vw - 40px);}}
+
+
+/* Window controls: minimize chip stays inside the desktop workspace. */
+.workspace{position:relative;min-width:0;min-height:0;}
+.workspace>.reic-restore-chip{position:absolute;left:8px;bottom:8px;z-index:20;display:inline-flex;align-items:center;justify-content:center;min-height:42px;max-width:calc(100% - 16px);margin:0;padding:8px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #75b9ed;border-radius:0;background:#eaf5ff;color:#174d7a;box-shadow:0 5px 16px #001b3d40;cursor:pointer;pointer-events:auto;}
+#file-window .window-title button[aria-pressed=true]{background:#d5eaff;color:#174d7a;outline:2px solid #8fc7f5;}
+#file-window.file-window-max{position:absolute!important;inset:4px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:10!important;}
+#file-window[hidden]{display:none!important;}
