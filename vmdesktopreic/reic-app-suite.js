@@ -5,7 +5,7 @@ const groups={
 'Produktivitas':['Dokumen REIC','Pengolah Kata','Spreadsheet','Presentasi','Catatan','Daftar Tugas','Kalender','Agenda Harian','Manajemen Proyek','Papan Kanban'],
 'Internet & Komunikasi':['REIC Browser','Email Client','Kontak','Pesan','Konferensi Video','Feed Reader','Unduhan','Pengelola Kata Sandi','Bookmark Manager','Transfer File'],
 'Pengembangan':['Code Studio','Editor Teks','IDE REIC','Terminal','Git Client','API Workbench','JSON Studio','Markdown Editor','Debugger','Build Manager'],
-'Web & Infrastruktur':['Web Server','Domain Center','DNS Manager','SSL Manager','Hosting Manager','Database Admin','Cloud Console','Container Manager','Virtual Machine','Deployment Center'],
+'Web & Infrastruktur':['VendorDomain','Web Server','Domain Center','DNS Manager','SSL Manager','Hosting Manager','Database Admin','Cloud Console','Container Manager','Virtual Machine','Deployment Center'],
 'Jaringan':['Network Monitor','Wi-Fi Manager','LAN Scanner','IP Calculator','DNS Lookup','Ping Tool','Route Inspector','Bandwidth Monitor','Firewall Console','VPN Manager'],
 'Keamanan':['Security Center','Permission Manager','Audit Log','Integrity Checker','Malware Scan Center','Encryption Studio','Certificate Manager','Access Control','Privacy Dashboard','Incident Response'],
 'Grafis & Desain':['REIC Paint','Image Editor','Vector Studio','Photo Viewer','Screenshot Tool','Color Picker','Icon Studio','UI Designer','Diagram Studio','3D Viewer'],
@@ -39,7 +39,15 @@ const host=document.createElement('div');host.id='reic-app-host';root.append(hos
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function launch(name){const app=apps.find(x=>x.name===name);if(!app)return false;
 if(document.querySelector('[data-reic-app="'+app.id+'"]'))return true;
-const win=document.createElement('section');win.className='reic-app-window';win.dataset.reicApp=app.id;
+const win=document.createElement('section');win.className='reic-app-window'+(name==='VendorDomain'?' reic-vendordomain-window':'');win.dataset.reicApp=app.id;
+if(name==='VendorDomain'){
+win.innerHTML='<header class="reic-app-title"><span>◈ &nbsp;VENDORDOMAIN · ENTERPRISE CONTROL CENTER</span><nav><button data-minimize aria-label="Minimalkan">−</button><button data-close-app aria-label="Tutup">×</button></nav></header><div class="reic-vendordomain-frame"><iframe title="VendorDomain Enterprise Control Center" src="../vendordomain/dashboard/index.html" loading="eager" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+host.append(win);
+win.querySelector('[data-close-app]').onclick=()=>win.remove();
+win.querySelector('[data-minimize]').onclick=()=>win.classList.toggle('is-minimized');
+win.addEventListener('pointerdown',()=>{host.querySelectorAll('.reic-app-window').forEach(x=>x.style.zIndex='1');win.style.zIndex='2';});
+return true;
+}
 win.innerHTML='<header class="reic-app-title"><span>'+esc(app.icon)+' &nbsp;'+esc(app.name)+'</span><nav><button data-minimize aria-label="Minimalkan">−</button><button data-close-app aria-label="Tutup">×</button></nav></header><div class="reic-app-meta">'+esc(app.category.toUpperCase())+' · REIC DESKTOP APP</div><div class="reic-app-body"><h2>'+esc(app.name)+'</h2><p>'+esc(app.description)+'</p><div class="reic-app-toolbar"><button data-new>BARU</button><button data-save>SIMPAN</button><button data-export>EKSPOR TXT</button><span data-state>Siap digunakan</span></div><textarea aria-label="Area kerja '+esc(app.name)+'" placeholder="Mulai bekerja di '+esc(app.name)+'…"></textarea><div class="reic-app-foot">Penyimpanan lokal browser · Data contoh tidak dikirim ke server</div></div>';
 host.append(win);const area=win.querySelector('textarea'),key='reic.app.'+app.id;area.value=localStorage.getItem(key)||'';
 win.querySelector('[data-close-app]').onclick=()=>win.remove();
