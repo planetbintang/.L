@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=(s,r=document)=>r.querySelector(s);
+const $=(s,r=document)=>r.querySelector(s),$=(s,r=document)=>[...r.querySelectorAll(s)];
 const stage=$('.desktop-stage'),apps=$('#apps');
 if(!stage||!apps||$('#reicLauncherRoot'))return;
 const catalog=['Beranda','File Manager','REIC Explorer','Aplikasi','Pencarian REIC','Browser','Terminal Shell','Pengaturan','Perpustakaan','List Blok','Layout Library','Konfigurasi Infrastruktur','Host Lokal REIC','Monitor Sistem','Pusat Notifikasi','Tema Desktop','Manajemen Aplikasi','Jaringan','Keamanan','Pengguna','Penyimpanan','Riwayat Aktivitas','Pencadangan','Integrasi','Git & Repositori','Publikasi Pages','Bantuan Sistem','Galeri','Dokumen','Musik','Video'];
