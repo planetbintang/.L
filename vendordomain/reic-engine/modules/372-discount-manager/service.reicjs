@@ -1,2 +1,21 @@
-/* Service 372: request terautentikasi, tanpa secret di browser */
-export function createService({baseUrl,getToken,fetchImpl=fetch}){const request=async(path,options={})=>{if(!baseUrl)throw Error("API billing belum dikonfigurasi");const headers={accept:"application/json",...(options.body?{"content-type":"application/json"}:{}),...(getToken?.()?{authorization:"Bearer "+getToken()}:{}),...options.headers};const r=await fetchImpl(baseUrl.replace(/\/$/,"")+path,{...options,headers,cache:"no-store"});const d=await r.json().catch(()=>({error:"Respons API tidak valid"}));if(!r.ok)throw Error(d.error||"Permintaan gagal ("+r.status+")");return d};return{list:q=>request("/api/billing/372?q="+encodeURIComponent(q||"")),detail:k=>request("/api/billing/372/"+encodeURIComponent(k)),create:x=>request("/api/billing/372",{method:"POST",body:JSON.stringify(x)}),refresh:()=>request("/api/billing/372/summary")}};
+/* Billing module 372: tenant API adapter. baseUrl ends in /api/hosting. */
+export function createService({baseUrl,getToken,fetchImpl=fetch}){
+ const root=String(baseUrl||"").replace(/\/+$/,"");
+ const request=async(path,options={})=>{
+  if(!root)throw new Error("VendorDomain API belum dikonfigurasi.");
+  const token=getToken?.()||"";
+  const headers={accept:"application/json",...(options.body?{"content-type":"application/json"}:{}),...(token?{authorization:"Bearer "+token}:{}),...options.headers};
+  const response=await fetchImpl(root+path,{...options,headers,cache:"no-store"});
+  const payload=await response.json().catch(()=>({error:"Respons API tidak valid."}));
+  if(!response.ok)throw new Error(payload.error||"Permintaan billing gagal ("+response.status+")");
+  return payload;
+ };
+ return {
+  list:()=>request("/billing/372"),
+  detail:key=>request("/billing/372/"+encodeURIComponent(key)),
+  create:input=>request("/billing/372",{method:"POST",body:JSON.stringify(input)}),
+  update:(key,input)=>request("/billing/372/"+encodeURIComponent(key),{method:"PUT",body:JSON.stringify(input)}),
+  archive:key=>request("/billing/372/"+encodeURIComponent(key),{method:"DELETE"}),
+  summary:()=>request("/billing/summary")
+ };
+}
