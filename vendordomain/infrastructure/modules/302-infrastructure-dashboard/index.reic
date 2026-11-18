@@ -1,0 +1,9 @@
+REIC SYSTEM 302
+NAME: Infrastructure Dashboard
+FUNCTION: Ringkasan kapasitas, kesehatan, penggunaan, dan risiko infrastruktur.
+LAYOUT: Kartu resource, tren penggunaan, peringatan, dan ringkasan operasional.
+ENTRY: view.reic
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GOVERNANCE: OWNER approval; tenant isolation; deny-by-default; audit.
