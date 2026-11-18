@@ -1,0 +1,9 @@
+REIC SYSTEM 301
+NAME: Infrastructure Center
+FUNCTION: Pusat pengelolaan seluruh infrastruktur dan dependensi layanan.
+LAYOUT: Diagram infrastruktur, status layanan, dependensi dan navigasi terpadu.
+ENTRY: view.reic
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+DATA: schema.reicdb + seed.reicdb
+GOVERNANCE: OWNER approval; tenant isolation; deny-by-default; audit.
