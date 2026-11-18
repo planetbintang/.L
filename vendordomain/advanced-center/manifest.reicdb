@@ -2627,5 +2627,12 @@
     "README.md",
     "migration.sql"
   ],
-  "note": "100 modules; 11 physical files per module (including the module page) = 1,100 module files. Generator creates missing per-module implementation contracts."
+  "note": "100 modules; 11 physical files per module (including the module page) = 1,100 module files. Generator creates missing per-module implementation contracts.",
+  "minimum_files_per_module": 10,
+  "target_files_per_module": 11,
+  "file_count_status": "target_not_verified_for_all_modules",
+  "verified_module_ids": [
+    401
+  ],
+  "generation_status": "generator_and_GitHub_Actions_workflow_committed; full 100-module materialization not yet independently verified"
 }
