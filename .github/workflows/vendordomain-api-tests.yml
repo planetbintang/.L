@@ -9,12 +9,14 @@ on:
       - 'vendordomain/blueprints/**'
       - 'vendordomain/reic/**'
       - 'vendordomain/user-access/**'
+      - 'vendordomain/billing-payment/**'
       - 'vendordomain/dashboard/index.html'
       - '.github/workflows/vendordomain-api-tests.yml'
   pull_request:
     paths:
       - 'vendordomain/backend/**'
       - 'vendordomain/reic/**'
+      - 'vendordomain/billing-payment/**'
       - '.github/workflows/vendordomain-api-tests.yml'
 permissions:
   contents: read
@@ -62,6 +64,7 @@ jobs:
         run: |
           npm run verify:billing
           node --check billing-routes.mjs
+          node ../billing-payment/verify-billing-payment.mjs
       - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/user-access/app.js
@@ -69,6 +72,8 @@ jobs:
           node --check vendordomain/email-communication/email.js
           node --check vendordomain/email-communication/verify-email-system.mjs
           node --check vendordomain/dashboard/dashboard.js
+          node --check vendordomain/billing-payment/billing.js
+          node --check vendordomain/billing-payment/verify-billing-payment.mjs
           node --check 'vendordomain/backend/api/hosting/[...route].mjs'
           node --check vendordomain/backend/billing-routes.mjs
           node --check vendordomain/backend/server.mjs
