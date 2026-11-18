@@ -34,7 +34,8 @@ jobs:
       - name: Verify SEO modules, files, and dashboard integration
         run: |
           node --check vendordomain/seo-search/seo.js
-          node vendordomain/seo-search/verify-seo.mjs\n      - name: Check account frontend and API JavaScript syntax
+          node vendordomain/seo-search/verify-seo.mjs
+      - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/account.js
           node --check vendordomain/email-communication/email.js
