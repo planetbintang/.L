@@ -1,0 +1,38 @@
+{
+  "moduleId": 404,
+  "name": "Hosting Analytics",
+  "group": "analytics-reporting",
+  "description": "Hosting Analytics — Analisis pemakaian hosting dan resource.",
+  "function": "Analisis pemakaian hosting dan resource.",
+  "productionBoundary": "Contract artifact only; production requires authenticated VendorDomain API.",
+  "roles": {
+    "owner": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "configure",
+      "export"
+    ],
+    "administrator": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export"
+    ],
+    "operator": [
+      "read",
+      "create",
+      "update"
+    ],
+    "support": [
+      "read",
+      "create"
+    ],
+    "member": [
+      "read"
+    ]
+  },
+  "enforcement": "server-side RBAC"
+}
