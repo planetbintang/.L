@@ -45,7 +45,8 @@ const manifest = {
   generatedAt:new Date().toISOString(),
   repository:process.env.GITHUB_REPOSITORY || 'local',
   revision:process.env.GITHUB_SHA || execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  inventoryRoots,\n  policy:{ originalsPreserved:true, executeDiscoveredCode:false, includeSensitivePaths:false, conversionRequiresReview:true, scopedInventory:true },
+  inventoryRoots,
+  policy:{ originalsPreserved:true, executeDiscoveredCode:false, includeSensitivePaths:false, conversionRequiresReview:true, scopedInventory:true },
   totalTrackedFiles:entries.length,
   counts,
   entries
