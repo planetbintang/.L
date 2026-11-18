@@ -25,3 +25,8 @@ The 25 System & Administration workspaces now have 11 physical files each (275 t
 The pages use the existing authenticated tenant API: GET/POST /api/hosting/systems/{451..475} and PUT/DELETE /api/hosting/systems/{451..475}/{uuid}. Apply vendordomain/backend/migrations/012_advanced_systems_401_500.sql after migrations 001–011. Records are stored in PostgreSQL vendordomain_system_records, isolated by tenant, mirrored to File Manager REIC, and audited by the existing backend. Members must sign in through the VendorDomain portal; Owner/Admin/Operator roles can write, while viewers can read.
 
 These modules manage safe metadata and workflow drafts. They do not read or expose environment secret values, execute database backup/restore/migration, restart processes, purge cache, run cron jobs, toggle maintenance mode, install updates, or modify licenses. Such operations remain disabled until a dedicated server-side adapter, approval policy, audit controls, and production verification are implemented. IANA root-zone/TLD data, APNIC Internet number resources, and PANDI .id registry references are distinct services; they are not a universal domain registration API.
+
+
+## Integration & Advanced Services 476–500
+
+The 25 integration workspaces each contain 10 physical REIC artifacts and use authenticated tenant API /api/hosting/systems/{476..500}. PostgreSQL tenant records, server-side role checks, secret rejection, File Manager mirroring and audit are provided by the existing backend. External provider mutations remain disabled until official authorization and server-side adapters are configured and verified. See integration-center/README.md.
