@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 432 create-ticket
+TITLE Create Ticket
+PURPOSE Pembuatan tiket baru dengan kategori dan prioritas.
+LAYOUT Formulir tiket
+ENTRY ../index.html?module=432
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

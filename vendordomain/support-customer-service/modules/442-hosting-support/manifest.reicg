@@ -1,0 +1,47 @@
+{
+  "id": 442,
+  "code": "442",
+  "name": "Hosting Support",
+  "slug": "hosting-support",
+  "function": "Bantuan hosting, resource, dan deployment.",
+  "layout": "Hosting helpdesk",
+  "workspace": "../index.html?module=442",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

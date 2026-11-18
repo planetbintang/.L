@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 436 live-chat
+TITLE Live Chat
+PURPOSE Pencatatan percakapan dan referensi sesi chat.
+LAYOUT Panel percakapan
+ENTRY ../index.html?module=436
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

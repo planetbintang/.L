@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 427 support-dashboard
+TITLE Support Dashboard
+PURPOSE Ringkasan tiket, antrean, SLA, dan beban tim support.
+LAYOUT Kartu statistik support
+ENTRY ../index.html?module=427
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

@@ -1,0 +1,47 @@
+{
+  "id": 436,
+  "code": "436",
+  "name": "Live Chat",
+  "slug": "live-chat",
+  "function": "Pencatatan percakapan dan referensi sesi chat.",
+  "layout": "Panel percakapan",
+  "workspace": "../index.html?module=436",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

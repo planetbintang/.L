@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Tickets",
+  "type": "object",
+  "required": [
+    "moduleCode",
+    "resourceName",
+    "status",
+    "priority"
+  ],
+  "properties": {
+    "moduleCode": {
+      "const": 435
+    },
+    "resourceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "status": {
+      "enum": [
+        "open",
+        "in_progress",
+        "pending",
+        "closed"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

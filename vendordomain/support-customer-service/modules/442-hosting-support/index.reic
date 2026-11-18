@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 442 hosting-support
+TITLE Hosting Support
+PURPOSE Bantuan hosting, resource, dan deployment.
+LAYOUT Hosting helpdesk
+ENTRY ../index.html?module=442
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

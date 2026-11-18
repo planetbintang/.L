@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 440 domain-support
+TITLE Domain Support
+PURPOSE Bantuan registrasi, transfer, renewal, dan DNS domain.
+LAYOUT Domain helpdesk
+ENTRY ../index.html?module=440
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

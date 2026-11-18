@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 447 service-status
+TITLE Service Status
+PURPOSE Pencatatan status komponen dan komunikasi gangguan.
+LAYOUT Status komponen
+ENTRY ../index.html?module=447
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

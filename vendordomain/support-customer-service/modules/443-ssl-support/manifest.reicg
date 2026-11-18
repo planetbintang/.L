@@ -1,0 +1,47 @@
+{
+  "id": 443,
+  "code": "443",
+  "name": "SSL Support",
+  "slug": "ssl-support",
+  "function": "Penanganan sertifikat, validasi, dan masa berlaku SSL.",
+  "layout": "SSL helpdesk",
+  "workspace": "../index.html?module=443",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

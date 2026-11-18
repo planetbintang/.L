@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 437 chat-history
+TITLE Chat History
+PURPOSE Arsip catatan percakapan pelanggan.
+LAYOUT Riwayat komunikasi
+ENTRY ../index.html?module=437
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

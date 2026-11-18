@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 429 knowledge-base
+TITLE Knowledge Base
+PURPOSE Direktori artikel panduan dan prosedur layanan.
+LAYOUT Pusat dokumentasi
+ENTRY ../index.html?module=429
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

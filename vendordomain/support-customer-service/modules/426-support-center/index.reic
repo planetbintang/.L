@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 426 support-center
+TITLE Support Center
+PURPOSE Pusat dukungan pelanggan dan operasional layanan.
+LAYOUT Konsol dukungan
+ENTRY ../index.html?module=426
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

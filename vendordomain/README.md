@@ -170,3 +170,13 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Registry menu terpadu: `dashboard/registry.json` (350 menu terdaftar, 3.500 file menu). Dashboard menampilkan 5.500 file terhitung termasuk 2.000 file sistem yang direferensikan oleh registry fitur.
 - Workspace mendukung inventaris dan pencatatan lokal. Penyimpanan lintas perangkat memerlukan backend tenant; kontrol langsung server/cloud, provisioning, deployment, backup/restore, firewall, Kubernetes, dan otomasi provider tetap menunggu adapter backend aman, approval Owner, audit, dan pengujian produksi.
 - IANA mengelola root/TLD dan RDAP bootstrap; APNIC mengelola registri IP/ASN regional Asia Pasifik; PANDI mengelola namespace .id. Ini bukan satu API registrasi domain universal. Pendaftaran .id memerlukan registrar yang berwenang.
+
+
+## Support & Customer Service 426–450
+
+- [Support & Customer Service Control Center](./support-customer-service/index.html) — 25 menu untuk support center, help/knowledge base, FAQ, ticket, chat history, keluhan, domain/DNS/hosting/SSL/API/billing support, insiden, status layanan, maintenance, feedback, dan konfigurasi.
+- 250 file fisik di `support-customer-service/modules/426-*` sampai `450-*`; setiap menu memiliki 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
+- Dashboard registry menjadi 400 menu / 4.000 file sistem. Shortcut Support & Customer Service tersedia di dashboard.
+- Endpoint tenant `GET/POST /api/support/records`, `PUT/DELETE /api/support/records/{uuid}`, dan `GET /api/support/summary` memakai sesi akun VendorDomain, isolasi tenant, audit, serta role owner/admin/operator untuk tulis dan viewer untuk baca.
+- Migration `backend/migrations/009_support_customer_service_426_450.sql` disediakan untuk skema PostgreSQL. Runtime backend saat ini memakai file store persisten; migration tidak otomatis mengubah storage runtime.
+- Live chat real-time, notifikasi email/SMS, SLA automation, dan status provider memerlukan integrasi tambahan. IANA root/TLD/RDAP, APNIC IP/ASN, dan PANDI/registrar berwenang untuk `.id` tetap merupakan jalur terpisah.

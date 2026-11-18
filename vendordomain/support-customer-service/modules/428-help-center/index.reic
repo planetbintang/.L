@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 428 help-center
+TITLE Help Center
+PURPOSE Pusat bantuan yang dapat dicari dan dikelompokkan.
+LAYOUT Kategori dan pencarian
+ENTRY ../index.html?module=428
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

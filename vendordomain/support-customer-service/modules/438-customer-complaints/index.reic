@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 438 customer-complaints
+TITLE Customer Complaints
+PURPOSE Pencatatan dan tindak lanjut keluhan pelanggan.
+LAYOUT Daftar keluhan
+ENTRY ../index.html?module=438
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

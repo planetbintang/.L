@@ -1,0 +1,47 @@
+{
+  "id": 450,
+  "code": "450",
+  "name": "Support Configuration",
+  "slug": "support-configuration",
+  "function": "Konfigurasi kategori, SLA, prioritas, dan routing support.",
+  "layout": "Panel konfigurasi",
+  "workspace": "../index.html?module=450",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

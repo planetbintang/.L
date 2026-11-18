@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 445 billing-support
+TITLE Billing Support
+PURPOSE Penanganan invoice, pembayaran, dan rekonsiliasi.
+LAYOUT Billing helpdesk
+ENTRY ../index.html?module=445
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

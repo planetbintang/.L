@@ -1,0 +1,47 @@
+{
+  "id": 430,
+  "code": "430",
+  "name": "FAQ Center",
+  "slug": "faq-center",
+  "function": "Kumpulan pertanyaan umum dan jawaban terkurasi.",
+  "layout": "FAQ accordion",
+  "workspace": "../index.html?module=430",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

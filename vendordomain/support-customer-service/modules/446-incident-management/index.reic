@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 446 incident-management
+TITLE Incident Management
+PURPOSE Pencatatan, penugasan, dan eskalasi insiden layanan.
+LAYOUT Incident timeline
+ENTRY ../index.html?module=446
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

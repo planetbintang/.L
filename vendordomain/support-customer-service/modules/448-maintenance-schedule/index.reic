@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 448 maintenance-schedule
+TITLE Maintenance Schedule
+PURPOSE Agenda pemeliharaan dan jendela downtime terencana.
+LAYOUT Kalender maintenance
+ENTRY ../index.html?module=448
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 434 closed-tickets
+TITLE Closed Tickets
+PURPOSE Arsip tiket yang telah diselesaikan.
+LAYOUT Riwayat tiket
+ENTRY ../index.html?module=434
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

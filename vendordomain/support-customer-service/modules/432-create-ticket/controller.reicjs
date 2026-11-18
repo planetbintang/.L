@@ -1,0 +1,2 @@
+export const moduleCode=432;
+export function validateSupportInput(input){if(!input||typeof input!=="object")throw new TypeError("Payload support harus berupa objek.");const resourceName=String(input.resourceName||"").trim();if(!resourceName||resourceName.length>180)throw new Error("Judul/resource harus 1–180 karakter.");return {...input,moduleCode:432,resourceName};}

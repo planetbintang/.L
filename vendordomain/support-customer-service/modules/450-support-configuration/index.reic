@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 450 support-configuration
+TITLE Support Configuration
+PURPOSE Konfigurasi kategori, SLA, prioritas, dan routing support.
+LAYOUT Panel konfigurasi
+ENTRY ../index.html?module=450
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

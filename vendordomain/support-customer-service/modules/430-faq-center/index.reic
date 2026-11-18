@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 430 faq-center
+TITLE FAQ Center
+PURPOSE Kumpulan pertanyaan umum dan jawaban terkurasi.
+LAYOUT FAQ accordion
+ENTRY ../index.html?module=430
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

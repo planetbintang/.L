@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 433 open-tickets
+TITLE Open Tickets
+PURPOSE Antrean tiket yang belum diselesaikan.
+LAYOUT Daftar tiket aktif
+ENTRY ../index.html?module=433
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

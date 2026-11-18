@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 449 customer-feedback
+TITLE Customer Feedback
+PURPOSE Pengumpulan masukan dan evaluasi pengalaman pelanggan.
+LAYOUT Feedback center
+ENTRY ../index.html?module=449
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

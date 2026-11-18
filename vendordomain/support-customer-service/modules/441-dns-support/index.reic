@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 441 dns-support
+TITLE DNS Support
+PURPOSE Diagnosis masalah zona, record, dan propagasi DNS.
+LAYOUT DNS helpdesk
+ENTRY ../index.html?module=441
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

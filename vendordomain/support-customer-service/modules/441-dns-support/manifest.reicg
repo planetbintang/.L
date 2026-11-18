@@ -1,0 +1,47 @@
+{
+  "id": 441,
+  "code": "441",
+  "name": "DNS Support",
+  "slug": "dns-support",
+  "function": "Diagnosis masalah zona, record, dan propagasi DNS.",
+  "layout": "DNS helpdesk",
+  "workspace": "../index.html?module=441",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 435 priority-tickets
+TITLE Priority Tickets
+PURPOSE Pemantauan tiket berdasarkan tingkat urgensi.
+LAYOUT Antrean prioritas
+ENTRY ../index.html?module=435
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

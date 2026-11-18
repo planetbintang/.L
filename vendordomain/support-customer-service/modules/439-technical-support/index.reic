@@ -1,0 +1,9 @@
+REIC/1.0
+MODULE 439 technical-support
+TITLE Technical Support
+PURPOSE Penanganan isu teknis dan eskalasi engineering.
+LAYOUT Technical desk
+ENTRY ../index.html?module=439
+API GET,POST /api/support/records
+AUTH tenant-session
+POLICY deny-by-default; viewer-read-only; audit-all-writes

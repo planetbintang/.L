@@ -1,0 +1,47 @@
+{
+  "id": 438,
+  "code": "438",
+  "name": "Customer Complaints",
+  "slug": "customer-complaints",
+  "function": "Pencatatan dan tindak lanjut keluhan pelanggan.",
+  "layout": "Daftar keluhan",
+  "workspace": "../index.html?module=438",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

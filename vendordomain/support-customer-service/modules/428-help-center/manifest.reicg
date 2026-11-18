@@ -1,0 +1,47 @@
+{
+  "id": 428,
+  "code": "428",
+  "name": "Help Center",
+  "slug": "help-center",
+  "function": "Pusat bantuan yang dapat dicari dan dikelompokkan.",
+  "layout": "Kategori dan pencarian",
+  "workspace": "../index.html?module=428",
+  "api": "/api/support/records",
+  "tenantScoped": true,
+  "roles": {
+    "read": [
+      "owner",
+      "admin",
+      "operator",
+      "viewer"
+    ],
+    "write": [
+      "owner",
+      "admin",
+      "operator"
+    ],
+    "delete": [
+      "owner",
+      "admin"
+    ]
+  },
+  "status": [
+    "open",
+    "in_progress",
+    "pending",
+    "closed"
+  ],
+  "priority": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ],
+  "fileTypes": [
+    "REIC",
+    "REICSS",
+    "REICJS",
+    "REICDB",
+    "REICG"
+  ]
+}

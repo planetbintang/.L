@@ -1,0 +1,6 @@
+TEST 443-contract
+ASSERT moduleCode == 443
+ASSERT tenantScoped == true
+ASSERT viewerWrite == denied
+ASSERT secretFields == rejected
+ASSERT apiPath == /api/support/records

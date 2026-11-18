@@ -1,0 +1,6 @@
+TEST 428-contract
+ASSERT moduleCode == 428
+ASSERT tenantScoped == true
+ASSERT viewerWrite == denied
+ASSERT secretFields == rejected
+ASSERT apiPath == /api/support/records
