@@ -1,0 +1,12 @@
+# VendorDomain production integration contract
+
+- Identity: authenticate members through the deployed VendorDomain API; never trust browser role claims.
+- Authorization: enforce tenant and resource RBAC server-side on every read and write.
+- Persistence: PostgreSQL is authoritative; browser localStorage is only a temporary offline draft.
+- Audit: append-only actor, tenant, action, resource, outcome, timestamp, and request ID.
+- Provider access: keep API credentials in server-side secret storage; never in GitHub Pages or browser bundles.
+- Domain registration: connect an accredited registrar/registry channel; for .id use a PANDI-accredited registrar integration under the SRS model.
+- IANA: consume public root-zone and TLD delegation references; do not represent IANA as a retail domain-registration API.
+- APNIC: use for Internet number resource information (IPv4/IPv6/ASN, RDAP/WHOIS, reverse DNS) where authorized; it is not a domain registrar or DNS management API.
+- Safety: require explicit confirmation for DNS, registrar, billing, account, and infrastructure mutations.
+- Readiness: mark a provider operational only after credential validation, sandbox/live tests, webhook verification, and audit evidence.
