@@ -10,6 +10,7 @@ on:
       - 'vendordomain/reic/**'
       - 'vendordomain/user-access/**'
       - 'vendordomain/billing-payment/**'
+      - 'vendordomain/support-customer-service/**'
       - 'vendordomain/dashboard/index.html'
       - '.github/workflows/vendordomain-api-tests.yml'
   pull_request:
@@ -17,6 +18,7 @@ on:
       - 'vendordomain/backend/**'
       - 'vendordomain/reic/**'
       - 'vendordomain/billing-payment/**'
+      - 'vendordomain/support-customer-service/**'
       - '.github/workflows/vendordomain-api-tests.yml'
 permissions:
   contents: read
@@ -59,6 +61,11 @@ jobs:
           if(total!==250||r.modules.length!==25||r.physicalFiles!==250) throw new Error('User Access registry/file count mismatch');
           console.log('Verified 25 menus / 250 physical REIC files.');
           NODE
+      - name: Validate Support & Customer Service 426–450
+        run: |
+          node vendordomain/support-customer-service/verify-support.mjs
+          node --check vendordomain/support-customer-service/support.js
+          cd vendordomain/backend && npm run verify:support
       - name: Validate Billing & Payment 351–375 tenant API and 250 physical files
         working-directory: vendordomain/backend
         run: |
