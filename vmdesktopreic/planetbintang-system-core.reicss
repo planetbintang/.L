@@ -1,0 +1,26 @@
+/* PlanetBintang REIC System Core — shared desktop and VendorDomain interface */
+.pb-system-launch{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 11px;border:1px solid #2450ff;background:#0b1638;color:#fff;border-radius:3px;font:700 10px/1.2 inherit;letter-spacing:.08em;cursor:pointer}
+.pb-system-launch:hover{background:#1839a9}
+.pb-system-mark{width:24px;height:24px;display:inline-grid;place-items:center;position:relative;background:#050505;color:#fff;border:1px solid #fff;font-weight:900;font-size:16px;line-height:1}
+.pb-system-mark:after{content:"";position:absolute;width:11px;height:11px;right:-2px;top:-2px;background:#123bff;border:1px solid #fff}
+.pb-system-shell{position:fixed;inset:0;z-index:100000;background:#07101dcc;display:grid;place-items:center;padding:18px}
+.pb-system-shell[hidden]{display:none}
+.pb-system-panel{width:min(1120px,100%);max-height:min(850px,94vh);overflow:auto;background:#f7f9ff;color:#111827;border:2px solid #101010;box-shadow:0 24px 90px #0008}
+.pb-system-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#050505;color:#fff;position:sticky;top:0;z-index:2}
+.pb-system-brand{display:flex;align-items:center;gap:12px}.pb-system-brand strong{display:block;letter-spacing:.09em}.pb-system-brand small{display:block;color:#c7d2fe;font-size:10px;letter-spacing:.16em}
+.pb-system-close{background:#153cff;color:#fff;border:1px solid #fff;width:38px;height:38px;font-size:22px;cursor:pointer}
+.pb-system-content{padding:18px}.pb-system-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:15px}
+.pb-system-stat{background:#fff;border:1px solid #d9dfed;padding:11px}.pb-system-stat small{display:block;color:#64708a;font-size:10px;letter-spacing:.08em}.pb-system-stat strong{font-size:18px}
+.pb-system-search{width:100%;padding:12px;border:1px solid #aab5cc;background:#fff;color:#111827;margin-bottom:12px}
+.pb-system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pb-system-card{border:1px solid #cbd3e2;background:#fff;padding:13px;text-align:left;color:#111827;min-height:92px;cursor:pointer}
+.pb-system-card:hover,.pb-system-card[aria-pressed=true]{border:2px solid #153cff;background:#f0f4ff;padding:12px}
+.pb-system-card b{display:flex;align-items:center;gap:8px;font-size:12px}.pb-system-card b i{font-style:normal;color:#153cff;font-size:17px}.pb-system-card small{display:block;margin-top:6px;color:#5b667d;line-height:1.4}
+.pb-system-detail{margin-top:14px;padding:15px;border:1px solid #bfc9dc;background:#fff}.pb-system-detail h3{margin:0 0 6px;font-size:16px}.pb-system-detail p{margin:0 0 12px;color:#59657a;font-size:12px}
+.pb-system-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pb-system-fields label{display:grid;gap:5px;font-size:11px;color:#39445a}.pb-system-fields input,.pb-system-fields select{width:100%;min-height:40px;padding:8px;border:1px solid #b8c3d8;background:#fff;color:#111827}
+.pb-system-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pb-system-actions button{min-height:40px;padding:8px 13px;background:#102fba;color:#fff;border:1px solid #102fba;cursor:pointer}.pb-system-actions button.secondary{background:#fff;color:#14234a;border-color:#aab5cc}
+.pb-system-records{margin-top:10px;overflow:auto}.pb-system-records table{width:100%;border-collapse:collapse;font-size:11px}.pb-system-records th,.pb-system-records td{padding:8px;border:1px solid #dce2ee;text-align:left}
+.pb-system-note{font-size:10px;color:#69758a;margin-top:12px;line-height:1.5}
+.pb-system-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700}.pb-system-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#18a66a}
+@media(max-width:760px){.pb-system-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-system-content{padding:12px}.pb-system-head{padding:12px}.pb-system-fields{grid-template-columns:1fr}}
+@media(max-width:420px){.pb-system-grid{grid-template-columns:1fr}.pb-system-shell{padding:5px}.pb-system-panel{max-height:98vh}}
