@@ -94,6 +94,17 @@ async function authenticate(req, client) {
 function requireRole(auth, roles = ['owner','admin','operator']) {
   if (!roles.includes(auth.role)) throw Object.assign(new Error('Akses ditolak untuk peran workspace ini.'), { status: 403 });
 }
+async function requirePermission(client, auth, permission) {
+  if (auth.role === 'owner') return;
+  const defaults = {
+    admin: { users_read: true, users_write: true, roles_write: false, billing_read: true, systems_write: true },
+    operator: { users_read: true, users_write: false, roles_write: false, billing_read: false, systems_write: true },
+    viewer: { users_read: true, users_write: false, roles_write: false, billing_read: false, systems_write: false }
+  };
+  const row = await client.query('SELECT permissions FROM tenant_role_permissions WHERE tenant_id=$1 AND role=$2', [auth.tenant_id, auth.role]);
+  const policy = row.rows[0]?.permissions || defaults[auth.role] || {};
+  if (policy[permission] !== true) throw Object.assign(new Error('Izin '+permission+' tidak diberikan kepada role '+auth.role+'.'), { status: 403 });
+}
 async function createSession(client, userId) {
   const token = crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + 30 * 86400000);
@@ -200,7 +211,7 @@ export default async function handler(req, res) {
     }
     const roleMatch = /^account\/members\/([0-9a-f-]{36})\/role$/i.exec(route);
     if (roleMatch && req.method === 'PUT') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_write');
       const body = await readBody(req), nextRole = String(body.role || '');
       if (!['admin','operator','viewer'].includes(nextRole)) return json(res, 400, { error: 'Role tidak valid.' });
       const target = (await client.query('SELECT role FROM tenant_memberships WHERE tenant_id=$1 AND user_id=$2 FOR UPDATE', [auth.tenant_id, roleMatch[1]])).rows[0];
@@ -215,7 +226,7 @@ export default async function handler(req, res) {
       return json(res, 200, { groups: result.rows, canManage: ['owner','admin'].includes(auth.role) });
     }
     if (route === 'account/groups' && req.method === 'POST') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_write');
       const body = await readBody(req), name = String(body.name || '').trim(), description = String(body.description || '').trim();
       if (name.length < 1 || name.length > 100 || description.length > 500) return json(res, 400, { error: 'Nama grup wajib 1–100 karakter dan deskripsi maksimal 500 karakter.' });
       const row = (await client.query('INSERT INTO tenant_user_groups (tenant_id,name,description,created_by) VALUES ($1,$2,$3,$4) ON CONFLICT (tenant_id,name) DO NOTHING RETURNING id,name,description,created_at AS "createdAt"', [auth.tenant_id,name,description,auth.user_id])).rows[0];
@@ -225,7 +236,7 @@ export default async function handler(req, res) {
     }
     const groupMembersMatch = /^account\/groups\/([0-9a-f-]{36})\/members$/i.exec(route);
     if (groupMembersMatch && req.method === 'POST') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_write');
       const body = await readBody(req), userId = String(body.userId || '');
       const group = await client.query('SELECT id FROM tenant_user_groups WHERE id=$1 AND tenant_id=$2', [groupMembersMatch[1],auth.tenant_id]);
       if (!group.rowCount) return json(res, 404, { error: 'Grup tidak ditemukan.' });
@@ -237,7 +248,7 @@ export default async function handler(req, res) {
     }
     const groupMatch = /^account\/groups\/([0-9a-f-]{36})$/i.exec(route);
     if (groupMatch && req.method === 'DELETE') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_write');
       const result = await client.query('DELETE FROM tenant_user_groups WHERE id=$1 AND tenant_id=$2 RETURNING id', [groupMatch[1],auth.tenant_id]);
       if (!result.rowCount) return json(res, 404, { error: 'Grup tidak ditemukan.' });
       await audit(client, auth, 'user.group.delete', 'user_group', groupMatch[1]);
@@ -265,19 +276,19 @@ export default async function handler(req, res) {
     if (sessionMatch && req.method === 'DELETE') {
       const target = await client.query('SELECT s.id,s.user_id FROM auth_sessions s JOIN tenant_memberships m ON m.user_id=s.user_id AND m.tenant_id=$1 WHERE s.id=$2', [auth.tenant_id,sessionMatch[1]]);
       if (!target.rowCount) return json(res, 404, { error: 'Sesi tidak ditemukan pada tenant ini.' });
-      if (target.rows[0].user_id !== auth.user_id) requireRole(auth, ['owner','admin']);
+      if (target.rows[0].user_id !== auth.user_id) await requirePermission(client, auth, 'users_write');
       if (target.rows[0].id === auth.session_id) return json(res, 409, { error: 'Sesi yang sedang digunakan tidak dapat dicabut dari halaman ini.' });
       await client.query('UPDATE auth_sessions SET revoked_at=now() WHERE id=$1 AND revoked_at IS NULL', [sessionMatch[1]]);
       await audit(client, auth, 'session.revoke', 'session', sessionMatch[1], { targetUserId: target.rows[0].user_id });
       return json(res, 200, { revoked: true });
     }
     if (route === 'account/login-history' && req.method === 'GET') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_read');
       const rows = await client.query('SELECT id,email,success,failure_reason AS "failureReason",ip_address AS "ipAddress",user_agent AS "userAgent",created_at AS "createdAt" FROM auth_login_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 200', [auth.tenant_id]);
       return json(res, 200, { events: rows.rows });
     }
     if (route === 'account/access-logs' && req.method === 'GET') {
-      requireRole(auth, ['owner','admin']);
+      await requirePermission(client, auth, 'users_read');
       const rows = await client.query('SELECT id,actor_id AS "actorId",action,resource_type AS "resourceType",resource_id AS "resourceId",metadata,created_at AS "createdAt" FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 200', [auth.tenant_id]);
       return json(res, 200, { events: rows.rows });
     }
@@ -313,6 +324,7 @@ export default async function handler(req, res) {
     if (route === 'account/recovery' && req.method === 'POST') return json(res, 503, { error: 'Account recovery belum aktif. Konfigurasikan email transaksional dan alur token sekali pakai sebelum membuka pemulihan akun.' });
     if (route === 'account/password-policy' && req.method === 'GET') return json(res, 200, { minLength: 12, maxLength: 128, requireCurrentPassword: true, sessionRevocation: 'other-sessions', algorithm: 'scrypt', notices: ['Password disimpan sebagai hash scrypt; tidak pernah disimpan pada frontend.'] });
     if (route === 'account/directory' && req.method === 'GET') {
+      await requirePermission(client, auth, 'users_read');
       const category = String(new URL(req.url, 'https://hosting-api.invalid').searchParams.get('type') || '').toLowerCase();
       const allowed = ['administrator','staff','customer','reseller','partner','enterprise'];
       if (category && !allowed.includes(category)) return json(res, 400, { error: 'Kategori akun tidak valid.' });
