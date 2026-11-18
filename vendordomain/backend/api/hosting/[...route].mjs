@@ -412,15 +412,15 @@ export default async function handler(req, res) {
     const billingMatch = route.match(/^billing\/([0-9]{3})(?:\/([0-9a-f-]{36}))?$/i);
     if (route === 'billing/summary' && req.method === 'GET') {
       const [invoices,payments,refunds,prices] = await Promise.all([
-        client.query(\`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='issued')::int AS issued,count(*) FILTER (WHERE status='paid')::int AS paid,coalesce(sum(total_minor) FILTER (WHERE status IN ('issued','overdue')),0)::text AS outstanding_minor FROM billing_invoices WHERE tenant_id=$1\`,[auth.tenant_id]),
-        client.query(\`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='pending')::int AS pending,count(*) FILTER (WHERE status='settled')::int AS settled FROM billing_payment_attempts WHERE tenant_id=$1\`,[auth.tenant_id]),
-        client.query(\`SELECT count(*)::int AS pending FROM billing_refund_requests WHERE tenant_id=$1 AND status='requested'\`,[auth.tenant_id]),
-        client.query(\`SELECT count(*)::int AS total FROM billing_price_catalog WHERE tenant_id=$1 AND status='active'\`,[auth.tenant_id])
+        client.query(`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='issued')::int AS issued,count(*) FILTER (WHERE status='paid')::int AS paid,coalesce(sum(total_minor) FILTER (WHERE status IN ('issued','overdue')),0)::text AS outstanding_minor FROM billing_invoices WHERE tenant_id=$1`,[auth.tenant_id]),
+        client.query(`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='pending')::int AS pending,count(*) FILTER (WHERE status='settled')::int AS settled FROM billing_payment_attempts WHERE tenant_id=$1`,[auth.tenant_id]),
+        client.query(`SELECT count(*)::int AS pending FROM billing_refund_requests WHERE tenant_id=$1 AND status='requested'`,[auth.tenant_id]),
+        client.query(`SELECT count(*)::int AS total FROM billing_price_catalog WHERE tenant_id=$1 AND status='active'`,[auth.tenant_id])
       ]);
       return json(res,200,{tenantId:auth.tenant_id,invoices:invoices.rows[0],payments:payments.rows[0],refunds:refunds.rows[0],activePriceItems:prices.rows[0].total,currency:'IDR',source:'tenant_database'});
     }
     if (route === 'billing/invoices' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,invoice_number AS "invoiceNumber",status,currency,subtotal_minor AS "subtotalMinor",tax_minor AS "taxMinor",total_minor AS "totalMinor",due_at AS "dueAt",issued_at AS "issuedAt",created_at AS "createdAt" FROM billing_invoices WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,invoice_number AS "invoiceNumber",status,currency,subtotal_minor AS "subtotalMinor",tax_minor AS "taxMinor",total_minor AS "totalMinor",due_at AS "dueAt",issued_at AS "issuedAt",created_at AS "createdAt" FROM billing_invoices WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500`,[auth.tenant_id]);
       return json(res,200,{invoices:rows.rows,source:'tenant_database'});
     }
     if (route === 'billing/invoices' && req.method === 'POST') {
@@ -433,59 +433,59 @@ export default async function handler(req, res) {
       const taxMinor=0,total=subtotal+taxMinor,invoiceNumber='PB-INV-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomBytes(3).toString('hex').toUpperCase();
       await client.query('BEGIN');
       try{
-        const invoice=(await client.query(\`INSERT INTO billing_invoices (tenant_id,created_by,invoice_number,status,currency,subtotal_minor,tax_minor,total_minor,due_at,metadata) VALUES ($1,$2,$3,'draft',$4,$5,$6,$7,$8,$9::jsonb) RETURNING id,invoice_number AS "invoiceNumber",status,currency,subtotal_minor AS "subtotalMinor",tax_minor AS "taxMinor",total_minor AS "totalMinor",due_at AS "dueAt",created_at AS "createdAt"\`,[auth.tenant_id,auth.user_id,invoiceNumber,currency,subtotal,taxMinor,total,dueAt,JSON.stringify({customerReference:String(body.customerReference||'').slice(0,160),notes:String(body.notes||'').slice(0,1000)})])).rows[0];
-        for(const line of lines)await client.query(\`INSERT INTO billing_invoice_lines (tenant_id,invoice_id,description,quantity,unit_amount_minor,line_total_minor) VALUES ($1,$2,$3,$4,$5,$6)\`,[auth.tenant_id,invoice.id,line.description,line.quantity,line.unitAmountMinor,line.lineTotalMinor]);
+        const invoice=(await client.query(`INSERT INTO billing_invoices (tenant_id,created_by,invoice_number,status,currency,subtotal_minor,tax_minor,total_minor,due_at,metadata) VALUES ($1,$2,$3,'draft',$4,$5,$6,$7,$8,$9::jsonb) RETURNING id,invoice_number AS "invoiceNumber",status,currency,subtotal_minor AS "subtotalMinor",tax_minor AS "taxMinor",total_minor AS "totalMinor",due_at AS "dueAt",created_at AS "createdAt"`,[auth.tenant_id,auth.user_id,invoiceNumber,currency,subtotal,taxMinor,total,dueAt,JSON.stringify({customerReference:String(body.customerReference||'').slice(0,160),notes:String(body.notes||'').slice(0,1000)})])).rows[0];
+        for(const line of lines)await client.query(`INSERT INTO billing_invoice_lines (tenant_id,invoice_id,description,quantity,unit_amount_minor,line_total_minor) VALUES ($1,$2,$3,$4,$5,$6)`,[auth.tenant_id,invoice.id,line.description,line.quantity,line.unitAmountMinor,line.lineTotalMinor]);
         await audit(client,auth,'billing.invoice.create','billing_invoice',invoice.id,{invoiceNumber,totalMinor:total,currency});
         await client.query('COMMIT');return json(res,201,{invoice,items:lines,providerMode:'invoice_draft'});
       }catch(error){await client.query('ROLLBACK');throw error;}
     }
     if (route === 'billing/payments' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,idempotency_key AS "idempotencyKey",created_at AS "createdAt",updated_at AS "updatedAt" FROM billing_payment_attempts WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,idempotency_key AS "idempotencyKey",created_at AS "createdAt",updated_at AS "updatedAt" FROM billing_payment_attempts WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500`,[auth.tenant_id]);
       return json(res,200,{payments:rows.rows,providerMode:'not_configured'});
     }
     if (route === 'billing/payments' && req.method === 'POST') {
       requireRole(auth);
       const body=await readBody(req),invoiceId=String(body.invoiceId||''),key=String(body.idempotencyKey||'');
       if(!/^[0-9a-f-]{36}$/i.test(invoiceId)||key.length<16||key.length>120)return json(res,400,{error:'Invoice ID atau idempotency key tidak valid.'});
-      const existing=await client.query(\`SELECT id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,created_at AS "createdAt" FROM billing_payment_attempts WHERE tenant_id=$1 AND idempotency_key=$2\`,[auth.tenant_id,key]);
+      const existing=await client.query(`SELECT id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,created_at AS "createdAt" FROM billing_payment_attempts WHERE tenant_id=$1 AND idempotency_key=$2`,[auth.tenant_id,key]);
       if(existing.rowCount)return json(res,200,{payment:existing.rows[0],idempotentReplay:true,providerMode:'not_configured',notice:'Tidak ada tagihan yang diproses oleh payment provider.'});
-      const invoice=(await client.query(\`SELECT id,status,currency,total_minor FROM billing_invoices WHERE id=$1 AND tenant_id=$2\`,[invoiceId,auth.tenant_id])).rows[0];
+      const invoice=(await client.query(`SELECT id,status,currency,total_minor FROM billing_invoices WHERE id=$1 AND tenant_id=$2`,[invoiceId,auth.tenant_id])).rows[0];
       if(!invoice)return json(res,404,{error:'Invoice tidak ditemukan pada tenant ini.'});
       if(!['draft','issued','overdue'].includes(invoice.status)||Number(invoice.total_minor)<1)return json(res,409,{error:'Invoice tidak dapat menerima percobaan pembayaran pada status ini atau nominalnya nol.'});
-      const payment=(await client.query(\`INSERT INTO billing_payment_attempts (tenant_id,invoice_id,created_by,provider,status,amount_minor,currency,idempotency_key,provider_metadata) VALUES ($1,$2,$3,'unconfigured','pending',$4,$5,$6,'{}'::jsonb) RETURNING id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,created_at AS "createdAt"\`,[auth.tenant_id,invoiceId,auth.user_id,invoice.total_minor,invoice.currency,key])).rows[0];
+      const payment=(await client.query(`INSERT INTO billing_payment_attempts (tenant_id,invoice_id,created_by,provider,status,amount_minor,currency,idempotency_key,provider_metadata) VALUES ($1,$2,$3,'unconfigured','pending',$4,$5,$6,'{}'::jsonb) RETURNING id,invoice_id AS "invoiceId",provider,status,amount_minor AS "amountMinor",currency,created_at AS "createdAt"`,[auth.tenant_id,invoiceId,auth.user_id,invoice.total_minor,invoice.currency,key])).rows[0];
       await audit(client,auth,'billing.payment.pending','billing_payment_attempt',payment.id,{invoiceId,amountMinor:payment.amountMinor});
       return json(res,202,{payment,providerMode:'not_configured',notice:'Percobaan tercatat sebagai pending. Tidak ada charge atau konfirmasi pembayaran; aktifkan adapter dan webhook provider terlebih dahulu.'});
     }
     if (route === 'billing/refunds' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,payment_attempt_id AS "paymentAttemptId",amount_minor AS "amountMinor",currency,reason,status,created_at AS "createdAt" FROM billing_refund_requests WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,payment_attempt_id AS "paymentAttemptId",amount_minor AS "amountMinor",currency,reason,status,created_at AS "createdAt" FROM billing_refund_requests WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500`,[auth.tenant_id]);
       return json(res,200,{refunds:rows.rows,providerMode:'not_configured'});
     }
     if (route === 'billing/refunds' && req.method === 'POST') {
       requireRole(auth,['owner','admin']);
       const body=await readBody(req),paymentId=String(body.paymentId||''),amount=Number(body.amountMinor),reason=String(body.reason||'').trim();
       if(!/^[0-9a-f-]{36}$/i.test(paymentId)||!Number.isSafeInteger(amount)||amount<1||reason.length<5||reason.length>500)return json(res,400,{error:'Permintaan refund tidak valid.'});
-      const payment=(await client.query(\`SELECT id,amount_minor,currency,status FROM billing_payment_attempts WHERE id=$1 AND tenant_id=$2\`,[paymentId,auth.tenant_id])).rows[0];
+      const payment=(await client.query(`SELECT id,amount_minor,currency,status FROM billing_payment_attempts WHERE id=$1 AND tenant_id=$2`,[paymentId,auth.tenant_id])).rows[0];
       if(!payment)return json(res,404,{error:'Pembayaran tidak ditemukan pada tenant ini.'});
-      const refunded=(await client.query(\`SELECT coalesce(sum(amount_minor),0)::text AS total FROM billing_refund_requests WHERE tenant_id=$1 AND payment_attempt_id=$2 AND status IN ('requested','approved','processing','refunded')\`,[auth.tenant_id,paymentId])).rows[0].total;
+      const refunded=(await client.query(`SELECT coalesce(sum(amount_minor),0)::text AS total FROM billing_refund_requests WHERE tenant_id=$1 AND payment_attempt_id=$2 AND status IN ('requested','approved','processing','refunded')`,[auth.tenant_id,paymentId])).rows[0].total;
       if(payment.status!=='settled'||amount+Number(refunded)>Number(payment.amount_minor))return json(res,409,{error:'Refund hanya dapat diminta untuk pembayaran terverifikasi dan total refund tidak boleh melebihi pembayaran.'});
-      const refund=(await client.query(\`INSERT INTO billing_refund_requests (tenant_id,payment_attempt_id,created_by,amount_minor,currency,reason,status) VALUES ($1,$2,$3,$4,$5,$6,'requested') RETURNING id,payment_attempt_id AS "paymentAttemptId",amount_minor AS "amountMinor",currency,reason,status,created_at AS "createdAt"\`,[auth.tenant_id,paymentId,auth.user_id,amount,payment.currency,reason])).rows[0];
+      const refund=(await client.query(`INSERT INTO billing_refund_requests (tenant_id,payment_attempt_id,created_by,amount_minor,currency,reason,status) VALUES ($1,$2,$3,$4,$5,$6,'requested') RETURNING id,payment_attempt_id AS "paymentAttemptId",amount_minor AS "amountMinor",currency,reason,status,created_at AS "createdAt"`,[auth.tenant_id,paymentId,auth.user_id,amount,payment.currency,reason])).rows[0];
       await audit(client,auth,'billing.refund.request','billing_refund_request',refund.id,{paymentId,amountMinor:amount});
       return json(res,201,{refund,providerMode:'not_configured',notice:'Permintaan tercatat; pengiriman dana kembali belum diaktifkan.'});
     }
     if (route === 'billing/prices' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,item_code AS "itemCode",name,category,currency,amount_minor AS "amountMinor",billing_period AS "billingPeriod",status,created_at AS "createdAt" FROM billing_price_catalog WHERE tenant_id=$1 ORDER BY category,name LIMIT 500\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,item_code AS "itemCode",name,category,currency,amount_minor AS "amountMinor",billing_period AS "billingPeriod",status,created_at AS "createdAt" FROM billing_price_catalog WHERE tenant_id=$1 ORDER BY category,name LIMIT 500`,[auth.tenant_id]);
       return json(res,200,{prices:rows.rows});
     }
     if (route === 'billing/prices' && req.method === 'POST') {
       requireRole(auth);
       const body=await readBody(req),itemCode=String(body.itemCode||'').trim().toLowerCase(),name=String(body.name||'').trim(),category=String(body.category||'domain').trim(),currency=String(body.currency||'IDR').toUpperCase(),amount=Number(body.amountMinor),period=String(body.billingPeriod||'yearly');
       if(!/^[a-z0-9][a-z0-9._-]{1,79}$/.test(itemCode)||!name||name.length>180||!['domain','hosting','ssl','api','infrastructure','premium'].includes(category)||!/^[A-Z]{3}$/.test(currency)||!Number.isSafeInteger(amount)||amount<0||!['once','monthly','yearly','usage'].includes(period))return json(res,400,{error:'Data katalog harga tidak valid.'});
-      const row=(await client.query(\`INSERT INTO billing_price_catalog (tenant_id,created_by,item_code,name,category,currency,amount_minor,billing_period,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'active') ON CONFLICT (tenant_id,item_code) DO UPDATE SET name=EXCLUDED.name,category=EXCLUDED.category,currency=EXCLUDED.currency,amount_minor=EXCLUDED.amount_minor,billing_period=EXCLUDED.billing_period,updated_at=now() RETURNING id,item_code AS "itemCode",name,category,currency,amount_minor AS "amountMinor",billing_period AS "billingPeriod",status,created_at AS "createdAt"\`,[auth.tenant_id,auth.user_id,itemCode,name,category,currency,amount,period])).rows[0];
+      const row=(await client.query(`INSERT INTO billing_price_catalog (tenant_id,created_by,item_code,name,category,currency,amount_minor,billing_period,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'active') ON CONFLICT (tenant_id,item_code) DO UPDATE SET name=EXCLUDED.name,category=EXCLUDED.category,currency=EXCLUDED.currency,amount_minor=EXCLUDED.amount_minor,billing_period=EXCLUDED.billing_period,updated_at=now() RETURNING id,item_code AS "itemCode",name,category,currency,amount_minor AS "amountMinor",billing_period AS "billingPeriod",status,created_at AS "createdAt"`,[auth.tenant_id,auth.user_id,itemCode,name,category,currency,amount,period])).rows[0];
       await audit(client,auth,'billing.price.upsert','billing_price_catalog',row.id,{itemCode,amountMinor:amount,currency});
       return json(res,200,{price:row});
     }
     if (route === 'billing/tax' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,name,country_code AS "countryCode",tax_rate_bps AS "taxRateBps",is_default AS "isDefault",status,created_at AS "createdAt" FROM billing_tax_profiles WHERE tenant_id=$1 ORDER BY is_default DESC,name\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,name,country_code AS "countryCode",tax_rate_bps AS "taxRateBps",is_default AS "isDefault",status,created_at AS "createdAt" FROM billing_tax_profiles WHERE tenant_id=$1 ORDER BY is_default DESC,name`,[auth.tenant_id]);
       return json(res,200,{taxProfiles:rows.rows});
     }
     if (route === 'billing/tax' && req.method === 'POST') {
@@ -493,34 +493,34 @@ export default async function handler(req, res) {
       const body=await readBody(req),name=String(body.name||'').trim(),country=String(body.countryCode||'ID').toUpperCase(),rate=Number(body.taxRateBps),isDefault=body.isDefault===true;
       if(!name||name.length>120||!/^[A-Z]{2}$/.test(country)||!Number.isInteger(rate)||rate<0||rate>10000)return json(res,400,{error:'Konfigurasi pajak tidak valid; gunakan basis poin 0–10000.'});
       await client.query('BEGIN');
-      try{if(isDefault)await client.query(\`UPDATE billing_tax_profiles SET is_default=false WHERE tenant_id=$1\`,[auth.tenant_id]);const row=(await client.query(\`INSERT INTO billing_tax_profiles (tenant_id,created_by,name,country_code,tax_rate_bps,is_default,status) VALUES ($1,$2,$3,$4,$5,$6,'active') RETURNING id,name,country_code AS "countryCode",tax_rate_bps AS "taxRateBps",is_default AS "isDefault",status,created_at AS "createdAt"\`,[auth.tenant_id,auth.user_id,name,country,rate,isDefault])).rows[0];await audit(client,auth,'billing.tax.create','billing_tax_profile',row.id,{country,rate});await client.query('COMMIT');return json(res,201,{taxProfile:row});}catch(error){await client.query('ROLLBACK');throw error;}
+      try{if(isDefault)await client.query(`UPDATE billing_tax_profiles SET is_default=false WHERE tenant_id=$1`,[auth.tenant_id]);const row=(await client.query(`INSERT INTO billing_tax_profiles (tenant_id,created_by,name,country_code,tax_rate_bps,is_default,status) VALUES ($1,$2,$3,$4,$5,$6,'active') RETURNING id,name,country_code AS "countryCode",tax_rate_bps AS "taxRateBps",is_default AS "isDefault",status,created_at AS "createdAt"`,[auth.tenant_id,auth.user_id,name,country,rate,isDefault])).rows[0];await audit(client,auth,'billing.tax.create','billing_tax_profile',row.id,{country,rate});await client.query('COMMIT');return json(res,201,{taxProfile:row});}catch(error){await client.query('ROLLBACK');throw error;}
     }
     if (route === 'billing/coupons' && req.method === 'GET') {
-      const rows=await client.query(\`SELECT id,code,discount_type AS "discountType",discount_value AS "discountValue",currency,starts_at AS "startsAt",ends_at AS "endsAt",max_redemptions AS "maxRedemptions",status,created_at AS "createdAt" FROM billing_coupons WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500\`,[auth.tenant_id]);
+      const rows=await client.query(`SELECT id,code,discount_type AS "discountType",discount_value AS "discountValue",currency,starts_at AS "startsAt",ends_at AS "endsAt",max_redemptions AS "maxRedemptions",status,created_at AS "createdAt" FROM billing_coupons WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 500`,[auth.tenant_id]);
       return json(res,200,{coupons:rows.rows});
     }
     if (route === 'billing/coupons' && req.method === 'POST') {
       requireRole(auth);
       const body=await readBody(req),code=String(body.code||'').trim().toUpperCase(),type=String(body.discountType||'percent'),value=Number(body.discountValue),currency=String(body.currency||'IDR').toUpperCase(),max=body.maxRedemptions===undefined?null:Number(body.maxRedemptions),start=body.startsAt?new Date(body.startsAt):null,end=body.endsAt?new Date(body.endsAt):null;
       if(!/^[A-Z0-9_-]{3,40}$/.test(code)||!['percent','fixed'].includes(type)||!Number.isSafeInteger(value)||value<1||type==='percent'&&value>10000||type==='fixed'&&value>9000000000000||!/^[A-Z]{3}$/.test(currency)||max!==null&&(!Number.isInteger(max)||max<1)||start&&Number.isNaN(start.getTime())||end&&Number.isNaN(end.getTime())||start&&end&&start>=end)return json(res,400,{error:'Konfigurasi kupon tidak valid.'});
-      const row=(await client.query(\`INSERT INTO billing_coupons (tenant_id,created_by,code,discount_type,discount_value,currency,starts_at,ends_at,max_redemptions,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'active') RETURNING id,code,discount_type AS "discountType",discount_value AS "discountValue",currency,starts_at AS "startsAt",ends_at AS "endsAt",max_redemptions AS "maxRedemptions",status,created_at AS "createdAt"\`,[auth.tenant_id,auth.user_id,code,type,value,currency,start,end,max])).rows[0];
+      const row=(await client.query(`INSERT INTO billing_coupons (tenant_id,created_by,code,discount_type,discount_value,currency,starts_at,ends_at,max_redemptions,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'active') RETURNING id,code,discount_type AS "discountType",discount_value AS "discountValue",currency,starts_at AS "startsAt",ends_at AS "endsAt",max_redemptions AS "maxRedemptions",status,created_at AS "createdAt"`,[auth.tenant_id,auth.user_id,code,type,value,currency,start,end,max])).rows[0];
       await audit(client,auth,'billing.coupon.create','billing_coupon',row.id,{code});
       return json(res,201,{coupon:row});
     }
     if (billingMatch) {
       const featureCode=Number(billingMatch[1]),recordId=billingMatch[2];
       if(featureCode<351||featureCode>375)return json(res,404,{error:'Modul Billing & Payment tidak ditemukan.'});
-      if(req.method==='GET'&&!recordId){const rows=await client.query(\`SELECT id,feature_code AS "featureCode",title,detail,status,currency,amount_minor AS "amountMinor",metadata,created_at AS "createdAt",updated_at AS "updatedAt" FROM billing_module_records WHERE tenant_id=$1 AND feature_code=$2 ORDER BY updated_at DESC LIMIT 500\`,[auth.tenant_id,featureCode]);return json(res,200,{records:rows.rows,featureCode,source:'tenant_database',providerMode:'metadata'});}
+      if(req.method==='GET'&&!recordId){const rows=await client.query(`SELECT id,feature_code AS "featureCode",title,detail,status,currency,amount_minor AS "amountMinor",metadata,created_at AS "createdAt",updated_at AS "updatedAt" FROM billing_module_records WHERE tenant_id=$1 AND feature_code=$2 ORDER BY updated_at DESC LIMIT 500`,[auth.tenant_id,featureCode]);return json(res,200,{records:rows.rows,featureCode,source:'tenant_database',providerMode:'metadata'});}
       if(req.method==='POST'&&!recordId){
         requireRole(auth);const body=await readBody(req),title=String(body.title||'').trim(),detail=String(body.detail||'').trim(),status=String(body.status||'draft'),currency=String(body.currency||'IDR').toUpperCase(),amount=body.amountMinor===undefined?null:Number(body.amountMinor),metadata=body.metadata&&typeof body.metadata==='object'&&!Array.isArray(body.metadata)?body.metadata:{};
         const blocked=(value,depth=0)=>{if(depth>8)return true;if(Array.isArray(value))return value.some(x=>blocked(x,depth+1));if(value&&typeof value==='object')return Object.entries(value).some(([k,v])=>/(secret|token|password|credential|private.?key|api.?key|pem|pfx)/i.test(k)||blocked(v,depth+1));return typeof value==='string'&&/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(value);};
         if(!title||title.length>180||detail.length>3000||!['draft','pending','review','archived'].includes(status)||!/^[A-Z]{3}$/.test(currency)||amount!==null&&(!Number.isSafeInteger(amount)||amount<0||amount>9000000000000)||blocked(metadata))return json(res,400,{error:'Data billing tidak valid atau memuat kredensial terlarang.'});
-        const row=(await client.query(\`INSERT INTO billing_module_records (tenant_id,created_by,feature_code,title,detail,status,currency,amount_minor,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) RETURNING id,feature_code AS "featureCode",title,detail,status,currency,amount_minor AS "amountMinor",metadata,created_at AS "createdAt",updated_at AS "updatedAt"\`,[auth.tenant_id,auth.user_id,featureCode,title,detail,status,currency,amount,JSON.stringify(metadata)])).rows[0];
+        const row=(await client.query(`INSERT INTO billing_module_records (tenant_id,created_by,feature_code,title,detail,status,currency,amount_minor,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) RETURNING id,feature_code AS "featureCode",title,detail,status,currency,amount_minor AS "amountMinor",metadata,created_at AS "createdAt",updated_at AS "updatedAt"`,[auth.tenant_id,auth.user_id,featureCode,title,detail,status,currency,amount,JSON.stringify(metadata)])).rows[0];
         await writeFileRecord(client,auth,'billing/'+auth.tenant_id+'/'+String(featureCode)+'/'+row.id+'.reic',row.id+'.reic',JSON.stringify({schema:'PB.VENDORDOMAIN.BILLING/1',...row,tenantId:auth.tenant_id},null,2));
         await audit(client,auth,'billing.module_record.create','billing_module_record',row.id,{featureCode,status});
         return json(res,201,{record:row,providerMode:'metadata'});
       }
-      if(recordId&&req.method==='DELETE'){requireRole(auth);const row=(await client.query(\`DELETE FROM billing_module_records WHERE id=$1 AND tenant_id=$2 AND feature_code=$3 RETURNING id\`,[recordId,auth.tenant_id,featureCode])).rows[0];if(!row)return json(res,404,{error:'Catatan billing tidak ditemukan.'});await audit(client,auth,'billing.module_record.delete','billing_module_record',row.id,{featureCode});return json(res,200,{deleted:true});}
+      if(recordId&&req.method==='DELETE'){requireRole(auth);const row=(await client.query(`DELETE FROM billing_module_records WHERE id=$1 AND tenant_id=$2 AND feature_code=$3 RETURNING id`,[recordId,auth.tenant_id,featureCode])).rows[0];if(!row)return json(res,404,{error:'Catatan billing tidak ditemukan.'});await audit(client,auth,'billing.module_record.delete','billing_module_record',row.id,{featureCode});return json(res,200,{deleted:true});}
     }
     if (route === 'activity' && req.method === 'GET') {
       const rows = await client.query('SELECT id,action,resource_type,resource_id,metadata,created_at FROM hosting_audit_events WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 100',[auth.tenant_id]);
