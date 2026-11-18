@@ -161,3 +161,12 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - [User & Access Management](./user-access/index.html) — 25 menu identitas, profil, direktori, role, autentikasi, dan kontrol akses.
 - 250 file fisik di `user-access/modules/326-user-center` sampai `350-access-logs`; tiap menu memiliki 10 file (2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, 2 REICG).
 - Workspace memakai sesi dan endpoint akun VendorDomain yang sudah ada. MFA, recovery, audit logs, riwayat login, sesi perangkat, verifikasi, grup, dan tipe akun tambahan menunggu endpoint backend khusus.
+
+
+## Server & Infrastructure 301–325
+
+- [Infrastructure Center](./infrastructure/index.html) — satu workspace untuk 25 menu server dan infrastruktur (301–325).
+- **250 file fisik REIC** di `infrastructure/modules/301-*` sampai `325-*`; masing-masing menu memiliki 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
+- Registry menu terpadu: `dashboard/registry.json` (350 menu terdaftar, 3.500 file menu). Dashboard menampilkan 5.500 file terhitung termasuk 2.000 file sistem yang direferensikan oleh registry fitur.
+- Workspace mendukung inventaris dan pencatatan lokal. Penyimpanan lintas perangkat memerlukan backend tenant; kontrol langsung server/cloud, provisioning, deployment, backup/restore, firewall, Kubernetes, dan otomasi provider tetap menunggu adapter backend aman, approval Owner, audit, dan pengujian produksi.
+- IANA mengelola root/TLD dan RDAP bootstrap; APNIC mengelola registri IP/ASN regional Asia Pasifik; PANDI mengelola namespace .id. Ini bukan satu API registrasi domain universal. Pendaftaran .id memerlukan registrar yang berwenang.
