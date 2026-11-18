@@ -1,1 +1,28 @@
-{"module_id":414,"name":"Sales Analytics","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "module_id": 414,
+  "name": "Sales Analytics",
+  "slug": "sales-analytics",
+  "data_source": "authenticated-vendordomain-api",
+  "api_endpoint": "/api/v1/vendordomain/analytics/sales-analytics",
+  "periods": [
+    "24h",
+    "7d",
+    "30d",
+    "90d"
+  ],
+  "metrics": [
+    "orders",
+    "units_sold",
+    "conversion_rate",
+    "average_order_value"
+  ],
+  "response_schema": {
+    "metrics": "array of {key,label,value}",
+    "series": "array of {label,value}",
+    "rows": "array of records",
+    "updatedAt": "ISO-8601",
+    "source": "provider identifier"
+  },
+  "synthetic_data": false,
+  "browser_storage": false
+}

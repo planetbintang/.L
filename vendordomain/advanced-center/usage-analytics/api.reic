@@ -1,39 +1,16 @@
 {
-  "moduleId": 419,
-  "name": "Usage Analytics",
-  "group": "analytics-reporting",
-  "description": "Usage Analytics — Analisis pemakaian layanan.",
-  "version": "1.0.0",
+  "module_id": 419,
   "authentication": "required",
   "tenantScoped": true,
+  "read": {
+    "method": "GET",
+    "path": "/api/v1/vendordomain/analytics/usage-analytics",
+    "query": [
+      "period",
+      "q"
+    ]
+  },
+  "write": null,
   "rateLimit": "server-enforced",
-  "endpoints": [
-    {
-      "method": "GET",
-      "path": "/api/vendordomain/modules/419",
-      "purpose": "Read authorized module records"
-    },
-    {
-      "method": "POST",
-      "path": "/api/vendordomain/modules/419",
-      "purpose": "Create validated record",
-      "csrf": true,
-      "audit": true
-    },
-    {
-      "method": "PATCH",
-      "path": "/api/vendordomain/modules/419/:recordId",
-      "purpose": "Update authorized record",
-      "csrf": true,
-      "audit": true
-    },
-    {
-      "method": "DELETE",
-      "path": "/api/vendordomain/modules/419/:recordId",
-      "purpose": "Delete authorized record",
-      "csrf": true,
-      "audit": true
-    }
-  ],
-  "productionBoundary": "API contract only; no live endpoint or provider connection is implied."
+  "audit": "append-only for privileged writes"
 }

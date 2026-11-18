@@ -1,1 +1,9 @@
-<section class="card"><small>MODULE 416 · ANALYTICS & REPORTING</small><h1>Conversion Analytics</h1><p>Workspace operasional untuk conversion analytics.</p><span class="ok">UI aktif · backend produksi belum dikonfigurasi</span></section><section class="card"><form id="entry"><label>Judul <input name="title" required maxlength="120"></label><label>Status <select name="status"><option>Baru</option><option>Diproses</option><option>Selesai</option></select></label><label>Detail <input name="detail" maxlength="500"></label><button>Simpan catatan</button></form></section><section class="card"><div class="muted">Catatan browser lokal: <b id="count">0</b></div><button id="export">Ekspor CSV</button><table><thead><tr><th>Judul</th><th>Status</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></section><section class="warning">Data hanya tersimpan di browser ini. Untuk produksi multi-pengguna wajib memakai backend, autentikasi, RBAC sisi server, database, audit, backup, dan konektor resmi.</section>
+{
+  "module_id": 416,
+  "name": "Conversion Analytics",
+  "entry": "index.html",
+  "styles": "module.reicss",
+  "runtime": "../analytics-runtime.reicjs",
+  "data": "module.reicdb",
+  "config": "module.reicg"
+}

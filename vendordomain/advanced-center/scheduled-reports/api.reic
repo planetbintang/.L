@@ -1,0 +1,21 @@
+{
+  "module_id": 422,
+  "authentication": "required",
+  "tenantScoped": true,
+  "read": {
+    "method": "GET",
+    "path": "/api/v1/vendordomain/analytics/scheduled-reports",
+    "query": [
+      "period",
+      "q"
+    ]
+  },
+  "write": {
+    "method": "POST",
+    "path": "/api/v1/vendordomain/reports/schedules",
+    "csrf": true,
+    "audit": true
+  },
+  "rateLimit": "server-enforced",
+  "audit": "append-only for privileged writes"
+}

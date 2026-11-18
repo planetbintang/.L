@@ -1,1 +1,29 @@
-{"module_id":415,"name":"Traffic Analytics","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "module_id": 415,
+  "name": "Traffic Analytics",
+  "slug": "traffic-analytics",
+  "data_source": "authenticated-vendordomain-api",
+  "api_endpoint": "/api/v1/vendordomain/analytics/traffic-analytics",
+  "periods": [
+    "24h",
+    "7d",
+    "30d",
+    "90d"
+  ],
+  "metrics": [
+    "sessions",
+    "visits",
+    "referrals",
+    "organic_visits",
+    "direct_visits"
+  ],
+  "response_schema": {
+    "metrics": "array of {key,label,value}",
+    "series": "array of {label,value}",
+    "rows": "array of records",
+    "updatedAt": "ISO-8601",
+    "source": "provider identifier"
+  },
+  "synthetic_data": false,
+  "browser_storage": false
+}

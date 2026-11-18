@@ -1,1 +1,27 @@
-{"module_id":424,"name":"Data Visualization","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "module_id": 424,
+  "name": "Data Visualization",
+  "slug": "data-visualization",
+  "data_source": "authenticated-vendordomain-api",
+  "api_endpoint": "/api/v1/vendordomain/analytics/data-visualization",
+  "periods": [
+    "24h",
+    "7d",
+    "30d",
+    "90d"
+  ],
+  "metrics": [
+    "series_count",
+    "data_points",
+    "chart_render_ms"
+  ],
+  "response_schema": {
+    "metrics": "array of {key,label,value}",
+    "series": "array of {label,value}",
+    "rows": "array of records",
+    "updatedAt": "ISO-8601",
+    "source": "provider identifier"
+  },
+  "synthetic_data": false,
+  "browser_storage": false
+}

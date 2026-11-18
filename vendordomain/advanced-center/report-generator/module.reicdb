@@ -1,1 +1,27 @@
-{"module_id":421,"name":"Report Generator","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "module_id": 421,
+  "name": "Report Generator",
+  "slug": "report-generator",
+  "data_source": "authenticated-vendordomain-api",
+  "api_endpoint": "/api/v1/vendordomain/analytics/report-generator",
+  "periods": [
+    "24h",
+    "7d",
+    "30d",
+    "90d"
+  ],
+  "metrics": [
+    "report_count",
+    "generated_reports",
+    "failed_reports"
+  ],
+  "response_schema": {
+    "metrics": "array of {key,label,value}",
+    "series": "array of {label,value}",
+    "rows": "array of records",
+    "updatedAt": "ISO-8601",
+    "source": "provider identifier"
+  },
+  "synthetic_data": false,
+  "browser_storage": false
+}

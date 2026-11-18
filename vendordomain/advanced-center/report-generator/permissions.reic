@@ -1,0 +1,26 @@
+{
+  "module_id": 421,
+  "roles": {
+    "owner": [
+      "read",
+      "export",
+      "configure",
+      "schedule"
+    ],
+    "administrator": [
+      "read",
+      "export",
+      "configure",
+      "schedule"
+    ],
+    "analyst": [
+      "read",
+      "export",
+      "create-report"
+    ],
+    "member": [
+      "read"
+    ]
+  },
+  "enforcement": "server-side"
+}

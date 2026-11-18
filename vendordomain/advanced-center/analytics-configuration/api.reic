@@ -1,0 +1,21 @@
+{
+  "module_id": 425,
+  "authentication": "required",
+  "tenantScoped": true,
+  "read": {
+    "method": "GET",
+    "path": "/api/v1/vendordomain/analytics/analytics-configuration",
+    "query": [
+      "period",
+      "q"
+    ]
+  },
+  "write": {
+    "method": "PUT",
+    "path": "/api/v1/vendordomain/analytics/configuration",
+    "csrf": true,
+    "audit": true
+  },
+  "rateLimit": "server-enforced",
+  "audit": "append-only for privileged writes"
+}
