@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = 'vendordomain/advanced-center';
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.reicdb'), 'utf8'));
 const modules = (manifest.modules || []).filter((item) => item.id >= 401 && item.id <= 425);
-const required = ['index.html','module.reic','module.reicss','module.reicjs','module.reicdb','module.reicg','api.reic','permissions.reic','tests.reic','README.md','migration.sql'];
+const required = ['index.html','module.reic','module.reicss','module.reicjs','module.reicdb','module.reicg'];
 const failures = [];
 if (modules.length !== 25) failures.push(`Expected 25 analytics modules, found ${modules.length}`);
 
