@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { Pool } from 'pg';
+import { handleBillingRoute } from '../../billing-routes.mjs';
 
 const scryptAsync = promisify(crypto.scrypt);
 const MAX_BODY = 1024 * 1024;
@@ -161,8 +162,12 @@ export default async function handler(req, res) {
       return json(res, 200, { token: session.token, expiresAt: session.expiresAt, user: safeUser(user), tenant: memberships.rows[0], role: memberships.rows[0].role });
     }
 
+    const billingWebhookHandled = await handleBillingRoute({ route, req, res, client, db, auth: null, readBody, json });
+    if (billingWebhookHandled) return;
     const auth = await authenticate(req, client);
     if (!auth) return json(res, 401, { error: 'Sesi tidak aktif. Silakan login kembali.', requestId });
+    const billingRouteHandled = await handleBillingRoute({ route, req, res, client, db, auth, readBody, json, writeFileRecord, audit });
+    if (billingRouteHandled) return;
     if (route === 'auth/me' && req.method === 'GET') return json(res, 200, { user: safeUser(auth), tenant: { id: auth.tenant_id, name: auth.tenant_name, slug: auth.slug }, role: auth.role, expiresAt: auth.expires_at });
     if (route === 'auth/logout' && req.method === 'POST') {
       await client.query('UPDATE auth_sessions SET revoked_at=now() WHERE id=$1', [auth.session_id]);
