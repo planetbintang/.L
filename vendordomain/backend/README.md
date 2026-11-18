@@ -108,3 +108,30 @@ For member access, configure `DATABASE_URL` in the backend environment, apply mi
 The 25 Analytics & Reporting workspaces use the shared authenticated, tenant-scoped `GET/POST /api/hosting/systems/{401..425}` and `PUT/DELETE /api/hosting/systems/{401..425}/{uuid}` API. The existing system-record API enforces bearer sessions, tenant isolation, Owner/Admin/Operator write roles, audit events, and rejection of secret-like metadata. Apply `migrations/010_analytics_reporting_401_425.sql` after migrations 001–009; it extends the feature-code constraint to the registered 1–500 directory and adds an analytics query index. Analytics pages read and write tenant records through the configured `/api/hosting` base and do not treat browser-local drafts as shared production data.
 
 Analytics data is only as live as the connected source records and provider telemetry. No visitor tracking, registrar inventory, DNS query feed, hosting metrics, billing events, or security telemetry is fabricated. Configure and validate the relevant source adapters before treating reports as operational metrics. IANA supplies root-zone/TLD reference data, APNIC supplies Internet number/ASN context, and PANDI governs the `.id` namespace; none is a universal domain registration API.
+
+## Billing & Payment 351–375 — production activation
+
+The Billing & Payment workspace is mounted in the VendorDomain dashboard at `/billing-payment/index.html` and contains 25 menu modules (351–375), each with 10 physical REIC assets (2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, 2 REICG). The dashboard registry is the shared menu source; all billing records are tenant-scoped and require the Portal VendorDomain bearer session.
+
+Apply the billing migrations after the existing core/account migrations:
+
+1. `migrations/010_billing_payment.sql`
+2. `migrations/010_billing_payment_351_375.sql`
+3. `migrations/011_billing_payment_runtime_reconcile.sql`
+
+Required backend configuration:
+
+- `DATABASE_URL` — PostgreSQL/Neon connection string, stored as a Vercel Secret.
+- `HOSTING_ALLOWED_ORIGINS` — exact allowed frontend origins.
+- `MIDTRANS_SERVER_KEY` — Midtrans server key, stored only as a Vercel Secret.
+- `MIDTRANS_IS_PRODUCTION` — set to `true` only after Midtrans production account approval and end-to-end verification; otherwise the adapter uses sandbox.
+- `MIDTRANS_ENABLED_METHODS` — comma-separated payment method codes enabled for the tenant-facing provider configuration.
+
+Configure the Midtrans notification URL as `https://<backend-host>/api/hosting/billing/webhooks/midtrans`. The webhook verifies the Midtrans SHA-512 signature using a timing-safe comparison before changing payment state or posting an append-only ledger entry. Never mark an invoice paid from a browser redirect or client request.
+
+Production acceptance checks: apply and verify all migrations; confirm `GET /health`; register/login a member; verify tenant isolation and Owner/Admin/Operator write permissions; create and issue an invoice; complete a sandbox payment; verify the signed webhook and ledger; test duplicate webhook delivery/idempotency; verify refund requests and audit events; then repeat the provider flow with the approved production credentials. Do not enable live payments until every check passes.
+
+Operational boundaries: payment creation is disabled when `MIDTRANS_SERVER_KEY` is absent. Refund Manager records refund requests only; actual refund execution/reconciliation with the provider is not yet implemented. User balances and deposits are not bank-held funds and must not be represented as withdrawable money. Financial reports are derived from tenant ledger records; reconcile them against provider settlement reports before accounting use.
+
+Domain registry responsibilities remain separate from billing: IANA provides root/TLD and RDAP bootstrap data; APNIC manages regional IP address and ASN resources; PANDI manages the `.id` namespace. Actual domain registration, renewal, transfer and availability transactions require an authorized registrar/API partner and are not created by these registry lookups.
+
