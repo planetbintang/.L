@@ -133,7 +133,7 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 
 - **[REIC Engine Workspace](./reic-engine/workspace.html)** — workspace terintegrasi untuk 25 menu REIC Engine, pencarian modul, validasi JSON, penyimpanan draft lokal, ekspor registry, dan lookup informasi RDAP.
 - **250 file fisik aktif** pada `reic-engine/modules/226-reic-dashboard` hingga `250-reic-configuration`; setiap menu memiliki 10 file: 2 REIC, 2 REICSS, 2 REICJS, 2 REICDB, dan 2 REICG.
-- Dashboard REIC menggabungkan menu 001–200 dan 226–250; modul 201–225 tetap tersedia melalui API & Developer workspace. File modul REIC Engine ditautkan langsung dari registry Dashboard.
+- Dashboard REIC registry menggabungkan menu 001–325; menu 201–225 memakai API & Developer workspace dan 301–325 memakai Server & Infrastructure workspace. File modul REIC Engine ditautkan langsung dari registry Dashboard.
 - Workspace membaca indikator sesi dari `vd-account-session` dan konfigurasi API VendorDomain yang sama dengan Dashboard. Draft lokal tetap berada di browser sampai endpoint tenant REIC dipasang.
 - IANA RDAP bootstrap digunakan untuk pencarian domain global; APNIC RDAP untuk IP/ASN; domain `.id` diarahkan ke WHOIS PANDI. Ketiganya bukan registrar universal. Registrasi, transfer, renewal, pembayaran, eksekusi kode, crawling eksternal, dan deployment memerlukan provider/adapter backend yang terotorisasi dan belum diaktifkan oleh file frontend.
 
