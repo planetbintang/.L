@@ -1,0 +1,21 @@
+PLANETBINTANG REIC SYSTEM CORE
+VERSION: 1.0.0
+OWNER: PLANETBINTANG
+ROLE: Unified interface and local configuration surface for the image-derived PlanetBintang system.
+
+MODULES
+DIGITAL; LAYOUT; DESAIN; POSISI; MONITOR; LAYAR; KEYBOARD; PERANGKAT; MEDIA; DOMAIN; JARINGAN; UKURAN.
+BORDER: 0° KOLOM BORDER; 0° LAYOUT BORDER; 0° POSISI BORDER; 0° STATIK BORDER.
+STATUS: ONLINE; OFFLINE.
+SENSORS: SCANER; SENSORS; DETEKSI; PENYESUAIAN.
+OUTPUT: CETAK; MONITOR; KAPITAL; LETER; STANDARD.
+DATA CORE: INTI; INTI NAMA; INTI NAMA PRODUK; INTI NOMOR; INTI TEKS; INTI BAHASA; INTI LINEZ=FOLDER; INTI SUMBER.
+STRUCTURE: STYLE; FUNGSI; TABEL; KOLOM; BARIS; JUMLAH; PARAGRAF.
+TUNNEL/PROTOCOL: HTTP; HTTPS; FTP; SMB; GIT; CONTENT; REIC.
+DNS: HOST; IP; DNS; CNAME; MX; A RECORD; TXT.
+
+RUNTIME
+- UI is loaded by VMDESKTOPREIC and VendorDomain Dashboard.
+- Local mode, host/IP preferences, protocol toggles and DNS record drafts are stored in browser localStorage.
+- DNS/provider/server changes require a connected backend or provider API; this static interface does not claim to publish DNS records.
+- Binary implementation is not required; source files are the executable website implementation.
