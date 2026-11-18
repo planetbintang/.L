@@ -15,7 +15,7 @@ test('Billing & Payment 351–375 has physical modules and tenant API contracts'
  for(const module of modules){assert.equal(module.files.length,10);for(const file of module.files){await readFile(path.resolve(root,'../reic-engine/modules',module.path.split('/').filter(Boolean).at(-1),file),'utf8');}}
  for(const table of ['billing_workspace_records','billing_invoices','billing_invoice_items','billing_payments','billing_ledger_entries'])assert.match(migration,new RegExp('CREATE TABLE IF NOT EXISTS '+table));
  assert.match(handler,/handleBillingRoute/);
- assert.match(api,/billingCode|billing\\\\\\/|billing\/\\(/);
+ assert.ok(api.includes("billing/summary") && api.includes("billing/invoices") && api.includes("billing/payments"));
  assert.match(api,/tenant_id=\\\$1/);
  assert.match(api,/MIDTRANS_SERVER_KEY/);
  assert.match(api,/createHash\\('sha512'\\)/);
