@@ -1,4 +1,4 @@
--- Runtime reconciliation for Billing & Payment; apply after both 010 migrations.
+-- Runtime reconciliation for Billing & Payment; apply after 010_billing_payment_351_375.sql only. Do not apply the legacy 010_billing_payment.sql migration.
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS customer_name text NOT NULL DEFAULT 'Pelanggan';
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS customer_email text NOT NULL DEFAULT '';
 ALTER TABLE billing_invoices ADD COLUMN IF NOT EXISTS paid_at timestamptz;
