@@ -31,7 +31,10 @@ jobs:
         run: node vendordomain/blueprints/verify-blueprints.mjs
       - name: Validate 36 manual REIC platform components
         run: node vendordomain/reic/verify-reic.mjs
-      - name: Verify SEO modules, files, and dashboard integration\n        run: |\n          node --check vendordomain/seo-search/seo.js\n          node vendordomain/seo-search/verify-seo.mjs\n      - name: Check account frontend and API JavaScript syntax
+      - name: Verify SEO modules, files, and dashboard integration
+        run: |
+          node --check vendordomain/seo-search/seo.js
+          node vendordomain/seo-search/verify-seo.mjs\n      - name: Check account frontend and API JavaScript syntax
         run: |
           node --check vendordomain/account.js
           node --check vendordomain/email-communication/email.js
