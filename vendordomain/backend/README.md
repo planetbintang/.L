@@ -108,3 +108,28 @@ For member access, configure `DATABASE_URL` in the backend environment, apply mi
 The 25 Analytics & Reporting workspaces use the shared authenticated, tenant-scoped `GET/POST /api/hosting/systems/{401..425}` and `PUT/DELETE /api/hosting/systems/{401..425}/{uuid}` API. The existing system-record API enforces bearer sessions, tenant isolation, Owner/Admin/Operator write roles, audit events, and rejection of secret-like metadata. Apply `migrations/010_analytics_reporting_401_425.sql` after migrations 001–009; it extends the feature-code constraint to the registered 1–500 directory and adds an analytics query index. Analytics pages read and write tenant records through the configured `/api/hosting` base and do not treat browser-local drafts as shared production data.
 
 Analytics data is only as live as the connected source records and provider telemetry. No visitor tracking, registrar inventory, DNS query feed, hosting metrics, billing events, or security telemetry is fabricated. Configure and validate the relevant source adapters before treating reports as operational metrics. IANA supplies root-zone/TLD reference data, APNIC supplies Internet number/ASN context, and PANDI governs the `.id` namespace; none is a universal domain registration API.
+
+
+## User & Access Management 326–350
+
+Apply `migrations/013_user_access_326_350.sql` after the existing platform migrations (including 012). This migration adds tenant-scoped user groups and memberships, configurable role-permission documents, login-event history, email-verification state, and MFA/recovery token storage tables.
+
+Authenticated endpoints use the existing `/api/hosting` base and bearer session:
+- `GET /account/members`, `PUT /account/members/{user-id}/role`
+- `GET/POST /account/groups`, `POST /account/groups/{group-id}/members`, `DELETE /account/groups/{group-id}`
+- `GET/PUT /account/roles` — owner-controlled permission policy; API checks `users_read` and `users_write` for the relevant directory, membership, group, session, and audit routes.
+- `GET /account/directory?type=administrator|staff|customer|reseller|partner|enterprise`
+- `GET /account/sessions`, `DELETE /account/sessions/{session-id}`
+- `GET /account/login-history`, `GET /account/access-logs`
+- `GET /account/preferences`, `PUT /account/preferences`
+- `GET /account/verification`, `GET /account/authentication`, `GET /account/mfa`, `GET /account/password-policy`
+- `POST /account/password`
+
+Login success/failure events are recorded with a timestamp, user agent, and request IP metadata. Failed attempts without an authenticated tenant remain unassigned to a tenant and are not exposed through tenant audit views. Group membership and session queries are constrained to the authenticated tenant. Owner/admin access is additionally constrained by the tenant role-permission policy.
+
+Important production boundaries:
+- Email verification delivery and account-recovery token delivery are not enabled until a transactional email provider and verified sender are configured. The corresponding request routes return HTTP 503 rather than claiming delivery.
+- MFA enrollment is not enabled until encrypted TOTP secret storage, TOTP verification, and recovery-code delivery are configured. The API reports MFA as disabled and does not present an unverified enrollment as active.
+- The role-permission document is checked for User Access API routes; it does not automatically override authorization in every other VendorDomain subsystem. Those modules continue to use their existing role guards.
+- Staff/customer/reseller/partner/enterprise directory categories use the tenant user's `profile.accountType` classification. Unclassified accounts are shown as administrator (owner/admin) or customer; classification is not inferred from an email address.
+- Apply migrations to the configured PostgreSQL database before enabling these endpoints. Run `node --check vendordomain/user-access/app.js`, `node --check 'vendordomain/backend/api/hosting/[...route].mjs'`, the User Access 25×10 verifier, and the backend test suite before release.
