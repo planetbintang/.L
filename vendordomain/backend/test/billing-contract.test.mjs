@@ -13,14 +13,9 @@ test('Billing & Payment 351–375 has physical modules and tenant API contracts'
  const modules=registry.modules.filter(x=>x.id>=351&&x.id<=375);
  assert.equal(modules.length,25);
  for(const module of modules){assert.equal(module.files.length,10);for(const file of module.files){await readFile(path.resolve(root,'../reic-engine/modules',module.path.split('/').filter(Boolean).at(-1),file),'utf8');}}
- for(const table of ['billing_workspace_records','billing_invoices','billing_invoice_items','billing_payments','billing_ledger_entries'])assert.match(migration,new RegExp('CREATE TABLE IF NOT EXISTS '+table));
- assert.match(handler,/handleBillingRoute/);
- assert.ok(api.includes("billing/summary") && api.includes("billing/invoices") && api.includes("billing/payments"));
- assert.match(api,/tenant_id=\\\$1/);
- assert.match(api,/MIDTRANS_SERVER_KEY/);
- assert.match(api,/createHash\\('sha512'\\)/);
- assert.match(api,/timingSafeEqual/);
- assert.match(api,/ON CONFLICT\\(tenant_id,source_reference\\) DO NOTHING/);
- assert.match(dashboard,/async function renderBilling/);
- assert.match(dashboard,/billingWorkspace/);
+ for(const table of ['billing_workspace_records','billing_invoices','billing_invoice_items','billing_payments','billing_ledger_entries'])assert.ok(migration.includes('CREATE TABLE IF NOT EXISTS '+table));
+ assert.ok(handler.includes('handleBillingRoute'));
+ for(const term of ['billing/summary','billing/invoices','billing/payments','tenant_id=$1','MIDTRANS_SERVER_KEY',"createHash('sha512')",'timingSafeEqual','ON CONFLICT(tenant_id,source_reference) DO NOTHING'])assert.ok(api.includes(term),'Missing API contract: '+term);
+ assert.ok(dashboard.includes('async function renderBilling'));
+ assert.ok(dashboard.includes('billingWorkspace'));
 });
