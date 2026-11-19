@@ -12,11 +12,30 @@ const api = "https://api.github.com";
 const errors = [];
 const requestMs = [];
 async function get(path) {
-  const t = Date.now();
-  const response = await fetch(api + path, { headers });
-  requestMs.push(Date.now() - t);
-  if (!response.ok) throw new Error(`HTTP ${response.status} ${path}`);
-  return response.json();
+  const maxAttempts = 3;
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const startedAt = Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30_000);
+    try {
+      const response = await fetch(api + path, { headers, signal: controller.signal });
+      requestMs.push(Date.now() - startedAt);
+      if (response.ok) return response.json();
+      const retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+      const error = new Error(`HTTP ${response.status} ${path}`);
+      if (!retryable || attempt === maxAttempts) throw error;
+      lastError = error;
+    } catch (error) {
+      requestMs.push(Date.now() - startedAt);
+      lastError = error;
+      if (attempt === maxAttempts) throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
+    await new Promise(resolve => setTimeout(resolve, 500 * attempt));
+  }
+  throw lastError || new Error(`GitHub request failed ${path}`);
 }
 async function pages(path) {
   const out = [];
