@@ -39,7 +39,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generat/modules generat/registry generat/state
+          git add -A -- generat/modules generat/registry
+          if [ -d generat/state ]; then git add -A -- generat/state; fi
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
           git commit -m "generat: update module registry and repository scan"
           git push origin HEAD:io
