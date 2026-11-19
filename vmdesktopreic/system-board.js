@@ -34,11 +34,13 @@ groupsHost.addEventListener('click',e=>{
  const name=b.dataset.app;
  const status=root.querySelector('.reic-board-status span');
  if(name==='REIC Browser'){document.dispatchEvent(new CustomEvent('reic:launch',{detail:{name:'REIC Browser'}}));status.textContent='Membuka REIC Browser…';return;}
+ const mapped=name==='OS MEDIA VM'?'List Blok':name;
+ const suite=window.REICAppSuite;
+ if(suite&&suite.apps.some(app=>app.name===mapped)){document.dispatchEvent(new CustomEvent('reic:launch',{detail:{name:mapped}}));status.textContent='Membuka aplikasi: '+mapped;return;}
  const api=window.PB_REIC;
- if(api&&typeof api.openApp==='function'){api.openApp(name);status.textContent='Permintaan aplikasi: '+name;return;}
- if(name==='OS MEDIA VM')name='List Blok';
- document.dispatchEvent(new CustomEvent('reic:launch',{detail:{name}}));
- status.textContent='Permintaan aplikasi: '+name;
+ if(api&&typeof api.openApp==='function'){api.openApp(mapped);status.textContent='Permintaan aplikasi: '+mapped;return;}
+ document.dispatchEvent(new CustomEvent('reic:launch',{detail:{name:mapped}}));
+ status.textContent='Permintaan aplikasi: '+mapped;
 });
 search?.addEventListener('input',()=>{term=normalize(search.value.trim());active='all';root.querySelectorAll('[data-category]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.category==='all')));render();});
 searchButton?.addEventListener('click',runSearch);
