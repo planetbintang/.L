@@ -1,17 +1,21 @@
-/* PlanetBintang — shared 1px rounded control and card system */
+/* PlanetBintang — shared 1px rounded control, card and window system.
+   High-specificity selectors intentionally override legacy square-corner rules. */
 :root{--pb-ui-radius:1px}
-:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
-.button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item,
-.card,[class*="card"],[class*="tile"],[class*="panel"],[class*="modal"],[class*="window"],
-.metric,.service,.repo-item,.file-tile,.file-card,.menu-item,.common-site-menu-card,
-.fm-github-repo-card,.vm-home-card,.home-ai-card,.desktop-app-card,.app-card,
-.topbar-search,.search-box,.toolbar,.dashboard-card,.system-card,.feature-card){
-  border-radius:1px!important
+html body :is(
+  button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+  .button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item,
+  .card,[class*="card"],[class*="tile"],[class*="panel"],[class*="modal"],[class*="window"],
+  .metric,.service,.repo-item,.file-tile,.file-card,.menu-item,.common-site-menu-card,
+  .fm-github-repo-card,.vm-home-card,.home-ai-card,.desktop-app-card,.app-card,
+  .topbar-search,.search-box,.toolbar,.dashboard-card,.system-card,.feature-card,
+  .vm-home-showcase,.hero-main,.hero-side,.vd-stack-block,.vd-stack-overview,
+  .vd-frame-wrap,.vd-welcome,.reic-app-window,.reic-board-group,.reic-board-app
+){
+  border-radius:1px!important;
 }
-:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
-.button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item){
-  border-radius:1px!important
-}
-:where(button,[role="button"],a, input,select,textarea):focus-visible{
-  outline-offset:2px
-}
+html body :is(
+  button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+  .button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item,
+  input,select,textarea
+){border-radius:1px!important}
+:where(button,[role="button"],a,input,select,textarea):focus-visible{outline-offset:2px}
