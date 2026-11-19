@@ -1,0 +1,23 @@
+/* VMDESKTOPREIC · Unified system board */
+.desktop-stage{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0;overflow:hidden}
+.desktop-search{width:min(100%,760px);margin:0 auto;box-sizing:border-box}
+.reic-system-board{width:min(100%,1180px);margin:0 auto;min-width:0;display:grid;gap:12px;color:#eaf5ff}
+.reic-board-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reic-board-heading h2{margin:0;font-size:clamp(14px,2vw,19px);letter-spacing:.08em}
+.reic-board-heading p{margin:4px 0 0;color:#a9c6dc;font-size:11px}
+.reic-board-capacity{padding:7px 10px;border:1px solid #3975a3;background:#0b2741;color:#cceaff;font-size:10px;letter-spacing:.06em}
+.reic-board-categories{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.reic-board-categories button{min-height:34px;padding:0 11px;border:1px solid #38658a;background:#0b2036;color:#cde7fb;font-size:10px;font-weight:700;cursor:pointer}
+.reic-board-categories button[aria-pressed=true]{background:#15558a;border-color:#6bb9f0;color:#fff}
+.reic-board-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.reic-board-group{min-width:0;padding:11px;border:1px solid #315878;background:linear-gradient(145deg,#0b2239ed,#102d49e8);box-shadow:0 8px 22px #00101f55}
+.reic-board-group h3{margin:0 0 9px;font-size:11px;letter-spacing:.1em;color:#9ed4fb}
+.reic-board-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.reic-board-app{display:flex;align-items:center;gap:8px;min-width:0;min-height:42px;padding:7px 8px;border:1px solid #315a7c;background:#102c47;color:#eff8ff;text-align:left;cursor:pointer}
+.reic-board-app:hover,.reic-board-app:focus-visible{outline:2px solid #75c6ff;outline-offset:1px;background:#17456c}
+.reic-board-app i{display:grid;place-items:center;flex:0 0 27px;height:27px;background:#1b4e76;color:#cceaff;font-style:normal;font-size:15px}
+.reic-board-app span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700}
+.reic-board-empty{padding:18px;border:1px dashed #507b9b;color:#c2d9e9;text-align:center;font-size:12px}
+.reic-board-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9bbbd2;font-size:9px}
+@media(max-width:650px){.reic-board-groups{grid-template-columns:minmax(0,1fr)}.reic-board-apps{grid-template-columns:repeat(2,minmax(0,1fr))}.reic-board-heading{align-items:flex-start}}
+@media(max-width:360px){.reic-board-apps{grid-template-columns:minmax(0,1fr)}}
