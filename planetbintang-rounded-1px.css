@@ -1,0 +1,17 @@
+/* PlanetBintang — shared 1px rounded control and card system */
+:root{--pb-ui-radius:1px}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item,
+.card,[class*="card"],[class*="tile"],[class*="panel"],[class*="modal"],[class*="window"],
+.metric,.service,.repo-item,.file-tile,.file-card,.menu-item,.common-site-menu-card,
+.fm-github-repo-card,.vm-home-card,.home-ai-card,.desktop-app-card,.app-card,
+.topbar-search,.search-box,.toolbar,.dashboard-card,.system-card,.feature-card){
+  border-radius:1px!important
+}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item){
+  border-radius:1px!important
+}
+:where(button,[role="button"],a, input,select,textarea):focus-visible{
+  outline-offset:2px
+}
