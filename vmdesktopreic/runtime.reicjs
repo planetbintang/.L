@@ -165,7 +165,7 @@ function localHostBase(){return (localStorage.getItem('pb-reic-local-host')||'ht
 async function loadRepos(w){
  const list=$('[data-repo-list]',w),state=$('[data-repo-status]',w),search=$('[data-repo-search]',w);
  if(!list||!state)return;
- const render=(arr)=>{list.replaceChildren();arr.forEach(repo=>{
+ const render=(arr)=>{list.replaceChildren();(Array.isArray(arr)?arr:[]).forEach(repo=>{
   const card=document.createElement('article');card.className='reic-repo-card';
   const a=document.createElement('a');a.href=repo.html_url;a.target='_blank';a.rel='noopener';a.textContent=repo.name+' ↗';
   const meta=document.createElement('small');meta.textContent=(repo.private?'PRIVAT':'PUBLIK')+' · '+(repo.default_branch||'main')+' · '+(repo.language||'Repositori');
@@ -212,7 +212,7 @@ async function loadRepoTree(w,repo,path=''){
   const head=document.createElement('div');head.className='reic-tree-head';
   const back=document.createElement('button');back.textContent='← Kembali ke repositori';back.onclick=()=>loadRepos(w);
   const label=document.createElement('strong');label.textContent=repo.name+'/'+path;head.append(back,label);list.append(head);
-  entries.forEach(entry=>{
+  (Array.isArray(entries)?entries:[]).forEach(entry=>{
    const row=document.createElement('article');row.className='reic-tree-row';
    const b=document.createElement('button');b.textContent=(entry.type==='dir'?'📁 ':'▤ ')+entry.name;
    b.onclick=()=>entry.type==='dir'?loadRepoTree(w,repo,entry.path):openRepoFile(w,repo,entry);
@@ -263,7 +263,7 @@ function wireHostLocal(w){
  $('[data-host-storage]',w).onclick=async()=>{
   if(!await connect())return;
   try{const r=await fetch(base()+'/api/reic/storage?path=.');const d=await r.json();if(!r.ok)throw new Error(d.error||'HTTP '+r.status);
-   storage.replaceChildren();d.entries.forEach(item=>{const row=document.createElement('article');row.className='reic-tree-row';row.textContent=(item.type==='directory'?'📁 ':'▤ ')+item.name+' · '+item.size+' byte';storage.append(row);});
+   storage.replaceChildren();const entries=Array.isArray(d.entries)?d.entries:[];entries.forEach(item=>{const row=document.createElement('article');row.className='reic-tree-row';row.textContent=(item.type==='directory'?'📁 ':'▤ ')+item.name+' · '+item.size+' byte';storage.append(row);});
    status.textContent='Penyimpanan lokal: '+d.entries.length+' item pada '+d.root;
   }catch(e){status.textContent='Penyimpanan tidak tersedia: '+e.message;}
  };
