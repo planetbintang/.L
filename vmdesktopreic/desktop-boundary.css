@@ -1,51 +1,14 @@
-/* Desktop boundary: one left launcher, all UI stays inside the desktop canvas. */
+/* VMDESKTOPREIC — tampilan layar minimal: kolom pencarian + tombol. */
 html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
 body{overscroll-behavior:none}
 .universe{width:100%;height:100svh;min-height:0!important;max-height:100svh;overflow:hidden!important;display:block}
-.desktop-stage{
- position:relative!important;display:grid!important;
- width:100%;height:100svh!important;min-height:0!important;max-height:100svh!important;
- box-sizing:border-box!important;
- grid-template-columns:clamp(54px,7vw,92px) minmax(0,1fr)!important;
- grid-template-rows:minmax(0,1fr)!important;
- gap:clamp(6px,1.2vw,16px)!important;
- padding:72px clamp(8px,2vw,24px) 14px!important;
- overflow:hidden!important;isolation:isolate;contain:layout paint;
-}
-.desktop-stage>*{min-width:0;min-height:0;box-sizing:border-box}
-.desktop-search{top:12px!important;left:50%!important;width:min(560px,calc(100% - 110px))!important;max-width:calc(100% - 110px)!important}
-.desktop-stage>.launcher{grid-column:1;grid-row:1;align-self:stretch;justify-self:stretch;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
-.desktop-stage>.launcher::-webkit-scrollbar{display:none}
-.desktop-stage>.workspace{grid-column:2;grid-row:1;width:100%;height:100%;min-width:0;min-height:0;padding:0!important;overflow:hidden}
-.workspace>.window{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;position:relative!important;inset:auto!important;overflow:hidden!important}
-#apps{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:hidden!important;clip-path:inset(0);contain:strict;z-index:20!important}
-#apps .reic-app-window{
- box-sizing:border-box!important;min-width:0!important;min-height:0!important;
- max-width:calc(100% - 16px)!important;max-height:calc(100% - 16px)!important;
- overflow:hidden!important;
-}
-#apps .reic-app-window.is-maximized{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:auto!important}
-#apps .reic-app-content{min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;overflow:auto!important}
-#file-window{box-sizing:border-box!important;max-width:100%!important;max-height:100%!important}
-#file-window .rm-overlay-root{position:absolute!important;inset:0!important;max-width:100%!important;max-height:100%!important;overflow:hidden!important}
-#file-window .rm-dialog{position:absolute!important;inset:0!important;max-width:100%!important;max-height:100%!important;overflow:auto!important}
-#file-window .rm-dialog section{box-sizing:border-box;max-width:100%!important;max-height:100%!important;overflow:auto}
-#file-window .rm-context{position:absolute!important;max-width:calc(100% - 8px)!important;max-height:calc(100% - 8px)!important;overflow:auto!important}
-.reic-shell,.reic-taskbar,.reic-quick-panel,.reic-start-panel{max-width:100%!important}
-.reic-shell{position:absolute!important;inset:0!important;overflow:hidden!important;contain:layout paint}
-.reic-taskbar{display:none!important}
-@media(max-width:650px){
- .desktop-stage{grid-template-columns:46px minmax(0,1fr)!important;gap:5px!important;padding:64px 5px 7px!important}
- .desktop-search{top:9px!important;width:calc(100% - 76px)!important;max-width:calc(100% - 76px)!important;min-height:42px!important}
- .desktop-stage>.launcher{gap:5px!important}
- .desktop-stage>.launcher button{width:100%;min-height:46px!important;padding:3px 1px!important}
- .desktop-stage>.launcher small{font-size:7px!important}
- .workspace>.window{height:100%!important;width:100%!important}
- #apps .reic-app-window{max-width:calc(100% - 8px)!important;max-height:calc(100% - 8px)!important}
- #apps .reic-app-window.is-maximized{left:4px!important;top:4px!important;right:4px!important;bottom:4px!important}
-}
-@media(max-height:520px) and (orientation:landscape){
- .desktop-stage{padding-top:58px!important}
- .desktop-stage>.launcher{gap:3px!important}
- .desktop-stage>.launcher button{min-height:38px!important}
-}
+.desktop-stage{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:0!important;width:100%;height:100svh!important;min-height:0!important;max-height:100svh!important;padding:12px!important;box-sizing:border-box!important;overflow:hidden!important;isolation:isolate;contain:layout paint}
+.desktop-stage>*{display:none!important}
+.desktop-stage>.desktop-search{display:flex!important;position:relative!important;inset:auto!important;top:auto!important;left:auto!important;transform:none!important;grid-column:1;grid-row:1;align-self:center!important;justify-self:center!important;align-items:center;gap:10px;width:min(640px,100%)!important;max-width:640px!important;min-height:54px;margin:0!important;padding:7px 8px 7px 16px;border:1px solid rgba(115,190,255,.72);border-radius:4px;background:rgba(4,22,54,.9);box-shadow:0 10px 34px rgba(0,0,0,.25),0 0 22px rgba(25,143,255,.16);z-index:2}
+.desktop-search>span{flex:0 0 auto;color:#9bdcff;font-size:25px;line-height:1}
+.desktop-search input{flex:1 1 auto;min-width:0;width:100%;height:40px;padding:0 8px;border:0;outline:0;background:transparent;color:#f4faff;font:500 15px/1.3 inherit}
+.desktop-search input::placeholder{color:#a9c6e2;opacity:1}
+.desktop-search button{flex:0 0 auto;min-width:94px;height:40px;padding:0 18px;border:1px solid #69baff;border-radius:3px;background:linear-gradient(135deg,#167bd1,#0752a3);color:#fff;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.desktop-search button:hover,.desktop-search button:focus-visible{filter:brightness(1.16);outline:2px solid #b8e5ff;outline-offset:2px}
+.desktop-stage:before,.desktop-stage:after{display:none!important}
+@media(max-width:520px){.desktop-stage{padding:12px!important}.desktop-stage>.desktop-search{gap:6px;min-height:50px;padding:6px 6px 6px 11px}.desktop-search input{font-size:13px}.desktop-search button{min-width:76px;height:38px;padding:0 11px;font-size:12px}}
