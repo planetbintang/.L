@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "GEN-129",
+  "name": "security-09",
+  "domain": "security",
+  "responsibility": "secret scanning and supply-chain controls; specialization 9",
+  "input": {
+    "repository": "owner/name",
+    "branch": "string",
+    "event": "push|dispatch|manual"
+  },
+  "output": {
+    "status": "ok|warning|blocked|error",
+    "evidence": "audit-record"
+  },
+  "api": [
+    "validate(input)",
+    "plan(input)",
+    "execute(plan,authorization)"
+  ],
+  "safety": {
+    "leastPrivilege": true,
+    "idempotent": true,
+    "writeRequiresAuthorization": true,
+    "neverExposeSecrets": true
+  },
+  "tests": [
+    "valid-input",
+    "invalid-input",
+    "duplicate-event",
+    "unauthorized-write",
+    "api-failure"
+  ],
+  "implementationStatus": "contract-defined; implementation requires reviewed development",
+  "meaningfulLineTarget": 5000
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "GEN-116",
+  "name": "observability-06",
+  "domain": "observability",
+  "responsibility": "health, metrics and alerts; specialization 6",
+  "input": {
+    "repository": "owner/name",
+    "branch": "string",
+    "event": "push|dispatch|manual"
+  },
+  "output": {
+    "status": "ok|warning|blocked|error",
+    "evidence": "audit-record"
+  },
+  "api": [
+    "validate(input)",
+    "plan(input)",
+    "execute(plan,authorization)"
+  ],
+  "safety": {
+    "leastPrivilege": true,
+    "idempotent": true,
+    "writeRequiresAuthorization": true,
+    "neverExposeSecrets": true
+  },
+  "tests": [
+    "valid-input",
+    "invalid-input",
+    "duplicate-event",
+    "unauthorized-write",
+    "api-failure"
+  ],
+  "implementationStatus": "contract-defined; implementation requires reviewed development",
+  "meaningfulLineTarget": 5000
+}

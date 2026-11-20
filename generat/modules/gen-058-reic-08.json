@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "GEN-058",
+  "name": "reic-08",
+  "domain": "reic",
+  "responsibility": "syntax and module-contract validation; specialization 8",
+  "input": {
+    "repository": "owner/name",
+    "branch": "string",
+    "event": "push|dispatch|manual"
+  },
+  "output": {
+    "status": "ok|warning|blocked|error",
+    "evidence": "audit-record"
+  },
+  "api": [
+    "validate(input)",
+    "plan(input)",
+    "execute(plan,authorization)"
+  ],
+  "safety": {
+    "leastPrivilege": true,
+    "idempotent": true,
+    "writeRequiresAuthorization": true,
+    "neverExposeSecrets": true
+  },
+  "tests": [
+    "valid-input",
+    "invalid-input",
+    "duplicate-event",
+    "unauthorized-write",
+    "api-failure"
+  ],
+  "implementationStatus": "contract-defined; implementation requires reviewed development",
+  "meaningfulLineTarget": 5000
+}
