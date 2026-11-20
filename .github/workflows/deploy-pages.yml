@@ -32,7 +32,9 @@ jobs:
       - name: Build and verify browser pages from canonical REIC files
         run: python3 scripts/build-reic-pages.py
 
-      - name: Apply shared CARTON design to every HTML page\n        run: python3 scripts/apply-carton-theme.py\n\n      - name: Build privacy-minimal snapshot freshness status
+      - name: Apply shared CARTON design to every HTML page
+        run: python3 scripts/apply-carton-theme.py
+
         run: python3 scripts/build-public-monitor-status.py
 
       - name: Validate live monitor and required static route outputs
