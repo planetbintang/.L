@@ -57,6 +57,43 @@ html,body{background:#edf4fc;color:#102747}
 @media(max-width:1100px){#suiteCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#suiteCards{grid-template-columns:repeat(2,minmax(0,1fr))}#suiteFrame{min-height:70vh}}
 @media(max-width:430px){#suiteCards{grid-template-columns:1fr}}
+
+/* VendorDomain Workspace — fill the application viewport beside the sidebar,
+   directly below the site's top navigation. */
+@media (min-width:761px){
+  .app{min-height:100dvh;height:100dvh;grid-template-columns:252px minmax(0,1fr);overflow:hidden}
+  .sidebar{height:100dvh;min-height:0;top:0}
+  .main{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{flex:0 0 68px;height:68px;min-height:68px;z-index:20}
+  .main:has(#suiteworkspace.active) .content{
+    flex:1 1 auto;min-height:0;height:calc(100dvh - 68px);
+    max-width:none;width:100%;display:flex;flex-direction:column;
+    overflow:hidden;padding:12px 16px 14px;
+  }
+  .main:has(#suiteworkspace.active) #suiteworkspace.view.active{
+    display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:10px;
+  }
+  #suiteworkspace .pagehead{flex:0 0 auto;margin:0;align-items:center}
+  #suiteworkspace .pagehead h1{font-size:20px;margin:2px 0}
+  #suiteworkspace .pagehead p{font-size:10px}
+  #suiteCards{flex:0 0 auto;gap:8px}
+  #suiteCards .quick{min-height:66px;padding:9px 11px}
+  #suiteCards .quick span{font-size:9px}
+  #suiteworkspace>section.panel{
+    display:flex;flex:1 1 auto;flex-direction:column;
+    min-height:0;margin:0!important;padding:0!important;overflow:hidden;
+  }
+  #suiteworkspace>section.panel>.panel-head{flex:0 0 auto;padding:10px 14px!important}
+  #suiteFrame{
+    display:block;width:100%;height:100%!important;min-height:0!important;
+    flex:1 1 auto;border:0;background:#fff;
+  }
+  #suiteEmpty{flex:1 1 auto;display:grid;place-items:center;min-height:0}
+}
+@media (max-width:760px){
+  #suiteworkspace>section.panel{min-height:72vh}
+  #suiteFrame{width:100%;height:72vh!important;min-height:520px!important}
+}
 </style><link rel="stylesheet" href="../../vmdesktopreic/planetbintang-system-core.reicss?v=1.0.0">  <link rel="stylesheet" href="../../planetbintang-rounded-1px.css?v=20261120-radius-1px">
 </head>
 <body>
