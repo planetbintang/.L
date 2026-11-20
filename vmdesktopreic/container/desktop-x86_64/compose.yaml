@@ -1,0 +1,21 @@
+services:
+  planetbintang-reic-desktop:
+    platform: linux/amd64
+    build:
+      context: ../..
+      dockerfile: container/desktop-x86_64/Dockerfile
+    image: planetbintang/reic-desktop:amd64
+    container_name: planetbintang-reic-desktop
+    ports:
+      - "8788:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

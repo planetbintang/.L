@@ -1,0 +1,27 @@
+{
+  "schema": "planetbintang.reic.container-runtime.v1",
+  "name": "PlanetBintang REIC Desktop",
+  "architecture": "x86_64",
+  "platform": "linux/amd64",
+  "runtime": "container",
+  "entrypoint": "nginx -g 'daemon off;'",
+  "bootloader": {
+    "mode": "container-startup-contract",
+    "note": "Containers use the host kernel and do not contain a BIOS/UEFI bootloader.",
+    "startupOrder": ["filesystem", "nginx", "healthcheck"]
+  },
+  "filesystem": {
+    "/usr/share/nginx/html": "VMDESKTOPREIC source tree",
+    "/etc/nginx/conf.d/default.conf": "Nginx serving contract",
+    "/healthz": "runtime health endpoint"
+  },
+  "network": {
+    "containerPort": 80,
+    "publishedPort": 8788,
+    "publicExposure": false
+  },
+  "secrets": {
+    "browserTokens": false,
+    "githubToken": "server-only; not included"
+  }
+}
