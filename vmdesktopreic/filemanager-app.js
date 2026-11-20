@@ -26,10 +26,11 @@
    const response=await fetch('./'+manifest.view,{cache:'force-cache'});if(!response.ok)throw Error(manifest.view+' HTTP '+response.status);
    const source=await response.text(),a=source.indexOf('<section'),b=source.lastIndexOf('</section>');
    if(a<0||b<a)throw Error('Bagian aplikasi REIC tidak ditemukan');
-   host.innerHTML=source.slice(a,b+10);
-   await new Promise((resolve,reject)=>{if(window.initPlanetFileManager)return resolve();const s=document.createElement('script');s.src='./'+manifest.engine+'?v=20261108-repository-browser-1';s.onload=resolve;s.onerror=()=>reject(Error(manifest.engine+' gagal dimuat'));document.body.append(s);});
-   window.initPlanetFileManager('Beranda File');
-   loaded=true;say('FILEMANAGER MOUNTED · STORAGE LOKAL');
+	   host.innerHTML=source.slice(a,b+10);
+	   await new Promise((resolve,reject)=>{if(window.initPlanetFileManager)return resolve();const s=document.createElement('script');s.src='./'+manifest.engine+'?v=20261108-repository-browser-1';s.onload=resolve;s.onerror=()=>reject(Error(manifest.engine+' gagal dimuat'));document.body.append(s);});
+	  window.initPlanetFileManager('Beranda File');
+	  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./filemanajer/boot-image-ui.reicjs?v=20261120-virtual-image-fs-1';s.onload=resolve;s.onerror=()=>reject(Error('Virtual filesystem boot/image/ISO gagal dimuat'));document.body.append(s);});
+	  loaded=true;say('FILEMANAGER MOUNTED · STORAGE LOKAL');
   }catch(e){host.innerHTML='<p class="pfm-error">'+esc(e.message)+'</p>';say('LOAD ERROR · '+e.message);}
  }
  function open(){win.hidden=false;win.classList.add('is-open');load();say('APLIKASI DIBUKA');}

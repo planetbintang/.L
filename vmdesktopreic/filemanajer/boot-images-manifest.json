@@ -1,0 +1,30 @@
+{
+  "schema": "planetbintang.vmdesktopreic.virtual-image-filesystem.v1",
+  "title": "PLANETBINTANG BOOTLOADER / IMAGE / ISO",
+  "materialization": "lazy-on-preview-or-export",
+  "physicalFiles": 0,
+  "pageSize": 100,
+  "sources": [
+    {
+      "id": "bootloader",
+      "label": "BOOTLOADER",
+      "artifact": "planetbintang-bootloader",
+      "virtualNodes": 1000000,
+      "description": "Slot metadata bootloader virtual; bukan sektor boot fisik."
+    },
+    {
+      "id": "image",
+      "label": "IMAGE",
+      "artifact": "planetbintang-filesystem-image",
+      "virtualNodes": 5000000,
+      "description": "Slot filesystem image virtual yang dibangkitkan saat dibuka."
+    },
+    {
+      "id": "iso",
+      "label": "ISO",
+      "artifact": "appmanusim-planetbintang-bootable-amd64.iso",
+      "virtualNodes": 10000000,
+      "description": "Slot katalog ISO virtual; artifact nyata tetap ditampilkan sebagai metadata."
+    }
+  ]
+}
