@@ -1,0 +1,28 @@
+{
+  "schema": "planetbintang.reic.web-vm-integration.v1",
+  "desktop": "vmdesktopreic",
+  "repository": "https://github.com/planetbintang/.L",
+  "branch": "io",
+  "pages": {
+    "url": "https://planetbintang.github.io/.L/vmdesktopreic/",
+    "mode": "static-web-desktop",
+    "vmExecution": false,
+    "containerExecution": false
+  },
+  "container": {
+    "image": "planetbintang/reic-desktop:amd64",
+    "platform": "linux/amd64",
+    "localUrl": "http://127.0.0.1:8788/",
+    "healthUrl": "http://127.0.0.1:8788/healthz"
+  },
+  "localIntegration": {
+    "rootPath": "/planetbintang/.L/",
+    "projectPath": "/planetbintang/.L/:/hKAh5FGQG7INsb3RvfG74W/",
+    "policy": "paths are host-local references and are not exposed by GitHub Pages"
+  },
+  "boot": {
+    "iso": "appmanusim-planetbintang-bootable-amd64.iso",
+    "container": "host-kernel-startup-contract",
+    "pages": "browser-runtime-only"
+  }
+}
