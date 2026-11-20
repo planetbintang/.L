@@ -1,5 +1,5 @@
-/* PlanetBintang — shared 1px rounded control, card and window system.
-   High-specificity selectors intentionally override legacy square-corner rules. */
+/* PlanetBintang — global 1px rounded control and card system.
+   Load this stylesheet last on each standalone application entry point. */
 :root{--pb-ui-radius:1px}
 html body :is(
   button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
@@ -9,13 +9,23 @@ html body :is(
   .fm-github-repo-card,.vm-home-card,.home-ai-card,.desktop-app-card,.app-card,
   .topbar-search,.search-box,.toolbar,.dashboard-card,.system-card,.feature-card,
   .vm-home-showcase,.hero-main,.hero-side,.vd-stack-block,.vd-stack-overview,
-  .vd-frame-wrap,.vd-welcome,.reic-app-window,.reic-board-group,.reic-board-app
-){
-  border-radius:1px!important;
-}
+  .vd-frame-wrap,.vd-welcome,.reic-app-window,.reic-board-group,.reic-board-app,
+  .module,.metric-icon,.iconbtn,.userbtn,.navbtn,.module-head,.global-search input,
+  .panel,.widget,.summary,.stat,.stat-card,.service-card,.product-card,.repo-card,
+  .application-card,.launcher-card,.workspace-card,.content-card,.list-card
+){border-radius:1px!important}
 html body :is(
   button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
   .button,.btn,.text-button,.repo-action,.nav-button,.app-launcher,.launcher-item,
   input,select,textarea
 ){border-radius:1px!important}
+html body :is(
+  .card,[class*="card"],[class*="tile"],[class*="panel"],[class*="modal"],[class*="window"],
+  .metric,.service,.repo-item,.file-tile,.file-card,.common-site-menu-card,
+  .fm-github-repo-card,.vm-home-card,.home-ai-card,.desktop-app-card,.app-card,
+  .dashboard-card,.system-card,.feature-card,.hero-main,.hero-side,.vd-stack-block,
+  .vd-stack-overview,.vd-frame-wrap,.vd-welcome,.reic-app-window,.reic-board-group,
+  .reic-board-app,.widget,.summary,.stat,.service-card,.product-card,.repo-card,
+  .application-card,.launcher-card,.workspace-card,.content-card,.list-card
+){overflow-wrap:anywhere}
 :where(button,[role="button"],a,input,select,textarea):focus-visible{outline-offset:2px}
