@@ -1,6 +1,15 @@
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const stage=$('.desktop-stage'),apps=$('#apps'),fileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');
+const stage=$('.desktop-stage');
+/* The current VMDESKTOPREIC page is a search + application-board surface.
+   Create the window layer on demand instead of assuming the legacy File Manager DOM exists. */
+if(stage&&!$('#apps',stage)){
+ const host=document.createElement('div');
+ host.id='apps';
+ host.setAttribute('aria-label','Jendela aplikasi VMDESKTOPREIC');
+ stage.append(host);
+}
+const apps=$('#apps',stage),fileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');
 const OWNER='planetbintang',API='https://api.github.com';
 let currentPath='Beranda',searchTerm='',pendingSearchQuery='',repoCache=null,repoBusy=false,treeCache=new Map(),windowZ=20;
 let APP_CATALOG=null,APP_BY_NAME=new Map(),APP_CATALOG_PROMISE=null;
@@ -94,7 +103,7 @@ function wireWindow(w){
  });
 }
 function openApp(name){
- if(name==='File Manager'){fileWindow.hidden=false;return;}
+ if(name==='File Manager'){if(fileWindow){fileWindow.hidden=false;return;}const w=makeWindow(name,iconFor(name),appContent(name));loadRepos(w);return;}
  const body=appContent(name);const w=makeWindow(name,APP_BY_NAME.get(name)?.icon||iconFor(name),body);if(name==='Galeri'){const target=$('[data-reic-desktop-designs]',w);if(window.REICDesktopDesigns&&target)window.REICDesktopDesigns.mount(target);}
  if(name==='Aplikasi'){w.classList.add('reic-app-catalog-window');wireAppCatalog(w);}else if(APP_BY_NAME.has(name))wireApplication(w,APP_BY_NAME.get(name));
  if(name==='REIC Explorer'||name==='File Manager')loadRepos(w);
@@ -391,6 +400,13 @@ function wireFileManager(){
  window.addEventListener('resize',()=>{$$('.reic-app-window',apps).forEach(w=>{if(w.classList.contains('is-maximized')){w.style.left='6px';w.style.top='6px';w.style.width='calc(100% - 12px)';w.style.height='calc(100% - 12px)';}else{const maxX=Math.max(0,apps.clientWidth-w.offsetWidth),maxY=Math.max(0,apps.clientHeight-w.offsetHeight);w.style.left=Math.min(parseFloat(w.style.left)||0,maxX)+'px';w.style.top=Math.min(parseFloat(w.style.top)||0,maxY)+'px';}});});
 }
 function updateClock(){const el=$('#clock');if(el)el.textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'}).format(new Date());}
+/* Route system-board and launcher custom events through the same application runtime. */
+document.addEventListener('reic:launch',event=>{
+ const requested=String(event.detail?.name||'').trim();
+ if(!requested)return;
+ const aliases={'OS MEDIA VM':'List Blok','REIC Browser':'Browser','File Manager Pro':'File Manager','REIC Explorer Pro':'REIC Explorer'};
+ openApp(aliases[requested]||requested);
+});
 wireFileManager();wireLauncher();updateClock();setInterval(updateClock,30000);window.PB_BIOS_AUTH?.boot();
 window.PB_REIC={version:'3.0',coreVersion:'1.0.0',kernelVersion:'1.0.0',repositoryOwner:OWNER,githubAPI:'authenticated-local-proxy-with-public-fallback',io:REIC_IO,openApp,openApplication:openApp,loadApplicationCatalog,installApplicationPackage,refreshRepositories:()=>{repoCache=null;},desktopBounds:()=>apps.getBoundingClientRect(),localHost:()=>localHostBase()};
 })();
