@@ -1,4 +1,5 @@
 (()=>{'use strict';
+const REIC_IO=window.REIC_IO;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const stage=$('.desktop-stage');
 /* The current VMDESKTOPREIC page is a search + application-board surface.

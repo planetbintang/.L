@@ -69,11 +69,11 @@ const api={
   return api;
  }
 };
-window.REIC=Object.assign(window.REIC||{},api);
-window.REIC.ready=api.boot({
- styles:['./system.reicss','./runtime.reicss','./infrastruktur.reicss'],
- scripts:['./runtime.reicjs','./infrastruktur.reicjs']
-}).catch(error=>{
+	window.REIC=Object.assign(window.REIC||{},api);
+	window.REIC.ready=api.boot({
+	 styles:['./system.reicss','./runtime.reicss','./infrastruktur.reicss'],
+	 scripts:['./reic-io-adapter.js','./runtime.reicjs','./infrastruktur.reicjs']
+	}).catch(error=>{
  console.error(error);
  const notice=document.createElement('div');
  notice.setAttribute('role','alert');
