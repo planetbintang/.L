@@ -19,11 +19,11 @@ for path in ROOT.rglob("*.html"):
         continue
     if "data-pb-carton-global" in source:
         continue
-    match = re.search(r"</head\\s*>", source, flags=re.IGNORECASE)
+    match = re.search(r"</head\s*>", source, flags=re.IGNORECASE)
     if not match:
         skipped += 1
         continue
-    source = source[:match.start()] + "  " + TAG + "\\n" + source[match.start():]
+    source = source[:match.start()] + "  " + TAG + "\n" + source[match.start():]
     path.write_text(source, encoding="utf-8")
     updated += 1
 
