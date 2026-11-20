@@ -40,23 +40,34 @@ jobs:
           GH_TOKEN: ${{ secrets.PLANETBINTANG_GH_TOKEN || github.token }}
         run: node scripts/build-rile-index.mjs
       - name: Commit refreshed RILE data when changed
+        env:
+          GITHUB_OWNER: planetbintang
+          KNOWN_PRIVATE_REPOSITORIES: "41"
+          GH_TOKEN: ${{ secrets.PLANETBINTANG_GH_TOKEN || github.token }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rile/data/index.json
-          if git diff --cached --quiet; then
-            echo "RILE index unchanged"
-          else
+          for attempt in 1 2 3; do
+            git add rile/data/index.json
+            if git diff --cached --quiet; then
+              echo "RILE index unchanged"
+              exit 0
+            fi
             git commit -m "chore(rile): refresh live workflow index"
-            for attempt in 1 2 3; do
-              git fetch origin io
-              git rebase origin/io
+            git fetch origin io
+            if git rebase origin/io; then
               if git push origin HEAD:io; then
                 exit 0
               fi
-              echo "Push attempt $attempt raced with another PlanetBintang commit; retrying."
-              sleep 3
-            done
-            echo "Could not publish RILE data after three attempts."
-            exit 1
-          fi
+            else
+              echo "Rebase conflict detected; rebuilding RILE index from the newest io branch."
+              git rebase --abort || true
+              git reset --hard origin/io
+              node scripts/build-rile-index.mjs
+            fi
+            echo "Publish attempt $attempt raced with another PlanetBintang commit; retrying."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish RILE data after three attempts."
+          exit 1
