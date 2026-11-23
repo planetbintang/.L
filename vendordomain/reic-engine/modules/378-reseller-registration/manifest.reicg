@@ -1,0 +1,28 @@
+{
+  "format": "VENDORDOMAIN-REIC-MODULE",
+  "version": "1.0.0",
+  "id": 378,
+  "name": "Reseller Registration",
+  "slug": "reseller-registration",
+  "function": "Menerima permohonan pendaftaran reseller dan data organisasi.",
+  "category": "Reseller & Partner",
+  "files": [
+    "index.reic",
+    "view.reic",
+    "layout.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "security": {
+    "tenantIsolation": true,
+    "denyByDefault": true,
+    "providerGated": true,
+    "approvalRequired": true,
+    "auditRequired": true
+  }
+}
