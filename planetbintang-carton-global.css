@@ -1,4 +1,4 @@
-/* PlanetBintang CARTON — shared visual system for every published HTML view. */
+/* PlanetBintang CARTON — shared illustrated visual system for every published HTML view. */
 :root{
   color-scheme:light;
   --pb-carton-ink:#173b67;
@@ -11,21 +11,39 @@
   --pb-carton-paper:#f5fbff;
   --pb-carton-line:rgba(255,255,255,.9);
   --pb-carton-shadow:0 10px 26px rgba(34,91,150,.15);
-  --pb-carton-radius:14px;
+  --pb-carton-radius:12px;
 }
 html{scroll-behavior:smooth}
 body{
   color:var(--pb-carton-ink);
-  background-color:#dff2ff;
+  background-color:#e4f4ff;
   background-image:
-    radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.78),transparent 27%),
-    radial-gradient(ellipse at 92% 14%,rgba(255,220,241,.55),transparent 25%),
-    radial-gradient(ellipse at 78% 92%,rgba(190,239,255,.72),transparent 30%),
-    linear-gradient(145deg,#d7f0ff 0%,#e9e4ff 58%,#dcf8ed 100%);
+    radial-gradient(ellipse at 8% 9%,rgba(255,255,255,.94) 0 5%,transparent 25%),
+    radial-gradient(ellipse at 92% 12%,rgba(255,215,237,.68),transparent 24%),
+    radial-gradient(ellipse at 82% 88%,rgba(190,239,255,.78),transparent 28%),
+    radial-gradient(ellipse at 14% 88%,rgba(204,248,224,.72),transparent 25%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 18px),
+    linear-gradient(145deg,#d7f0ff 0%,#eee7ff 52%,#dcf8ed 100%);
   background-attachment:fixed;
 }
+/* Soft cartoon-like color fields: decorative only, never cover content. */
+body::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    radial-gradient(circle at 7% 28%,#fff 0 5px,transparent 6px),
+    radial-gradient(circle at 11% 32%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 88% 35%,#fff 0 6px,transparent 7px),
+    radial-gradient(circle at 92% 39%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 72% 8%,rgba(255,255,255,.8) 0 2px,transparent 3px);
+  background-size:190px 170px,190px 170px,230px 190px,230px 190px,150px 140px;
+}
 :where(header,.header,.topbar,.navbar,.site-header,.app-header,.main-header,[role="banner"]){
-  border-color:rgba(255,255,255,.72);
+  border-color:rgba(255,255,255,.78);
 }
 :where(nav,.nav,.navbar,.topbar,.sidebar,.app-sidebar,[role="navigation"]){
   scrollbar-width:thin;
@@ -35,36 +53,36 @@ body{
   box-shadow:0 7px 20px rgba(34,91,150,.13);
 }
 :where(.card,.panel,.tile,.metric-card,.stat-card,.widget,.module-card,.feature-card,.dashboard-card,.content-card,.surface,.modal,.dialog,.window,.workspace-panel,.section-card){
-  border:1px solid rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.9);
   border-radius:var(--pb-carton-radius);
-  box-shadow:var(--pb-carton-shadow),inset 0 1px 0 rgba(255,255,255,.72);
+  box-shadow:var(--pb-carton-shadow),inset 0 1px 0 rgba(255,255,255,.78);
 }
 :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn){
-  border-radius:9px;
+  border-radius:8px;
   transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
 }
 :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn):not(:disabled){
-  box-shadow:0 3px 0 rgba(52,123,182,.25),0 5px 12px rgba(48,112,174,.12);
+  box-shadow:0 3px 0 rgba(52,123,182,.22),0 5px 12px rgba(48,112,174,.12);
 }
 :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn):not(:disabled):hover{
   filter:brightness(1.045);transform:translateY(-1px);
 }
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
-  border-radius:8px;
+  border-radius:7px;
   border-color:#b5d9f3;
   box-shadow:inset 0 1px 3px rgba(46,105,157,.06);
 }
 :where(a){text-underline-offset:3px}
-:where(table){border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:10px}
+:where(table){border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:9px}
 :where(th){background:rgba(187,226,250,.48)}
-:where(code,pre,kbd,samp){border-radius:6px}
+:where(code,pre,kbd,samp){border-radius:5px}
 :where(img,video,canvas,iframe){max-width:100%}
 :where(:focus-visible){outline:2px solid #267fbd;outline-offset:3px}
 ::selection{background:#b8e5ff;color:#123b61}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#9bd7f8,#c6b8f5);border:2px solid transparent;border-radius:99px;background-clip:padding-box}
 @media(max-width:760px){
-  :root{--pb-carton-radius:11px}
+  :root{--pb-carton-radius:10px}
   body{background-attachment:scroll}
   :where(button,.button,[role="button"],.btn){min-height:38px}
 }
