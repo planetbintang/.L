@@ -1,9 +1,9 @@
 name: Deploy Planetbintang REIC to GitHub Pages
 
 on:
-  push:
-    branches:
-      - io
+  # Production pushes are coordinated by workflow-center.yml, which runs
+  # preflight once and then calls this workflow. Keeping push here would
+  # launch a duplicate Pages deployment and cancel it via shared concurrency.
   workflow_dispatch:
   workflow_call:
 
