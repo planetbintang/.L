@@ -34,6 +34,24 @@ def reic_source_for(output: Path) -> Path:
     return output.with_suffix(".reic")
 
 
+CARTON_INJECTION = (
+    b'  <link rel="stylesheet" href="/.L/planetbintang-carton-global.css?v=20261120-carton-global-v1" data-pb-carton-global="true">\n'
+)
+
+
+def matches_canonical_reic(source: Path, output: Path) -> bool:
+    """Allow only the known shared CARTON link added after REIC compilation."""
+    source_bytes = source.read_bytes()
+    output_bytes = output.read_bytes()
+    if CARTON_INJECTION in source_bytes:
+        return output_bytes == source_bytes
+    if CARTON_INJECTION in output_bytes:
+        if output_bytes.count(CARTON_INJECTION) != 1:
+            return False
+        output_bytes = output_bytes.replace(CARTON_INJECTION, b"", 1)
+    return output_bytes == source_bytes
+
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--require-output", action="store_true",
                     help="require published index.html outputs, as in the Pages build")
@@ -133,8 +151,8 @@ require('href="../data/repositories.json"' not in media_source and
         'href="./planetbintang-system.json"' not in media_source,
         "Media Root must withhold raw repository manifest links pending privacy review")
 if (ROOT / "media/index.html").is_file():
-    require((ROOT / "media/index.reic").read_bytes() == (ROOT / "media/index.html").read_bytes(),
-            "Media Root HTML must match its canonical REIC source")
+    require(matches_canonical_reic(ROOT / "media/index.reic", ROOT / "media/index.html"),
+            "Media Root HTML must match its canonical REIC source apart from the shared CARTON stylesheet")
 
 if args.require_output:
     for relative in (
@@ -150,8 +168,8 @@ if args.require_output:
         require(source_path.is_file() and target_path.is_file(),
                 f"REIC route output missing: {relative}")
         if source_path.is_file() and target_path.is_file():
-            require(source_path.read_bytes() == target_path.read_bytes(),
-                    f"REIC output differs from canonical source: {relative}")
+            require(matches_canonical_reic(source_path, target_path),
+                    f"REIC output differs from canonical source (excluding the shared CARTON stylesheet): {relative}")
 
 if errors:
     print("Live monitor validation failed:", file=sys.stderr)
