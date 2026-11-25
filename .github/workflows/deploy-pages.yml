@@ -24,8 +24,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout Planetbintang source
+      - name: Checkout exact workflow SHA
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Verify checkout matches workflow SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          expected="${GITHUB_SHA}"
+          test "$actual" = "$expected" || {
+            echo "::error::Pages build checked out $actual but workflow SHA is $expected."
+            exit 1
+          }
+          echo "Verified exact Pages source SHA: $actual"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
