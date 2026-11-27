@@ -62,7 +62,7 @@
 
   function mount() {
     const main = document.querySelector('#file-window .file-main');
-    if (!main || main.querySelector('[data-rilemanajer-capacity]')) return;
+    if (!main || main.querySelector('[data-rilemanajer-capacity]')) return false;
     const status = document.createElement('div');
     status.className = 'rilemanajer-capacity-status';
     status.setAttribute('role', 'status');
@@ -72,9 +72,18 @@
     main.append(status);
     publish();
     refresh();
+    return true;
   }
 
-  window.REICStorageClient = Object.freeze({ refresh, getState: () => ({ ...state }) });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
-  else mount();
+  window.REICStorageClient = Object.freeze({ refresh, mount, getState: () => ({ ...state }) });
+
+  const start = () => {
+    mount();
+    const observer = new MutationObserver(() => mount());
+    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('unload', () => observer.disconnect(), { once: true });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();
