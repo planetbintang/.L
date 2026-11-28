@@ -43,10 +43,9 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-
+        # Do not request repository-level Pages enablement from the workflow token.
+        # The repository Pages site must be enabled administratively once; this job
+        # only configures the build for an already-enabled site.
       - name: Build and verify browser pages from canonical REIC files
         run: python3 scripts/build-reic-pages.py
 
