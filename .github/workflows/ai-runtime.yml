@@ -1,0 +1,73 @@
+name: PlanetBintang AI Script Runtime
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetbintang-ai-runtime
+  cancel-in-progress: false
+
+jobs:
+  run-approved-script:
+    name: Run Hugging Face chat script
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: io
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-runtime/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r ai-runtime/requirements.txt
+
+      - name: Execute approved script
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python ai-runtime/scripts/hf_chat.py 2>&1 | tee ai-runtime-run.log
+
+      - name: Publish output in run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## PlanetBintang AI Runtime"
+            echo ""
+            echo "- Script: `ai-runtime/scripts/hf_chat.py`"
+            echo "- Python: 3.11"
+            echo ""
+            if [ -f ai-runtime-output.txt ]; then
+              echo "### Model response"
+              cat ai-runtime-output.txt
+            elif [ -f ai-runtime-run.log ]; then
+              echo "### Execution log"
+              tail -n 100 ai-runtime-run.log
+            else
+              echo "No output file was produced."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload execution output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetbintang-ai-runtime-output
+          path: |
+            ai-runtime-output.txt
+            ai-runtime-run.log
+          if-no-files-found: ignore
+          retention-days: 7
