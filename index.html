@@ -350,6 +350,53 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
 @media(prefers-reduced-motion:reduce){body:has(.pb-home-hero) .topbar>.main-nav>*{transition:none}}
 </style>
 
+
+    <style id="planetbintang-search-field-button-alignment">
+      /* Samakan tinggi, garis tengah, dan proporsi kolom input dengan tombol kirim. */
+      body:has(.pb-home-hero) :is(.topbar-search,.pb-hero-search,.safari-search-form,.safari-start-form) {
+        display:flex!important;
+        align-items:stretch!important;
+        box-sizing:border-box!important;
+        overflow:hidden;
+      }
+      body:has(.pb-home-hero) :is(.topbar-search,.pb-hero-search,.safari-search-form,.safari-start-form) > input,
+      body:has(.pb-home-hero) :is(.topbar-search,.pb-hero-search,.safari-search-form,.safari-start-form) .home-search-input-wrap {
+        min-width:0;
+        min-height:48px;
+        height:48px;
+        box-sizing:border-box;
+        align-self:stretch;
+      }
+      body:has(.pb-home-hero) :is(.topbar-search,.pb-hero-search,.safari-search-form,.safari-start-form) > button,
+      body:has(.pb-home-hero) :is(.topbar-search,.pb-hero-search,.safari-search-form,.safari-start-form) .home-search-submit {
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        flex:0 0 auto;
+        min-height:48px!important;
+        height:48px!important;
+        box-sizing:border-box!important;
+        margin:0!important;
+        line-height:1!important;
+        white-space:nowrap;
+      }
+      body:has(.pb-home-hero) .topbar-search > input,
+      body:has(.pb-home-hero) .pb-hero-search .home-search-input-wrap > input,
+      body:has(.pb-home-hero) .safari-search-form > input,
+      body:has(.pb-home-hero) .safari-start-form > input {
+        flex:1 1 auto;
+        width:0;
+      }
+      @media(max-width:760px) {
+        body:has(.pb-home-hero) .pb-hero-search,
+        body:has(.pb-home-hero) .pb-hero-search > .home-search-input-wrap,
+        body:has(.pb-home-hero) .pb-hero-search > .home-search-submit {
+          min-height:46px!important;
+          height:46px!important;
+        }
+      }
+    </style>
+
 </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
