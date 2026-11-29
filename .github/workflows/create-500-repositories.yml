@@ -1,12 +1,12 @@
 name: Create 500 PlanetBintang repositories
 
 on:
+  push:
+    branches:
+      - io
+    paths:
+      - '.github/workflows/create-500-repositories.yml'
   workflow_dispatch:
-    inputs:
-      confirmation:
-        description: Type CREATE500 to create or complete 500 public REIC repositories
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -22,16 +22,11 @@ jobs:
     steps:
       - name: Create or complete all 500 public REIC repositories
         env:
-          CONFIRMATION: ${{ inputs.confirmation }}
           GH_TOKEN: ${{ secrets.IO_PLANETBINTANG }}
           OWNER: planetbintang
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "${CONFIRMATION:-}" != "CREATE500" ]]; then
-            echo "::error::Manual confirmation required. Dispatch with confirmation=CREATE500."
-            exit 1
-          fi
           if [[ -z "${GH_TOKEN:-}" ]]; then
             echo "::error::Missing Actions secret IO_PLANETBINTANG with permission to create public repositories."
             exit 1
