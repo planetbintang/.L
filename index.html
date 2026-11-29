@@ -291,6 +291,65 @@ body:has(.pb-home-hero) :is(button,.text-button,.icon-button):hover{background:r
 @media(prefers-reduced-motion:no-preference){body:has(.pb-home-hero)::before{animation:pb-dark-drift 24s ease-in-out infinite alternate}@keyframes pb-dark-drift{from{transform:translate3d(-.5%,0,0)}to{transform:translate3d(.5%,1%,0)}}}
 </style>
 
+
+<style id="planetbintang-main-nav-keycap-3d">
+/* Tombol menu utama bergaya keycap keyboard 3D */
+body:has(.pb-home-hero) .topbar>.main-nav{gap:10px 11px!important;align-items:center!important}
+body:has(.pb-home-hero) .topbar>.main-nav>*{
+ position:relative;isolation:isolate;display:inline-flex!important;align-items:center;
+ min-height:36px;padding:0!important;margin:0 0 5px;
+ border:1px solid rgba(166,195,232,.34)!important;border-bottom:4px solid #26364d!important;
+ border-radius:7px!important;
+ background:linear-gradient(180deg,#34445d 0%,#26364e 52%,#1b293e 100%)!important;
+ box-shadow:0 3px 0 #111b2a,0 6px 12px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.18)!important;
+ transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,background .12s ease;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>*+*::before{content:none!important;display:none!important}
+body:has(.pb-home-hero) .topbar>.main-nav>a,
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary{
+ min-height:32px;padding:0 11px!important;color:#f0f5ff!important;
+ font-size:clamp(9px,.78vw,12px)!important;font-weight:850!important;
+ letter-spacing:.045em;text-decoration:none!important;text-shadow:0 1px 1px rgba(0,0,0,.55)!important;
+ cursor:pointer;white-space:nowrap;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>details{padding:0!important}
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary{list-style:none}
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary::-webkit-details-marker{display:none}
+body:has(.pb-home-hero) .topbar>.main-nav>*:hover{
+ transform:translateY(-2px);
+ border-color:rgba(174,211,255,.68)!important;
+ background:linear-gradient(180deg,#405775 0%,#2c4260 55%,#22334d 100%)!important;
+ box-shadow:0 5px 0 #111b2a,0 9px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>*:active{
+ transform:translateY(2px);border-bottom-width:2px!important;
+ box-shadow:0 1px 0 #111b2a,0 2px 5px rgba(0,0,0,.3),inset 0 2px 4px rgba(0,0,0,.24)!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>details[open]{
+ border-color:rgba(132,194,255,.75)!important;
+ background:linear-gradient(180deg,#263d59,#17283e)!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu{
+ z-index:1000;border:1px solid rgba(143,180,225,.3)!important;
+ border-radius:5px!important;background:#111c2d!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.48)!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu a{
+ display:flex;padding:9px 12px;color:#e8f0ff!important;text-shadow:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav a:focus-visible,
+body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
+ outline:2px solid #9bcaff!important;outline-offset:3px;
+}
+@media(max-width:760px){
+ body:has(.pb-home-hero) .topbar>.main-nav{gap:8px!important}
+ body:has(.pb-home-hero) .topbar>.main-nav>*{min-height:34px;margin-bottom:4px}
+ body:has(.pb-home-hero) .topbar>.main-nav>a,
+ body:has(.pb-home-hero) .topbar>.main-nav>details>summary{min-height:30px;padding:0 9px!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){body:has(.pb-home-hero) .topbar>.main-nav>*{transition:none}}
+</style>
+
 </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
