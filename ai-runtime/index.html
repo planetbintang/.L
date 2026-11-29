@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2c">
+<title>PlanetBintang · AI Script Runtime</title>
+<link rel="stylesheet" href="./runtime.css">
+</head>
+<body>
+<main class="shell">
+<header><div class="eyebrow">PLANETBINTANG / REIC</div><h1>AI SCRIPT RUNTIME</h1><p>Simpan draft skrip, jalankan skrip AI yang disetujui melalui GitHub Actions, dan pantau hasil eksekusi.</p></header>
+<section class="panel">
+<div class="section-head"><div><span class="eyebrow">01 / EDITOR</span><h2>Script Workspace</h2></div><span class="status" id="saveState">Draft belum disimpan</span></div>
+<label for="scriptName">Nama skrip</label><input id="scriptName" value="hf_chat.py" maxlength="80">
+<label for="scriptEditor">Kode Python</label>
+<textarea id="scriptEditor" spellcheck="false">import os
+from openai import OpenAI
+
+def main():
+    token = os.environ.get("HF_TOKEN")
+    if not token:
+        raise RuntimeError("HF_TOKEN belum diatur pada GitHub Actions Secrets.")
+
+    client = OpenAI(
+        base_url="https://router.huggingface.co/v1",
+        api_key=token,
+    )
+    response = client.chat.completions.create(
+        model="deepseek-ai/DeepSeek-V3-0324",
+        messages=[{"role": "user", "content": "Halo, perkenalkan dirimu."}],
+    )
+    print(response.choices[0].message.content)
+
+if __name__ == "__main__":
+    main()
+</textarea>
+<div class="actions"><button id="saveDraft">Simpan draft</button><button class="secondary" id="downloadScript">Unduh .py</button><a class="button primary" href="https://github.com/planetbintang/.L/actions/workflows/ai-runtime.yml" target="_blank" rel="noopener">Buka eksekusi GitHub</a></div>
+<p class="note">Draft disimpan di browser perangkat ini. Untuk menjalankan perubahan kode, unduh lalu commit sebagai <code>ai-runtime/scripts/hf_chat.py</code> pada branch <code>io</code>. Workflow hanya menjalankan file skrip tersebut dari repositori; editor browser tidak mengeksekusi kode secara langsung.</p>
+</section>
+<section class="panel">
+<div class="section-head"><div><span class="eyebrow">02 / EXECUTION</span><h2>Status eksekusi</h2></div><button class="secondary" id="refreshStatus">Perbarui</button></div>
+<div class="status-grid"><div><small>Workflow</small><strong id="runStatus">Memuat status…</strong></div><div><small>Kesimpulan</small><strong id="runConclusion">—</strong></div><div><small>Terakhir diperbarui</small><strong id="runTime">—</strong></div></div>
+<p id="runMessage" class="note">Status diambil dari GitHub Actions repositori publik.</p>
+<div class="actions"><a class="button secondary" id="runLink" href="https://github.com/planetbintang/.L/actions/workflows/ai-runtime.yml" target="_blank" rel="noopener">Lihat run dan output</a></div>
+</section>
+<section class="panel safety"><strong>Keamanan</strong><p>Tambahkan token Hugging Face sebagai GitHub Actions Secret bernama <code>HF_TOKEN</code>. Jangan menaruh token di editor, file Python, HTML, JavaScript, atau commit Git.</p><a href="https://github.com/planetbintang/.L/settings/secrets/actions" target="_blank" rel="noopener">Buka pengaturan Actions Secrets</a></section>
+<footer>PLANETBINTANG · REIC SCRIPT RUNTIME</footer>
+</main><script src="./runtime.js"></script>
+</body></html>
