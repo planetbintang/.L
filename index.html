@@ -629,6 +629,33 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
         <article class="pb-info-card pb-info-about"><h2>ⓘ Tentang PlanetBintang</h2><div><img src="./media/brand/planetbintang-logo.svg" alt="" /><p>Ekosistem digital untuk membangun, mengelola, dan mengembangkan aplikasi, infrastruktur, domain, media, serta sistem berbasis REIC.</p></div><a href="./reic/">Pelajari Lebih Lanjut →</a></article>
       </section>
 
+      <section class="pb-page-analytics" id="reicPageAnalytics" data-system-page="system" aria-labelledby="reicPageAnalyticsTitle">
+        <div class="pb-page-analytics-heading"><div><p class="eyebrow">REIC RUNTIME / OBSERVABILITY</p><h2 id="reicPageAnalyticsTitle">STATISTIK TAMPILAN</h2><p>Penghitungan page view pada browser ini menggunakan runtime REIC.</p></div><span class="pb-page-analytics-badge">LOCAL · PRIVATE</span></div>
+        <div class="pb-page-analytics-grid">
+          <article class="pb-info-card reic-page-stat"><h3>TOTAL TAMPILAN</h3><strong id="reicPageViewsTotal">—</strong><small>Akumulasi pada browser ini</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>TAMPILAN HARI INI</h3><strong id="reicPageViewsToday">—</strong><small>Hari kalender perangkat</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>TAMPILAN 30 HARI</h3><strong id="reicPageViews30d">—</strong><small>Rentang 30 hari bergulir</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>PENGUNJUNG UNIK</h3><strong id="reicPageVisitor">—</strong><small>ID browser lokal tersimpan</small></article>
+        </div>
+        <p class="pb-page-analytics-status" id="reicPageAnalyticsStatus" role="status" aria-live="polite">Memuat REIC Page Analytics Runtime…</p>
+      </section>
+      <style id="reic-page-analytics-styles">
+        .pb-page-analytics{width:100%;box-sizing:border-box;margin:0 0 1.25rem;padding:clamp(14px,2vw,20px);border:1px solid rgba(151,190,226,.2);background:linear-gradient(145deg,rgba(13,22,39,.96),rgba(19,28,48,.9) 55%,rgba(20,37,52,.92));box-shadow:0 14px 36px rgba(0,0,0,.18);color:#edf4ff}
+        .pb-page-analytics-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+        .pb-page-analytics-heading .eyebrow{margin:0 0 5px;color:#91b9e6;font-size:9px;font-weight:850;letter-spacing:.16em}
+        .pb-page-analytics-heading h2{margin:0;color:#f3f7ff;font-size:clamp(17px,2vw,23px);letter-spacing:.06em}
+        .pb-page-analytics-heading p:last-child{margin:5px 0 0;color:#aebbd0;font-size:12px}
+        .pb-page-analytics-badge{flex:0 0 auto;padding:6px 9px;border:1px solid rgba(123,170,217,.35);background:rgba(60,103,148,.14);color:#b9d8f7;font-size:9px;font-weight:850;letter-spacing:.12em}
+        .pb-page-analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+        .pb-page-analytics .reic-page-stat{min-width:0;min-height:108px;padding:14px;border:1px solid rgba(151,190,226,.16);background:linear-gradient(145deg,rgba(30,43,64,.88),rgba(18,29,46,.9));}
+        .pb-page-analytics .reic-page-stat h3{margin:0 0 10px;color:#aebbd0;font-size:9px;font-weight:850;letter-spacing:.12em}
+        .pb-page-analytics .reic-page-stat strong{display:block;color:#f4f8ff;font-size:clamp(22px,3vw,30px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+        .pb-page-analytics .reic-page-stat small{display:block;margin-top:8px;color:#91a4bd;font-size:10px;line-height:1.4}
+        .pb-page-analytics-status{margin:11px 0 0;color:#93a7bf;font-size:10px;line-height:1.5}
+        @media(max-width:760px){.pb-page-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pb-page-analytics .reic-page-stat{min-height:98px;padding:11px}}
+        @media(max-width:420px){.pb-page-analytics{padding:11px}.pb-page-analytics-heading{align-items:flex-start;flex-direction:column;gap:7px}.pb-page-analytics .reic-page-stat h3{font-size:8px}.pb-page-analytics .reic-page-stat strong{font-size:23px}}
+      </style>
+
       <section class="pb-brand-marquee" id="pb-brand-marquee" data-system-page="system" aria-label="Brand dan ekosistem PlanetBintang REIC">
         <div class="pb-brand-marquee-heading"><span>PLANETBINTANG REIC</span><span>GLOBAL DIGITAL ECOSYSTEM</span></div>
         <div class="pb-brand-lane pb-brand-lane-right" aria-label="Baris brand pertama">
@@ -1181,5 +1208,20 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
 </script>
 <script src="./shared/list-blok.js?v=20261118-shared-list-blok-v1" defer></script>
 <script src="./file-extension-registry.js?v=20261120-reic-filetypes-v1" defer></script>
+<script type="module">
+try {
+  const response = await fetch('./reic/page-analytics.reicjs', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const source = await response.text();
+  const moduleUrl = URL.createObjectURL(new Blob([source + '\\n//# sourceURL=reic/page-analytics.reicjs'], { type: 'text/javascript' }));
+  try { await import(moduleUrl); }
+  finally { URL.revokeObjectURL(moduleUrl); }
+} catch (error) {
+  const status = document.getElementById('reicPageAnalyticsStatus');
+  if (status) status.textContent = 'REIC Page Analytics gagal dimuat: ' + error.message;
+  console.error('REIC Page Analytics Runtime:', error);
+}
+</script>
+
 </body>
 </html>
