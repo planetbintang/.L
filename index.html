@@ -272,6 +272,25 @@ body:has(.pb-home-hero) .footer-brand{color:#fff}
       @media(prefers-reduced-motion:reduce){.pb-brand-track,.pb-brand-lane-right .pb-brand-track,.pb-brand-lane-left .pb-brand-track{animation:none;transform:none}.pb-brand-group[aria-hidden="true"]{display:none}}
     </style>
   <link rel="stylesheet" href="./planetbintang-rounded-1px.css?v=20261119-radius-1px">  <link rel="stylesheet" href="./planetbintang-carton-mode.css?v=20261120-carton-mode-v1" />
+
+<style id="planetbintang-default-dark-abstract">
+:root{color-scheme:dark;--pb-dark-line:rgba(116,158,205,.22);--pb-dark-text:#e8eef8;--pb-dark-muted:#a8b5c9}
+html{background:#070b14!important;color-scheme:dark}
+body,body:has(.pb-home-hero){color:var(--pb-dark-text)!important;background:radial-gradient(ellipse at 12% 18%,rgba(40,91,145,.30),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(89,63,135,.23),transparent 32%),radial-gradient(ellipse at 72% 86%,rgba(18,111,119,.18),transparent 38%),radial-gradient(ellipse at 28% 76%,rgba(58,75,116,.16),transparent 35%),linear-gradient(135deg,#080c16 0%,#101827 48%,#090d18 100%)!important;background-attachment:fixed!important}
+body:has(.pb-home-hero)::before{opacity:.34!important;background:radial-gradient(circle at 14% 20%,rgba(170,205,255,.28) 0 1px,transparent 3px),radial-gradient(circle at 82% 28%,rgba(196,177,255,.22) 0 1px,transparent 4px),radial-gradient(circle at 62% 78%,rgba(132,225,230,.20) 0 1px,transparent 3px),linear-gradient(125deg,transparent 20%,rgba(135,169,220,.035) 50%,transparent 80%)!important}
+body:has(.pb-home-hero) .topbar{background:linear-gradient(110deg,rgba(7,13,25,.97),rgba(18,29,48,.94))!important;border:1px solid rgba(133,169,220,.28)!important;box-shadow:0 14px 42px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06)!important;backdrop-filter:blur(22px)}
+body:has(.pb-home-hero) .main-nav a,body:has(.pb-home-hero) .main-nav summary,body:has(.pb-home-hero) .brand-wordmark strong,body:has(.pb-home-hero) .brand-wordmark small{color:#edf3ff!important;text-shadow:none!important}
+body:has(.pb-home-hero) .topbar-search{background:rgba(5,11,22,.82)!important;border-color:var(--pb-dark-line)!important}
+body:has(.pb-home-hero) .topbar-search input{color:#edf3ff!important}body:has(.pb-home-hero) .topbar-search input::placeholder{color:#93a3bb!important}
+body:has(.pb-home-hero) :is(.panel,.metric-card,.repo-card,.common-site-menu-card,.home-ai-card,.vm-home-card,.vm-home-showcase,.toolbar,.section-block,.privacy-note,.settings-panel){color:var(--pb-dark-text)!important;background:linear-gradient(145deg,rgba(19,29,46,.92),rgba(9,15,27,.96))!important;border-color:var(--pb-dark-line)!important;box-shadow:0 12px 34px rgba(0,0,0,.20)!important}
+body:has(.pb-home-hero) :is(p,small,.section-description,.metric-label,.vm-home-note){color:var(--pb-dark-muted)!important}
+body:has(.pb-home-hero) :is(input,select,textarea){color:#edf3ff!important;background:#0a1220!important;border-color:#34445d!important}
+body:has(.pb-home-hero) :is(a,.text-link,.repo-action){color:#9bcaff}
+body:has(.pb-home-hero) :is(button,.text-button,.icon-button){color:#eaf2ff!important;background:rgba(28,43,65,.88)!important;border-color:#405675!important}
+body:has(.pb-home-hero) :is(button,.text-button,.icon-button):hover{background:rgba(43,65,96,.96)!important;border-color:#83b9ef!important}
+@media(prefers-reduced-motion:no-preference){body:has(.pb-home-hero)::before{animation:pb-dark-drift 24s ease-in-out infinite alternate}@keyframes pb-dark-drift{from{transform:translate3d(-.5%,0,0)}to{transform:translate3d(.5%,1%,0)}}}
+</style>
+
 </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
