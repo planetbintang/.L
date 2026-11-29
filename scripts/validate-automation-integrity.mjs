@@ -26,6 +26,23 @@ for (const name of requestFiles) {
   const fullPath = path.join(requestsDir, name);
   try {
     const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+
+    // Control-plane trigger documents are commands for a separate workflow,
+    // not prepared file-change requests. Validate their own contract and keep
+    // them out of the append-only request/audit correlation map.
+    if (data && typeof data.trigger === 'string') {
+      if (data.trigger !== 'RILE_WORKFLOW_FLEET_RERUN') throw new Error('Jenis trigger kontrol tidak dikenal');
+      if (!data.requested_by || !data.repository || !data.branch) throw new Error('requested_by, repository, dan branch wajib ada');
+      if (!['execute', 'dry-run'].includes(data.mode)) throw new Error('mode trigger tidak valid');
+      if (!Number.isInteger(data.max_runs) || data.max_runs < 1 || data.max_runs > 2500) {
+        throw new Error('max_runs harus bilangan bulat 1–2500');
+      }
+      if (typeof data.include_success !== 'boolean') throw new Error('include_success harus boolean');
+      if (!data.requested_at || Number.isNaN(Date.parse(data.requested_at))) throw new Error('requested_at tidak valid');
+      report(true, `Control trigger ${name} valid`);
+      continue;
+    }
+
     if (!/^PB-[A-Za-z0-9-]+$/.test(data.requestId || '')) throw new Error('requestId tidak valid');
     if (name !== `${data.requestId}.json`) throw new Error('Nama file tidak cocok dengan requestId');
     if (requests.has(data.requestId)) throw new Error('requestId duplikat');
