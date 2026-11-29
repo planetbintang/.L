@@ -1,0 +1,116 @@
+/* PlanetBintang REIC Page Analytics Runtime
+ * v1.0.0 — first-party browser-local page-view counter.
+ * No cookies, fingerprinting, network requests, or personal data collection.
+ * Scope is this browser profile only; it is NOT a global visitor counter.
+ */
+const VERSION = "1.0.0";
+const STORAGE_KEY = "planetbintang.reic.page-analytics.v1";
+const GLOBAL_KEY = "__PB_REIC_PAGE_ANALYTICS_V1__";
+const number = new Intl.NumberFormat("id-ID");
+
+if (!globalThis[GLOBAL_KEY]) {
+  const root = document.getElementById("reicPageAnalytics");
+  const get = (id) => document.getElementById(id);
+  const todayKey = () => {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  };
+  const read = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!value || value.schema !== 1 || typeof value.totalViews !== "number" || !value.dailyViews || typeof value.dailyViews !== "object") return null;
+      return value;
+    } catch {
+      return null;
+    }
+  };
+  const makeVisitorId = () => {
+    try {
+      if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+    } catch { /* Use a non-identifying local fallback. */ }
+    return "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  };
+  const render = (state, status) => {
+    const day = todayKey();
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 29);
+    const minDay = [cutoff.getFullYear(), String(cutoff.getMonth() + 1).padStart(2, "0"), String(cutoff.getDate()).padStart(2, "0")].join("-");
+    const rolling = Object.entries(state.dailyViews).reduce((sum, [key, value]) => key >= minDay && key <= day ? sum + Number(value || 0) : sum, 0);
+    const values = {
+      reicPageViewsTotal: number.format(state.totalViews),
+      reicPageViewsToday: number.format(state.dailyViews[day] || 0),
+      reicPageViews30d: number.format(rolling),
+      reicPageVisitor: state.visitorId ? "1" : "—"
+    };
+    Object.entries(values).forEach(([id, value]) => {
+      const node = get(id);
+      if (node) node.textContent = value;
+    });
+    const note = get("reicPageAnalyticsStatus");
+    if (note) note.textContent = status;
+  };
+
+  const api = Object.freeze({
+    version: VERSION,
+    scope: "same-origin-browser-profile",
+    inspect() {
+      const state = read();
+      return Object.freeze({
+        version: VERSION,
+        storage: "localStorage",
+        scope: this.scope,
+        globalAggregation: false,
+        networkRequests: false,
+        totalViews: state?.totalViews ?? null
+      });
+    },
+    refresh() {
+      const state = read();
+      if (state) render(state, "REIC Runtime aktif · data lokal browser ini · tidak dikirim ke server.");
+    }
+  });
+  Object.defineProperty(globalThis, GLOBAL_KEY, { value: api, configurable: false, writable: false });
+
+  if (root) {
+    try {
+      const state = read() || {
+        schema: 1,
+        createdAt: new Date().toISOString(),
+        visitorId: makeVisitorId(),
+        totalViews: 0,
+        dailyViews: {}
+      };
+      const day = todayKey();
+      state.totalViews += 1;
+      state.dailyViews[day] = Number(state.dailyViews[day] || 0) + 1;
+      state.updatedAt = new Date().toISOString();
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - 29);
+      const minDay = [cutoff.getFullYear(), String(cutoff.getMonth() + 1).padStart(2, "0"), String(cutoff.getDate()).padStart(2, "0")].join("-");
+      Object.keys(state.dailyViews).forEach((key) => { if (key < minDay) delete state.dailyViews[key]; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render(state, "REIC Runtime aktif · hitungan hanya pada browser ini · tidak dikirim ke server.");
+      root.dataset.reicRuntime = "active";
+      root.dataset.reicRuntimeVersion = VERSION;
+      try {
+        globalThis.REICCore?.register("page-analytics", {
+          version: VERSION,
+          status: "stable",
+          props: ["scope", "storage"],
+          events: ["pageview-recorded", "analytics-refreshed"],
+          state: ["totalViews", "dailyViews", "visitorId"],
+          dependencies: []
+        });
+      } catch (error) {
+        if (!String(error?.message || "").includes("sudah terdaftar")) console.warn("REIC Analytics registry:", error);
+      }
+    } catch (error) {
+      root.dataset.reicRuntime = "unavailable";
+      render({ totalViews: 0, dailyViews: {}, visitorId: "" }, "Penyimpanan browser tidak tersedia; statistik belum dapat dicatat.");
+      console.warn("REIC Page Analytics:", error);
+    }
+  }
+}
+
+export { VERSION };
+export default globalThis[GLOBAL_KEY];
