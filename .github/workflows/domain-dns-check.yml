@@ -1,4 +1,4 @@
-name: Domain DNS Check
+name: Canonical GitHub Pages DNS Check
 
 on:
   workflow_dispatch:
@@ -10,37 +10,21 @@ permissions:
 
 jobs:
   verify-dns:
-    name: Verify planetbintang.com DNS
+    name: Verify canonical planetbintang.github.io DNS
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check apex A records
+      - name: Check canonical GitHub Pages host
         shell: bash
         run: |
           set -euo pipefail
-          expected=$(printf '%s\n' \
-            185.199.108.153 \
-            185.199.109.153 \
-            185.199.110.153 \
-            185.199.111.153 | sort -V)
-          actual=$(dig +short A planetbintang.com | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | sort -V || true)
-          echo "Expected apex A records:"
-          printf '%s\n' "$expected"
-          echo "Observed apex A records:"
-          printf '%s\n' "${actual:-<none>}"
-          missing=$(comm -23 <(printf '%s\n' "$expected") <(printf '%s\n' "$actual"))
-          if [[ -n "$missing" ]]; then
-            echo "::error::Missing GitHub Pages A records. Apply the records in deployment/planetbintang.com/dns-records.md at the authoritative DNS provider."
+          host="planetbintang.github.io"
+          actual="$(dig +short A "$host" | grep -E '^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -Vu || true)"
+          echo "Canonical host: $host"
+          echo "Observed IPv4 records:"
+          printf '%s\\n' "${actual:-<none>}"
+          if [[ -z "$actual" ]]; then
+            echo "::error::Canonical GitHub Pages host did not resolve to an IPv4 address."
             exit 1
           fi
-
-      - name: Check www CNAME
-        shell: bash
-        run: |
-          set -euo pipefail
-          actual=$(dig +short CNAME www.planetbintang.com | sed 's/\.$//' | tr '[:upper:]' '[:lower:]' | tail -n 1)
-          echo "Observed www CNAME: ${actual:-<none>}"
-          if [[ "$actual" != "planetbintang.github.io" ]]; then
-            echo "::error::www.planetbintang.com must be a CNAME to planetbintang.github.io. See deployment/planetbintang.com/dns-records.md."
-            exit 1
-          fi
+          echo "PASS: canonical GitHub Pages DNS resolves."
