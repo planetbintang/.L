@@ -33,8 +33,14 @@ function nonEmpty(file, label) {
   return true;
 }
 function checkJs(file, label) {
-  if (!existsSync(file)) return;
-  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  if (!existsSync(file)) { fail(`${label}: berkas tidak ditemukan (${path.relative(repoRoot, file)})`); return; }
+  // REICJS is a project-specific source extension. Feed its contents to Node's
+  // syntax checker through stdin so Node does not reject the filename suffix.
+  const source = readFileSync(file, 'utf8');
+  const result = spawnSync(process.execPath, ['--check', '--input-type=module'], {
+    input: source,
+    encoding: 'utf8',
+  });
   if (result.status !== 0) fail(`${label}: sintaks JavaScript gagal — ${(result.stderr || result.stdout || 'unknown error').trim()}`);
 }
 
