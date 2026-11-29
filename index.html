@@ -635,7 +635,7 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
           <article class="pb-info-card reic-page-stat"><h3>TOTAL TAMPILAN</h3><strong id="reicPageViewsTotal">—</strong><small>Akumulasi pada browser ini</small></article>
           <article class="pb-info-card reic-page-stat"><h3>TAMPILAN HARI INI</h3><strong id="reicPageViewsToday">—</strong><small>Hari kalender perangkat</small></article>
           <article class="pb-info-card reic-page-stat"><h3>TAMPILAN 30 HARI</h3><strong id="reicPageViews30d">—</strong><small>Rentang 30 hari bergulir</small></article>
-          <article class="pb-info-card reic-page-stat"><h3>PENGUNJUNG UNIK</h3><strong id="reicPageVisitor">—</strong><small>ID browser lokal tersimpan</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>PENGUNJUNG UNIK LOKAL</h3><strong id="reicPageVisitor">—</strong><small>ID browser lokal tersimpan</small></article>
         </div>
         <p class="pb-page-analytics-status" id="reicPageAnalyticsStatus" role="status" aria-live="polite">Memuat REIC Page Analytics Runtime…</p>
       </section>
@@ -1213,7 +1213,7 @@ try {
   const response = await fetch('./reic/page-analytics.reicjs', { cache: 'no-cache' });
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const source = await response.text();
-  const moduleUrl = URL.createObjectURL(new Blob([source + '\\n//# sourceURL=reic/page-analytics.reicjs'], { type: 'text/javascript' }));
+  const moduleUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
   try { await import(moduleUrl); }
   finally { URL.revokeObjectURL(moduleUrl); }
 } catch (error) {
