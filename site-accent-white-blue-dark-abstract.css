@@ -1,0 +1,92 @@
+/* PLANETBINTANG — WHITE / BLUE ACCENTS ON ABSTRACT DARK
+   Shared accent layer for pages using REIC theme. Existing components and layout remain intact. */
+:root {
+  color-scheme: dark;
+  --lux-bg: #050a14;
+  --lux-surface: rgba(11, 22, 40, .94);
+  --lux-surface-2: rgba(17, 35, 60, .92);
+  --lux-line: rgba(180, 218, 255, .22);
+  --lux-line-strong: rgba(133, 195, 255, .52);
+  --lux-text: #f5faff;
+  --lux-muted: #a9bdd4;
+  --lux-blue: #3b9dff;
+  --lux-blue-bright: #8bcaff;
+  --pb-accent-white: #f5faff;
+  --pb-accent-blue: #4aa8ff;
+  --pb-accent-blue-light: #a8d8ff;
+}
+html, body {
+  color-scheme: dark;
+  background-color: #050a14;
+}
+body {
+  color: #f5faff !important;
+  background:
+    radial-gradient(ellipse 68rem 40rem at 8% -12%, rgba(45, 132, 224, .22), transparent 66%),
+    radial-gradient(ellipse 54rem 38rem at 96% 14%, rgba(91, 176, 255, .15), transparent 68%),
+    radial-gradient(ellipse 48rem 36rem at 48% 110%, rgba(28, 83, 150, .18), transparent 72%),
+    linear-gradient(145deg, #050a14 0%, #081426 48%, #040914 100%) !important;
+  background-attachment: fixed !important;
+}
+body::before {
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(255,255,255,.42) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 28%, rgba(139,202,255,.34) 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 78%, rgba(255,255,255,.24) 0 1px, transparent 2px) !important;
+}
+:where(.topbar, header, .site-header, .navbar) {
+  color: var(--pb-accent-white);
+  border-color: rgba(168, 211, 255, .28) !important;
+  background: linear-gradient(112deg, rgba(5, 15, 30, .97), rgba(10, 34, 61, .94)) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.07);
+}
+:where(.main-nav a, .main-nav summary, .topbar a, .topbar button, nav a) {
+  color: #edf7ff !important;
+}
+:where(.main-nav a:hover, .main-nav summary:hover, .topbar a:hover, nav a:hover, a:hover) {
+  color: var(--pb-accent-blue-light) !important;
+}
+:where(a, .text-link, .accent, [data-accent]) {
+  --link-accent: var(--pb-accent-blue-light);
+}
+:where(button, .button, .btn, [role="button"], input[type="button"], input[type="submit"]) {
+  color: #f7fbff;
+  border-color: rgba(143, 202, 255, .48) !important;
+  background: linear-gradient(180deg, #174a78 0%, #0c2c4e 100%);
+  box-shadow: 0 3px 0 #06172b, 0 7px 18px rgba(0, 0, 0, .26), inset 0 1px rgba(255,255,255,.17);
+}
+:where(button, .button, .btn, [role="button"], input[type="button"], input[type="submit"]):hover {
+  border-color: rgba(174, 221, 255, .78) !important;
+  background: linear-gradient(180deg, #23649d 0%, #10406c 100%);
+}
+:where(input, select, textarea) {
+  color: #f5faff !important;
+  border-color: rgba(148, 194, 237, .34) !important;
+  background-color: rgba(5, 15, 29, .88) !important;
+}
+:where(input, select, textarea)::placeholder { color: #9eb7d1 !important; }
+:where(input, select, textarea):focus {
+  border-color: #78bdff !important;
+  outline-color: #78bdff !important;
+  box-shadow: 0 0 0 3px rgba(74, 168, 255, .2) !important;
+}
+:where(.card, .panel, .surface, .metric-card, .dashboard-card, .common-site-menu-card,
+       .vm-home-card, .home-ai-card, .workspace-card, .module-card, [data-reic-surface]) {
+  color: #f0f7ff;
+  border-color: rgba(152, 199, 244, .24) !important;
+  background-color: rgba(8, 20, 37, .88);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22), inset 0 1px rgba(255,255,255,.035);
+}
+:where(h1, h2, h3, h4, h5, h6, strong, b, .brand-wordmark) { color: #f5faff; }
+:where(p, small, .muted, .description, .subtitle, .metric-label) { color: #b6c9df; }
+:where(hr, .divider, .separator) { border-color: rgba(155, 198, 239, .22) !important; }
+:where(.is-active, [aria-current="page"], [aria-selected="true"], .active) {
+  color: #ffffff !important;
+  border-color: rgba(160, 214, 255, .72) !important;
+  background-color: rgba(31, 94, 151, .72);
+}
+:where(:focus-visible) { outline-color: #8bcaff !important; }
+::selection { color: #04101f; background: #a8d8ff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
