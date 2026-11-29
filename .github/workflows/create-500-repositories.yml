@@ -32,7 +32,7 @@ jobs:
             exit 1
           fi
           node <<'NODE'
-          const fs = require('node:fs');
+          import fs from 'node:fs';
           const owner = process.env.OWNER || 'planetbintang';
           const token = process.env.GH_TOKEN;
           const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
