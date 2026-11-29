@@ -62,14 +62,22 @@ jobs:
             echo "${current}" | jq '{id,name,target,enforcement,conditions,rules}'
 
             if [[ "${APPLY_CHANGE}" == "true" ]]; then
-              echo "Applying enforcement=${ENFORCEMENT} to ruleset ${id}"
-              curl --fail-with-body --silent --show-error -X PUT \
+              payload="$(echo "${current}" | jq --arg enforcement "${ENFORCEMENT}" '{
+                name: .name,
+                target: .target,
+                enforcement: $enforcement,
+                conditions: .conditions,
+                rules: (.rules // []),
+                bypass_actors: (.bypass_actors // [])
+              }')"
+              echo "Applying enforcement=${ENFORCEMENT} to ruleset ${id} (preserving its existing conditions, rules, and bypass actors)"
+              updated="$(curl --fail-with-body --silent --show-error -X PUT \
                 -H "Accept: application/vnd.github+json" \
                 -H "Authorization: Bearer ${GH_TOKEN}" \
                 -H "X-GitHub-Api-Version: 2022-11-28" \
                 -H "Content-Type: application/json" \
-                --data "$(jq -n --arg enforcement "${ENFORCEMENT}" '{enforcement:$enforcement}')" \
-                "${api}/${id}" | jq '{id,name,enforcement}'
+                --data "${payload}" "${api}/${id}")"
+              echo "${updated}" | jq '{id,name,enforcement,conditions,rules}'
             else
               echo "PREVIEW ONLY: no changes made. Requested enforcement=${ENFORCEMENT}"
             fi
