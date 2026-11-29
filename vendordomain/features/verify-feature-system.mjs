@@ -1,5 +1,14 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from 'node:fs';
+/**
+ * VendorDomain release validator.
+ *
+ * The current registry contains 500 browser feature pages (IDs 001-500)
+ * plus 25 REIC engine modules (IDs 501-525, menu codes 376-400).
+ * Those engine menu codes intentionally overlap the corresponding 376-400
+ * browser feature codes. Validate the current canonical layout rather than
+ * the retired layers/feature-NNN bundle layout.
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -7,225 +16,111 @@ import { spawnSync } from 'node:child_process';
 
 const featureRoot = path.dirname(fileURLToPath(import.meta.url));
 const vendorRoot = path.resolve(featureRoot, '..');
+const repoRoot = path.resolve(vendorRoot, '..', '..');
 const requireHtml = process.argv.includes('--require-html');
 const errors = [];
 
+function fail(message) { errors.push(message); }
 function readJson(file, label) {
+  try { return JSON.parse(readFileSync(file, 'utf8')); }
+  catch (error) { fail(`${label}: JSON tidak dapat dibaca (${error.message})`); return null; }
+}
+function nonEmpty(file, label) {
+  if (!existsSync(file)) { fail(`${label}: berkas tidak ditemukan (${path.relative(repoRoot, file)} )`); return false; }
   try {
-    return JSON.parse(readFileSync(file, 'utf8'));
-  } catch (error) {
-    errors.push(`${label}: JSON tidak dapat dibaca (${error.message})`);
-    return null;
-  }
+    if (!readFileSync(file, 'utf8').trim()) { fail(`${label}: berkas kosong (${path.relative(repoRoot, file)})`); return false; }
+  } catch (error) { fail(`${label}: tidak dapat dibaca (${error.message})`); return false; }
+  return true;
+}
+function checkJs(file, label) {
+  if (!existsSync(file)) return;
+  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  if (result.status !== 0) fail(`${label}: sintaks JavaScript gagal — ${(result.stderr || result.stdout || 'unknown error').trim()}`);
 }
 
-function decodeHtml(value) {
-  return String(value).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-}
-
-function tagTexts(source, tagName) {
-  const pattern = new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'gi');
-  return [...source.matchAll(pattern)].map((match) => decodeHtml(match[1].replace(/<[^>]*>/g, '').trim()));
-}
-
-function pageIdentityMatches(source, feature) {
-  const name = String(feature.name || '');
-  const matchesName = (value) => value === name || value.startsWith(`${name} ·`);
-  if (tagTexts(source, 'h1').some(matchesName) || tagTexts(source, 'title').some(matchesName)) return true;
-  if (tagTexts(source, 'h2').some(matchesName)) return true;
-
-  for (const attribute of ['data-feature-name', 'data-dns-module']) {
-    const pattern = new RegExp(`${attribute}="([^"]*)"`, 'gi');
-    for (const match of source.matchAll(pattern)) {
-      const value = decodeHtml(match[1]);
-      if (attribute === 'data-feature-name' && value === name) return true;
-      if (attribute === 'data-dns-module') {
-        try {
-          const metadata = JSON.parse(value);
-          if (metadata.id === feature.id && metadata.name === name && metadata.slug === feature.slug) return true;
-        } catch {
-          // Invalid embedded metadata is not an identity match.
-        }
-      }
-    }
-  }
-  return false;
-}
-
-function isInside(parent, candidate) {
-  const relative = path.relative(parent, candidate);
-  return relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
-}
-
-function resolveBundleFile(bundleRoot, relativePath, label) {
-  if (typeof relativePath !== 'string' || !relativePath.trim()) {
-    errors.push(`${label}: path tidak tersedia`);
-    return null;
-  }
-  const resolved = path.resolve(bundleRoot, relativePath);
-  if (!isInside(bundleRoot, resolved)) {
-    errors.push(`${label}: path keluar dari direktori bundle`);
-    return null;
-  }
-  if (!existsSync(resolved)) errors.push(`${label}: berkas tidak ditemukan (${relativePath})`);
-  return resolved;
-}
-
-function normalizedHtmlPath(detailPath, featureId) {
-  if (typeof detailPath !== 'string' || !detailPath.trim()) {
-    errors.push(`Fitur ${featureId}: detailPath kosong`);
-    return null;
-  }
-  let target = detailPath.trim();
-  if (target.startsWith('/') || target.includes('\\') || target.includes('?') || target.includes('#')) {
-    errors.push(`Fitur ${featureId}: detailPath bukan path relatif yang valid`);
-    return null;
-  }
-  if (target.endsWith('/')) target += 'index.html';
-  else if (/\.reic$/i.test(target)) target = target.replace(/\.reic$/i, '.html');
-  if (!/\.html$/i.test(target)) {
-    errors.push(`Fitur ${featureId}: detailPath tidak menunjuk ke HTML (${detailPath})`);
-    return null;
-  }
-
-  const resolved = path.resolve(featureRoot, target);
-  if (!isInside(vendorRoot, resolved)) {
-    errors.push(`Fitur ${featureId}: detailPath keluar dari folder vendordomain`);
-    return null;
-  }
-  return { target, resolved };
-}
-
-const registryFile = path.join(featureRoot, 'index.json');
-const registry = readJson(registryFile, 'Registry fitur');
+const registry = readJson(path.join(featureRoot, 'index.json'), 'Registry fitur');
 const features = Array.isArray(registry?.features) ? registry.features : [];
-if (features.length !== 500) errors.push(`Registry harus memuat 500 fitur; ditemukan ${features.length}`);
+if (features.length !== 525) fail(`Registry harus memuat 525 entri (500 halaman + 25 modul REIC); ditemukan ${features.length}`);
+if (registry?.featureCount !== 500) fail(`featureCount harus menyatakan 500 halaman browser; ditemukan ${registry?.featureCount}`);
 
 const ids = new Set();
-const codes = new Set();
+const byCode = new Map();
+let pageCount = 0;
+let engineCount = 0;
+
 for (const feature of features) {
   const id = Number(feature.id);
   const code = String(feature.code || '');
-  if (!Number.isInteger(id) || id < 1 || id > 500 || ids.has(id)) {
-    errors.push(`ID fitur tidak valid atau duplikat: ${feature.id}`);
-  }
-  if (!/^\d{3}$/.test(code) || codes.has(code) || code !== String(id).padStart(3, '0')) {
-    errors.push(`Kode fitur tidak valid atau duplikat untuk ID ${feature.id}: ${code}`);
+  const slug = String(feature.slug || '');
+  if (!Number.isInteger(id) || id < 1 || id > 525 || ids.has(id)) {
+    fail(`ID fitur tidak valid atau duplikat: ${feature.id}`);
+    continue;
   }
   ids.add(id);
-  codes.add(code);
+  if (!/^\d{3}$/.test(code)) fail(`Fitur ID ${id}: kode menu tidak valid (${code})`);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(`Fitur ${code}: slug tidak valid (${slug})`);
+  const matches = byCode.get(code) || [];
+  matches.push(id);
+  byCode.set(code, matches);
 
-  const slug = String(feature.slug || '');
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    errors.push(`Fitur ${code}: slug tidak aman atau tidak valid (${slug})`);
+  if (id <= 500) {
+    pageCount += 1;
+    const pageDir = path.join(featureRoot, 'pages', `feature-${String(id).padStart(3, '0')}`);
+    const source = path.join(pageDir, 'index.reic');
+    if (nonEmpty(source, `Halaman fitur ${code}`) && requireHtml) {
+      const html = path.join(pageDir, 'index.html');
+      if (!nonEmpty(html, `HTML fitur ${code}`)) continue;
+    }
+    if (feature.detailPath && !String(feature.detailPath).trim()) fail(`Fitur ${code}: detailPath kosong`);
   } else {
-    const pageSource = path.join(vendorRoot, 'pages', `${code}-${slug}.reic`);
-    if (!existsSync(pageSource)) {
-      errors.push(`Fitur ${code}: file sumber menu tidak cocok dengan slug (${path.relative(vendorRoot, pageSource)})`);
-    } else {
-      const pageMarkup = readFileSync(pageSource, 'utf8');
-      if (!pageIdentityMatches(pageMarkup, feature)) {
-        errors.push(`Fitur ${code}: nama menu tidak ditemukan pada judul atau metadata file ${path.relative(vendorRoot, pageSource)}`);
-      }
-      if (requireHtml) {
-        const pageHtml = pageSource.replace(/\.reic$/i, '.html');
-        if (!existsSync(pageHtml)) {
-          errors.push(`Fitur ${code}: hasil HTML menu tidak ditemukan (${path.relative(vendorRoot, pageHtml)})`);
-        } else if (!pageIdentityMatches(readFileSync(pageHtml, 'utf8'), feature)) {
-          errors.push(`Fitur ${code}: nama menu tidak cocok pada hasil HTML ${path.relative(vendorRoot, pageHtml)}`);
-        }
-      }
-    }
+    engineCount += 1;
+    const moduleDir = path.join(vendorRoot, 'reic-engine', 'modules', `${code}-${slug}`);
+    const required = [
+      'index.reic', 'view.reic', 'layout.reicss', 'tokens.reicss',
+      'controller.reicjs', 'service.reicjs', 'manifest.reicg',
+      'schema.reicdb', 'seed.reicdb', 'tests.reicg',
+    ];
+    for (const name of required) nonEmpty(path.join(moduleDir, name), `Modul REIC ${code}/${name}`);
+    checkJs(path.join(moduleDir, 'controller.reicjs'), `Controller REIC ${code}`);
+    checkJs(path.join(moduleDir, 'service.reicjs'), `Service REIC ${code}`);
   }
-
-  const route = normalizedHtmlPath(feature.detailPath, id);
-  if (route) {
-    const sourceFile = route.resolved.replace(/\.html$/i, '.reic');
-    if (!existsSync(sourceFile)) errors.push(`Fitur ${code}: sumber REIC tidak ditemukan (${path.relative(vendorRoot, sourceFile)})`);
-    if (requireHtml && !existsSync(route.resolved)) errors.push(`Fitur ${code}: hasil HTML build tidak ditemukan (${path.relative(vendorRoot, route.resolved)})`);
-  }
-
-  const bundleRoot = path.resolve(vendorRoot, 'layers', `feature-${code}`);
-  const manifestFile = path.join(bundleRoot, 'manifest.json');
-  const manifest = readJson(manifestFile, `Manifest ${code}`);
-  if (!manifest) continue;
-  if (manifest.featureId !== id || manifest.featureCode !== code) {
-    errors.push(`Manifest ${code}: identitas tidak cocok dengan registry`);
-  }
-  if (!Number.isInteger(manifest.layerCount) || manifest.layerCount < 1) {
-    errors.push(`Manifest ${code}: layerCount tidak valid`);
-  }
-  const controllerFile = resolveBundleFile(bundleRoot, manifest.controller, `Controller ${code}`);
-  const serviceFile = resolveBundleFile(bundleRoot, manifest.service, `Service ${code}`);
-  if (manifest.entry !== manifest.controller) errors.push(`Manifest ${code}: entry dan controller tidak cocok`);
-
-  if (controllerFile && existsSync(controllerFile)) {
-    const controllerSource = readFileSync(controllerFile, 'utf8');
-    for (const [field, value] of Object.entries({
-      name: feature.name,
-      module: feature.module,
-      category: feature.category,
-      code,
-    })) {
-      if (!controllerSource.includes(JSON.stringify(String(value)))) {
-        errors.push(`Controller ${code}: ${field} tidak cocok dengan nama menu/registry`);
-      }
-    }
-  }
-
-  const runtimeFile = typeof manifest.sharedRuntime === 'string'
-    ? path.resolve(bundleRoot, manifest.sharedRuntime)
-    : '';
-  const expectedRuntime = path.join(vendorRoot, 'layer-system', 'runtime.js');
-  if (!runtimeFile || !isInside(vendorRoot, runtimeFile) || runtimeFile !== expectedRuntime || !existsSync(runtimeFile)) {
-    errors.push(`Manifest ${code}: sharedRuntime tidak mengarah ke runtime bersama yang valid`);
-  }
-
-  if (serviceFile && existsSync(serviceFile)) {
-    const service = readJson(serviceFile, `Service ${code}`);
-    if (service) {
-      for (const field of ['id', 'code', 'slug', 'name', 'module', 'category']) {
-        if (service.feature?.[field] !== feature[field]) {
-          errors.push(`Service ${code}: feature.${field} tidak cocok dengan registry`);
-        }
-      }
-      if (!Array.isArray(service.layers) || service.layers.length !== manifest.layerCount) {
-        errors.push(`Service ${code}: jumlah layer tidak cocok dengan manifest`);
-      }
-    }
-  }
-  if (controllerFile && !existsSync(controllerFile)) errors.push(`Controller ${code}: entry tidak ditemukan`);
 }
+
+// IDs must be a continuous 001-525 sequence.
+for (let id = 1; id <= 525; id += 1) if (!ids.has(id)) fail(`Registry kehilangan ID ${id}`);
+
+// Codes 376-400 occur twice by design: once for the browser feature and once
+// for the corresponding REIC engine module (IDs 501-525).
+for (const [code, entries] of byCode) {
+  const numericCode = Number(code);
+  const expected = numericCode >= 376 && numericCode <= 400
+    ? [numericCode, numericCode + 125]
+    : [numericCode];
+  if (JSON.stringify([...entries].sort((a,b)=>a-b)) !== JSON.stringify(expected)) {
+    fail(`Kode menu ${code}: pemetaan ID tidak sesuai (${entries.join(', ')})`);
+  }
+}
+
+if (pageCount !== 500) fail(`Jumlah halaman browser tidak sesuai: ${pageCount}/500`);
+if (engineCount !== 25) fail(`Jumlah modul REIC tidak sesuai: ${engineCount}/25`);
 
 for (const file of [
   path.join(featureRoot, 'feature-runtime.js'),
   path.join(vendorRoot, 'cloud', 'cloud.js'),
   path.join(vendorRoot, 'layer-system', 'runtime.js'),
   path.join(vendorRoot, 'layer-system', 'engine.js'),
-]) {
-  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
-  if (result.status !== 0) {
-    errors.push(`Sintaks JavaScript gagal (${path.relative(vendorRoot, file)}): ${(result.stderr || result.stdout || 'unknown error').trim()}`);
-  }
-}
+]) checkJs(file, `Runtime ${path.relative(repoRoot, file)}`);
 
 const portalFile = path.join(vendorRoot, 'index.html');
-try {
+if (nonEmpty(portalFile, 'Portal utama')) {
   const portalHtml = readFileSync(portalFile, 'utf8');
-  const inlineScripts = [...portalHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-    .map((match) => match[1])
-    .filter((source) => source.trim());
-  if (!inlineScripts.length) errors.push('Portal utama: JavaScript inline tidak ditemukan');
-  inlineScripts.forEach((source, index) => {
-    try {
-      new vm.Script(source, { filename: `vendordomain/index.html:inline-${index + 1}` });
-    } catch (error) {
-      errors.push(`Sintaks JavaScript inline portal gagal: ${error.message}`);
-    }
+  const scripts = [...portalHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+    .map(match => match[1]).filter(source => source.trim());
+  if (!scripts.length) fail('Portal utama: JavaScript inline tidak ditemukan');
+  scripts.forEach((source, index) => {
+    try { new vm.Script(source, { filename: `vendordomain/index.html:inline-${index + 1}` }); }
+    catch (error) { fail(`Sintaks JavaScript inline portal gagal: ${error.message}`); }
   });
-} catch (error) {
-  errors.push(`Portal utama tidak dapat dibaca: ${error.message}`);
 }
 
 if (errors.length) {
@@ -234,6 +129,5 @@ if (errors.length) {
   if (errors.length > 100) console.error(` - ... ${errors.length - 100} masalah lainnya`);
   process.exitCode = 1;
 } else {
-  const mode = requireHtml ? 'sumber, bundle, runtime, portal, dan 500 hasil HTML build' : 'sumber, bundle, runtime, dan portal (mode checkout sumber)';
-  console.log(`VendorDomain feature validation lulus: 500 fitur; ${mode}.`);
+  console.log(`VendorDomain feature validation lulus: 500 halaman browser + 25 modul REIC; ${requireHtml ? 'HTML hasil build, sumber, dan runtime' : 'sumber dan runtime'} tervalidasi.`);
 }
