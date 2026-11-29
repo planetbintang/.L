@@ -28,11 +28,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "\${CONFIRMATION:-}" != "CREATE500" ]]; then
+          if [[ "${CONFIRMATION:-}" != "CREATE500" ]]; then
             echo "::error::Manual confirmation required. Dispatch with confirmation=CREATE500."
             exit 1
           fi
-          if [[ -z "\${GH_TOKEN:-}" ]]; then
+          if [[ -z "${GH_TOKEN:-}" ]]; then
             echo "::error::Missing Actions secret IO_PLANETBINTANG with permission to create public repositories."
             exit 1
           fi
