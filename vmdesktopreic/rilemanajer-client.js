@@ -60,8 +60,14 @@
     return gb(free) + ' bebas / ' + gb(total) + ' total';
   }
 
+  function findMountTarget() {
+    return document.querySelector('#file-window .file-main')
+      || document.querySelector('[role="dialog"][aria-label="File Manager"] .reic-app-content')
+      || document.querySelector('.reic-app-window .reic-github');
+  }
+
   function mount() {
-    const main = document.querySelector('#file-window .file-main');
+    const main = findMountTarget();
     if (!main || main.querySelector('[data-rilemanajer-capacity]')) return false;
     const status = document.createElement('div');
     status.className = 'rilemanajer-capacity-status';
