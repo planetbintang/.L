@@ -1,0 +1,78 @@
+name: Manage GitHub Rulesets API
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruleset:
+        description: Ruleset to inspect or update
+        required: true
+        type: choice
+        options:
+          - both
+          - "26879638"
+          - "28342760"
+      enforcement:
+        description: Enforcement state for selected ruleset(s)
+        required: true
+        type: choice
+        options:
+          - active
+          - disabled
+      apply:
+        description: Set true to apply the change; false performs a read-only preview
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rulesets-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read and optionally update repository rulesets
+        env:
+          GH_TOKEN: ${{ secrets.RULESET_ADMIN_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          RULESET_SELECTION: ${{ inputs.ruleset }}
+          ENFORCEMENT: ${{ inputs.enforcement }}
+          APPLY_CHANGE: ${{ inputs.apply }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${GH_TOKEN}" ]]; then
+            echo "::error::Missing RULESET_ADMIN_TOKEN secret."
+            exit 1
+          fi
+
+          case "${RULESET_SELECTION}" in
+            both) IDS=(26879638 28342760) ;;
+            26879638|28342760) IDS=("${RULESET_SELECTION}") ;;
+            *) echo "::error::Invalid ruleset selection."; exit 1 ;;
+          esac
+
+          api="https://api.github.com/repos/${GH_REPOSITORY}/rulesets"
+          for id in "${IDS[@]}"; do
+            echo "=== Ruleset ${id}: current state ==="
+            current="$(curl --fail-with-body --silent --show-error \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" "${api}/${id}")"
+            echo "${current}" | jq '{id,name,target,enforcement,conditions,rules}'
+
+            if [[ "${APPLY_CHANGE}" == "true" ]]; then
+              echo "Applying enforcement=${ENFORCEMENT} to ruleset ${id}"
+              curl --fail-with-body --silent --show-error -X PUT \
+                -H "Accept: application/vnd.github+json" \
+                -H "Authorization: Bearer ${GH_TOKEN}" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                -H "Content-Type: application/json" \
+                --data "$(jq -n --arg enforcement "${ENFORCEMENT}" '{enforcement:$enforcement}')" \
+                "${api}/${id}" | jq '{id,name,enforcement}'
+            else
+              echo "PREVIEW ONLY: no changes made. Requested enforcement=${ENFORCEMENT}"
+            fi
+          done
+
+          echo "Ruleset API operation completed."
