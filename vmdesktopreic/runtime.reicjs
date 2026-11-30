@@ -10,7 +10,7 @@ if(stage&&!$('#apps',stage)){
  host.setAttribute('aria-label','Jendela aplikasi VMDESKTOPREIC');
  stage.append(host);
 }
-const apps=$('#apps',stage),fileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');
+const apps=$('#apps',stage),legacyFileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');\nlet dynamicFileWindow=null;
 const OWNER='planetbintang',API='https://api.github.com';
 let currentPath='Beranda',searchTerm='',pendingSearchQuery='',repoCache=null,repoBusy=false,treeCache=new Map(),windowZ=20;
 let APP_CATALOG=null,APP_BY_NAME=new Map(),APP_CATALOG_PROMISE=null;
@@ -104,10 +104,10 @@ function wireWindow(w){
  });
 }
 function openApp(name){
- if(name==='File Manager'){if(fileWindow){fileWindow.hidden=false;return;}const w=makeWindow(name,iconFor(name),appContent(name));loadRepos(w);return;}
+ if(name==='File Manager'){\n  const existing=dynamicFileWindow||legacyFileWindow;\n  if(existing){existing.hidden=false;existing.style.zIndex=String(++windowZ);return existing;}\n  const w=makeWindow(name,iconFor(name),appContent(name));\n  dynamicFileWindow=w;\n  w.addEventListener('remove',()=>{if(dynamicFileWindow===w)dynamicFileWindow=null;});\n  loadRepos(w);\n  return w;\n}
  const body=appContent(name);const w=makeWindow(name,APP_BY_NAME.get(name)?.icon||iconFor(name),body);if(name==='Galeri'){const target=$('[data-reic-desktop-designs]',w);if(window.REICDesktopDesigns&&target)window.REICDesktopDesigns.mount(target);}
  if(name==='Aplikasi'){w.classList.add('reic-app-catalog-window');wireAppCatalog(w);}else if(APP_BY_NAME.has(name))wireApplication(w,APP_BY_NAME.get(name));
- if(name==='REIC Explorer'||name==='File Manager')loadRepos(w);
+ if(name==='REIC Explorer')loadRepos(w);
  if(name==='Monitor Sistem')refreshMonitor(w);
  if(name==='Host Lokal REIC')wireHostLocal(w);
  if(name==='Pencarian REIC')wireSearch(w);
