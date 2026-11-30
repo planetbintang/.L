@@ -1,0 +1,47 @@
+# Example policy only — not a directly executable Podman command.
+# The API must resolve volume_id to a server-owned path after tenant authorization.
+version: 1
+runtime:
+  provider: podman
+  mode: rootless
+  socket:
+    transport: unix
+    path: /run/user/REIC_UID/podman/podman.sock
+    expose_to_browser: false
+
+host:
+  data_root: /srv/planetbintang/vmdesktopreic
+  instances_root: /srv/planetbintang/vmdesktopreic/instances
+  volumes_root: /srv/planetbintang/vmdesktopreic/volumes
+  backups_root: /srv/planetbintang/vmdesktopreic/backups
+
+mount_policy:
+  allow_client_host_paths: false
+  deny_host_root_mounts: true
+  deny_runtime_socket_mounts: true
+  default_read_only: true
+  require_tenant_ownership: true
+  require_volume_quota: true
+  require_audit_event: true
+  allowed_container_targets:
+    - /var/lib/app
+    - /run/config
+
+examples:
+  - instance_id: app-001
+    tenant_id: tenant-example
+    volume_id: vol-app-001-data
+    target: /var/lib/app
+    access: read-write
+    note: "Illustrative only; the API must verify ownership and quota."
+  - instance_id: app-001
+    tenant_id: tenant-example
+    volume_id: vol-app-001-config
+    target: /run/config
+    access: read-only
+    note: "Illustrative only; never accept a raw host path from the client."
+
+status:
+  live_host_attached: false
+  api_deployed: false
+  runtime_verified: false
