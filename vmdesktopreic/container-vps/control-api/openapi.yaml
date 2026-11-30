@@ -1,0 +1,349 @@
+openapi: 3.1.0
+info:
+  title: PlanetBintang REIC Control API
+  version: 1.0.0
+  description: >
+    Restricted control-plane contract for VMDESKTOPREIC container VPS management.
+    This contract does not imply that a runtime host is deployed.
+servers:
+  - url: https://control.example.invalid/api/v1
+    description: Placeholder only; replace after a secured host and DNS are provisioned.
+security:
+  - bearerAuth: []
+tags:
+  - name: Health
+  - name: Instances
+  - name: Images
+paths:
+  /health:
+    get:
+      tags: [Health]
+      security: []
+      summary: Control API liveness
+      responses:
+        "200":
+          description: API process is alive; this does not prove runtime readiness.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, runtime]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  runtime:
+                    type: string
+                    enum: [not_configured, ready, degraded]
+  /instances:
+    get:
+      tags: [Instances]
+      summary: List instances authorized for the authenticated tenant
+      responses:
+        "200":
+          description: Authorized instance inventory
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Instance"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [Instances]
+      summary: Create an instance from an approved image and server-side profile
+      description: >
+        The server resolves resource and network profiles. Arbitrary image URLs,
+        runtime flags, host mounts, privileged mode, and shell commands are forbidden.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, imageId, resourceProfile, networkProfile]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 48
+                  pattern: "^[a-zA-Z0-9][a-zA-Z0-9-]*$"
+                imageId:
+                  type: string
+                  description: ID from GET /images; never an arbitrary registry URL.
+                resourceProfile:
+                  type: string
+                  description: Server-configured bounded CPU/RAM/storage profile.
+                networkProfile:
+                  type: string
+                  description: Server-configured isolated network profile.
+      responses:
+        "202":
+          description: Creation job accepted for asynchronous processing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobAccepted"
+        "400":
+          description: Invalid or disallowed profile
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Idempotency conflict or invalid lifecycle state
+  /instances/{instanceId}:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    get:
+      tags: [Instances]
+      summary: Inspect one authorized instance
+      responses:
+        "200":
+          description: Instance detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Instance"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Instance not found or not visible to caller
+    delete:
+      tags: [Instances]
+      summary: Request deletion after retention checks and explicit confirmation
+      parameters:
+        - name: X-Destructive-Confirmation
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 24
+            maxLength: 256
+      responses:
+        "202":
+          description: Deletion job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Retention policy or current state prevents deletion
+  /instances/{instanceId}/start:
+    post:
+      tags: [Instances]
+      summary: Start an authorized stopped instance
+      parameters:
+        - $ref: "#/components/parameters/InstanceId"
+      responses:
+        "202":
+          description: Start job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Invalid lifecycle state
+  /instances/{instanceId}/stop:
+    post:
+      tags: [Instances]
+      summary: Gracefully stop an authorized instance
+      parameters:
+        - $ref: "#/components/parameters/InstanceId"
+      responses:
+        "202":
+          description: Stop job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Invalid lifecycle state
+  /instances/{instanceId}/restart:
+    post:
+      tags: [Instances]
+      summary: Restart an authorized instance
+      parameters:
+        - $ref: "#/components/parameters/InstanceId"
+      responses:
+        "202":
+          description: Restart job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Invalid lifecycle state
+  /instances/{instanceId}/metrics:
+    get:
+      tags: [Instances]
+      summary: Return measured runtime metrics for an authorized instance
+      parameters:
+        - $ref: "#/components/parameters/InstanceId"
+      responses:
+        "200":
+          description: Measured metrics with collection timestamp
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [measuredAt, cpuPercent, memoryBytes, storageBytes]
+                properties:
+                  measuredAt:
+                    type: string
+                    format: date-time
+                  cpuPercent:
+                    type: number
+                    minimum: 0
+                    maximum: 100
+                  memoryBytes:
+                    type: integer
+                    minimum: 0
+                  storageBytes:
+                    type: integer
+                    minimum: 0
+        "503":
+          description: Runtime metrics unavailable; do not substitute fabricated values
+  /instances/{instanceId}/events:
+    get:
+      tags: [Instances]
+      summary: List authorized lifecycle events
+      parameters:
+        - $ref: "#/components/parameters/InstanceId"
+      responses:
+        "200":
+          description: Events visible to the caller
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, type, occurredAt, outcome]
+                      properties:
+                        id:
+                          type: string
+                        type:
+                          type: string
+                        occurredAt:
+                          type: string
+                          format: date-time
+                        outcome:
+                          type: string
+                          enum: [accepted, succeeded, failed]
+                        message:
+                          type: string
+  /images:
+    get:
+      tags: [Images]
+      summary: List approved, scanned, version-pinned images
+      responses:
+        "200":
+          description: Approved image catalogue
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label, digest, status]
+                      properties:
+                        id:
+                          type: string
+                        label:
+                          type: string
+                        digest:
+                          type: string
+                        status:
+                          type: string
+                          enum: [approved, disabled]
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    InstanceId:
+      name: instanceId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 80
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+  schemas:
+    Instance:
+      type: object
+      required: [id, name, state, imageId, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        state:
+          type: string
+          enum: [creating, running, stopped, restarting, deleting, error, unavailable]
+        imageId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    JobAccepted:
+      type: object
+      required: [jobId, status]
+      properties:
+        jobId:
+          type: string
+        status:
+          type: string
+          enum: [queued]
+  responses:
+    Unauthorized:
+      description: Authentication is missing or invalid
+    Forbidden:
+      description: Authenticated caller is not authorized for this tenant or action
