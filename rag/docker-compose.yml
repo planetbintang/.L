@@ -1,0 +1,33 @@
+services:
+  rag-db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-planetbintang_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [rag_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag} -d ${POSTGRES_DB:-planetbintang_rag}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [rag-internal]
+  rag-api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rag}:${POSTGRES_PASSWORD}@rag-db:5432/${POSTGRES_DB:-planetbintang_rag}
+    depends_on:
+      rag-db:
+        condition: service_healthy
+    ports:
+      - "${RAG_BIND:-127.0.0.1}:${RAG_PORT:-8088}:8088"
+    volumes: [./data:/app/data]
+    networks: [rag-internal]
+volumes:
+  rag_pgdata:
+networks:
+  rag-internal:
+    internal: true
