@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: PLANETBINTANG RAG API
+  version: 0.1.0
+  description: Retrieval and question answering over the PLANETBINTANG TXT knowledge base.
+servers:
+  - url: https://rag-api.example.com
+    description: Replace with the public HTTPS hostname of the deployed Debian 13 RAG server.
+components:
+  securitySchemes:
+    RagApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    AskRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 8000
+        top_k:
+          type: integer
+          minimum: 1
+          maximum: 20
+          default: 5
+    SearchResult:
+      type: object
+      properties:
+        filename: { type: string }
+        chunk: { type: integer }
+        content: { type: string }
+        score: { type: number }
+security:
+  - RagApiKey: []
+paths:
+  /health:
+    get:
+      operationId: ragHealth
+      summary: Check RAG service health
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+  /v1/ask:
+    post:
+      operationId: askPlanetBintangKnowledge
+      summary: Answer using retrieved PLANETBINTANG documents
+      description: Retrieve relevant TXT chunks and generate a grounded answer. Cite the returned source filenames in the response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+      responses:
+        '200':
+          description: Grounded answer and retrieved sources
+  /v1/search:
+    post:
+      operationId: searchPlanetBintangKnowledge
+      summary: Search the PLANETBINTANG knowledge base
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+      responses:
+        '200':
+          description: Relevant document chunks
+  /v1/stats:
+    get:
+      operationId: getPlanetBintangKnowledgeStats
+      summary: Get indexed document and chunk counts
+      responses:
+        '200':
+          description: Knowledge base statistics
