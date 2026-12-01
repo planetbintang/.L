@@ -71,7 +71,7 @@ function wireWindow(w){
  });
  const stopDrag=()=>{drag=null;};
  bar.addEventListener('pointerup',stopDrag);bar.addEventListener('pointercancel',stopDrag);bar.addEventListener('lostpointercapture',stopDrag);
- $('[data-close]',w).onclick=()=>{const chip=w._restoreChip;if(chip)chip.remove();w.remove();};
+ $('[data-close]',w).onclick=()=>{const chip=w._restoreChip;if(chip)chip.remove();if(dynamicFileWindow===w)dynamicFileWindow=null;w.remove();};
  $('[data-minimize]',w).onclick=()=>{
   if(w.hidden)return;w.hidden=true;
   const chip=document.createElement('button');chip.type='button';chip.className='reic-restore-chip';
@@ -104,7 +104,7 @@ function wireWindow(w){
  });
 }
 function openApp(name){
- if(name==='File Manager'){\n  const existing=dynamicFileWindow||legacyFileWindow;\n  if(existing){existing.hidden=false;existing.style.zIndex=String(++windowZ);return existing;}\n  const w=makeWindow(name,iconFor(name),appContent(name));\n  dynamicFileWindow=w;\n  w.addEventListener('remove',()=>{if(dynamicFileWindow===w)dynamicFileWindow=null;});\n  loadRepos(w);\n  return w;\n}
+ if(name==='File Manager'){\n  const existing=(dynamicFileWindow&&dynamicFileWindow.isConnected?dynamicFileWindow:null)||legacyFileWindow;\n  if(existing){existing.hidden=false;existing.style.zIndex=String(++windowZ);return existing;}\n  const w=makeWindow(name,iconFor(name),appContent(name));\n  dynamicFileWindow=w;\n  w.addEventListener('remove',()=>{if(dynamicFileWindow===w)dynamicFileWindow=null;});\n  loadRepos(w);\n  return w;\n}
  const body=appContent(name);const w=makeWindow(name,APP_BY_NAME.get(name)?.icon||iconFor(name),body);if(name==='Galeri'){const target=$('[data-reic-desktop-designs]',w);if(window.REICDesktopDesigns&&target)window.REICDesktopDesigns.mount(target);}
  if(name==='Aplikasi'){w.classList.add('reic-app-catalog-window');wireAppCatalog(w);}else if(APP_BY_NAME.has(name))wireApplication(w,APP_BY_NAME.get(name));
  if(name==='REIC Explorer')loadRepos(w);
