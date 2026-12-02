@@ -5,6 +5,7 @@
   const configuredBase = (window.REIC_API_BASE || meta?.content || '').trim();
   const base = configuredBase.replace(/\/+$/, '');
   const state = { configured: Boolean(base), connected: false, capacity: null, namespaces: [], error: null };
+  let refreshPromise = null;
 
   async function request(path) {
     if (!base) throw new Error('Backend RILEMANAJER belum dikonfigurasi.');
@@ -19,6 +20,8 @@
   }
 
   async function refresh() {
+    if (refreshPromise) return refreshPromise;
+    refreshPromise = (async () => {
     if (!base) {
       state.error = 'Backend belum dikonfigurasi; mode GitHub Pages hanya menampilkan data repositori publik.';
       publish();
@@ -39,6 +42,12 @@
     }
     publish();
     return state;
+    })();
+    try {
+      return await refreshPromise;
+    } finally {
+      refreshPromise = null;
+    }
   }
 
   function publish() {
