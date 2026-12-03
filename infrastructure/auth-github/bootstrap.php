@@ -18,6 +18,16 @@ function authJson(int $status, array $payload): never {
     exit;
 }
 
+function authLoginAllowed(string $login): bool {
+    $raw = envValue('GITHUB_ALLOWED_LOGINS');
+    if ($raw === '') return false; // fail closed until an administrator allowlists accounts
+    $allowed = array_filter(array_map(
+        static fn(string $item): string => strtolower(trim($item)),
+        explode(',', $raw)
+    ));
+    return in_array(strtolower($login), $allowed, true);
+}
+
 function authHttps(): bool {
     if (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') return true;
     // Only trust forwarded proto when the reverse proxy is configured to overwrite it.
@@ -50,8 +60,9 @@ function authStartSession(): void {
 function authRequireUser(): array {
     authStartSession();
     $user = $_SESSION['github_user'] ?? null;
-    if (!is_array($user) || empty($user['id'])) {
-        authJson(401, ['ok' => false, 'error' => 'authentication_required']);
+    if (!is_array($user) || empty($user['id']) || empty($user['login'])
+        || !authLoginAllowed((string)$user['login'])) {
+        authJson(401, ['ok' => false, 'error' => 'authentication_required_or_not_allowed']);
     }
     return $user;
 }
