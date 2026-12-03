@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="PLANETBINTANG Web Desktop — portal browser untuk ThinLinc Linux Desktop.">
+  <title>PLANETBINTANG · Web Desktop</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071522;--panel:#0d2233;--line:#24445d;--blue:#168bd2;--cyan:#78d9ff;--white:#f2f8ff;--muted:#a7bdce}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 15% 0%,#123c5b 0,transparent 48%),linear-gradient(145deg,#06111d,#0b1b2a 65%,#071522);color:var(--white)}
+    body{min-height:100dvh;display:flex;flex-direction:column}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);border-bottom:1px solid #29465b;background:#071522cc;backdrop-filter:blur(16px)}
+    .brand{font-weight:800;letter-spacing:.12em}.brand span{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);letter-spacing:.16em}
+    main{width:min(100% - 28px,960px);margin:auto;padding:48px 0 64px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;font-weight:800}
+    h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:12px 0 16px;letter-spacing:-.04em}.lead{max-width:650px;color:#bdd0df;line-height:1.7}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:32px}.card{background:linear-gradient(145deg,#102b40ed,#0b1d2bed);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 70px #0003}
+    h2{font-size:18px;margin:0 0 18px}.field{display:grid;gap:8px;margin:16px 0}.field label{font-size:13px;color:#c8d9e6}.field input{width:100%;padding:14px 15px;border:1px solid #42647d;border-radius:8px;background:#061522;color:white;font:inherit;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #78d9ff22}
+    .hint{font-size:12px;color:var(--muted);line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid #397da5;border-radius:8px;background:linear-gradient(135deg,#147bbd,#12568c);color:white;text-decoration:none;font-weight:750;cursor:pointer}.btn.secondary{background:#102b40;border-color:#35566d}.status{display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid #735c31;background:#332b1b55;border-radius:8px;color:#f3d89a;font-size:13px;line-height:1.5}.dot{width:8px;height:8px;border-radius:50%;background:#e9b64e;flex:none}
+    ul{padding-left:19px;color:#bfd0de;line-height:1.9;font-size:13px}.mini{font-size:12px;color:var(--muted);line-height:1.7}.footer{padding:20px;text-align:center;border-top:1px solid #203b50;color:#8da7ba;font-size:12px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-top:34px}.top{height:58px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand">PLANETBINTANG<span> ·</span> REIC</div><div class="tag">WEB DESKTOP</div></header>
+  <main>
+    <div class="eyebrow">REMOTE LINUX WORKSPACE</div>
+    <h1>Desktop Anda.<br>Langsung dari browser.</h1>
+    <p class="lead">Portal Web Desktop PLANETBINTANG untuk membuka sesi Linux melalui ThinLinc Web Access. Gunakan Chrome Android atau browser desktop tanpa memasang aplikasi remote desktop di perangkat klien.</p>
+    <div class="grid">
+      <section class="card">
+        <h2>Hubungkan ke ThinLinc</h2>
+        <div class="status"><span class="dot"></span><span id="statusText">Server ThinLinc belum dikonfigurasi. Masukkan alamat VPS ThinLinc untuk melanjutkan.</span></div>
+        <form id="connectForm">
+          <div class="field"><label for="server">Alamat server / hostname VPS</label><input id="server" name="server" type="text" autocomplete="url" placeholder="contoh: desktop.domain-anda.com" required></div>
+          <div class="field"><label for="port">Port Web Access</label><input id="port" name="port" type="number" min="1" max="65535" value="300" required></div>
+          <p class="hint">Koneksi menggunakan HTTPS. Port standar ThinLinc Web Access adalah 300. Jika administrator menempatkan layanan di balik reverse proxy HTTPS, gunakan hostname dan port yang telah dikonfigurasi.</p>
+          <div class="actions"><button class="btn" type="submit">Buka Linux Desktop ↗</button><a class="btn secondary" href="https://www.cendio.com/thinlinc/docs/install/" target="_blank" rel="noopener noreferrer">Panduan server</a></div>
+        </form>
+        <p class="mini" id="error" role="alert" aria-live="polite"></p>
+      </section>
+      <aside class="card">
+        <h2>Persyaratan server</h2>
+        <ul><li>VPS Linux dengan ThinLinc Server terpasang</li><li>ThinLinc Web Access (tlwebaccess) aktif</li><li>TCP port 300 atau port HTTPS pilihan terbuka</li><li>Desktop environment, misalnya XFCE, terpasang</li><li>Akun Linux/ThinLinc yang sah untuk login</li></ul>
+        <p class="mini">GitHub Pages hanya meng-host portal statis ini. Sesi desktop, autentikasi, dan proses Linux berjalan di VPS ThinLinc, bukan di GitHub Pages.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">PLANETBINTANG REIC · Web Desktop Portal</footer>
+  <script>
+    const form=document.getElementById('connectForm');
+    const error=document.getElementById('error');
+    form.addEventListener('submit',function(event){
+      event.preventDefault(); error.textContent='';
+      const raw=document.getElementById('server').value.trim().replace(/^https?:\\/\\//i,'').replace(/\\/$/,'');
+      const port=Number(document.getElementById('port').value);
+      if(!raw||!Number.isInteger(port)||port<1||port>65535){error.textContent='Masukkan hostname dan port yang valid.';return;}
+      if(/[\\s/@?#]/.test(raw)){error.textContent='Hostname tidak valid. Masukkan nama host atau alamat IP saja.';return;}
+      const target='https://'+raw+':'+port+'/';
+      window.open(target,'_blank','noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
