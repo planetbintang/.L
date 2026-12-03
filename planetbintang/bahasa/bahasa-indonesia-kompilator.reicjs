@@ -1,16 +1,19 @@
 /* Kompilator sintaks Bahasa Indonesia untuk sumber REIC-JS.
  * Mempertahankan string, komentar, dan teks templat apa adanya.
- * Hasil adalah JavaScript sumber, bukan kode mesin/native executable.
+ * Hasil adalah kode sumber JavaScript, bukan kode mesin atau berkas jalankan asli.
  */
 export const PADANAN_SINTAKS = Object.freeze({
-  fungsi:'function', tetap:'const', biarkan:'let', kembalikan:'return',
-  jika:'if', selain:'else', selainjika:'else if', untuk:'for', selama:'while',
+  fungsi:'function', tetap:'const', biarkan:'let', ubah:'let', kembalikan:'return',
+  jika:'if', selain:'else', selainjika:'else if', untuk:'for', selama:'while', pilih:'switch', kasus:'case',
   hentikan:'break', lanjut:'continue', coba:'try', tangkap:'catch', akhirnya:'finally',
   lempar:'throw', kelas:'class', baru:'new', ini:'this', super:'super',
-  benar:'true', salah:'false', kosong:'null', takterdefinisi:'undefined',
+  benar:'true', salah:'false', kosong:'null', takterdefinisi:'undefined', tidaktersedia:'undefined',
   impor:'import', dari:'from', ekspor:'export', bawaan:'default', asinkron:'async',
   tunggu:'await', hasilkan:'yield', jenis:'typeof', contoh:'instanceof',
-  hapus:'delete', dalam:'in', dariobjek:'of', dengan:'with', kosongkan:'void'
+  hapus:'delete', dalam:'in', dariobjek:'of', dengan:'with', kosongkan:'void',
+  dan:'&&', atau:'||', bukan:'!', sebagai:'as', tunggal:'static', privat:'private', publik:'public',
+  pewarisan:'extends', implementasi:'implements', antarmuka:'interface',
+  lemparulang:'throw', sinkron:'function', taksinkron:'async', tunggu:'await'
 });
 const IDENT = /[\p{L}_$][\p{L}\p{N}_$]*/u;
 export function kompilasi(sumber) {
