@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#073a5d" />
+    <meta name="pb-auth-api" content="" />
     <meta name="deployment-revision" content="2026-11-16-planetbintang-reic-home-v2" />
     <meta name="description" content="PlanetBintang REIC — satu platform untuk aplikasi, sistem REIC, repositori, File Manager, domain, dan layanan digital." />
     <link rel="icon" href="./media/brand/planetbintang-logo.svg" type="image/svg+xml" />
@@ -484,6 +485,7 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
         </form>
       </div>
 
+        <button class="icon-button" id="pbGithubAuthButton" type="button" disabled>GitHub Login · API belum disetel</button>
         <span class="connection-state"><i aria-hidden="true"></i><span id="connectionLabel">Memuat indeks</span></span>
         <button class="icon-button hub-button" id="syncHubButton" data-sync-hub-trigger type="button" title="Buka Snapshot Hub">Hub</button>
         <button class="icon-button shell-button" id="shellButton" type="button" aria-expanded="false" aria-controls="shellPanel" title="Buka shell sistem">Shell</button>
@@ -1224,5 +1226,6 @@ try {
 }
 </script>
 
+<script src="./infrastructure/auth-github/widget.js?v=1" defer></script>
 </body>
 </html>
