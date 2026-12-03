@@ -1,43 +1,57 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T21:54:23.518Z",
+  "generatedAt": "2026-12-03T21:22:22.719Z",
   "source": "GitHub Actions REST API",
   "owner": "planetbintang",
   "scope": "public repositories only",
   "summary": {
-    "repositoriesScanned": 6,
+    "repositoriesScanned": 13,
     "repositoriesExcludedPrivate": 41,
     "repositoriesFailed": 0,
-    "workflows": 3,
-    "runsFetched": 16,
-    "successfulRuns": 10,
+    "workflows": 4,
+    "runsFetched": 17,
+    "successfulRuns": 11,
     "failedRuns": 6,
     "inProgressRuns": 0,
     "targetWorkflows": 2100,
     "targetReached": false,
-    "inputEvents": 16,
-    "outputEvents": 16,
-    "dotInputCount": 16,
-    "dotOutputCount": 16
+    "inputEvents": 17,
+    "outputEvents": 17,
+    "dotInputCount": 17,
+    "dotOutputCount": 17
   },
   "api": {
-    "durationMs": 1902,
-    "averageRequestMs": 414,
-    "requests": 13,
+    "durationMs": 1729,
+    "averageRequestMs": 295,
+    "requests": 27,
     "latencySamplesMs": [
-      563,
-      234,
-      306,
-      305,
-      337,
-      336,
-      339,
-      341,
-      379,
-      442,
-      222,
-      254,
-      1321
+      805,
+      247,
+      274,
+      285,
+      302,
+      290,
+      316,
+      315,
+      382,
+      165,
+      172,
+      208,
+      230,
+      225,
+      251,
+      615,
+      161,
+      215,
+      218,
+      241,
+      201,
+      173,
+      263,
+      224,
+      838,
+      160,
+      178
     ]
   },
   "series": {
@@ -261,7 +275,7 @@
         0,
         0,
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -311,7 +325,7 @@
         0,
         0,
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -394,7 +408,7 @@
         0,
         0,
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -444,7 +458,7 @@
         0,
         0,
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -502,7 +516,7 @@
         2,
         0,
         0,
-        0
+        1
       ],
       "output": [
         0,
@@ -552,7 +566,7 @@
         2,
         0,
         0,
-        0
+        1
       ],
       "bucketMs": 657450000
     },
@@ -605,7 +619,7 @@
         0,
         0,
         14,
-        2
+        3
       ],
       "output": [
         0,
@@ -655,7 +669,7 @@
         0,
         0,
         14,
-        2
+        3
       ],
       "bucketMs": 2629800000
     },
@@ -672,7 +686,7 @@
         0,
         12,
         4,
-        0
+        1
       ],
       "output": [
         0,
@@ -686,7 +700,7 @@
         0,
         12,
         4,
-        0
+        1
       ],
       "bucketMs": null,
       "buckets": 12,
@@ -695,6 +709,12 @@
     }
   },
   "repositories": [
+    {
+      "name": ".run",
+      "url": "https://github.com/planetbintang/.run",
+      "defaultBranch": "io",
+      "workflowCount": 1
+    },
     {
       "name": ".sumberkode",
       "url": "https://github.com/planetbintang/.sumberkode",
@@ -708,10 +728,40 @@
       "workflowCount": 0
     },
     {
+      "name": "A",
+      "url": "https://github.com/planetbintang/A",
+      "defaultBranch": "io",
+      "workflowCount": 0
+    },
+    {
       "name": "al.l",
       "url": "https://github.com/planetbintang/al.l",
       "defaultBranch": "io",
       "workflowCount": 2
+    },
+    {
+      "name": "B",
+      "url": "https://github.com/planetbintang/B",
+      "defaultBranch": "io",
+      "workflowCount": 0
+    },
+    {
+      "name": "C",
+      "url": "https://github.com/planetbintang/C",
+      "defaultBranch": "io",
+      "workflowCount": 0
+    },
+    {
+      "name": "D",
+      "url": "https://github.com/planetbintang/D",
+      "defaultBranch": "io",
+      "workflowCount": 0
+    },
+    {
+      "name": "E",
+      "url": "https://github.com/planetbintang/E",
+      "defaultBranch": "io",
+      "workflowCount": 0
     },
     {
       "name": "owner",
@@ -730,9 +780,37 @@
       "url": "https://github.com/planetbintang/PUTIHBIRU",
       "defaultBranch": "io",
       "workflowCount": 0
+    },
+    {
+      "name": "view",
+      "url": "https://github.com/planetbintang/view",
+      "defaultBranch": "io",
+      "workflowCount": 0
     }
   ],
   "workflows": [
+    {
+      "id": 439114751,
+      "name": "pages-build-deployment",
+      "path": "dynamic/pages/pages-build-deployment",
+      "state": "active",
+      "url": "https://github.com/planetbintang/.run/actions/workflows/pages/pages-build-deployment",
+      "badgeUrl": "https://github.com/planetbintang/.run/actions/workflows/pages/pages-build-deployment/badge.svg",
+      "latestRun": {
+        "id": 47027432817,
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "event": "dynamic",
+        "branch": "io",
+        "sha": "da48c412cd261233a0c20ca43a8630a01544d106",
+        "createdAt": "2026-12-03T03:24:42Z",
+        "updatedAt": "2026-12-03T03:25:22Z",
+        "url": "https://github.com/planetbintang/.run/actions/runs/47027432817"
+      },
+      "repository": ".run",
+      "repositoryUrl": "https://github.com/planetbintang/.run"
+    },
     {
       "id": 393187462,
       "name": "pages-build-deployment",
@@ -801,6 +879,20 @@
     }
   ],
   "runs": [
+    {
+      "id": 47027432817,
+      "workflowId": 439114751,
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "io",
+      "sha": "da48c412cd261233a0c20ca43a8630a01544d106",
+      "createdAt": "2026-12-03T03:24:42Z",
+      "updatedAt": "2026-12-03T03:25:22Z",
+      "url": "https://github.com/planetbintang/.run/actions/runs/47027432817",
+      "repository": ".run"
+    },
     {
       "id": 42512368876,
       "workflowId": 393012362,
