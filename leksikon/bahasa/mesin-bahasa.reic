@@ -1,0 +1,23 @@
+{
+  "format": "PLANETBINTANG-BAHASA-ENGINE/1",
+  "nama": "Mesin Bahasa Indonesia",
+  "ekstensi_sumber": ".bindo",
+  "penerjemah": "../alat/penerjemah.mjs",
+  "kamus_perintah": "kamus-perintah.json",
+  "tahapan": [
+    "baca sumber UTF-8",
+    "kenali token di luar teks dan komentar",
+    "ubah kata kunci Bahasa Indonesia ke instruksi mesin pelaksana",
+    "hasilkan JavaScript",
+    "jalankan melalui lingkungan Node.js"
+  ],
+  "fitur": [
+    "nama variabel dan fungsi Bahasa Indonesia",
+    "kata kunci Bahasa Indonesia",
+    "pemetaan nama berkas dan folder",
+    "perlindungan teks dan komentar"
+  ],
+  "format_hasil": ".js",
+  "biner_asli_tersedia": false,
+  "catatan": "Ini adalah spesifikasi mesin dan alur transpiler sumber, bukan executable native atau compiler mandiri."
+}
