@@ -86,14 +86,14 @@ function build(ext, module, index) {
   if (ext==="reicjs") return "/* "+id+" · "+name+" · validated adapter controller */\nexport const config = Object.freeze("+JSON.stringify(meta)+");\nexport function validate(input){if(!input||typeof input!==\"object\"||Array.isArray(input))throw new TypeError(config.name+\": object input required\");return input}\nexport function health(state={}){return {module:config.name,ok:true,dependencies:config.dependencies,state,checkedAt:new Date().toISOString()}}\nexport async function initialize(adapter={}){if(typeof adapter.onStart===\"function\")await adapter.onStart({module:config.name});return {config,adapter,startedAt:Date.now(),active:true}}\nexport async function shutdown(context){if(context?.adapter&&typeof context.adapter.onStop===\"function\")await context.adapter.onStop({module:config.name});return {module:config.name,stopped:true}}\nexport function createService(adapter={}){return {async read(key){if(typeof adapter.read!==\"function\")throw new Error(\"read adapter unavailable\");return adapter.read(key)},async write(key,value){if(typeof adapter.write!==\"function\")throw new Error(\"write adapter unavailable\");return adapter.write(key,value)}}}\n";
   if (ext==="reicdb") return "REICDB/1\nTABLE "+name.replaceAll("-","_")+"\nPRIMARY_KEY id\nFIELDS id:string NOT_NULL, tenant_id:string, status:string DEFAULT scaffolded, version:string NOT_NULL, payload:json, created_at:timestamp, updated_at:timestamp\nINDEX tenant_id,status\nCONSTRAINT tenant_isolation REQUIRED\nMIGRATION "+id+" PRESERVE_EXISTING_DATA\nSEED_POLICY metadata_only_no_fake_accounts\n";
   if (ext==="reicg") return "# "+id+" · "+name+"\nkind: module-contract-and-binary-formula\npurpose: "+purpose+"\ndependencies: "+dependencies.join(", ")+"\nstatus: scaffolded_adapter_required\nacceptance:\n  - validate input and permissions\n  - test successful and failed adapter paths\n  - emit an auditable state transition\n  - preserve existing records during migration\n  - expose readiness without claiming unavailable integrations\nrollback: last-known-good; never delete user data\n\n## 51 binary formula rows\n"+formulaLines(index)+"\n";
-  if (ext==="aeea") return ".AEEA/1\n"+JSON.stringify({...meta,layer:{kind:"composite",layers:[1,2],order:[1,2],composition:"overlay",sourceFiles:["../"+String(index).padStart(3,"0")+".ae","../"+String(index).padStart(3,"0")+".ea"],preserveBoth:true}},null,2)+"\n";
+  if (ext==="aeea") return ".AEEA/1\n"+JSON.stringify({...meta,layer:{kind:"composite",layers:[1,2],order:[1,2],composition:"overlay",sourceFiles:[String(index).padStart(3,"0")+".ae",String(index).padStart(3,"0")+".ea"],preserveBoth:true}},null,2)+"\n";
   if (ext==="ae") return ".AE/1\n"+JSON.stringify({...meta,layer:{kind:"spatial-anchor",region:"upper-left",origin:{x:0,y:0},anchor:"top-left",layer:1}},null,2)+"\n";
   if (ext==="ea") return ".EA/1\n"+JSON.stringify({...meta,layer:{kind:"spatial-anchor",region:"lower-right",origin:{x:1,y:1},anchor:"bottom-right",layer:2}},null,2)+"\n";
   if (ext==="ieje") return ".IEJE/1\n"+JSON.stringify({...meta,layer:{kind:"switchable",sequence:[2,1],defaultLayer:2,alternateLayer:1,switchable:true,restorePrevious:true}},null,2)+"\n";
   return ".NZ/1\n"+JSON.stringify({...meta,coordinate:{kind:"virtual-latitude-axis",axis:"NZ",unit:"normalized",value:Number((index/50).toFixed(6)),range:{min:0,max:1},latitudeDegrees:null,physicalLocation:false}},null,2)+"\n";
 }
 
-let created=0,unchanged=0,protectedExisting=0;
+let created=0,updated=0,unchanged=0,protectedExisting=0;
 for(let i=0;i<modules.length;i++){
   const module=modules[i];
   for(const ext of extensions){
@@ -101,10 +101,14 @@ for(let i=0;i<modules.length;i++){
     await mkdir(dirname(path),{recursive:true});
     let current=null;
     try{current=await readFile(path,"utf8")}catch(error){if(error.code!=="ENOENT")throw error}
-    if(current!==null){if(current===build(ext,module,i+1))unchanged++;else protectedExisting++;continue}
-    await writeFile(path,build(ext,module,i+1),"utf8");
-    created++;
+    const expectedId="PB-"+String(i+1).padStart(3,"0");
+    const generatedByPreviousBatch=current!==null&&(current.includes(expectedId)||current.includes("PB-EXP-"+String(i+1).padStart(3,"0")));
+    if(current!==null&&!generatedByPreviousBatch){protectedExisting++;continue}
+    const next=build(ext,module,i+1);
+    if(current===next){unchanged++;continue}
+    await writeFile(path,next,"utf8");
+    if(current===null)created++;else updated++;
   }
 }
-if(modules.length!==51||extensions.length!==10||created+unchanged+protectedExisting!==510)throw new Error("510-file matrix validation failed");
-console.log(JSON.stringify({target:510,created,unchanged,protectedExisting,modules:modules.length,extensions:extensions.length,formulaRowsPerGuide:51,root}));
+if(modules.length!==51||extensions.length!==10||created+updated+unchanged+protectedExisting!==510)throw new Error("510-file matrix validation failed");
+console.log(JSON.stringify({target:510,created,updated,unchanged,protectedExisting,modules:modules.length,extensions:extensions.length,formulaRowsPerGuide:51,root}));
