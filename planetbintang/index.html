@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fc8"><title>Pusat Bahasa Indonesia — PlanetBintang</title>
+<style>
+:root{color-scheme:dark;--latar:#071321;--panel:#0c2033;--garis:#24445e;--biru:#0981d1;--teks:#eaf4ff;--redup:#a9bfd4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071321,#0b2942);color:var(--teks);font:15px/1.6 system-ui,sans-serif}
+main{width:min(1120px,94vw);margin:32px auto}.kepala{padding:24px;border:1px solid var(--garis);background:#0b1c2d}
+h1{margin:.25rem 0;font-size:clamp(1.7rem,4vw,2.6rem)}p{color:var(--redup)}.label{color:#75d4ff;font-size:.75rem;letter-spacing:.14em;font-weight:700}
+.kartu{margin-top:16px;padding:20px;border:1px solid var(--garis);background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.status{padding:12px;border:1px solid var(--garis)}.status b{display:block;color:#8edbff}
+textarea,pre{width:100%;min-height:170px;padding:14px;background:#06111d;color:#eaf4ff;border:1px solid #31536f;white-space:pre-wrap;overflow-wrap:anywhere}
+button,a.tombol{display:inline-block;padding:10px 16px;background:var(--biru);color:white;border:0;text-decoration:none;cursor:pointer;font:inherit}
+a{color:#8edbff}.aksi{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+small{color:var(--redup)}code{color:#a7e3ff}
+</style>
+</head>
+<body>
+<main>
+<header class="kepala"><span class="label">PLANETBINTANG / PUSAT BAHASA</span><h1>Bahasa Indonesia sebagai bahasa utama</h1><p>Pusat pengaturan bahasa, padanan istilah, sintaks REIC, dan kompilator untuk seluruh komponen PlanetBintang.</p>
+<div class="aksi"><a class="tombol" href="../">Kembali ke PlanetBintang</a><a class="tombol" href="./bahasa/PANDUAN-BAHASA-INDONESIA.md">Buka panduan</a></div></header>
+<section class="kartu"><h2>Lapisan bahasa otomatis</h2><div class="grid">
+<div class="status"><b id="statusRuntime">Memeriksa…</b>Runtime antarmuka</div>
+<div class="status"><b>Bahasa Indonesia</b>Bahasa tampilan utama: id-ID</div>
+<div class="status"><b>Otomatis</b>Komponen baru dipantau dan diterjemahkan</div>
+<div class="status"><b>Mode aman</b>API, URL, kode pihak ketiga, dan pengenal teknis dipertahankan</div>
+</div></section>
+<section class="kartu"><h2>Uji kompilator sintaks Indonesia</h2><p>Masukkan sintaks REIC berbahasa Indonesia. Hasilnya adalah JavaScript sumber.</p>
+<textarea id="sumber" spellcheck="false">tetap pesan = "Halo PlanetBintang";
+fungsi sapa(nama) {
+  kembalikan pesan + ", " + nama;
+}</textarea>
+<div class="aksi"><button id="tombolKompilasi" type="button">Kompilasi sintaks</button><button id="tombolSalin" type="button">Salin hasil</button></div>
+<pre id="hasil" aria-live="polite">Hasil kompilasi akan tampil di sini.</pre>
+<small id="pesan"></small></section>
+<section class="kartu"><h2>Komponen inti</h2><ul>
+<li>Runtime terjemahan antarmuka dan pesan sistem</li>
+<li>Kamus padanan istilah teknis dan tampilan</li>
+<li>Kompilator sintaks REIC berbahasa Indonesia</li>
+<li>Konfigurasi bahasa global dan dokumentasi integrasi</li>
+<li>Pustaka BI / Pusat KBBI sebagai pusat pengembangan kosakata</li>
+</ul><p><b>Catatan:</b> Kompilator saat ini menghasilkan JavaScript, bukan executable kode mesin. Biner native memerlukan target sistem operasi dan arsitektur yang ditentukan.</p></section>
+</main>
+<script src="./bahasa/bahasa-indonesia-runtime.js?v=20261204-id-global-v1" defer></script>
+<script type="module">
+import {kompilasi} from './bahasa/bahasa-indonesia-kompilator.reicjs';
+const $=id=>document.getElementById(id), out=$('hasil'), msg=$('pesan');
+$('statusRuntime').textContent='Pusat Bahasa aktif';
+$('tombolKompilasi').addEventListener('click',()=>{
+ try{out.textContent=kompilasi($('sumber').value);msg.textContent='Kompilasi sumber berhasil.';}
+ catch(e){out.textContent='';msg.textContent='Kompilasi gagal: '+e.message;}
+});
+$('tombolSalin').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(out.textContent);msg.textContent='Hasil disalin.';}
+ catch(e){msg.textContent='Penyalinan tidak tersedia pada peramban ini.';}
+});
+</script>
+</body></html>
