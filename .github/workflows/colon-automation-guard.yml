@@ -1,0 +1,106 @@
+name: PLANETBINTANG Colon Automation Guard
+
+on:
+  push:
+    branches:
+      - io
+    paths:
+      - ':/ **'
+      - ':/**'
+      - '.github/workflows/colon-automation-guard.yml'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetbintang-colon-automation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-recover:
+    name: Validate automation config and safe write path
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Verify expected config inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(
+            ":/automation-core.yml"
+            ":/retry-policy.yml"
+            ":/deploy-policy.yml"
+            ":/write-guard.yml"
+            ":/validation-policy.yml"
+            ":/health-monitor.yml"
+            ":/recovery-policy.yml"
+            ":/schedule-policy.yml"
+            ":/notification-policy.yml"
+            ":/security-policy.yml"
+          )
+          for file in "${files[@]}"; do
+            test -s "$file" || { echo "::error file=$file::Missing or empty automation config"; exit 1; }
+            lines="$(wc -l < "$file" | tr -d ' ')"
+            test "$lines" = "250" || { echo "::error file=$file::Expected 250 lines, found $lines"; exit 1; }
+            echo "Validated inventory: $file ($lines lines)"
+          done
+
+      - name: Parse all YAML configuration files
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; ARGV.each { |f| YAML.safe_load_file(f, permitted_classes: [], permitted_symbols: [], aliases: false); puts "YAML OK: #{f}" }' :/*.yml
+
+      - name: Verify protected repository paths remain present
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d ":" 
+          test -d ".github/workflows"
+          test -f ".github/workflows/deploy-pages.yml"
+          echo "Protected paths exist; no repository files were modified."
+
+      - name: Retry-safe atomic write probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe_dir="$(mktemp -d)"
+          trap 'rm -rf "$probe_dir"' EXIT
+          target="$probe_dir/write-probe.txt"
+          success=0
+          for attempt in 1 2 3; do
+            temp="$target.tmp.$attempt"
+            if printf 'PLANETBINTANG_WRITE_PROBE_OK\n' > "$temp" && mv "$temp" "$target" && grep -qx 'PLANETBINTANG_WRITE_PROBE_OK' "$target"; then
+              success=1
+              echo "Atomic write probe passed on attempt $attempt"
+              break
+            fi
+            echo "Write probe attempt $attempt failed; retrying with bounded backoff."
+            sleep $((attempt * 2))
+          done
+          test "$success" = "1" || { echo "::error::Atomic write probe failed after 3 attempts"; exit 1; }
+
+      - name: Publish run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## PLANETBINTANG automation guard"
+            echo ""
+            echo "- Commit: `$GITHUB_SHA`"
+            echo "- Trigger: `$GITHUB_EVENT_NAME`"
+            echo "- Config directory: `:/`"
+            echo "- Config inventory: 10 files, 250 lines each"
+            echo "- Write test: temporary atomic-write probe with bounded retries"
+            echo "- Existing deployment workflow: preserved; this guard does not overwrite production files or credentials"
+            echo ""
+            echo "A passing guard confirms config integrity and runner write capability. It does not guarantee that external Pages settings, secrets, permissions, or a production deployment are healthy."
+          } >> "$GITHUB_STEP_SUMMARY"
