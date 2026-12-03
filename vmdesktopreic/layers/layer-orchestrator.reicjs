@@ -30,11 +30,11 @@ const installVisualRules = () => {
   const style = make('style');
   style.id = 'reic-layer-engine-style';
   style.textContent = `
-    .desktop-stage{position:relative;isolation:isolate;overflow:hidden;min-height:420px}
+    .desktop-stage{position:relative;isolation:isolate;overflow:hidden;min-height:420px;background:radial-gradient(ellipse at 18% 14%,rgba(16,126,190,.24),transparent 42%),radial-gradient(ellipse at 82% 86%,rgba(35,91,160,.2),transparent 46%),linear-gradient(145deg,#071321,#0b1c31 58%,#06101e)}
     .reic-layer-engine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
     .reic-plane{position:absolute;inset:0;transition:opacity .22s ease,transform .22s ease}
-    .reic-plane[data-plane="1"]{z-index:1}
-    .reic-plane[data-plane="2"]{z-index:2}
+    .reic-plane[data-plane="1"]{z-index:1;background:radial-gradient(ellipse at 22% 20%,rgba(39,156,220,.12),transparent 48%)}
+    .reic-plane[data-plane="2"]{z-index:2;background:radial-gradient(ellipse at 78% 78%,rgba(99,181,255,.12),transparent 50%)}
     .reic-plane[hidden]{display:none!important}
     .reic-plane.is-inactive{opacity:.16}
     .reic-overlay{position:absolute;z-index:8;pointer-events:auto;max-width:min(34vw,320px);
@@ -123,9 +123,17 @@ async function bootLayers() {
   controls.append(button1, button2);
   engine.append(controls);
 
+  const transition = transitions.find(item => item.from === 1 && item.to === 2) || transitions[0];
+  const state = states.find(item => item.key === 'layer.state.0001');
+  if (state) stage.dataset.reicLayerState = state.value;
   let active = 1;
   const setLayer = next => {
     active = Number(next) === 2 ? 2 : 1;
+    const timing = transition || { durationMs: 180, easing: 'ease' };
+    for (const plane of [plane1, plane2]) {
+      plane.style.transitionDuration = `${Math.max(0, Number(timing.durationMs) || 180)}ms`;
+      plane.style.transitionTimingFunction = timing.easing || 'ease';
+    }
     for (const [number, plane] of [[1, plane1], [2, plane2]]) {
       const selected = number === active;
       plane.hidden = !selected;
