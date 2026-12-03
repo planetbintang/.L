@@ -146,7 +146,7 @@
       if(value===value.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
       return translated;
     }
-    return String(value).replace(/[\\p{L}\\p{N}_]+/gu, token => {
+    return String(value).replace(/[\p{L}\p{N}_]+/gu, token => {
       const translated=padananKata[token.toLocaleLowerCase('en-US')];
       if(!translated) return token;
       if(token===token.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
