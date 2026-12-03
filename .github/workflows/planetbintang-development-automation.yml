@@ -1,0 +1,127 @@
+name: PLANETBINTANG - Development Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_hours:
+        description: "Durasi audit/pengujian otomatis (1-5 jam)"
+        required: true
+        default: "5"
+        type: choice
+        options: ["1", "2", "3", "4", "5"]
+      interval_minutes:
+        description: "Jeda antar-siklus pemeriksaan"
+        required: true
+        default: "15"
+        type: choice
+        options: ["5", "10", "15", "30"]
+  push:
+    branches: ["automation/planetbintang-development-center"]
+    paths:
+      - ".github/workflows/planetbintang-development-automation.yml"
+      - "scripts/planetbintang-audit.mjs"
+      - "docs/PLANETBINTANG-DEVELOPMENT-PLAN.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetbintang-development-automation
+  cancel-in-progress: false
+
+jobs:
+  audit-and-validate:
+    name: Inventory, validate and report
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout existing project without modifying it
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Determine run duration
+        id: plan
+        shell: bash
+        env:
+          REQUESTED_HOURS: ${{ inputs.duration_hours || '5' }}
+          REQUESTED_INTERVAL: ${{ inputs.interval_minutes || '15' }}
+        run: |
+          hours="$REQUESTED_HOURS"
+          interval="$REQUESTED_INTERVAL"
+          [[ "$hours" =~ ^[1-5]$ ]] || hours=5
+          [[ "$interval" =~ ^(5|10|15|30)$ ]] || interval=15
+          echo "duration_minutes=$((hours * 60))" >> "$GITHUB_OUTPUT"
+          echo "interval_minutes=$interval" >> "$GITHUB_OUTPUT"
+
+      - name: Run recurring read-only development audits
+        shell: bash
+        env:
+          DURATION_MINUTES: ${{ steps.plan.outputs.duration_minutes }}
+          INTERVAL_MINUTES: ${{ steps.plan.outputs.interval_minutes }}
+        run: |
+          mkdir -p artifacts
+          start=$(date +%s)
+          end=$((start + DURATION_MINUTES * 60))
+          cycle=0
+          while (( $(date +%s) < end )); do
+            cycle=$((cycle + 1))
+            echo "===== PLANETBINTANG audit cycle $cycle ====="
+            node scripts/planetbintang-audit.mjs --cycle "$cycle" --output "artifacts/audit-cycle-$cycle.md"
+            remaining=$((end - $(date +%s)))
+            (( remaining <= 0 )) && break
+            sleep_for=$((INTERVAL_MINUTES * 60))
+            (( sleep_for > remaining )) && sleep_for=$remaining
+            sleep "$sleep_for"
+          done
+          echo "Completed $cycle read-only audit cycle(s)."
+
+      - name: Run detected project checks
+        shell: bash
+        run: |
+          set +e
+          mkdir -p artifacts
+          {
+            echo "# Detected validation results"
+            echo
+            if [[ -f package.json ]]; then
+              echo "## Node.js"
+              node --version
+              npm --version
+              node -e "const p=require('./package.json'); console.log('package:',p.name||'(unnamed)'); console.log('scripts:',JSON.stringify(p.scripts||{}));"
+              if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+                npm test -- --runInBand
+                echo "npm test exit: $?"
+              else
+                echo "No npm test script declared; skipped."
+              fi
+            fi
+            if [[ -f composer.json ]]; then
+              echo "## PHP / Composer"
+              if command -v composer >/dev/null 2>&1; then composer validate --no-check-publish; else echo "Composer unavailable on runner; skipped."; fi
+              if command -v php >/dev/null 2>&1; then
+                find . -type f -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -r -n1 php -l
+              fi
+            fi
+            if [[ -f pyproject.toml || -f requirements.txt ]]; then
+              echo "## Python"
+              python3 --version
+            fi
+          } > artifacts/validation.md 2>&1
+          cat artifacts/validation.md
+          exit 0
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetbintang-development-audit-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
