@@ -1,0 +1,29 @@
+# Bahasa Indonesia sebagai bahasa utama PlanetBintang
+
+## Penerapan
+Lapisan ini menjadi penerjemah antarmuka bersama untuk halaman utama dan komponen yang memuat skrip bersama. Runtime memproses teks yang tampil, placeholder, judul, teks alternatif, dan atribut aksesibilitas. Komponen yang dimuat belakangan diproses otomatis melalui pengamat perubahan dokumen.
+
+## Batas aman
+- Tidak mengubah URL, nama berkas, ID, kelas CSS, nama fungsi API, kunci JSON, protokol, atau kode pihak ketiga.
+- Elemen `code`, `pre`, `script`, `style`, dan `textarea` dikecualikan.
+- Komponen dapat dikecualikan dengan atribut `data-pb-bahasa="off"`.
+- Padanan baru dapat didaftarkan melalui `window.PBBAHASA.daftarkan({ "English label": "Label Indonesia" })`.
+
+## Sintaks REIC berbahasa Indonesia
+Kompilator menyediakan padanan kata kunci seperti `fungsi`, `tetap`, `biarkan`, `jika`, `selain`, `untuk`, `kembalikan`, `benar`, `salah`, dan `kosong`. String dan komentar dipertahankan.
+
+Contoh:
+```javascript
+tetap pesan = "Halo PlanetBintang";
+fungsi sapa(nama) {
+  kembalikan pesan + ", " + nama;
+}
+```
+
+Gunakan fungsi `kompilasi(sumber)` dari `bahasa-indonesia-kompilator.reicjs` untuk menghasilkan JavaScript.
+
+## Otomatisasi lanjutan
+Untuk komponen baru, gunakan label Bahasa Indonesia langsung. Untuk komponen yang dihasilkan dinamis, runtime akan memproses node baru. Tambahkan padanan istilah khusus melalui kamus bersama, jangan mengganti kontrak teknis.
+
+## Catatan biner
+Kompilator saat ini menghasilkan JavaScript sumber yang dapat dijalankan oleh runtime JavaScript. Ini bukan kompilator kode mesin dan belum menghasilkan executable native. Pembuatan biner native memerlukan target sistem operasi, arsitektur prosesor, dan rantai perkakas kompilasi yang sesuai.
