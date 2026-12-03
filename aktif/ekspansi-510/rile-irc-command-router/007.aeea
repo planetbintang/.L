@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-007",
+  "name": "rile-irc-command-router",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Allowlisted slash commands and handler dispatch",
+  "dependencies": [
+    "irc-core",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "007.ae",
+      "007.ea"
+    ],
+    "preserveBoth": true
+  }
+}

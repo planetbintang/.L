@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-050",
+  "name": "planetbintang-release-governance",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Release gates, approvals and production verification",
+  "dependencies": [
+    "workflow-center",
+    "pages-publisher"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "050.ae",
+      "050.ea"
+    ],
+    "preserveBoth": true
+  }
+}

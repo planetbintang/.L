@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-006",
+  "name": "rile-irc-moderation",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Mute, ban, report and moderator policy workflows",
+  "dependencies": [
+    "identity",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

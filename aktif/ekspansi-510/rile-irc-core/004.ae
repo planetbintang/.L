@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-004",
+  "name": "rile-irc-core",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "IRC channels, messages and internal event contracts",
+  "dependencies": [
+    "identity",
+    "irc-persistence"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

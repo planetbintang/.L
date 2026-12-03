@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-013",
+  "name": "rilemanager-asset-registry",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Image, animation and media asset metadata registry",
+  "dependencies": [
+    "file-index",
+    "version-store"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "013.ae",
+      "013.ea"
+    ],
+    "preserveBoth": true
+  }
+}

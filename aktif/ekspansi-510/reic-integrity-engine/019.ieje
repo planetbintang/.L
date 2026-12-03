@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-019",
+  "name": "reic-integrity-engine",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Hash manifests, checksums and consistency verification",
+  "dependencies": [
+    "storage-core",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

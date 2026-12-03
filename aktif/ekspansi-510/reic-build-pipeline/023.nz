@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-023",
+  "name": "reic-build-pipeline",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Deterministic build inputs, outputs and artifact metadata",
+  "dependencies": [
+    "integrity-engine",
+    "test-orchestrator"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.46,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

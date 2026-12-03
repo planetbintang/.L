@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-008",
+  "name": "rile-irc-presence",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Online state, heartbeat and presence expiry",
+  "dependencies": [
+    "irc-core",
+    "scheduler"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "008.ae",
+      "008.ea"
+    ],
+    "preserveBoth": true
+  }
+}

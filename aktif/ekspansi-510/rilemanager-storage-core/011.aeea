@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-011",
+  "name": "rilemanager-storage-core",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Storage adapter, quota and persistence boundaries",
+  "dependencies": [
+    "filesystem",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "011.ae",
+      "011.ea"
+    ],
+    "preserveBoth": true
+  }
+}

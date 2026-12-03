@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-047",
+  "name": "reic-backup-service",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Backup manifests, retention metadata and verification",
+  "dependencies": [
+    "storage-core",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

@@ -1,0 +1,34 @@
+REIC/1
+{
+  "id": "PB-EXP-047",
+  "name": "reic-backup-service",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Backup manifests, retention metadata and verification",
+  "dependencies": [
+    "storage-core",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "entry": "initialize",
+  "lifecycle": [
+    "validate",
+    "initialize",
+    "health",
+    "shutdown"
+  ],
+  "api": {
+    "validate": "validate(input)",
+    "health": "health(state)",
+    "initialize": "initialize(adapter)",
+    "shutdown": "shutdown(context)"
+  },
+  "safety": {
+    "idempotent": true,
+    "leastPrivilege": true,
+    "auditRequired": true
+  }
+}

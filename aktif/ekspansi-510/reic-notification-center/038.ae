@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-038",
+  "name": "reic-notification-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "System notifications, delivery state and user preferences",
+  "dependencies": [
+    "identity",
+    "event-bus"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

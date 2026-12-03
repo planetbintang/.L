@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-037",
+  "name": "reic-search-engine",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Internal indexing, query validation and result normalization",
+  "dependencies": [
+    "file-index",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "037.ae",
+      "037.ea"
+    ],
+    "preserveBoth": true
+  }
+}

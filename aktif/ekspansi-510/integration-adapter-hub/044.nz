@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-044",
+  "name": "integration-adapter-hub",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "External provider adapter registry and health contracts",
+  "dependencies": [
+    "api-gateway",
+    "secrets-boundary"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.88,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

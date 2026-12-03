@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-033",
+  "name": "reic-component-registry",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Reusable component registration and contract validation",
+  "dependencies": [
+    "core-runtime",
+    "design-tokens"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

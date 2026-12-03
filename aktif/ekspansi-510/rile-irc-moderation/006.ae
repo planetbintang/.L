@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-006",
+  "name": "rile-irc-moderation",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Mute, ban, report and moderator policy workflows",
+  "dependencies": [
+    "identity",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

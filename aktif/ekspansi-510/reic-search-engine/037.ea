@@ -1,0 +1,26 @@
+.EA/1
+{
+  "id": "PB-EXP-037",
+  "name": "reic-search-engine",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Internal indexing, query validation and result normalization",
+  "dependencies": [
+    "file-index",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "lower-right",
+    "origin": {
+      "x": 1,
+      "y": 1
+    },
+    "anchor": "bottom-right",
+    "layer": 2
+  }
+}

@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-001",
+  "name": "reic-core-runtime",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Runtime lifecycle, capability discovery, validation and health reporting",
+  "dependencies": [
+    "core",
+    "runtime"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "001.ae",
+      "001.ea"
+    ],
+    "preserveBoth": true
+  }
+}

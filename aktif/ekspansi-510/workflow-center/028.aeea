@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-028",
+  "name": "workflow-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Cross-subsystem workflow state, run history and gates",
+  "dependencies": [
+    "job-scheduler",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "028.ae",
+      "028.ea"
+    ],
+    "preserveBoth": true
+  }
+}

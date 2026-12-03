@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-044",
+  "name": "integration-adapter-hub",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "External provider adapter registry and health contracts",
+  "dependencies": [
+    "api-gateway",
+    "secrets-boundary"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

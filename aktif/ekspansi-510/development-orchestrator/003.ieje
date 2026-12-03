@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-003",
+  "name": "development-orchestrator",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Dependency DAG, execution plans and controlled task dispatch",
+  "dependencies": [
+    "autonomous-engine",
+    "worker-runtime"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

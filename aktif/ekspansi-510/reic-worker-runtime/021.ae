@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-021",
+  "name": "reic-worker-runtime",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Isolated allowlisted worker lifecycle and result handling",
+  "dependencies": [
+    "autonomous-engine",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

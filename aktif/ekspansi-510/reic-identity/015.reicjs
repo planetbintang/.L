@@ -1,0 +1,7 @@
+/* PB-EXP-015 · reic-identity · validated adapter controller */
+export const config = Object.freeze({"id":"PB-EXP-015","name":"reic-identity","version":"1.0.0","status":"scaffolded","purpose":"Account identity, authentication and session lifecycle","dependencies":["access-control","secrets-boundary"],"branch":"io","preserveExisting":true,"destructiveOperations":false,"backendIntegration":"adapter-required"});
+export function validate(input){if(!input||typeof input!=="object"||Array.isArray(input))throw new TypeError(config.name+": object input required");return input}
+export function health(state={}){return {module:config.name,ok:true,dependencies:config.dependencies,state,checkedAt:new Date().toISOString()}}
+export async function initialize(adapter={}){if(typeof adapter.onStart==="function")await adapter.onStart({module:config.name});return {config,adapter,startedAt:Date.now(),active:true}}
+export async function shutdown(context){if(context?.adapter&&typeof context.adapter.onStop==="function")await context.adapter.onStop({module:config.name});return {module:config.name,stopped:true}}
+export function createService(adapter={}){return {async read(key){if(typeof adapter.read!=="function")throw new Error("read adapter unavailable");return adapter.read(key)},async write(key,value){if(typeof adapter.write!=="function")throw new Error("write adapter unavailable");return adapter.write(key,value)}}}

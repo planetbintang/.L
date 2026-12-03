@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-035",
+  "name": "galeri-media",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Media catalog, metadata and collection navigation",
+  "dependencies": [
+    "asset-registry",
+    "search-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "035.ae",
+      "035.ea"
+    ],
+    "preserveBoth": true
+  }
+}

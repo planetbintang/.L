@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-051",
+  "name": "universal-system-control-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Unified status, module registry and controlled system actions",
+  "dependencies": [
+    "release-governance",
+    "observability"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "051.ae",
+      "051.ea"
+    ],
+    "preserveBoth": true
+  }
+}

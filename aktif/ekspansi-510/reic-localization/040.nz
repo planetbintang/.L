@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-040",
+  "name": "reic-localization",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Language catalogs and locale-aware formatting",
+  "dependencies": [
+    "settings-service",
+    "component-registry"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.8,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

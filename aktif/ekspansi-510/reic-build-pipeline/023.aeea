@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-023",
+  "name": "reic-build-pipeline",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Deterministic build inputs, outputs and artifact metadata",
+  "dependencies": [
+    "integrity-engine",
+    "test-orchestrator"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "023.ae",
+      "023.ea"
+    ],
+    "preserveBoth": true
+  }
+}

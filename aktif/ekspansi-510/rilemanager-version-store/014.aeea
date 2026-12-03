@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-014",
+  "name": "rilemanager-version-store",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Immutable version metadata and restore manifests",
+  "dependencies": [
+    "storage-core",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "014.ae",
+      "014.ea"
+    ],
+    "preserveBoth": true
+  }
+}

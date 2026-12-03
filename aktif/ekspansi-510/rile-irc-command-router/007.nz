@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-007",
+  "name": "rile-irc-command-router",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Allowlisted slash commands and handler dispatch",
+  "dependencies": [
+    "irc-core",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.14,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

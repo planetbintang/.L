@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-005",
+  "name": "rile-irc-persistence",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Message persistence, indexing and recovery contracts",
+  "dependencies": [
+    "storage-core",
+    "database"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.1,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

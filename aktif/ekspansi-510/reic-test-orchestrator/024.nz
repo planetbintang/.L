@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-024",
+  "name": "reic-test-orchestrator",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Unit, integration, regression and acceptance test routing",
+  "dependencies": [
+    "build-pipeline",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.48,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

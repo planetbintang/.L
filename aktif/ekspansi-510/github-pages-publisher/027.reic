@@ -1,0 +1,34 @@
+REIC/1
+{
+  "id": "PB-EXP-027",
+  "name": "github-pages-publisher",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Build verification and Pages publication status contract",
+  "dependencies": [
+    "build-pipeline",
+    "workflow-center"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "entry": "initialize",
+  "lifecycle": [
+    "validate",
+    "initialize",
+    "health",
+    "shutdown"
+  ],
+  "api": {
+    "validate": "validate(input)",
+    "health": "health(state)",
+    "initialize": "initialize(adapter)",
+    "shutdown": "shutdown(context)"
+  },
+  "safety": {
+    "idempotent": true,
+    "leastPrivilege": true,
+    "auditRequired": true
+  }
+}

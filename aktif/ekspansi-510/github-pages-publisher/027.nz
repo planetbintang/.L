@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-027",
+  "name": "github-pages-publisher",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Build verification and Pages publication status contract",
+  "dependencies": [
+    "build-pipeline",
+    "workflow-center"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.54,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

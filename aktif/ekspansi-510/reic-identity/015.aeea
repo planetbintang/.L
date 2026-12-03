@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-015",
+  "name": "reic-identity",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Account identity, authentication and session lifecycle",
+  "dependencies": [
+    "access-control",
+    "secrets-boundary"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "015.ae",
+      "015.ea"
+    ],
+    "preserveBoth": true
+  }
+}

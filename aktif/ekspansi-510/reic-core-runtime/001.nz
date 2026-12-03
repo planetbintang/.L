@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-001",
+  "name": "reic-core-runtime",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Runtime lifecycle, capability discovery, validation and health reporting",
+  "dependencies": [
+    "core",
+    "runtime"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.02,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

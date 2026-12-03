@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-047",
+  "name": "reic-backup-service",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Backup manifests, retention metadata and verification",
+  "dependencies": [
+    "storage-core",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.94,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

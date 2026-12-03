@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-016",
+  "name": "reic-access-control",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Role, permission and least-privilege policy evaluation",
+  "dependencies": [
+    "identity",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "016.ae",
+      "016.ea"
+    ],
+    "preserveBoth": true
+  }
+}

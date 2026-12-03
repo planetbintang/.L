@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-030",
+  "name": "rile-irc-main-ui",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "IRC panel UI state, message rendering and command affordances",
+  "dependencies": [
+    "irc-core",
+    "design-tokens"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

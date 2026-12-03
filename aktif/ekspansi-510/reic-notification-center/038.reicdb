@@ -1,0 +1,8 @@
+REICDB/1
+TABLE reic_notification_center
+PRIMARY_KEY id
+FIELDS id:string NOT_NULL, tenant_id:string, status:string DEFAULT scaffolded, version:string NOT_NULL, payload:json, created_at:timestamp, updated_at:timestamp
+INDEX tenant_id,status
+CONSTRAINT tenant_isolation REQUIRED
+MIGRATION PB-EXP-038 PRESERVE_EXISTING_DATA
+SEED_POLICY metadata_only_no_fake_accounts

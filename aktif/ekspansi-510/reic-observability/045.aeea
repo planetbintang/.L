@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-045",
+  "name": "reic-observability",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Structured logs, metrics and trace correlation",
+  "dependencies": [
+    "audit-ledger",
+    "health-monitor"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "045.ae",
+      "045.ea"
+    ],
+    "preserveBoth": true
+  }
+}

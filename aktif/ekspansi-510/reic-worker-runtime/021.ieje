@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-021",
+  "name": "reic-worker-runtime",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Isolated allowlisted worker lifecycle and result handling",
+  "dependencies": [
+    "autonomous-engine",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

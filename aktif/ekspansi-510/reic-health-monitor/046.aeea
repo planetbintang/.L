@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-046",
+  "name": "reic-health-monitor",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Dependency readiness and liveness probes",
+  "dependencies": [
+    "observability",
+    "integration-adapters"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "046.ae",
+      "046.ea"
+    ],
+    "preserveBoth": true
+  }
+}

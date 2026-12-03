@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-041",
+  "name": "vendordomain-core",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Domain, DNS and SSL lifecycle contracts",
+  "dependencies": [
+    "api-gateway",
+    "identity"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.82,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

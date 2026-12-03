@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-025",
+  "name": "reic-patch-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Reviewed patch application, validation and rollback",
+  "dependencies": [
+    "integrity-engine",
+    "recovery-manager"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

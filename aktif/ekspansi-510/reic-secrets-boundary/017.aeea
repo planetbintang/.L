@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-017",
+  "name": "reic-secrets-boundary",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Secret references and redacted configuration handling",
+  "dependencies": [
+    "identity",
+    "api-gateway"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "017.ae",
+      "017.ea"
+    ],
+    "preserveBoth": true
+  }
+}

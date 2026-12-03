@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-021",
+  "name": "reic-worker-runtime",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Isolated allowlisted worker lifecycle and result handling",
+  "dependencies": [
+    "autonomous-engine",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.42,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

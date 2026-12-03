@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-016",
+  "name": "reic-access-control",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Role, permission and least-privilege policy evaluation",
+  "dependencies": [
+    "identity",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

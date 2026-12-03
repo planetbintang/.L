@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-006",
+  "name": "rile-irc-moderation",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Mute, ban, report and moderator policy workflows",
+  "dependencies": [
+    "identity",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.12,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

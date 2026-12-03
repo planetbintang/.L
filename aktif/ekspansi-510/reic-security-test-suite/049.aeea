@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-049",
+  "name": "reic-security-test-suite",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Authorization, input validation and dependency security tests",
+  "dependencies": [
+    "access-control",
+    "test-orchestrator"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "049.ae",
+      "049.ea"
+    ],
+    "preserveBoth": true
+  }
+}

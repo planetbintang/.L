@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-020",
+  "name": "reic-recovery-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Last-known-good recovery plans and safe restoration",
+  "dependencies": [
+    "version-store",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "020.ae",
+      "020.ea"
+    ],
+    "preserveBoth": true
+  }
+}

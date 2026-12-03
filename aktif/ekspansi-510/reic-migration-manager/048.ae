@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-048",
+  "name": "reic-migration-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Versioned schema migrations with rollback boundaries",
+  "dependencies": [
+    "database",
+    "recovery-manager"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

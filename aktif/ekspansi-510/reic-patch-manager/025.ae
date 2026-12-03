@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-025",
+  "name": "reic-patch-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Reviewed patch application, validation and rollback",
+  "dependencies": [
+    "integrity-engine",
+    "recovery-manager"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

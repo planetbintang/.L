@@ -1,0 +1,26 @@
+.AE/1
+{
+  "id": "PB-EXP-027",
+  "name": "github-pages-publisher",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Build verification and Pages publication status contract",
+  "dependencies": [
+    "build-pipeline",
+    "workflow-center"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "spatial-anchor",
+    "region": "upper-left",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "anchor": "top-left",
+    "layer": 1
+  }
+}

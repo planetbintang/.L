@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-008",
+  "name": "rile-irc-presence",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Online state, heartbeat and presence expiry",
+  "dependencies": [
+    "irc-core",
+    "scheduler"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.16,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

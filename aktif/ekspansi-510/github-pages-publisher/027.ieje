@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-027",
+  "name": "github-pages-publisher",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Build verification and Pages publication status contract",
+  "dependencies": [
+    "build-pipeline",
+    "workflow-center"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-017",
+  "name": "reic-secrets-boundary",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Secret references and redacted configuration handling",
+  "dependencies": [
+    "identity",
+    "api-gateway"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-051",
+  "name": "universal-system-control-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Unified status, module registry and controlled system actions",
+  "dependencies": [
+    "release-governance",
+    "observability"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

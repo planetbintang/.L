@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-022",
+  "name": "reic-job-scheduler",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Schedules, priorities, quotas and bounded retries",
+  "dependencies": [
+    "worker-runtime",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "022.ae",
+      "022.ea"
+    ],
+    "preserveBoth": true
+  }
+}

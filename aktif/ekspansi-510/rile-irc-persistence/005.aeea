@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-005",
+  "name": "rile-irc-persistence",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Message persistence, indexing and recovery contracts",
+  "dependencies": [
+    "storage-core",
+    "database"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "005.ae",
+      "005.ea"
+    ],
+    "preserveBoth": true
+  }
+}

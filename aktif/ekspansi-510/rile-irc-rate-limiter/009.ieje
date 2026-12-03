@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-009",
+  "name": "rile-irc-rate-limiter",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Per-user and per-channel burst and spam controls",
+  "dependencies": [
+    "api-gateway",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

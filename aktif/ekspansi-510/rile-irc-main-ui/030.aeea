@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-030",
+  "name": "rile-irc-main-ui",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "IRC panel UI state, message rendering and command affordances",
+  "dependencies": [
+    "irc-core",
+    "design-tokens"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "030.ae",
+      "030.ea"
+    ],
+    "preserveBoth": true
+  }
+}

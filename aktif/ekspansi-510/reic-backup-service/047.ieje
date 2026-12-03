@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-047",
+  "name": "reic-backup-service",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Backup manifests, retention metadata and verification",
+  "dependencies": [
+    "storage-core",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

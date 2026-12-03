@@ -1,0 +1,34 @@
+REIC/1
+{
+  "id": "PB-EXP-012",
+  "name": "rilemanager-file-index",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Path index, metadata, checksum and safe lookup",
+  "dependencies": [
+    "storage-core",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "entry": "initialize",
+  "lifecycle": [
+    "validate",
+    "initialize",
+    "health",
+    "shutdown"
+  ],
+  "api": {
+    "validate": "validate(input)",
+    "health": "health(state)",
+    "initialize": "initialize(adapter)",
+    "shutdown": "shutdown(context)"
+  },
+  "safety": {
+    "idempotent": true,
+    "leastPrivilege": true,
+    "auditRequired": true
+  }
+}

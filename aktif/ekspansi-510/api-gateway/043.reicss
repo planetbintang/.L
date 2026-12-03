@@ -1,0 +1,4 @@
+/* PB-EXP-043 · api-gateway · screen */
+.pb-api-gateway{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;padding:16px;color:var(--pb-text,#f4f8ff);background:var(--pb-surface,#071321);border:1px solid var(--pb-blue,#0981D1)}
+.pb-api-gateway [data-state=error]{border-color:var(--pb-danger,#c44)}
+@media(prefers-reduced-motion:reduce){.pb-api-gateway *{animation:none!important;transition:none!important}}

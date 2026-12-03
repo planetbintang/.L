@@ -1,0 +1,34 @@
+REIC/1
+{
+  "id": "PB-EXP-020",
+  "name": "reic-recovery-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Last-known-good recovery plans and safe restoration",
+  "dependencies": [
+    "version-store",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "entry": "initialize",
+  "lifecycle": [
+    "validate",
+    "initialize",
+    "health",
+    "shutdown"
+  ],
+  "api": {
+    "validate": "validate(input)",
+    "health": "health(state)",
+    "initialize": "initialize(adapter)",
+    "shutdown": "shutdown(context)"
+  },
+  "safety": {
+    "idempotent": true,
+    "leastPrivilege": true,
+    "auditRequired": true
+  }
+}

@@ -1,0 +1,27 @@
+.IEJE/1
+{
+  "id": "PB-EXP-038",
+  "name": "reic-notification-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "System notifications, delivery state and user preferences",
+  "dependencies": [
+    "identity",
+    "event-bus"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "switchable",
+    "sequence": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "switchable": true,
+    "restorePrevious": true
+  }
+}

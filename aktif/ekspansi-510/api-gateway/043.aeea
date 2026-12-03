@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-043",
+  "name": "api-gateway",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Request routing, authentication hooks and rate-limit contracts",
+  "dependencies": [
+    "identity",
+    "access-control"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "043.ae",
+      "043.ea"
+    ],
+    "preserveBoth": true
+  }
+}

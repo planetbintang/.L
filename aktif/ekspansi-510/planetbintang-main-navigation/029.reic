@@ -1,0 +1,34 @@
+REIC/1
+{
+  "id": "PB-EXP-029",
+  "name": "planetbintang-main-navigation",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Main navigation registry, route metadata and access rules",
+  "dependencies": [
+    "component-registry",
+    "identity"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "entry": "initialize",
+  "lifecycle": [
+    "validate",
+    "initialize",
+    "health",
+    "shutdown"
+  ],
+  "api": {
+    "validate": "validate(input)",
+    "health": "health(state)",
+    "initialize": "initialize(adapter)",
+    "shutdown": "shutdown(context)"
+  },
+  "safety": {
+    "idempotent": true,
+    "leastPrivilege": true,
+    "auditRequired": true
+  }
+}

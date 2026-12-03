@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-011",
+  "name": "rilemanager-storage-core",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Storage adapter, quota and persistence boundaries",
+  "dependencies": [
+    "filesystem",
+    "integrity-engine"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.22,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

@@ -1,0 +1,33 @@
+.AEEA/1
+{
+  "id": "PB-EXP-033",
+  "name": "reic-component-registry",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Reusable component registration and contract validation",
+  "dependencies": [
+    "core-runtime",
+    "design-tokens"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "layer": {
+    "kind": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay",
+    "sourceFiles": [
+      "033.ae",
+      "033.ea"
+    ],
+    "preserveBoth": true
+  }
+}

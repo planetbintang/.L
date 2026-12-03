@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-025",
+  "name": "reic-patch-manager",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Reviewed patch application, validation and rollback",
+  "dependencies": [
+    "integrity-engine",
+    "recovery-manager"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.5,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

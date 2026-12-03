@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-022",
+  "name": "reic-job-scheduler",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Schedules, priorities, quotas and bounded retries",
+  "dependencies": [
+    "worker-runtime",
+    "audit-ledger"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.44,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

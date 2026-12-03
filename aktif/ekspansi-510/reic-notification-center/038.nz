@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-038",
+  "name": "reic-notification-center",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "System notifications, delivery state and user preferences",
+  "dependencies": [
+    "identity",
+    "event-bus"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.76,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}

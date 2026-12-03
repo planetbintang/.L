@@ -1,0 +1,28 @@
+.NZ/1
+{
+  "id": "PB-EXP-045",
+  "name": "reic-observability",
+  "version": "1.0.0",
+  "status": "scaffolded",
+  "purpose": "Structured logs, metrics and trace correlation",
+  "dependencies": [
+    "audit-ledger",
+    "health-monitor"
+  ],
+  "branch": "io",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "backendIntegration": "adapter-required",
+  "coordinate": {
+    "kind": "virtual-latitude-axis",
+    "axis": "NZ",
+    "unit": "normalized",
+    "value": 0.9,
+    "range": {
+      "min": 0,
+      "max": 1
+    },
+    "latitudeDegrees": null,
+    "physicalLocation": false
+  }
+}
