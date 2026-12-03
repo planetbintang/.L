@@ -1,0 +1,35 @@
+name: Generate 510 REIC system modules
+on:
+  push:
+    branches: [io]
+    paths:
+      - "scripts/generate-ekspansi-510.mjs"
+      - ".github/workflows/generate-ekspansi-510.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: generate-ekspansi-510
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - name: Generate 510 modules
+        run: node scripts/generate-ekspansi-510.mjs
+      - name: Commit generated modules
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aktif/ekspansi-510
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "feat(reic): add 510 operational system modules"
+            git push origin HEAD:io
+          fi
