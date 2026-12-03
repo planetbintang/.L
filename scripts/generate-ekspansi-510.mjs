@@ -78,8 +78,14 @@ function build(ext, name, id, description) {
   if (ext === "reicjs") return `/* ${id} — operational controller */\nexport const config=${JSON.stringify(meta)};\nexport function validate(value){if(!value||typeof value!=="object")throw new TypeError("${name}: object required");return value}\nexport function health(state={}){return {module:config.name,ok:true,state,checkedAt:new Date().toISOString()}}\nexport async function initialize(adapter={}){const context={config,adapter,startedAt:Date.now()};if(typeof adapter.onStart==="function")await adapter.onStart(context);return context}\nexport async function shutdown(context){if(typeof context?.adapter?.onStop==="function")await context.adapter.onStop(context);return {stopped:true,module:config.name}}\n`;
   if (ext === "reicdb") return `REICDB/1\nTABLE ${name.replaceAll("-","_")}\nPRIMARY_KEY id\nFIELDS id:string NOT_NULL, name:string NOT_NULL, status:string DEFAULT enabled, created_at:timestamp, updated_at:timestamp\nINDEX status\nMIGRATION ${id} PRESERVE_EXISTING_DATA\n`;
   if (ext === "reicg") return `# ${id} — ${name}\nkind: operational-guide\npurpose: ${description}\nsteps:\n  - validate configuration and permissions\n  - verify adapter readiness\n  - record an audit event\n  - expose health state\nrollback: restore last-known-good state without deleting user data\n`;
-  const layer = {aeea:"composite",ae:"upper-left",ea:"lower-right",ieje:"switchable",nz:"latitude-coordinate"}[ext];
-  return ext.toUpperCase()+"/1\n"+JSON.stringify({...meta, layer, mountPolicy:"non-destructive", fallback:"last-known-good", validation:{enabled:true,strict:true}},null,2)+"\n";
+  const layerSpec = {
+    aeea: { type:"composite", layers:[1,2], order:[1,2], composition:"overlay" },
+    ae: { type:"anchor", region:"upper-left", x:0, y:0 },
+    ea: { type:"anchor", region:"lower-right", x:1, y:1 },
+    ieje: { type:"switch", layers:[2,1], defaultLayer:2, alternateLayer:1, reversible:true },
+    nz: { type:"coordinate", axis:"latitude", datum:"WGS84", unit:"degree", value:null, range:{min:-90,max:90} }
+  }[ext];
+  return "."+ext+"/1\\n"+JSON.stringify({...meta, layerSpec, mountPolicy:"non-destructive", fallback:"last-known-good", validation:{enabled:true,strict:true}},null,2)+"\\n";
 }
 
 let created = 0, unchanged = 0;
