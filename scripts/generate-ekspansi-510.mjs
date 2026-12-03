@@ -101,7 +101,8 @@ for(let i=0;i<modules.length;i++){
     await mkdir(dirname(path),{recursive:true});
     let current=null;
     try{current=await readFile(path,"utf8")}catch(error){if(error.code!=="ENOENT")throw error}
-    const expectedId="PB-"+String(i+1).padStart(3,"0");
+    const fileOrdinal=i*extensions.length+extensions.indexOf(ext)+1;
+    const expectedId="PB-"+String(fileOrdinal).padStart(3,"0");
     const generatedByPreviousBatch=current!==null&&(current.includes(expectedId)||current.includes("PB-EXP-"+String(i+1).padStart(3,"0")));
     if(current!==null&&!generatedByPreviousBatch){protectedExisting++;continue}
     const next=build(ext,module,i+1);
