@@ -1,0 +1,16 @@
+# Mesin Bahasa Indonesia PlanetBintang
+jenis: mesin-bahasa
+bahasa: id-ID
+runtime-tampilan: bahasa-indonesia-runtime.js
+kompilator-sintaks: bahasa-indonesia-kompilator.reicjs
+konfigurasi: bahasa-indonesia.config.json
+mode: otomatis
+aturan:
+  - teks-antarmuka-diterjemahkan
+  - pesan-sistem-menggunakan-bahasa-indonesia
+  - sintaks-indonesia-diterjemahkan-ke-javascript
+  - api-dan-protokol-eksternal-tetap-asli
+  - string-data-dan-kode-pihak-ketiga-tidak-diubah
+  - sumber-asli-tidak-ditimpa
+keluaran-kompilator: javascript-sumber
+biner-native: belum-disediakan
