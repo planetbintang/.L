@@ -368,6 +368,7 @@ function drawFiles(path='Beranda'){
  status.textContent=items.children.length+' item · '+(match?'paket aplikasi REIC':'File System REIC')+' · data runtime lokal';
 }
 function wireFileManager(){
+ const fileWindow=legacyFileWindow;
  if(!items||!fileWindow||fileWindow.dataset.windowControlsReady)return;
  fileWindow.dataset.windowControlsReady='1';
  drawFiles();
