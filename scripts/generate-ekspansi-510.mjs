@@ -85,7 +85,7 @@ function build(ext, name, id, description) {
     ieje: { type:"switch", layers:[2,1], defaultLayer:2, alternateLayer:1, reversible:true },
     nz: { type:"coordinate", axis:"latitude", datum:"WGS84", unit:"degree", value:null, range:{min:-90,max:90} }
   }[ext];
-  return "."+ext+"/1\\n"+JSON.stringify({...meta, layerSpec, mountPolicy:"non-destructive", fallback:"last-known-good", validation:{enabled:true,strict:true}},null,2)+"\\n";
+  return "."+ext+"/1\n"+JSON.stringify({...meta, layerSpec, mountPolicy:"non-destructive", fallback:"last-known-good", validation:{enabled:true,strict:true}},null,2)+"\n";
 }
 
 let created = 0, unchanged = 0;
