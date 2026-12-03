@@ -1,0 +1,167 @@
+/* PlanetBintang REIC Layer Orchestrator
+ * Native ES module. Loads the layer data, renders two visual planes and
+ * positions the upper-left and lower-right overlays inside VMDESKTOPREIC.
+ */
+const ROOT = new URL('./', import.meta.url);
+const asset = name => new URL(name, ROOT).href;
+const readJSON = async name => {
+  const response = await fetch(asset(name), { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`REIC layer: ${name} HTTP ${response.status}`);
+  return response.json();
+};
+const readText = async name => {
+  const response = await fetch(asset(name), { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`REIC layer: ${name} HTTP ${response.status}`);
+  return response.text();
+};
+const waitForStage = () => {
+  const stage = document.querySelector('.desktop-stage');
+  if (!stage) throw new Error('REIC layer: .desktop-stage tidak ditemukan.');
+  return stage;
+};
+const make = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+};
+const installVisualRules = () => {
+  if (document.getElementById('reic-layer-engine-style')) return;
+  const style = make('style');
+  style.id = 'reic-layer-engine-style';
+  style.textContent = `
+    .desktop-stage{position:relative;isolation:isolate;overflow:hidden;min-height:420px}
+    .reic-layer-engine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+    .reic-plane{position:absolute;inset:0;transition:opacity .22s ease,transform .22s ease}
+    .reic-plane[data-plane="1"]{z-index:1}
+    .reic-plane[data-plane="2"]{z-index:2}
+    .reic-plane[hidden]{display:none!important}
+    .reic-plane.is-inactive{opacity:.16}
+    .reic-overlay{position:absolute;z-index:8;pointer-events:auto;max-width:min(34vw,320px);
+      padding:10px 13px;border:1px solid rgba(130,190,238,.32);border-radius:1px;
+      background:rgba(5,18,34,.78);color:#eaf6ff;font:12px/1.5 system-ui;
+      box-shadow:0 8px 28px rgba(0,0,0,.2);backdrop-filter:blur(12px)}
+    .reic-overlay--ae{top:12px;left:12px}
+    .reic-overlay--ea{right:12px;bottom:12px}
+    .reic-layer-controls{position:absolute;z-index:20;top:12px;right:12px;display:flex;gap:5px;pointer-events:auto}
+    .reic-layer-controls button{border:1px solid rgba(130,190,238,.45);border-radius:1px;
+      padding:7px 10px;background:#09233b;color:#eaf6ff;font:11px system-ui;cursor:pointer}
+    .reic-layer-controls button[aria-pressed="true"]{background:#087bb9;border-color:#8de2ff}
+    .reic-plane-marker{position:absolute;inset:auto 14px 14px auto;color:rgba(220,242,255,.35);
+      font:700 10px/1 system-ui;letter-spacing:.18em;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){.reic-plane{transition:none}}
+    @media(max-width:650px){.reic-overlay{max-width:48vw;padding:7px;font-size:10px}
+      .reic-overlay--ae{top:8px;left:8px}.reic-overlay--ea{right:8px;bottom:8px}
+      .reic-layer-controls{top:8px;right:8px}}
+  `;
+  document.head.append(style);
+};
+const templateNode = (html, selector) => {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const found = doc.querySelector(selector);
+  return found ? found.cloneNode(true) : null;
+};
+async function bootLayers() {
+  if (window.__PB_REIC_LAYERS_READY) return window.PB_REIC_LAYERS;
+  const REIC = window.REIC;
+  if (!REIC?.loadStyle) throw new Error('REIC Language Runtime belum siap.');
+  const stage = waitForStage();
+  const [profiles, states, planes, transitions, manifest, upperHTML, lowerHTML] = await Promise.all([
+    readJSON('layer-runtime.reic'),
+    readJSON('layer-state.reicdb'),
+    readJSON('dual-plane.aeea'),
+    readJSON('layer-switch.ieje'),
+    readJSON('layer-manifest.reic'),
+    readText('upper-left.ae'),
+    readText('lower-right.ea')
+  ]);
+  if (!Array.isArray(profiles) || !Array.isArray(states) || !Array.isArray(planes) ||
+      !Array.isArray(transitions) || !Array.isArray(manifest)) {
+    throw new TypeError('REIC layer: format data tidak valid.');
+  }
+  await REIC.loadStyle('./layers/layer-renderer.reicss');
+  await REIC.loadStyle('./layers/core-background.nz');
+  installVisualRules();
+
+  let engine = stage.querySelector('.reic-layer-engine');
+  if (!engine) {
+    engine = make('div', 'reic-layer-engine');
+    engine.id = 'reicLayerEngine';
+    engine.setAttribute('aria-label', 'REIC dual visual layer');
+    stage.append(engine);
+  }
+  const plane1 = make('section', 'reic-plane');
+  plane1.dataset.plane = '1';
+  plane1.setAttribute('aria-label', 'Layer 1');
+  const plane2 = make('section', 'reic-plane');
+  plane2.dataset.plane = '2';
+  plane2.setAttribute('aria-label', 'Layer 2');
+  const planeData1 = planes.find(item => item.displayLayer === 1);
+  const planeData2 = planes.find(item => item.displayLayer === 2);
+  [plane1, plane2].forEach((plane, index) => {
+    const item = index ? planeData2 : planeData1;
+    plane.dataset.layerNode = item?.node || `plane-${index + 1}`;
+    plane.dataset.layerGroup = item?.group || (index ? 'secondary' : 'primary');
+    plane.append(make('span', 'reic-plane-marker', `PLANETBINTANG · LAYER ${index + 1}`));
+  });
+  engine.replaceChildren(plane1, plane2);
+
+  const upper = templateNode(upperHTML, 'template[data-anchor="top-left"]');
+  const lower = templateNode(lowerHTML, 'template[data-anchor="bottom-right"]');
+  const upperPanel = make('aside', 'reic-overlay reic-overlay--ae', 'AE · LAYER 1 / 2');
+  const lowerPanel = make('aside', 'reic-overlay reic-overlay--ea', 'EA · LAYER 2 / 1');
+  if (upper?.content?.firstElementChild) upperPanel.append(upper.content.firstElementChild.cloneNode(true));
+  if (lower?.content?.firstElementChild) lowerPanel.append(lower.content.firstElementChild.cloneNode(true));
+  engine.append(upperPanel, lowerPanel);
+
+  const controls = make('div', 'reic-layer-controls');
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Kontrol layer REIC');
+  const button1 = make('button', '', 'LAYER 1');
+  const button2 = make('button', '', 'LAYER 2');
+  button1.type = button2.type = 'button';
+  controls.append(button1, button2);
+  engine.append(controls);
+
+  let active = 1;
+  const setLayer = next => {
+    active = Number(next) === 2 ? 2 : 1;
+    for (const [number, plane] of [[1, plane1], [2, plane2]]) {
+      const selected = number === active;
+      plane.hidden = !selected;
+      plane.classList.toggle('is-inactive', !selected);
+    }
+    button1.setAttribute('aria-pressed', String(active === 1));
+    button2.setAttribute('aria-pressed', String(active === 2));
+    stage.dataset.reicActiveLayer = String(active);
+    stage.dispatchEvent(new CustomEvent('reic:layer-change', { detail: { layer: active } }));
+  };
+  button1.addEventListener('click', () => setLayer(1));
+  button2.addEventListener('click', () => setLayer(2));
+  setLayer(1);
+
+  const api = Object.freeze({
+    version: '1.0.0',
+    profiles: profiles.length,
+    states: states.length,
+    planes: planes.length,
+    transitions: transitions.length,
+    modules: manifest.length,
+    get activeLayer() { return active; },
+    setLayer,
+    element: engine
+  });
+  window.__PB_REIC_LAYERS_READY = true;
+  window.PB_REIC_LAYERS = api;
+  document.documentElement.dataset.reicLayers = 'ready';
+  window.dispatchEvent(new CustomEvent('reic:layers-ready', { detail: {
+    version: api.version, profiles: api.profiles, activeLayer: active
+  }}));
+  return api;
+}
+bootLayers().catch(error => {
+  console.error('[REIC Layers]', error);
+  document.documentElement.dataset.reicLayers = 'error';
+  window.dispatchEvent(new CustomEvent('reic:layers-error', { detail: { message: error.message } }));
+});
+export { bootLayers };
