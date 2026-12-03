@@ -5,7 +5,12 @@
   "extensions": {
     ".reic": { "kind": "document", "syntax": ["html-compatible", "json-manifest"] },
     ".reicss": { "kind": "stylesheet", "syntax": "css" },
-    ".reicjs": { "kind": "module", "syntax": "ecmascript-module" }
+    ".reicjs": { "kind": "module", "syntax": "ecmascript-module" },
+    ".aeea": { "kind": "layer-layout", "syntax": "json" },
+    ".ae": { "kind": "layer-template", "syntax": "html-compatible" },
+    ".ea": { "kind": "layer-template", "syntax": "html-compatible" },
+    ".ieje": { "kind": "layer-transition", "syntax": "json" },
+    ".nz": { "kind": "stylesheet", "syntax": "css" }
   },
   "buildAdapters": {
     ".ts": "typescript-compiler-required",
@@ -16,7 +21,7 @@
   "runtime": {
     "entry": "./reic-language.js",
     "styles": ["./system.reicss", "./runtime.reicss", "./infrastruktur.reicss"],
-    "scripts": ["./runtime.reicjs", "./infrastruktur.reicjs"],
+    "scripts": ["./runtime.reicjs", "./infrastruktur.reicjs", "./layers/layer-orchestrator.reicjs"],
     "theme": "ocean-blue"
   },
   "security": {
