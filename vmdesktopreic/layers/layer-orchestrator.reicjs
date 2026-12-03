@@ -2,7 +2,7 @@
  * Native ES module. Loads the layer data, renders two visual planes and
  * positions the upper-left and lower-right overlays inside VMDESKTOPREIC.
  */
-const ROOT = new URL('./', import.meta.url);
+const ROOT = new URL('./layers/', document.baseURI);
 const asset = name => new URL(name, ROOT).href;
 const readJSON = async name => {
   const response = await fetch(asset(name), { cache: 'no-cache' });
