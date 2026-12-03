@@ -19,8 +19,8 @@ if (isset($_GET['error']) || $code === '' || $state === '' || $expectedState ===
 $clientId = envValue('GITHUB_CLIENT_ID');
 $clientSecret = envValue('GITHUB_CLIENT_SECRET');
 $redirectUri = envValue('GITHUB_REDIRECT_URI');
-if ($clientId === '' || $clientSecret === '' || $redirectUri === '') {
-    authJson(503, ['ok' => false, 'error' => 'github_oauth_not_configured']);
+if ($clientId === '' || $clientSecret === '' || $redirectUri === '' || envValue('GITHUB_ALLOWED_LOGINS') === '') {
+    authJson(503, ['ok' => false, 'error' => 'github_oauth_or_allowlist_not_configured']);
 }
 
 try {
@@ -47,6 +47,9 @@ try {
     if (empty($profile['id']) || empty($profile['login'])) {
         throw new RuntimeException('GitHub profile is incomplete.');
     }
+    if (!authLoginAllowed((string)$profile['login'])) {
+        authJson(403, ['ok' => false, 'error' => 'github_account_not_allowlisted']);
+    }
 
     // Keep only minimum identity data. Do not retain the GitHub access token.
     session_regenerate_id(true);
@@ -60,7 +63,9 @@ try {
     ];
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     $appUrl = rtrim(envValue('APP_BASE_URL'), '/');
-    if ($appUrl === '') throw new RuntimeException('APP_BASE_URL is not configured.');
+    if ($appUrl === '' || !str_starts_with($appUrl, 'https://')) {
+        throw new RuntimeException('APP_BASE_URL must be configured with HTTPS.');
+    }
     header('Cache-Control: no-store');
     header('Location: ' . $appUrl . '/?login=success', true, 303);
     exit;
