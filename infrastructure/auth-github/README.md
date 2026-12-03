@@ -24,7 +24,7 @@ Create an OAuth App under GitHub Developer Settings. Set its Authorization callb
 
 `https://YOUR_API_HOST/auth/github/callback.php`
 
-Configure `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_REDIRECT_URI`, and `APP_BASE_URL` in the VPS environment. Do not put the client secret in frontend JavaScript, GitHub Pages, or repository files.
+Configure `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_REDIRECT_URI`, `APP_BASE_URL`, and `GITHUB_ALLOWED_LOGINS` in the VPS environment. The allowlist is fail-closed: leave it empty to deny all logins; populate it with exact trusted GitHub login names. Do not put the client secret in frontend JavaScript, GitHub Pages, or repository files.
 
 ## Alibaba RAM setup
 
@@ -52,7 +52,7 @@ Map the API paths to the PHP files in the web server. Configure the proxy to ove
 
 ## Browser integration
 
-The frontend should navigate to the absolute API URL ending in `/auth/github/login.php`. For session checks and ECS calls use `fetch(..., { credentials: 'include' })`. For logout, first read `csrfToken` from `me.php`, then send it in the `X-CSRF-Token` header. Cross-origin deployment requires exact-origin CORS with credentials and `Access-Control-Allow-Credentials: true`; do not use wildcard origins. If the frontend and API are on different sites, browser third-party-cookie restrictions may block sessions; prefer serving the API under the same site.
+The frontend should navigate to the absolute API URL ending in `/auth/github/login.php`. For session checks and ECS calls use `fetch(..., { credentials: 'include' })`. For logout, first read `csrfToken` from `me.php`, then send it in the `X-CSRF-Token` header. Set `CORS_ALLOWED_ORIGIN` to the exact frontend origin (no path, no wildcard). The example uses `SESSION_COOKIE_SAMESITE=None` and Secure cookies for a cross-origin GitHub Pages frontend. Browsers may still block third-party cookies; the most reliable production setup is to serve the frontend and API on the same registrable site (for example, both under a domain you control). Do not use wildcard origins.
 
 ## Verification and status
 
