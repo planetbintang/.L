@@ -138,44 +138,21 @@
   const terlindungi = 'SCRIPT,STYLE,NOSCRIPT,TEXTAREA,CODE,PRE,KBD,SAMP,SVG';
   const normal = s => String(s).replace(/\s+/g,' ').trim();
   function terjemahkanNilai(value) {
-    const key = normal(value);
-    if (!key) return value;
-    if (Object.prototype.hasOwnProperty.call(kamus,key)) {
+    const key=normal(value);
+    if(!key) return value;
+    if(Object.prototype.hasOwnProperty.call(kamus,key)) {
       const translated=kamus[key];
-      if (value === value.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
-      if (value === value.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
+      if(value===value.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
+      if(value===value.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
       return translated;
     }
-    const frasa=Object.keys(kamus).sort((a,b)=>b.length-a.length);
-    let hasil=String(value);
-    for (const sumber of frasa) {
-      const tujuan=kamus[sumber];
-      const pola=sumber.replace(/[.*+?^${}()|[\]\\]/g,'\\  function terjemahkanNilai(value) {
-    const key = normal(value);
-    if (!key || !Object.prototype.hasOwnProperty.call(kamus,key)) return value;
-    const translated = kamus[key];
-    if (value === value.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
-    if (value === value.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
-    return translated;
-  }');
-      hasil=hasil.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pola+')(?=$|[^\\p{L}\\p{N}_])','giu'),
-        (utuh,batas,kata)=>batas+(kata===kata.toUpperCase()?tujuan.toLocaleUpperCase('id-ID'):kata===kata.toLowerCase()?tujuan.toLocaleLowerCase('id-ID'):tujuan));
-    }
-    const kata=Object.keys(padananKata).sort((a,b)=>b.length-a.length);
-    for (const sumber of kata) {
-      const tujuan=padananKata[sumber];
-      const pola=sumber.replace(/[.*+?^${}()|[\]\\]/g,'\\  function terjemahkanNilai(value) {
-    const key = normal(value);
-    if (!key || !Object.prototype.hasOwnProperty.call(kamus,key)) return value;
-    const translated = kamus[key];
-    if (value === value.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
-    if (value === value.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
-    return translated;
-  }');
-      hasil=hasil.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pola+')(?=$|[^\\p{L}\\p{N}_])','giu'),
-        (utuh,batas,k)=>batas+(k===k.toUpperCase()?tujuan.toLocaleUpperCase('id-ID'):k===k.toLowerCase()?tujuan.toLocaleLowerCase('id-ID'):tujuan));
-    }
-    return hasil;
+    return String(value).replace(/[\\p{L}\\p{N}_]+/gu, token => {
+      const translated=padananKata[token.toLocaleLowerCase('en-US')];
+      if(!translated) return token;
+      if(token===token.toUpperCase()) return translated.toLocaleUpperCase('id-ID');
+      if(token===token.toLowerCase()) return translated.toLocaleLowerCase('id-ID');
+      return translated;
+    });
   }
   function proses(root=document) {
     if (!root || root.nodeType === 1 && root.closest?.('[data-pb-bahasa="off"]')) return;
