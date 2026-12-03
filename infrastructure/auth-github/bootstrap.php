@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Shared authentication bootstrap. Configure all values in the VPS environment.
+ * Never place OAuth secrets in GitHub Pages, JavaScript, or this repository.
+ */
+function envValue(string $key, string $default = ''): string {
+    $value = getenv($key);
+    return $value === false ? $default : trim($value);
+}
+
+function authJson(int $status, array $payload): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    exit;
+}
+
+function authHttps(): bool {
+    if (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') return true;
+    // Only trust forwarded proto when the reverse proxy is configured to overwrite it.
+    return envValue('TRUST_PROXY_HTTPS') === '1'
+        && strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+}
+
+function authStartSession(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    if (!authHttps() && envValue('APP_ENV', 'production') === 'production') {
+        authJson(400, ['ok' => false, 'error' => 'https_required']);
+    }
+    session_name('PBSESSID');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    ini_set('session.cookie_secure', authHttps() ? '1' : '0');
+    ini_set('session.gc_maxlifetime', '3600');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => authHttps(),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+function authRequireUser(): array {
+    authStartSession();
+    $user = $_SESSION['github_user'] ?? null;
+    if (!is_array($user) || empty($user['id'])) {
+        authJson(401, ['ok' => false, 'error' => 'authentication_required']);
+    }
+    return $user;
+}
+
+function authRequireCsrf(): void {
+    authStartSession();
+    $provided = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+    $expected = (string)($_SESSION['csrf_token'] ?? '');
+    if ($provided === '' || $expected === '' || !hash_equals($expected, $provided)) {
+        authJson(403, ['ok' => false, 'error' => 'csrf_validation_failed']);
+    }
+}
+
+function authCurlJson(string $url, array $headers, ?array $postFields = null): array {
+    $ch = curl_init($url);
+    $options = [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_HTTPHEADER => $headers,
+    ];
+    if ($postFields !== null) {
+        $options[CURLOPT_POST] = true;
+        $options[CURLOPT_POSTFIELDS] = http_build_query($postFields, '', '&', PHP_QUERY_RFC3986);
+    }
+    curl_setopt_array($ch, $options);
+    $raw = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if (!is_string($raw) || $status < 200 || $status >= 300) {
+        throw new RuntimeException('Remote authentication request failed.');
+    }
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded)) throw new RuntimeException('Remote service returned invalid JSON.');
+    return $decoded;
+}
