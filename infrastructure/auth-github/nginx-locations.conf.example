@@ -1,0 +1,32 @@
+# Example Nginx locations for the PLANETBINTANG PHP API.
+# Replace /opt/planetbintang/.L with the actual private checkout path.
+# Keep the repository itself outside any public static document root.
+location = /auth/github/login.php {
+    include snippets/fastcgi-php.conf;
+    fastcgi_param SCRIPT_FILENAME /opt/planetbintang/.L/infrastructure/auth-github/login.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+location = /auth/github/callback.php {
+    include snippets/fastcgi-php.conf;
+    fastcgi_param SCRIPT_FILENAME /opt/planetbintang/.L/infrastructure/auth-github/callback.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+location = /auth/github/me.php {
+    include snippets/fastcgi-php.conf;
+    fastcgi_param SCRIPT_FILENAME /opt/planetbintang/.L/infrastructure/auth-github/me.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+location = /auth/github/logout.php {
+    include snippets/fastcgi-php.conf;
+    fastcgi_param SCRIPT_FILENAME /opt/planetbintang/.L/infrastructure/auth-github/logout.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+location = /api/alibaba/ecs/session-instances.php {
+    include snippets/fastcgi-php.conf;
+    fastcgi_param SCRIPT_FILENAME /opt/planetbintang/.L/infrastructure/alibaba-cloud/public/session-instances.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+
+# Protect internal source/configuration paths from direct HTTP access.
+location ^~ /infrastructure/ { deny all; }
+location ~ /\.env { deny all; }
