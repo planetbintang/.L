@@ -1,0 +1,22 @@
+{
+  "nama": "Leksikon Bahasa Indonesia PLANETBINTANG",
+  "versi": 1,
+  "kapasitas_target": 1000000,
+  "format": "JSONL UTF-8",
+  "pengelompokan": [
+    "huruf_pertama",
+    "dua_huruf_awal"
+  ],
+  "status_entri": [
+    "kbbi-terverifikasi",
+    "tambahan",
+    "usulan"
+  ],
+  "aturan": {
+    "klaim_kbbi_perlu_bukti": true,
+    "makna_orisinal_atau_berizin": true,
+    "sumber_wajib": true,
+    "izin_wajib": true
+  },
+  "penyimpanan": "IndexedDB pada peramban; ekspor JSONL untuk penyimpanan permanen"
+}
