@@ -18,9 +18,28 @@ function authJson(int $status, array $payload): never {
     exit;
 }
 
+function authCors(): void {
+    $allowed = envValue('CORS_ALLOWED_ORIGIN');
+    $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+    if ($origin !== '' && $allowed !== '' && hash_equals($allowed, $origin)) {
+        header('Access-Control-Allow-Origin: ' . $allowed);
+        header('Access-Control-Allow-Credentials: true');
+        header('Access-Control-Allow-Headers: Content-Type, X-CSRF-Token');
+        header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+        header('Vary: Origin');
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+        if ($origin === '' || $allowed === '' || !hash_equals($allowed, $origin)) {
+            authJson(403, ['ok' => false, 'error' => 'cors_origin_rejected']);
+        }
+        http_response_code(204);
+        exit;
+    }
+}
+
 function authLoginAllowed(string $login): bool {
     $raw = envValue('GITHUB_ALLOWED_LOGINS');
-    if ($raw === '') return false; // fail closed until an administrator allowlists accounts
+    if ($raw === '') return false;
     $allowed = array_filter(array_map(
         static fn(string $item): string => strtolower(trim($item)),
         explode(',', $raw)
@@ -37,14 +56,20 @@ function authHttps(): bool {
 
 function authStartSession(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;
+    authCors();
     if (!authHttps() && envValue('APP_ENV', 'production') === 'production') {
         authJson(400, ['ok' => false, 'error' => 'https_required']);
+    }
+    $sameSite = envValue('SESSION_COOKIE_SAMESITE', 'Lax');
+    if (!in_array($sameSite, ['Lax', 'Strict', 'None'], true)) $sameSite = 'Lax';
+    if ($sameSite === 'None' && !authHttps()) {
+        authJson(500, ['ok' => false, 'error' => 'secure_cookie_required_for_samesite_none']);
     }
     session_name('PBSESSID');
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.cookie_httponly', '1');
-    ini_set('session.cookie_samesite', 'Lax');
+    ini_set('session.cookie_samesite', $sameSite);
     ini_set('session.cookie_secure', authHttps() ? '1' : '0');
     ini_set('session.gc_maxlifetime', '3600');
     session_set_cookie_params([
@@ -52,7 +77,7 @@ function authStartSession(): void {
         'path' => '/',
         'secure' => authHttps(),
         'httponly' => true,
-        'samesite' => 'Lax',
+        'samesite' => $sameSite,
     ]);
     session_start();
 }
