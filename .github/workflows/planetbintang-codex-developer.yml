@@ -21,12 +21,6 @@ on:
           - runtime-terminal
           - browser-mobile
           - security-tests-docs
-      max_minutes:
-        description: "Maximum agent execution time"
-        required: true
-        type: choice
-        default: "240"
-        options: ["60", "120", "180", "240", "300"]
 
 permissions:
   contents: read
@@ -39,13 +33,11 @@ jobs:
   code:
     name: Codex implement and validate
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 300
     permissions:
       contents: read
-    outputs:
-      final_message: ${{ steps.codex.outputs.final-message }}
     steps:
-      - name: Checkout selected development branch
+      - name: Checkout isolated development branch
         uses: actions/checkout@v5
         with:
           ref: automation/planetbintang-development-center
@@ -64,64 +56,81 @@ jobs:
           codex-args: '["--ephemeral"]'
         env:
           PLANETBINTANG_SCOPE: ${{ inputs.scope }}
-          PLANETBINTANG_MAX_MINUTES: ${{ inputs.max_minutes }}
 
-      - name: Upload Codex execution report and patch
+      - name: Serialize proposed patch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -N -A
+          git diff --binary > codex.patch
+          test -f codex-final-message.md || printf "Codex did not produce a final report.\n" > codex-final-message.md
+
+      - name: Upload Codex report and patch
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: planetbintang-codex-report-${{ github.run_id }}
+          name: planetbintang-codex-patch-${{ github.run_id }}
           path: |
+            codex.patch
             codex-final-message.md
-            .
           if-no-files-found: warn
           retention-days: 14
 
   propose:
     name: Create review branch and pull request
     needs: code
-    if: always() && needs.code.result == 'success'
+    if: needs.code.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - name: Checkout Codex development branch
+      - name: Checkout isolated development branch
         uses: actions/checkout@v5
         with:
           ref: automation/planetbintang-development-center
           fetch-depth: 0
 
-      - name: Download Codex workspace artifact
+      - name: Download Codex patch
         uses: actions/download-artifact@v4
         with:
-          name: planetbintang-codex-report-${{ github.run_id }}
-          path: codex-output
+          name: planetbintang-codex-patch-${{ github.run_id }}
 
-      - name: Apply only workspace changes to a dedicated review branch
+      - name: Apply patch to a dedicated review branch
+        id: patch
         shell: bash
         run: |
           set -euo pipefail
+          if [[ ! -s codex.patch ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes produced; no pull request will be opened."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="codex/planetbintang-${GITHUB_RUN_ID}"
           git switch -c "$branch"
-          # Codex artifact includes a workspace snapshot. Never overwrite the source branch directly.
-          rsync -a --exclude='.git' codex-output/ ./
-          git add -A
+          git apply --index codex.patch
           if git diff --cached --quiet; then
-            echo "No code changes produced; no PR will be opened."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Codex: implement PlanetBintang ${{ inputs.scope }}"
           git push origin "$branch"
-          echo "CODEX_BRANCH=$branch" >> "$GITHUB_ENV"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request for human review
-        if: env.CODEX_BRANCH != ''
+        if: steps.patch.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD_BRANCH: ${{ env.CODEX_BRANCH }}
+          HEAD_BRANCH: ${{ steps.patch.outputs.branch }}
           SCOPE: ${{ inputs.scope }}
         run: |
-          gh pr create             --repo "$GITHUB_REPOSITORY"             --base io             --head "$HEAD_BRANCH"             --title "Codex implementation: $SCOPE"             --body "Automated Codex implementation proposal. Review all changes and CI results before merging. Existing production branch was not modified directly."
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base io \
+            --head "$HEAD_BRANCH" \
+            --title "Codex implementation: $SCOPE" \
+            --body "Automated Codex implementation proposal. Review all changes and CI results before merging. Production branch was not modified directly."
