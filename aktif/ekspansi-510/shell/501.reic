@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-501",
+  "name": "shell",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "shell command policy and process lifecycle",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

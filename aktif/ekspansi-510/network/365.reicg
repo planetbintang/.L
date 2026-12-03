@@ -1,0 +1,9 @@
+# PB-365 — network
+kind: operational-guide
+purpose: network interface and route diagnostics
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

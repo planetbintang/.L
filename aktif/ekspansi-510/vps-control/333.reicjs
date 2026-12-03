@@ -1,0 +1,6 @@
+/* PB-333 — operational controller */
+export const config={"id":"PB-333","name":"vps-control","version":"1.0.0","status":"enabled","description":"VPS provider adapter and provisioning state","preserveExisting":true,"destructiveOperations":false};
+export function validate(value){if(!value||typeof value!=="object")throw new TypeError("vps-control: object required");return value}
+export function health(state={}){return {module:config.name,ok:true,state,checkedAt:new Date().toISOString()}}
+export async function initialize(adapter={}){const context={config,adapter,startedAt:Date.now()};if(typeof adapter.onStart==="function")await adapter.onStart(context);return context}
+export async function shutdown(context){if(typeof context?.adapter?.onStop==="function")await context.adapter.onStop(context);return {stopped:true,module:config.name}}

@@ -1,0 +1,22 @@
+.ea/1
+{
+  "id": "PB-408",
+  "name": "browser",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "browser profile lifecycle and navigation policy",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "lower-right",
+    "x": 1,
+    "y": 1
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

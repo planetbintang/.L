@@ -1,0 +1,9 @@
+# PB-085 — registry
+kind: operational-guide
+purpose: versioned system registry entries
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

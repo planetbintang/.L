@@ -1,0 +1,28 @@
+.aeea/1
+{
+  "id": "PB-356",
+  "name": "xfs-storage",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "XFS volume inventory, capacity and mount checks",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay"
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

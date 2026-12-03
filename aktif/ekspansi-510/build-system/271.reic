@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-271",
+  "name": "build-system",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "build input validation and artifact metadata",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

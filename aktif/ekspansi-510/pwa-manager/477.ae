@@ -1,0 +1,22 @@
+.ae/1
+{
+  "id": "PB-477",
+  "name": "pwa-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "PWA manifest and offline cache validation",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "upper-left",
+    "x": 0,
+    "y": 0
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

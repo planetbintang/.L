@@ -1,0 +1,9 @@
+# PB-165 — audit-log
+kind: operational-guide
+purpose: append-only audit event validation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

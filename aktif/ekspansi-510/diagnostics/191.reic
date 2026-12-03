@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-191",
+  "name": "diagnostics",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "diagnostic snapshots and remediation hints",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

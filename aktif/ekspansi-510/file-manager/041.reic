@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-041",
+  "name": "file-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "file listing, metadata and safe file operations",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

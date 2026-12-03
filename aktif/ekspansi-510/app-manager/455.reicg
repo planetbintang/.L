@@ -1,0 +1,9 @@
+# PB-455 — app-manager
+kind: operational-guide
+purpose: application installation state and lifecycle
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

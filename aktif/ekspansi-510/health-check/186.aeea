@@ -1,0 +1,28 @@
+.aeea/1
+{
+  "id": "PB-186",
+  "name": "health-check",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "dependency probes and readiness checks",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay"
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

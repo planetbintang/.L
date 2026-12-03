@@ -1,0 +1,9 @@
+# PB-105 — token-manager
+kind: operational-guide
+purpose: token metadata, expiry and scope validation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

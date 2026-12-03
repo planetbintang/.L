@@ -1,0 +1,28 @@
+.aeea/1
+{
+  "id": "PB-376",
+  "name": "firewall",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "firewall policy validation and change audit",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay"
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

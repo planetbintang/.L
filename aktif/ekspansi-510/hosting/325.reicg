@@ -1,0 +1,9 @@
+# PB-325 — hosting
+kind: operational-guide
+purpose: hosting service status and capacity checks
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

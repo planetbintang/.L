@@ -1,0 +1,9 @@
+# PB-355 — xfs-storage
+kind: operational-guide
+purpose: XFS volume inventory, capacity and mount checks
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

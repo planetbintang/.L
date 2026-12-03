@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-281",
+  "name": "release-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "release manifest and promotion gate",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

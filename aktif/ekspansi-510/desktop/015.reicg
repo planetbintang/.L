@@ -1,0 +1,9 @@
+# PB-015 — desktop
+kind: operational-guide
+purpose: desktop workspace boundaries and window state
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

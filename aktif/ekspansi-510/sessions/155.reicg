@@ -1,0 +1,9 @@
+# PB-155 — sessions
+kind: operational-guide
+purpose: session expiry, revocation and renewal
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

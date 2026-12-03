@@ -1,0 +1,9 @@
+# PB-045 — file-manager
+kind: operational-guide
+purpose: file listing, metadata and safe file operations
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

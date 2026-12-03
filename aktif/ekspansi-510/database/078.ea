@@ -1,0 +1,22 @@
+.ea/1
+{
+  "id": "PB-078",
+  "name": "database",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "schema validation, migration and transaction boundary",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "lower-right",
+    "x": 1,
+    "y": 1
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

@@ -1,0 +1,22 @@
+.ae/1
+{
+  "id": "PB-267",
+  "name": "deployment",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "deployment preflight, health gate and rollback",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "upper-left",
+    "x": 0,
+    "y": 0
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

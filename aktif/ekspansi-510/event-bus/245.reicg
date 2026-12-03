@@ -1,0 +1,9 @@
+# PB-245 — event-bus
+kind: operational-guide
+purpose: event subscription and delivery acknowledgement
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

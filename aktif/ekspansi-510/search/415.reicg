@@ -1,0 +1,9 @@
+# PB-415 — search
+kind: operational-guide
+purpose: search indexing and result normalization
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

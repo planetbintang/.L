@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-241",
+  "name": "event-bus",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "event subscription and delivery acknowledgement",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

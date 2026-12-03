@@ -1,0 +1,26 @@
+.ieje/1
+{
+  "id": "PB-149",
+  "name": "users",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "user account lifecycle and profile state",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "switch",
+    "layers": [
+      2,
+      1
+    ],
+    "defaultLayer": 2,
+    "alternateLayer": 1,
+    "reversible": true
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

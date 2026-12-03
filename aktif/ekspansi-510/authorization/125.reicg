@@ -1,0 +1,9 @@
+# PB-125 — authorization
+kind: operational-guide
+purpose: least-privilege policy evaluation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

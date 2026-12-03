@@ -1,0 +1,9 @@
+# PB-195 — diagnostics
+kind: operational-guide
+purpose: diagnostic snapshots and remediation hints
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,9 @@
+# PB-285 — release-manager
+kind: operational-guide
+purpose: release manifest and promotion gate
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

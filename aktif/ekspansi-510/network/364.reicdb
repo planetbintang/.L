@@ -1,0 +1,6 @@
+REICDB/1
+TABLE network
+PRIMARY_KEY id
+FIELDS id:string NOT_NULL, name:string NOT_NULL, status:string DEFAULT enabled, created_at:timestamp, updated_at:timestamp
+INDEX status
+MIGRATION PB-364 PRESERVE_EXISTING_DATA

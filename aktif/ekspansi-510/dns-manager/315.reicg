@@ -1,0 +1,9 @@
+# PB-315 — dns-manager
+kind: operational-guide
+purpose: DNS zone validation and record reconciliation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

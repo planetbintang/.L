@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-301",
+  "name": "domain-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "domain record lifecycle and ownership checks",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

@@ -1,0 +1,9 @@
+# PB-375 — firewall
+kind: operational-guide
+purpose: firewall policy validation and change audit
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

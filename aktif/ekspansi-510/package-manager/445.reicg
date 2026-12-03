@@ -1,0 +1,9 @@
+# PB-445 — package-manager
+kind: operational-guide
+purpose: package metadata and dependency integrity
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,27 @@
+.nz/1
+{
+  "id": "PB-320",
+  "name": "dns-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "DNS zone validation and record reconciliation",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "coordinate",
+    "axis": "latitude",
+    "datum": "WGS84",
+    "unit": "degree",
+    "value": null,
+    "range": {
+      "min": -90,
+      "max": 90
+    }
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

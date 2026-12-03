@@ -1,0 +1,9 @@
+# PB-235 — queue
+kind: operational-guide
+purpose: message validation and dead-letter handling
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

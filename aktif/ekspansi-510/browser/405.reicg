@@ -1,0 +1,9 @@
+# PB-405 — browser
+kind: operational-guide
+purpose: browser profile lifecycle and navigation policy
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

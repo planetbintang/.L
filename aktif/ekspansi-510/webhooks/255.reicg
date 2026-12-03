@@ -1,0 +1,9 @@
+# PB-255 — webhooks
+kind: operational-guide
+purpose: signature validation and retry policy
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

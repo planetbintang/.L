@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-071",
+  "name": "database",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "schema validation, migration and transaction boundary",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

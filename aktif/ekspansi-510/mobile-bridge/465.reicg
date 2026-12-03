@@ -1,0 +1,9 @@
+# PB-465 — mobile-bridge
+kind: operational-guide
+purpose: mobile bridge capability negotiation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,9 @@
+# PB-485 — desktop-bridge
+kind: operational-guide
+purpose: desktop integration capability checks
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

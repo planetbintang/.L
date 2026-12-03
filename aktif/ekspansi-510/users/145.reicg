@@ -1,0 +1,9 @@
+# PB-145 — users
+kind: operational-guide
+purpose: user account lifecycle and profile state
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

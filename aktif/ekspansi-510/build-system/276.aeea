@@ -1,0 +1,28 @@
+.aeea/1
+{
+  "id": "PB-276",
+  "name": "build-system",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "build input validation and artifact metadata",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay"
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

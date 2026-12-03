@@ -1,0 +1,9 @@
+# PB-495 — terminal
+kind: operational-guide
+purpose: terminal session metadata and command policy
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

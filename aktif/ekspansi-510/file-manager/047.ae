@@ -1,0 +1,22 @@
+.ae/1
+{
+  "id": "PB-047",
+  "name": "file-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "file listing, metadata and safe file operations",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "upper-left",
+    "x": 0,
+    "y": 0
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

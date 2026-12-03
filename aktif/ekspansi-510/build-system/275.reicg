@@ -1,0 +1,9 @@
+# PB-275 — build-system
+kind: operational-guide
+purpose: build input validation and artifact metadata
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,9 @@
+# PB-335 — vps-control
+kind: operational-guide
+purpose: VPS provider adapter and provisioning state
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-061",
+  "name": "storage",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "storage quota, health and persistence adapter",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

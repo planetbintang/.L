@@ -1,0 +1,22 @@
+.ea/1
+{
+  "id": "PB-298",
+  "name": "rollback",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "last-known-good recovery plan",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "lower-right",
+    "x": 1,
+    "y": 1
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

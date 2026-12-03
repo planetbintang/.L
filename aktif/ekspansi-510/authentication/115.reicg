@@ -1,0 +1,9 @@
+# PB-115 — authentication
+kind: operational-guide
+purpose: authentication provider adapter and session verification
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

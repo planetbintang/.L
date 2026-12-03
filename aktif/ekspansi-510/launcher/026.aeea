@@ -1,0 +1,28 @@
+.aeea/1
+{
+  "id": "PB-026",
+  "name": "launcher",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "application discovery and controlled startup",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "composite",
+    "layers": [
+      1,
+      2
+    ],
+    "order": [
+      1,
+      2
+    ],
+    "composition": "overlay"
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

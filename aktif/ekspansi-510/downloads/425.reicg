@@ -1,0 +1,9 @@
+# PB-425 — downloads
+kind: operational-guide
+purpose: download metadata and checksum verification
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

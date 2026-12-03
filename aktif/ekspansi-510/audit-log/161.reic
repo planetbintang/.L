@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-161",
+  "name": "audit-log",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "append-only audit event validation",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

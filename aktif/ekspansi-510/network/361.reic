@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-361",
+  "name": "network",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "network interface and route diagnostics",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

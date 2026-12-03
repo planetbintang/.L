@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-471",
+  "name": "pwa-manager",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "PWA manifest and offline cache validation",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

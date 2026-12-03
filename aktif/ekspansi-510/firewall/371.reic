@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-371",
+  "name": "firewall",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "firewall policy validation and change audit",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

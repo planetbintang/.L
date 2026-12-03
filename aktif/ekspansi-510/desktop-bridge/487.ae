@@ -1,0 +1,22 @@
+.ae/1
+{
+  "id": "PB-487",
+  "name": "desktop-bridge",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "desktop integration capability checks",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "upper-left",
+    "x": 0,
+    "y": 0
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

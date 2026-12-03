@@ -1,0 +1,9 @@
+# PB-385 — tls-manager
+kind: operational-guide
+purpose: TLS certificate expiry and chain validation
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,9 @@
+# PB-185 — health-check
+kind: operational-guide
+purpose: dependency probes and readiness checks
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

@@ -1,0 +1,9 @@
+# PB-225 — scheduler
+kind: operational-guide
+purpose: scheduled task registration and bounded retries
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

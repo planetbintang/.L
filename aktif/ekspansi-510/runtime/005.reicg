@@ -1,0 +1,9 @@
+# PB-005 — runtime
+kind: operational-guide
+purpose: runtime lifecycle, validation and health reporting
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

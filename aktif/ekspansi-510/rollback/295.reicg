@@ -1,0 +1,9 @@
+# PB-295 — rollback
+kind: operational-guide
+purpose: last-known-good recovery plan
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data

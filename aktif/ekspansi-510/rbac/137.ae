@@ -1,0 +1,22 @@
+.ae/1
+{
+  "id": "PB-137",
+  "name": "rbac",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "role and permission mapping with audit events",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "layerSpec": {
+    "type": "anchor",
+    "region": "upper-left",
+    "x": 0,
+    "y": 0
+  },
+  "mountPolicy": "non-destructive",
+  "fallback": "last-known-good",
+  "validation": {
+    "enabled": true,
+    "strict": true
+  }
+}

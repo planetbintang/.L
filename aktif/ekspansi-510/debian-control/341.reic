@@ -1,0 +1,19 @@
+REIC/1
+{
+  "id": "PB-341",
+  "name": "debian-control",
+  "version": "1.0.0",
+  "status": "enabled",
+  "description": "Debian host inventory and service health",
+  "preserveExisting": true,
+  "destructiveOperations": false,
+  "entry": "initialize",
+  "operations": [
+    "validate",
+    "health",
+    "start",
+    "stop"
+  ],
+  "timeoutMs": 10000,
+  "retries": 2
+}

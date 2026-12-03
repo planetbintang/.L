@@ -1,0 +1,9 @@
+# PB-075 — database
+kind: operational-guide
+purpose: schema validation, migration and transaction boundary
+steps:
+  - validate configuration and permissions
+  - verify adapter readiness
+  - record an audit event
+  - expose health state
+rollback: restore last-known-good state without deleting user data
