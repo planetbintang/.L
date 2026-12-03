@@ -52,7 +52,7 @@ Map the API paths to the PHP files in the web server. Configure the proxy to ove
 
 ## Browser integration
 
-The frontend should navigate to the absolute API URL ending in `/auth/github/login.php`. For session checks and ECS calls use `fetch(..., { credentials: 'include' })`. For logout, first read `csrfToken` from `me.php`, then send it in the `X-CSRF-Token` header. Set `CORS_ALLOWED_ORIGIN` to the exact frontend origin (no path, no wildcard). The example uses `SESSION_COOKIE_SAMESITE=None` and Secure cookies for a cross-origin GitHub Pages frontend. Browsers may still block third-party cookies; the most reliable production setup is to serve the frontend and API on the same registrable site (for example, both under a domain you control). Do not use wildcard origins.
+The root dashboard now has an additive GitHub login control and loads `infrastructure/auth-github/widget.js`. Before it can be used, set the `pb-auth-api` meta tag in the root `index.html` to the API's HTTPS origin (for example `https://api.example.com`); it is intentionally blank until the actual VPS hostname is known. The frontend navigates to `/auth/github/login.php`. For session checks and ECS calls use `fetch(..., { credentials: 'include' })`. For logout, first read `csrfToken` from `me.php`, then send it in the `X-CSRF-Token` header. Set `CORS_ALLOWED_ORIGIN` to the exact frontend origin (no path, no wildcard). The example uses `SESSION_COOKIE_SAMESITE=None` and Secure cookies for a cross-origin GitHub Pages frontend. Browsers may still block third-party cookies; the most reliable production setup is to serve the frontend and API on the same registrable site (for example, both under a domain you control). Do not use wildcard origins.
 
 ## Verification and status
 
