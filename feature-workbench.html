@@ -102,4 +102,5 @@ function showDetail(m){active=m.id;detail.innerHTML='<div class="detail-tag">MOD
 function render(){const q=search.value.trim().toLocaleLowerCase('id'),cat=category.value;const found=modules.filter(m=>(!cat||m.id===cat)&&(!q||[m.name,m.desc,...m.subs].join(' ').toLocaleLowerCase('id').includes(q)));grid.innerHTML=found.length?found.map(m=>'<button type="button" class="library-card" data-id="'+m.id+'" aria-pressed="'+(m.id===active)+'"><span class="number">MODUL / '+m.id+'</span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small><small style="margin-top:8px;color:#178087;font-weight:700">6 SUBFITUR →</small></button>').join(''):'<div class="library-empty">Tidak ada modul atau subfitur yang cocok dengan pencarian.</div>';grid.querySelectorAll('.library-card').forEach(b=>b.addEventListener('click',()=>showDetail(modules.find(m=>m.id===b.dataset.id))));if(found.length&&!found.some(m=>m.id===active))showDetail(found[0])}
 search.addEventListener('input',render);category.addEventListener('change',render);render();
 })();</script>
+<script src="./planetbintang/bahasa/bahasa-indonesia-runtime.js?v=20261204-id-global-v2" defer></script>
 </body></html>
