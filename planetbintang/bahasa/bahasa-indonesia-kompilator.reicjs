@@ -1,0 +1,45 @@
+/* Kompilator sintaks Bahasa Indonesia untuk sumber REIC-JS.
+ * Mempertahankan string, komentar, dan teks templat apa adanya.
+ * Hasil adalah JavaScript sumber, bukan kode mesin/native executable.
+ */
+export const PADANAN_SINTAKS = Object.freeze({
+  fungsi:'function', tetap:'const', biarkan:'let', kembalikan:'return',
+  jika:'if', selain:'else', selainjika:'else if', untuk:'for', selama:'while',
+  hentikan:'break', lanjut:'continue', coba:'try', tangkap:'catch', akhirnya:'finally',
+  lempar:'throw', kelas:'class', baru:'new', ini:'this', super:'super',
+  benar:'true', salah:'false', kosong:'null', takterdefinisi:'undefined',
+  impor:'import', dari:'from', ekspor:'export', bawaan:'default', asinkron:'async',
+  tunggu:'await', hasilkan:'yield', jenis:'typeof', contoh:'instanceof',
+  hapus:'delete', dalam:'in', dariobjek:'of', dengan:'with', kosongkan:'void'
+});
+const IDENT = /[\p{L}_$][\p{L}\p{N}_$]*/u;
+export function kompilasi(sumber) {
+  if (typeof sumber !== 'string') throw new TypeError('Sumber harus berupa teks.');
+  let i=0, hasil='', keadaan='kode';
+  while(i<sumber.length) {
+    const c=sumber[i], n=sumber[i+1];
+    if (keadaan==='kode') {
+      if(c==='/'&&n==='/'){keadaan='komentar-baris';hasil+=c+n;i+=2;continue;}
+      if(c==='/'&&n==='*'){keadaan='komentar-blok';hasil+=c+n;i+=2;continue;}
+      if(c==='\''||c==='"'){keadaan=c==='\''?'petik-tunggal':'petik-ganda';hasil+=c;i++;continue;}
+      if(c==='\x60'){keadaan='templat';hasil+=c;i++;continue;}
+      const match=sumber.slice(i).match(IDENT);
+      if(match){const kata=match[0];hasil+=PADANAN_SINTAKS[kata]||kata;i+=kata.length;continue;}
+      hasil+=c;i++;continue;
+    }
+    if(keadaan==='komentar-baris'){hasil+=c;i++;if(c==='\n')keadaan='kode';continue;}
+    if(keadaan==='komentar-blok'){hasil+=c;i++;if(c==='*'&&sumber[i]==='/'){hasil+='/';i++;keadaan='kode';}continue;}
+    if(keadaan==='petik-tunggal'||keadaan==='petik-ganda'){
+      hasil+=c;i++;if(c==='\\'&&i<sumber.length){hasil+=sumber[i++];continue;}
+      if((keadaan==='petik-tunggal'&&c==='\'')||(keadaan==='petik-ganda'&&c==='"'))keadaan='kode';continue;
+    }
+    if(keadaan==='templat'){hasil+=c;i++;if(c==='\\'&&i<sumber.length){hasil+=sumber[i++];continue;}if(c==='\x60')keadaan='kode';continue;}
+  }
+  if(keadaan==='komentar-blok'||keadaan==='petik-tunggal'||keadaan==='petik-ganda'||keadaan==='templat') throw new SyntaxError('Terdapat komentar atau teks yang belum ditutup.');
+  return hasil;
+}
+export async function kompilasiBerkas(berkas) {
+  const sumber=await berkas.text();
+  return new Blob([kompilasi(sumber)],{type:'text/javascript;charset=utf-8'});
+}
+if(typeof window!=='undefined') window.PBReicKompilator={PADANAN_SINTAKS,kompilasi,kompilasiBerkas};
