@@ -9,7 +9,12 @@
     '.reicss': { label: 'REIC Style Sheet', canonical: '.css', mime: 'text/css', kind: 'stylesheet', preview: 'code' },
     '.reicjs': { label: 'REIC JavaScript', canonical: '.reicjs', mime: 'text/javascript', kind: 'script', preview: 'code' },
     '.reicdb': { label: 'REIC Database', canonical: '.db', mime: 'application/vnd.planetbintang.reic-db+json', kind: 'database', preview: 'data' },
-    '.reicg':  { label: 'REIC Text / Configuration', canonical: '.txt', mime: 'text/plain; charset=utf-8', kind: 'text', preview: 'text' }
+    '.reicg':  { label: 'REIC Text / Configuration', canonical: '.txt', mime: 'text/plain; charset=utf-8', kind: 'text', preview: 'text' },
+    '.aeea':  { label: 'REIC Dual Layer Layout', canonical: '.json', mime: 'application/json', kind: 'layer-layout', preview: 'data' },
+    '.ae':    { label: 'REIC Upper Left Overlay', canonical: '.html', mime: 'text/html', kind: 'layer-template', preview: 'html' },
+    '.ea':    { label: 'REIC Lower Right Overlay', canonical: '.html', mime: 'text/html', kind: 'layer-template', preview: 'html' },
+    '.ieje':  { label: 'REIC Layer Transition Map', canonical: '.json', mime: 'application/json', kind: 'layer-transition', preview: 'data' },
+    '.nz':    { label: 'REIC Core Background Style', canonical: '.css', mime: 'text/css', kind: 'stylesheet', preview: 'code' }
   };
   const aliases = Object.freeze({
     '.html': '.reic', '.htm': '.reic',
