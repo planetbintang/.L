@@ -11,9 +11,8 @@ export const PADANAN_SINTAKS = Object.freeze({
   impor:'import', dari:'from', ekspor:'export', bawaan:'default', asinkron:'async',
   tunggu:'await', hasilkan:'yield', jenis:'typeof', contoh:'instanceof',
   hapus:'delete', dalam:'in', dariobjek:'of', dengan:'with', kosongkan:'void',
-  dan:'&&', atau:'||', bukan:'!', sebagai:'as', tunggal:'static', privat:'private', publik:'public',
-  pewarisan:'extends', implementasi:'implements', antarmuka:'interface',
-  lemparulang:'throw', sinkron:'function', taksinkron:'async', tunggu:'await'
+  dan:'&&', atau:'||', bukan:'!', sebagai:'as', tunggal:'static', pewarisan:'extends',
+  lemparulang:'throw', taksinkron:'async'
 });
 const IDENT = /[\p{L}_$][\p{L}\p{N}_$]*/u;
 export function kompilasi(sumber) {
