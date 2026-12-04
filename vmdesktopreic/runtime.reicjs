@@ -107,7 +107,12 @@ function wireWindow(w){
 function openApp(name){
  if(name==='File Manager'){
   const existing=(dynamicFileWindow&&dynamicFileWindow.isConnected?dynamicFileWindow:null)||legacyFileWindow;
-  if(existing){existing.hidden=false;existing.style.zIndex=String(++windowZ);return existing;}
+  if(existing){
+   existing.hidden=false;
+   if(existing._restoreChip){existing._restoreChip.remove();existing._restoreChip=null;}
+   existing.style.zIndex=String(++windowZ);
+   return existing;
+  }
   const w=makeWindow(name,iconFor(name),appContent(name));
   dynamicFileWindow=w;
   w.addEventListener('remove',()=>{if(dynamicFileWindow===w)dynamicFileWindow=null;});
