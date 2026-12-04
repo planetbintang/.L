@@ -923,3 +923,127 @@ body {
 @media (max-width: 650px) {
   .system-flow-block { padding: 10px; }
 }
+
+
+/* PLANETBINTANG DEVICE WEB SYSTEM — BRIGHT BLUE UI */
+:root{
+  color-scheme:light!important;
+  --lux-bg:#f4f9ff;--lux-surface:#fff;--lux-surface-2:#edf5ff;
+  --lux-line:#c9dced;--lux-line-strong:#8bb9e4;
+  --lux-text:#173b5d;--lux-muted:#607b96;
+  --lux-blue:#0981D1;--lux-blue-bright:#0878c8;
+  --pb-device-blue:#0981D1;--pb-device-ink:#173b5d;
+  --pb-device-paper:#f5faff;--pb-device-line:#c7dced;
+}
+html,body{
+  color:var(--pb-device-ink)!important;
+  background:linear-gradient(145deg,#fafdff 0%,#edf6ff 52%,#f8fcff 100%)!important;
+  background-attachment:fixed!important;
+}
+body:before{opacity:.12!important}
+body *{color-scheme:light}
+.topbar{
+  color:#173b5d!important;background:rgba(255,255,255,.96)!important;
+  border:1px solid #c8dced!important;border-bottom:2px solid #0981D1!important;
+  border-radius:12px!important;box-shadow:0 8px 24px rgba(24,86,140,.10)!important;
+  backdrop-filter:blur(16px)!important;
+}
+.brand-wordmark strong,.main-nav a,.main-nav summary{color:#173b5d!important;text-shadow:none!important}
+.brand-wordmark small,.connection-state,.eyebrow{color:#627f9b!important}
+.main-nav a,.main-nav summary,.nav-dropdown>summary{
+  border:1px solid #c8dced!important;border-radius:9px!important;
+  background:linear-gradient(180deg,#fff,#edf6ff)!important;
+  box-shadow:0 2px 0 #c6d9e9,0 4px 10px rgba(24,86,140,.07)!important;
+  color:#17466e!important;text-shadow:none!important;
+}
+.main-nav a:hover,.main-nav summary:hover,.nav-dropdown[open]>summary{
+  color:#fff!important;background:linear-gradient(180deg,#1596e5,#0872bd)!important;
+  border-color:#0872bd!important;transform:translateY(-1px);
+}
+.nav-dropdown-menu{
+  color:#173b5d!important;background:#fff!important;border:1px solid #b9d5ed!important;
+  border-radius:12px!important;box-shadow:0 16px 36px rgba(20,72,120,.17)!important;
+}
+.nav-dropdown-menu a,.nav-dropdown-menu button{
+  color:#17466e!important;background:#f7fbff!important;border:1px solid #e0edf8!important;
+  border-radius:8px!important;text-shadow:none!important;
+}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu button:hover{
+  color:#075da2!important;background:#e5f3ff!important;border-color:#91c5ee!important;
+}
+.panel,.workspace-section,.sync-hub,.platform-page,.platform-data-panel,
+.platform-side-panel,.analytics-card,.account-layout,.help-cards>a,.help-cards>article,
+.metric-card,.repo-card,.host-card,.settings-panel,.workspace-section,
+.common-site-menu-card,.vm-home-card,.home-ai-card,.fm-github-repo-card{
+  color:#173b5d!important;background:linear-gradient(155deg,#fff 0%,#f2f8ff 100%)!important;
+  border:1px solid #c6dced!important;border-radius:13px!important;
+  box-shadow:0 5px 16px rgba(28,83,132,.075),inset 0 1px 0 #fff!important;
+}
+.hero.panel,.vm-home-showcase,.home-ai-gallery .home-ai-card{
+  color:#173b5d!important;background:linear-gradient(145deg,#fff,#eaf5ff)!important;
+  border:1px solid #bcd8ef!important;border-radius:16px!important;
+}
+.hero h1,.hero h1 em,.vm-home-showcase h2,.vm-home-card h3,
+.section-heading h2,.metric-card strong,.repo-name h3,.common-site-menu-card b{
+  color:#173b5d!important;text-shadow:none!important;
+}
+.hero-description,.section-description,.vm-home-showcase p,
+.vm-home-card p,.metric-card small,.detail-value,.repo-name small,
+.common-site-menu-card small,.privacy-note p{color:#5d7893!important}
+.metric-card-dark{
+  color:#fff!important;background:linear-gradient(145deg,#31a8ed,#0871c2)!important;
+  border-color:#0871c2!important;
+}
+.metric-card-dark *{color:#fff!important}
+button,.button,.text-button,.icon-button,.repo-action,
+.workspace-primary,.workspace-secondary,.main-nav-link,
+.common-site-menu-card a,.common-site-menu-card button{
+  border-radius:9px!important;transition:background .16s ease,border-color .16s ease,
+  box-shadow .16s ease,transform .16s ease!important;
+}
+button,.text-button,.icon-button,.repo-action,.workspace-secondary{
+  color:#17466e!important;background:linear-gradient(180deg,#fff,#eaf4ff)!important;
+  border:1px solid #a9c9e5!important;
+  box-shadow:0 3px 0 #c4d9eb,0 5px 12px rgba(23,83,136,.08)!important;
+  text-shadow:none!important;
+}
+button:hover,.text-button:hover,.icon-button:hover,.repo-action:hover,
+.workspace-secondary:hover{
+  color:#075da2!important;background:linear-gradient(180deg,#fff,#dceeff)!important;
+  border-color:#68a9dc!important;transform:translateY(-1px)!important;
+}
+button:active,.text-button:active,.icon-button:active,.repo-action:active{
+  transform:translateY(2px)!important;box-shadow:0 1px 0 #c4d9eb!important;
+}
+.repo-action.primary,.workspace-primary,.common-site-menu-card .primary{
+  color:#fff!important;background:linear-gradient(180deg,#1596e5,#0872bd)!important;
+  border:1px solid #0872bd!important;box-shadow:0 3px 0 #075b99,0 6px 14px rgba(9,129,209,.18)!important;
+}
+input,select,textarea,.search-box,.topbar-search{
+  color:#173b5d!important;background:#fff!important;border:1px solid #bcd4e9!important;
+  border-radius:9px!important;box-shadow:inset 0 1px 2px rgba(30,75,115,.04)!important;
+}
+input::placeholder,textarea::placeholder{color:#8197ad!important;opacity:1}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{
+  outline:3px solid rgba(9,129,209,.22)!important;outline-offset:2px!important;
+  border-color:#0981D1!important;
+}
+.repo-head,.repo-details,.root-details,.traffic-line,.setting-item,
+.fm-pane-heading,.section-heading,.workspace-nav{border-color:#d5e5f2!important}
+.repo-glyph,.root-chip,.sync-chip,.app-tag,.traffic-pill,.root-list li,
+.visibility-badge,.host-addresses li{
+  color:#315b7d!important;background:#edf6ff!important;border-color:#c9deef!important;
+}
+.footer{color:#607b96!important;border-top:1px solid #c8dced!important}
+.footer-brand,.footer a{color:#17466e!important}
+a{ text-decoration-color:#8eb9dc }
+a:hover{color:#0878c8}
+::selection{color:#fff;background:#0981D1}
+@media(max-width:760px){
+  .topbar{background:rgba(255,255,255,.98)!important}
+  .main-nav a,.main-nav summary,.nav-dropdown>summary{min-height:38px!important}
+  .repo-card,.metric-card,.common-site-menu-card{border-radius:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
