@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="./desktop-os-menus.css?v=20261028-desktop-os-v1" />
     <link rel="stylesheet" href="./shared-osmedia-theme.css?v=20261030-logo-filemanager-v2" />
     <link rel="stylesheet" href="./rilemanajer-main.css?v=20261117-main-file-manager-v1" />
+    <link rel="stylesheet" href="./github-container.css?v=20261204-internal-github-v1" />
     <style id="vm-home-showcase-styles">
 
       /* SOURCE VIEW menjadi ruang kerja layar penuh tepat di bawah menu utama */
@@ -979,6 +980,7 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
               <a class="is-active" data-search-type="all" href="#cari" aria-pressed="true">SEMUA</a>
               <a data-search-type="domain" href="#cari" aria-pressed="false">DOMAIN</a>
               <a data-search-type="web" href="#cari" aria-pressed="false">REFERENSI WEB</a>
+              <button id="pbGithubOpen" type="button" class="safari-search-type-button">GITHUB · KONTainer</button>
             </nav>
           </section>
           <section class="safari-results" aria-live="polite" aria-label="Daftar hasil pencarian">
@@ -989,6 +991,12 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
             </div>
           </section>
           <p class="safari-search-caption">SUMBER DATA <strong>.NZ + AL.L / DATA.MEDIA</strong> · REFERENSI WEB</p>
+          <section id="pbGithubPanel" aria-label="Penjelajah GitHub internal">
+            <div class="pbg-top"><strong>GITHUB · PLANETBINTANG</strong><input id="pbgRepo" value="planetbintang/.L" aria-label="Pemilik dan nama repositori" placeholder="pemilik/nama-repositori" /><input id="pbgRef" value="io" aria-label="Cabang atau versi" placeholder="cabang" style="flex:0 0 110px" /><button id="pbgLoad" class="primary" type="button">BUKA REPOSITORI</button></div>
+            <div class="pbg-meta" id="pbgStatus">Penjelajah GitHub internal siap.</div>
+            <div class="pbg-crumb" id="pbgCrumbs"></div>
+            <div class="pbg-layout"><section class="pbg-box"><div style="display:flex;gap:8px;margin-bottom:8px"><button id="pbgHome" type="button">ROOT</button><button id="pbgBack" type="button">KEMBALI</button></div><div id="pbgList" class="pbg-muted">Memuat daftar file…</div></section><section class="pbg-box"><strong>PRATINJAU BERKAS</strong><pre id="pbgPreview">Pilih berkas atau folder dari panel kiri.</pre></section></div>
+          </section>
         </main>
       </div>
     </section>
@@ -1130,6 +1138,7 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
     <script src="./planetbintang/bahasa/bahasa-indonesia-runtime.js?v=20261204-id-global-v1" defer></script>
     <script src="./dashboard.js?v=20261104-total-system-files-v2" defer></script>
     <script src="./search-page.js?v=20261031-search-fast-v9" defer></script>
+    <script src="./github-container.js?v=20261204-internal-github-v1" defer></script>
     <script src="./system-shell.js?v=20261023-system-shell-blue" defer></script>
     <script src="./local-file-store.js?v=20261026-aireber-store-v1" defer></script>
     <style id="fm-github-catalog-styles">
