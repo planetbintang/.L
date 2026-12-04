@@ -1,0 +1,46 @@
+/* VMDESKTOPREIC desktop shell — live interface, not a wallpaper image */
+:root{color-scheme:dark;--reic-blue:#0755dc;--reic-cyan:#45d9ff;--reic-glass:rgba(8,70,185,.72)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;overflow:hidden}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#0346bd;color:#fff}
+.universe.reic-desktop{height:100svh;min-height:480px;display:grid;grid-template-rows:78px minmax(0,1fr) 28px;position:relative;isolation:isolate;overflow:hidden;border:3px solid rgba(255,255,255,.92);background:linear-gradient(145deg,#0034a8 0%,#0759dc 44%,#0076ed 72%,#0036a8 100%)}
+.reic-desktop:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 58% 50%,rgba(0,208,255,.28),transparent 37%),radial-gradient(ellipse at 5% 95%,rgba(16,144,255,.85),transparent 42%),linear-gradient(135deg,#032f9c,#075bdf 55%,#0034a8)}
+.reic-desktop:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(ellipse 75% 17% at 16% 65%,transparent 55%,rgba(110,232,255,.98) 56%,rgba(27,163,255,.65) 57%,transparent 64%),
+radial-gradient(ellipse 70% 20% at 71% 57%,transparent 54%,rgba(113,227,255,.95) 55%,rgba(19,151,255,.7) 56%,transparent 64%),
+radial-gradient(ellipse 80% 18% at 43% 83%,transparent 55%,rgba(111,224,255,.95) 56%,rgba(24,155,255,.7) 57%,transparent 65%),
+radial-gradient(ellipse 60% 25% at 105% 25%,transparent 55%,rgba(110,227,255,.8) 56%,rgba(18,141,255,.55) 57%,transparent 65%),
+radial-gradient(circle at 74% 24%,#fff 0 2px,transparent 4px),radial-gradient(circle at 39% 37%,#b9f3ff 0 1px,transparent 4px),radial-gradient(circle at 97% 44%,#9beeff 0 3px,transparent 7px);
+filter:saturate(1.12)}
+.desktop-topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:9px 18px;gap:14px;background:linear-gradient(90deg,rgba(0,28,110,.35),rgba(0,70,190,.12));}
+.desktop-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;min-width:0}
+.desktop-brand-mark{display:grid;place-items:center;width:60px;height:60px;border:2px solid rgba(255,255,255,.65);border-radius:10px;background:linear-gradient(145deg,#28aaff,#0754d9);font-size:34px;font-weight:900;box-shadow:inset 0 1px 9px #b4efff55}
+.desktop-brand-copy{display:grid;gap:2px}.desktop-brand-copy b{font-size:clamp(15px,1.7vw,22px);letter-spacing:.01em}.desktop-brand-copy small{font-size:10px;letter-spacing:.32em;font-weight:800}
+.desktop-tools{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid #8bd8ff88;border-radius:8px;background:rgba(2,52,157,.42);box-shadow:0 3px 12px #002a8866}
+.desktop-tools button{width:42px;height:38px;border:1px solid #9bdcff44;border-radius:5px;background:linear-gradient(145deg,#318fff99,#0346bb99);color:white;font-size:22px;cursor:pointer}
+.desktop-tools button:hover{background:#168aff;border-color:#d9f7ff}
+.desktop-stage{position:relative;min-height:0;display:block;overflow:hidden;padding:0;background:transparent}
+.desktop-sidebar{position:absolute;z-index:3;left:8px;top:50%;transform:translateY(-50%);width:min(276px,25vw);display:flex;flex-direction:column;gap:7px}
+.desktop-sidebar button{width:100%;min-height:42px;display:grid;grid-template-columns:53px minmax(0,1fr);align-items:center;gap:7px;padding:3px 8px 3px 3px;border:1px solid rgba(220,246,255,.65);border-radius:6px;background:linear-gradient(110deg,rgba(7,105,226,.9),rgba(173,218,255,.45));box-shadow:inset 0 1px 3px #fff7,0 2px 6px #002e8c66;color:white;text-align:left;cursor:pointer}
+.desktop-sidebar button i{height:39px;display:grid;place-items:center;border:1px solid #9de9ff99;border-radius:6px;background:linear-gradient(145deg,#15b7f7,#0870df 65%,#0750c5);font-style:normal;font-size:26px;text-shadow:0 1px 2px #003c8c}
+.desktop-sidebar button span{font-size:clamp(9px,.9vw,13px);font-weight:800;line-height:1.2}
+.desktop-sidebar button:hover{filter:brightness(1.15);transform:translateX(2px)}
+.desktop-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.desktop-search{pointer-events:auto;width:min(295px,34vw);height:42px;display:flex;align-items:center;border:2px solid rgba(255,255,255,.92);border-radius:24px;background:linear-gradient(180deg,rgba(6,72,181,.35),rgba(2,46,143,.52));box-shadow:inset 0 2px 5px #fff6,0 0 4px #fff9,0 4px 15px #002c8c66;overflow:hidden}
+.desktop-search input{width:100%;height:100%;min-width:0;padding:0 14px;border:0;outline:0;background:transparent;color:#fff;font-size:14px}
+.desktop-search input::placeholder{color:#e8f5ff;opacity:.95}
+.desktop-search button{width:43px;height:100%;border:0;background:transparent;color:white;font-size:28px;cursor:pointer}
+.desktop-clock{position:absolute;right:18px;bottom:14px;display:grid;gap:2px;text-align:right;color:#eaf8ff;text-shadow:0 1px 4px #003b9c;opacity:.92}
+.desktop-clock b{font-size:18px}.desktop-clock span{font-size:10px}
+.desktop-footer{display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:rgba(0,27,102,.42);font-size:9px;letter-spacing:.09em;color:#e4f5ff}
+.desktop-footer b{font-weight:900}
+#apps,#reic-app-host{position:absolute;inset:0;z-index:10;pointer-events:none}
+#apps>* ,#reic-app-host>*{pointer-events:auto}
+#reicLauncherRoot{pointer-events:auto}
+.reic-app-window{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(850px,88vw)!important;max-height:82vh!important;overflow:auto!important;z-index:11!important}
+.reic-app-window.is-minimized{display:none!important}
+.reic-shell .reic-start-panel,.reic-shell .reic-quick-panel{z-index:30}
+.reic-launcher-root{z-index:30}
+@media(max-width:700px){.universe.reic-desktop{grid-template-rows:66px minmax(0,1fr) 24px}.desktop-topbar{height:66px;padding:6px 8px}.desktop-brand-mark{width:48px;height:48px;font-size:28px}.desktop-brand{gap:8px}.desktop-brand-copy b{font-size:14px}.desktop-brand-copy small{font-size:7px;letter-spacing:.2em}.desktop-tools{gap:1px;padding:2px}.desktop-tools button{width:30px;height:32px;font-size:17px}.desktop-sidebar{left:5px;width:min(190px,43vw);gap:5px}.desktop-sidebar button{grid-template-columns:39px minmax(0,1fr);min-height:39px;gap:4px;padding:2px 4px 2px 2px}.desktop-sidebar button i{height:34px;font-size:22px}.desktop-sidebar button span{font-size:8px}.desktop-search{width:min(245px,43vw);height:38px;margin-left:24vw}.desktop-search input{font-size:12px;padding:0 9px}.desktop-search button{width:34px;font-size:24px}.desktop-clock{right:8px;bottom:8px}.desktop-clock b{font-size:14px}.desktop-footer{font-size:7px;padding:0 7px}.reic-app-window{width:96vw!important;max-height:88vh!important}}
+@media(max-width:390px){.desktop-brand-copy small{letter-spacing:.1em}.desktop-tools button{width:26px}.desktop-sidebar{width:42vw}.desktop-sidebar button span{font-size:7px}.desktop-search{margin-left:31vw;width:40vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
