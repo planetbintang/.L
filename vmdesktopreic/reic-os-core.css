@@ -1,0 +1,15 @@
+/* REIC OS integration panels */
+.reic-file-manager{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;min-height:390px;color:#12315b}
+.reic-file-manager .rm-sidebar{display:flex;flex-direction:column;gap:5px;padding:8px;border-right:1px solid #c5d9ed}
+.reic-file-manager .rm-sidebar button{padding:8px;text-align:left;border:1px solid #c8dced;border-radius:5px;background:#edf6ff;color:#164578;cursor:pointer}
+.reic-file-manager .file-main{min-width:0;display:flex;flex-direction:column;gap:9px}
+.reic-file-manager #path{font-weight:700;color:#164578}
+.reic-file-manager #search{width:100%;padding:9px;border:1px solid #bdd3e8;border-radius:5px}
+.reic-file-manager #items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;min-height:220px;align-content:start;padding:9px;border:1px solid #d5e4f2;border-radius:6px;background:#f7fbff}
+.reic-file-manager #items button{display:grid;gap:5px;justify-items:start;padding:9px;border:1px solid #d4e4f3;border-radius:5px;background:#fff;color:#174575;cursor:pointer}
+.reic-file-manager #status{font-size:12px;color:#365b80}
+.reic-file-manager .rm-topbar{display:flex;flex-wrap:wrap;gap:4px}
+.reic-file-manager .rm-topbar button{padding:6px 9px;border:1px solid #bdd3e8;border-radius:4px;background:#eef6ff;color:#174575}
+.reic-file-manager .rm-dialog,.reic-file-manager .rm-context{color:#17385d}
+.reic-os-process-list{display:grid;gap:6px}.reic-os-process{display:flex;justify-content:space-between;gap:12px;padding:9px;border:1px solid #d3e3f2;border-radius:5px;background:#fff}
+@media(max-width:600px){.reic-file-manager{grid-template-columns:1fr}.reic-file-manager .rm-sidebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-right:0;border-bottom:1px solid #c5d9ed}.reic-file-manager .rm-sidebar button{font-size:11px}}
