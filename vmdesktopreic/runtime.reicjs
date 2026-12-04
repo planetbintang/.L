@@ -191,28 +191,34 @@ async function loadRepos(w){
   const desc=document.createElement('p');desc.textContent=repo.description||'Tidak ada deskripsi';
   const actions=document.createElement('div');actions.className='reic-repo-actions';
   const browse=document.createElement('button');browse.textContent='Jelajahi file';browse.onclick=()=>loadRepoTree(w,repo);
-  const pages=document.createElement('a');pages.href=repo.homepage||repo.html_url;pages.target='_blank';pages.rel='noopener';pages.textContent='Buka ↗';
+  const pages=document.createElement('a');pages.href=repo.html_url;pages.target='_blank';pages.rel='noopener';pages.textContent='Buka ↗';
   actions.append(browse,pages);card.append(a,meta,desc,actions);list.append(card);
  });};
+ const applyFilter=()=>{const term=(search?.value||'').trim().toLowerCase();const arr=(repoCache||[]).filter(r=>(r.name+' '+r.full_name+' '+(r.description||'')).toLowerCase().includes(term));render(arr);};
  try{
-  state.textContent='Memeriksa host lokal untuk akses repositori terautentikasi…';
+  state.textContent='Memuat indeks seluruh repositori PlanetBintang…';
   const base=localHostBase();
-  let response;
   try{
-   response=await fetch(base+'/api/reic/github/repos',{headers:{Accept:'application/json'}});
+   const response=await fetch(base+'/api/reic/github/repos',{headers:{Accept:'application/json'}});
    if(!response.ok)throw new Error('Host lokal HTTP '+response.status);
    const payload=await response.json();
    if(!Array.isArray(payload.repositories))throw new Error('Format respons host tidak sesuai.');
    repoCache=payload.repositories;
-   const filter=()=>{const term=search.value.trim().toLowerCase();const arr=repoCache.filter(r=>(r.name+' '+(r.description||'')).toLowerCase().includes(term));render(arr);state.textContent=payload.total+' repositori terhubung · '+payload.public+' publik · '+payload.private+' privat · sumber: host GitHub terautentikasi.';};
-   search.addEventListener('input',filter);$('[data-refresh]',w).onclick=()=>{repoCache=null;loadRepos(w);};filter();return;
-  }catch(localError){state.textContent='Host lokal belum tersedia atau belum terautentikasi. Menampilkan repositori publik…';}
-  const all=[];
-  for(let page=1;page<=5;page++){const part=await getJSON(API+'/users/'+OWNER+'/repos?per_page=100&sort=updated&page='+page);all.push(...part);if(part.length<100)break;}
-  repoCache=all.filter(r=>!r.private);
-  const filter=()=>{const term=search.value.trim().toLowerCase();const arr=repoCache.filter(r=>(r.name+' '+(r.description||'')).toLowerCase().includes(term));render(arr);state.textContent=repoCache.length+' repositori publik dimuat. Repositori privat disembunyikan sampai host lokal terautentikasi aktif.';};
-  search.addEventListener('input',filter);$('[data-refresh]',w).onclick=()=>{repoCache=null;loadRepos(w);};filter();
- }catch(e){state.textContent='Koneksi GitHub gagal: '+e.message;list.innerHTML='<p class="reic-error">Data repositori tidak dapat dimuat. Periksa koneksi dan host lokal.</p>';}
+   const filter=()=>{applyFilter();state.textContent+(payload.total+' repositori terhubung · '+payload.public+' publik · '+payload.private+' privat · sumber: host GitHub terautentikasi.');};
+   if(search)search.oninput=filter;
+   const refresh=$('[data-refresh]',w);if(refresh)refresh.onclick=()=>{repoCache=null;loadRepos(w);};
+   filter();return;
+  }catch(localError){/* GitHub Pages fallback uses the committed index; no secret is exposed. */}
+  const response=await fetch('./rilemanajer/repositori.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Indeks repositori tidak dapat dimuat: HTTP '+response.status);
+  const manifest=await response.json();
+  if(!Array.isArray(manifest.repositories))throw new Error('Format indeks repositori tidak valid.');
+  repoCache=manifest.repositories.map(r=>({...r,language:r.language||'Repositori'}));
+  const filter=()=>{applyFilter();const visible=(repoCache||[]).filter(r=>(r.name+' '+r.full_name+' '+(r.description||'')).toLowerCase().includes((search?.value||'').trim().toLowerCase()));state.textContent=visible.length+' dari '+manifest.total+' repositori ditampilkan · '+manifest.public+' publik · '+manifest.private+' privat. Berkas publik dapat dijelajahi langsung; repositori privat memerlukan backend GitHub terautentikasi.';};
+  if(search)search.oninput=filter;
+  const refresh=$('[data-refresh]',w);if(refresh)refresh.onclick=()=>{repoCache=null;loadRepos(w);};
+  filter();
+ }catch(e){state.textContent='Koneksi indeks repositori gagal: '+e.message;list.innerHTML='<p class="reic-error">Indeks repositori tidak dapat dimuat. Periksa koneksi dan berkas repositori.json.</p>';}
 }
 async function loadRepoTree(w,repo,path=''){
  const list=$('[data-repo-list]',w),state=$('[data-repo-status]',w);if(!list)return;
