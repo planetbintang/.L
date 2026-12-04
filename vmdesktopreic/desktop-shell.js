@@ -5,7 +5,7 @@ function tick(){const d=new Date();if(clock)clock.textContent=d.toLocaleTimeStri
 tick();setInterval(tick,15000);
 function launch(name){
  const suite=window.REICAppSuite;
- const mapped={'File Manager':'File Manager Pro','Dokumen':'Dokumen REIC','Studio & AI Global Agensi':'Code Studio','Galeri':'Image Editor','Monitor Sistem':'Monitor Sistem','Aplikasi':'Pusat Kontrol'};
+ const mapped={'File Manager':'RILEMANAJER','Dokumen':'Dokumen REIC','Studio & AI Global Agensi':'Code Studio','Galeri':'Image Editor','Monitor Sistem':'Monitor Sistem','Aplikasi':'Pusat Kontrol'};
  const target=mapped[name]||name;
  if(suite&&suite.apps.some(a=>a.name===target)){document.dispatchEvent(new CustomEvent('reic:launch',{detail:{name:target}}));return;}
  const old=[...document.querySelectorAll('[data-open]')].find(b=>b.dataset.open===name);
