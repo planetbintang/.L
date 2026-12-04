@@ -17,7 +17,7 @@ body{background:#0755cb}
 .desktop-search button{font-family:Arial,sans-serif}
 .desktop-footer{position:relative;z-index:4;border-top:1px solid #b9eaff44}
 #apps{z-index:12!important}
-.reic-app-window{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(920px,calc(100% - 34px))!important;height:min(690px,calc(100% - 34px))!important;max-height:calc(100% - 24px)!important;min-height:230px!important;overflow:hidden!important;border:1px solid #a9cde8!important;border-radius:7px!important;background:#f7fbff!important;color:#173b62!important;box-shadow:0 18px 55px #00285d66,0 2px 8px #003d8a33!important}
+.reic-app-window{overflow:hidden!important;border:1px solid #a9cde8!important;border-radius:7px!important;background:#f7fbff!important;color:#173b62!important;box-shadow:0 18px 55px #00285d66,0 2px 8px #003d8a33!important}
 .reic-app-title{flex:0 0 44px!important;height:44px!important;background:linear-gradient(100deg,#0756b8,#1689df)!important;border-bottom:1px solid #75c5f4!important;color:#fff!important;cursor:move}
 .reic-app-title strong{font-size:13px!important;letter-spacing:.01em}
 .reic-app-title button{width:28px!important;height:27px!important;border:1px solid #b8e4ff!important;border-radius:4px!important;background:#ffffff22!important;color:#fff!important}
@@ -42,7 +42,7 @@ body{background:#0755cb}
  .desktop-sidebar{top:14px;transform:none;width:min(190px,43vw)}
  .desktop-search{margin-left:28vw;width:min(245px,45vw)}
  .desktop-clock{bottom:8px}
- .reic-app-window{width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;max-height:calc(100% - 12px)!important;min-height:0!important}
+ .reic-app-window{max-width:calc(100% - 12px)!important;max-height:calc(100% - 12px)!important;min-width:0!important}
  .reic-app-title{flex-basis:40px!important;height:40px!important}
 }
 @media(max-width:390px){
