@@ -1,0 +1,17 @@
+# Modul PB-1374 / planetbintang-main-navigation
+# Fungsi: pemulihan keadaan
+# Pemilik: PLANETBINTANG
+CREATE TABLE IF NOT EXISTS reic_planetbintang_main_navigation_1374 (
+ id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'aktif',
+ payload TEXT NOT NULL DEFAULT '{}',
+ dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ diubah_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_1374_status ON reic_planetbintang_main_navigation_1374(status);
+BEGIN;
+INSERT INTO reic_planetbintang_main_navigation_1374(id,status,payload)
+VALUES('PB-1374','aktif','{"modul":"planetbintang-main-navigation","fungsi":"pemulihan keadaan"}')
+ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,
+ diubah_pada=CURRENT_TIMESTAMP;
+COMMIT;
+-- Jangan menyimpan token atau kata sandi pada payload.

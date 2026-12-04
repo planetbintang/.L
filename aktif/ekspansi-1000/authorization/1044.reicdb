@@ -1,0 +1,17 @@
+# Modul PB-1044 / authorization
+# Fungsi: pemulihan keadaan
+# Pemilik: PLANETBINTANG
+CREATE TABLE IF NOT EXISTS reic_authorization_1044 (
+ id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'aktif',
+ payload TEXT NOT NULL DEFAULT '{}',
+ dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ diubah_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_1044_status ON reic_authorization_1044(status);
+BEGIN;
+INSERT INTO reic_authorization_1044(id,status,payload)
+VALUES('PB-1044','aktif','{"modul":"authorization","fungsi":"pemulihan keadaan"}')
+ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,
+ diubah_pada=CURRENT_TIMESTAMP;
+COMMIT;
+-- Jangan menyimpan token atau kata sandi pada payload.

@@ -1,0 +1,17 @@
+# Modul PB-1244 / firewall
+# Fungsi: pemulihan keadaan
+# Pemilik: PLANETBINTANG
+CREATE TABLE IF NOT EXISTS reic_firewall_1244 (
+ id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'aktif',
+ payload TEXT NOT NULL DEFAULT '{}',
+ dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ diubah_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_1244_status ON reic_firewall_1244(status);
+BEGIN;
+INSERT INTO reic_firewall_1244(id,status,payload)
+VALUES('PB-1244','aktif','{"modul":"firewall","fungsi":"pemulihan keadaan"}')
+ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,
+ diubah_pada=CURRENT_TIMESTAMP;
+COMMIT;
+-- Jangan menyimpan token atau kata sandi pada payload.

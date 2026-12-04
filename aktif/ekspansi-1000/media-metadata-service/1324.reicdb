@@ -1,0 +1,17 @@
+# Modul PB-1324 / media-metadata-service
+# Fungsi: pemulihan keadaan
+# Pemilik: PLANETBINTANG
+CREATE TABLE IF NOT EXISTS reic_media_metadata_service_1324 (
+ id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'aktif',
+ payload TEXT NOT NULL DEFAULT '{}',
+ dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ diubah_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_1324_status ON reic_media_metadata_service_1324(status);
+BEGIN;
+INSERT INTO reic_media_metadata_service_1324(id,status,payload)
+VALUES('PB-1324','aktif','{"modul":"media-metadata-service","fungsi":"pemulihan keadaan"}')
+ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,
+ diubah_pada=CURRENT_TIMESTAMP;
+COMMIT;
+-- Jangan menyimpan token atau kata sandi pada payload.

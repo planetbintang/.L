@@ -1,0 +1,15 @@
+# Modul PB-1442 / reic-access-control
+# Fungsi: pencatatan peristiwa
+# Pemilik: PLANETBINTANG
+:root { --reic-biru:#0981D1; --reic-putih:#fff; --reic-teks:#173B62; }
+.reic-reic-access-control { display:grid; gap:12px; padding:16px;
+  color:var(--reic-teks); background:var(--reic-putih);
+  border:1px solid #BBD7EA; border-radius:6px;
+  box-sizing:border-box; min-width:0; }
+.reic-reic-access-control button { min-height:36px; padding:8px 14px;
+  color:#fff; background:var(--reic-biru);
+  border:1px solid var(--reic-biru); border-radius:4px;
+  font:inherit; cursor:pointer; }
+.reic-reic-access-control button:focus-visible { outline:3px solid #78BCEB; outline-offset:2px; }
+.reic-reic-access-control [data-status="error"] { border-color:#B42318; }
+@media(max-width:640px){.reic-reic-access-control{padding:10px;}}

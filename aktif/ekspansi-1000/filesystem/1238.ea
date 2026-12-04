@@ -1,0 +1,26 @@
+# Modul PB-1238 / filesystem
+# Fungsi: indeks berkas
+# Pemilik: PLANETBINTANG
+EA PB-1238 {
+ modul:"filesystem"
+ tugas:"indeks berkas"
+ kernel:"REIC-KERNEL"
+ runtime:"REIC"
+ desktop:"VMDESKTOPREIC"
+ database:"REICDB"
+ storage:"XFS"
+ file_manager:"RILEMANAJER"
+ permission:"least-privilege"
+ validation:true
+ audit:true
+ telemetry:true
+ timeout_ms:5000
+ retry_limit:3
+ failure_mode:"safe"
+ recovery:"automatic"
+ health:"/health"
+ readiness:"/ready"
+ secret_logging:false
+ locale:"id-ID"
+ version:1
+}

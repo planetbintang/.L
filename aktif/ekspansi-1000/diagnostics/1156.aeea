@@ -1,0 +1,23 @@
+# Modul PB-1156 / diagnostics
+# Fungsi: pengelolaan antrean
+# Pemilik: PLANETBINTANG
+ATURAN {
+ MODUL="diagnostics"
+ FUNGSI="pengelolaan antrean"
+ IZIN="minimum"
+ VALIDASI="ketat"
+ AUDIT="aktif"
+ RAHASIA="jangan-log"
+ DATA="REICDB/XFS"
+ BATAS_WAKTU=5000
+ COBA_ULANG=3
+ MODE_GAGAL="aman"
+ PULIHKAN="otomatis"
+ KESEHATAN="/health"
+ KESIAPAN="/ready"
+ KOMPATIBILITAS="VMDESKTOPREIC"
+ PENGELOLA="RILEMANAJER"
+}
+JIKA izin_ditolak MAKA hentikan_aman();
+JIKA status_gagal MAKA catat_audit();
+AKHIR

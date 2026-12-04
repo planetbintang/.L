@@ -1,0 +1,19 @@
+# Modul PB-1013 / app-manager
+# Fungsi: pemeriksaan hak akses
+# Pemilik: PLANETBINTANG
+export const konfigurasi = Object.freeze({id:"PB-1013",modul:"app-manager",fungsi:"pemeriksaan hak akses"});
+export function validasi(data){ return data && typeof data==="object" ? {ok:true,data} : {ok:false,kode:"DATA_TIDAK_VALID"}; }
+export async function jalankan(konteks={}) {
+  const mulai=Date.now();
+  try {
+    if(konteks.periksaIzin) await konteks.periksaIzin("app-manager");
+    const masukan=validasi(konteks.data ?? {});
+    if(!masukan.ok) throw new Error(masukan.kode);
+    const data=konteks.proses ? await konteks.proses(masukan.data) : masukan.data;
+    return {id:"PB-1013",status:"berhasil",data,durasi:Date.now()-mulai};
+  } catch(error) {
+    if(konteks.catat) await konteks.catat({id:"PB-1013",kode:"REIC_MODULE_FAILURE"});
+    throw error;
+  }
+}
+export default jalankan;
