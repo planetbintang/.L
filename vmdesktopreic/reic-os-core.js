@@ -38,9 +38,24 @@ REICKernel.registerService('storage',REICDB);REICKernel.registerService('process
 const baseOpen=()=>window.PB_REIC?.openApp;
 function integrateRuntime(){const original=baseOpen();if(typeof original!=='function'||original.__reicWrapped)return false;
 const wrapped=function(name){name=String(name||'').trim();if(!name)return null;
- if(name==='RILEMANAJER'||name==='RILE MANAJER'){const w=original.call(this,'RILEMANAJER');if(w&&!w.dataset.reicManagerMounted){w.dataset.reicManagerMounted='1';const host=w.querySelector('.reic-app-content');if(host){host.innerHTML='<section id="file-window" class="reic-file-manager"><aside class="rm-sidebar"><button type="button" data-folder="Beranda">Beranda</button><button type="button" data-folder="acct">Akun</button><button type="button" data-folder="sys">Sistem</button><button type="button" data-folder="system_ext">Penyimpanan Sementara</button><button type="button" data-folder="cache">Cache</button><button type="button" data-folder="config">Konfigurasi</button><button type="button" data-folder="media">Media</button><button type="button" data-folder="data">Data</button><button type="button" data-folder="repositori">Repositori</button></aside><div class="file-main"><div id="path">/ Beranda</div><input id="search" type="search" placeholder="Cari berkas…" aria-label="Cari berkas"><div id="items" class="rm-items" aria-live="polite"></div><div id="status" role="status">RILEMANAJER siap.</div></div></section>';if(typeof window.REIC_RILEMANAJER_BOOT==='function')window.REIC_RILEMANAJER_BOOT();}}
+ const result=original.call(this,name);
+ if(name==='RILEMANAJER'||name==='RILE MANAJER'){
+  const host=result?.querySelector?.('.reic-app-content');
+  if(host&&!result.dataset.reicManagerMounted){
+   result.dataset.reicManagerMounted='1';
+   host.innerHTML='<section id="file-window" class="reic-file-manager"><aside class="rm-sidebar"><button type="button" data-folder="Beranda">Beranda</button><button type="button" data-folder="acct">Akun</button><button type="button" data-folder="sys">Sistem</button><button type="button" data-folder="system_ext">Penyimpanan Sementara</button><button type="button" data-folder="cache">Cache</button><button type="button" data-folder="config">Konfigurasi</button><button type="button" data-folder="media">Media</button><button type="button" data-folder="data">Data</button><button type="button" data-folder="repositori">Repositori</button></aside><div class="file-main"><div id="path">/ Beranda</div><input id="search" type="search" placeholder="Cari berkas…" aria-label="Cari berkas"><div id="items" class="rm-items" aria-live="polite"></div><div id="status" role="status">RILEMANAJER siap.</div></div></section>';
+   if(typeof window.REIC_RILEMANAJER_BOOT==='function')window.REIC_RILEMANAJER_BOOT();
+  }
  }
- const result=original.call(this,name);const win=result instanceof Element?result:document.querySelector('.reic-app-window:not([hidden])');const pid=REICRuntime.launch(name,{windowTitle:name});if(win){win.dataset.reicPid=pid;win.addEventListener('DOMNodeRemoved',()=>{if(!win.isConnected)REICRuntime.close(pid);},{once:true});}
+ if(name==='Pengelola Proses'){
+  const host=result?.querySelector?.('.reic-app-content');
+  if(host){host.innerHTML='<div class="reic-kernel-panel"><h2>Pengelola Proses REIC</h2><p>Proses aplikasi yang sedang berjalan pada sesi desktop ini.</p><div class="reic-os-process-list" data-process-list></div><button type="button" data-process-refresh>Perbarui daftar</button><p data-process-status role="status">Process Manager aktif.</p></div>';const draw=()=>{const list=host.querySelector('[data-process-list]');list.replaceChildren();const rows=REICProcessManager.list();rows.forEach(p=>{const row=document.createElement('article');row.className='reic-os-process';const label=document.createElement('span');label.textContent=p.name+' · '+p.pid;const state=document.createElement('small');state.textContent=p.state;row.append(label,state);list.append(row)});host.querySelector('[data-process-status]').textContent=rows.length+' proses aktif';};host.querySelector('[data-process-refresh]').onclick=draw;draw();REICKernel.on(draw);}
+ }
+ if(name==='Penyimpanan'){
+  const host=result?.querySelector?.('.reic-app-content');
+  if(host){host.innerHTML='<div class="reic-kernel-panel"><h2>REICDB · Penyimpanan</h2><p>Penyimpanan persisten lokal berbasis IndexedDB untuk sesi dan aplikasi desktop.</p><div data-db-state>Memeriksa REICDB…</div><button type="button" data-db-refresh>Periksa ulang</button><p>Ruang data: berkas, aplikasi, konfigurasi, proses, audit, dan data umum.</p></div>';const check=async()=>{const st=await REICDB.status();host.querySelector('[data-db-state]').textContent=st.available?'AKTIF · '+st.engine+' · '+st.database:st.error;};host.querySelector('[data-db-refresh]').onclick=check;check();}
+ }
+ const pid=REICRuntime.launch(name,{windowTitle:name});const win=result instanceof Element?result:null;if(win){win.dataset.reicPid=pid;}
  return result;};
 wrapped.__reicWrapped=true;window.PB_REIC.openApp=wrapped;window.PB_REIC.openApplication=wrapped;return true;}
 function init(){openDB().then(()=>{state.ready=true;emit('storage:ready',{engine:'IndexedDB',database:DB_NAME});}).catch(e=>{state.lastError=e.message;emit('storage:error',{message:e.message});});
