@@ -1,0 +1,33 @@
+{
+  "name": "PLANETBINTANG Web Browser Container",
+  "version": 1,
+  "purpose": "Menjalankan browser Chromium terisolasi untuk menguji antarmuka web dan penjelajah GitHub internal PLANETBINTANG.",
+  "browser": {
+    "engine": "chromium",
+    "headless": true,
+    "viewport": { "width": 1440, "height": 900 },
+    "locale": "id-ID",
+    "timezoneId": "Asia/Jakarta",
+    "acceptDownloads": false
+  },
+  "site": {
+    "baseUrl": "http://127.0.0.1:4173",
+    "entry": "/",
+    "githubContainer": "#pbGithubPanel",
+    "githubOpenControl": "#pbGithubOpen",
+    "githubApiBase": "https://api.github.com"
+  },
+  "security": {
+    "allowExternalNavigation": false,
+    "allowNewTabs": false,
+    "allowPopups": false,
+    "allowInsecureContent": false,
+    "credentialsFromRepository": false,
+    "secretsInClientCode": false
+  },
+  "runtime": {
+    "mode": "test",
+    "serverCommand": "python3 -m http.server 4173 --directory .",
+    "testCommand": "npx playwright test --config=.github/playwright.config.cjs"
+  }
+}
