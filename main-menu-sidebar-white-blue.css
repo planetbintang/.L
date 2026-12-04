@@ -184,3 +184,98 @@ body:has(.pb-home-hero) .skip-link{z-index:2000}
 @media(prefers-reduced-motion:reduce){
   body:has(.pb-home-hero) .topbar>.main-nav>*{transition:none!important}
 }
+
+
+/* PENYESUAIAN: sidebar transparan, tombol teks, ikon di kiri; mulai tepat di bawah brand */
+body:has(.pb-home-hero) .topbar>.main-nav{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:14px 13px 24px!important;
+  gap:5px!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>*{
+  min-height:39px!important;
+  border:0!important;
+  border-radius:3px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#15558e!important;
+  transform:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>a,
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:11px!important;
+  min-height:39px!important;
+  padding:8px 10px!important;
+  color:#15558e!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  text-align:left!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>details{display:flex!important;flex-direction:column!important}
+body:has(.pb-home-hero) .topbar>.main-nav>a::before,
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary::before{
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 22px!important;
+  width:22px!important;
+  height:22px!important;
+  color:#0877df!important;
+  font-size:17px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  text-shadow:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(1)>a::before,
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(1)::before{content:"▧"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(2)>summary::before{content:"▤"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(3)::before{content:"▣"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(4)::before{content:"▱"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(5)::before{content:"ϟ"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(6)::before{content:"◈"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(7)::before{content:"◎"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(8)::before{content:"✦"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(9)::before{content:"✧"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(10)::before{content:"◷"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(11)::before{content:"▧"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(12)::before{content:"⌂"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(13)>summary::before{content:"▦"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(14)>summary::before{content:"⌘"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(15)>summary::before{content:"☁"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(16)>summary::before{content:"▱"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(17)>summary::before{content:"◉"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(18)>summary::before{content:"⇧"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(19)>summary::before{content:"⌁"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:nth-child(20)>summary::before{content:"▥"}
+body:has(.pb-home-hero) .topbar>.main-nav>*:hover,
+body:has(.pb-home-hero) .topbar>.main-nav>details[open]{
+  background:#eaf4ff!important;
+  color:#0754ad!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu{
+  margin:2px 0 6px 32px!important;
+  width:calc(100% - 32px)!important;
+  border:0!important;
+  border-left:2px solid #8bbce9!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu a,
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu button{
+  background:transparent!important;
+  border-bottom:1px solid #d9e9f8!important;
+  color:#285f91!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu a:hover,
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu button:hover{background:#edf6ff!important}
+@media(max-width:760px){
+  body:has(.pb-home-hero) .topbar>.main-nav{padding:10px 8px 20px!important}
+}
