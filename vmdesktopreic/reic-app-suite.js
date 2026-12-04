@@ -58,6 +58,6 @@ win.querySelector('[data-export]').onclick=()=>{const blob=new Blob([area.value]
 win.addEventListener('pointerdown',()=>{host.querySelectorAll('.reic-app-window').forEach(x=>x.style.zIndex='1');win.style.zIndex='2';});
 return true;
 }
-document.addEventListener('reic:launch',e=>launch(e.detail&&e.detail.name));
+document.addEventListener('reic:launch',e=>{if(window.PB_REIC?.openApp)return;launch(e.detail&&e.detail.name)});
 window.REICAppSuite=Object.freeze({apps:Object.freeze(apps),launch,count:apps.length,categories:Object.keys(groups)});
 })();
