@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('playwright/test');
 
 test('situs PLANETBINTANG memuat browser internal tanpa membuka tab baru', async ({ page, context }) => {
   await page.goto('/');
