@@ -38,7 +38,7 @@ REICKernel.registerService('storage',REICDB);REICKernel.registerService('process
 const baseOpen=()=>window.PB_REIC?.openApp;
 function integrateRuntime(){const original=baseOpen();if(typeof original!=='function'||original.__reicWrapped)return false;
 const wrapped=function(name){name=String(name||'').trim();if(!name)return null;
- const result=original.call(this,name);
+ const before=new Set(document.querySelectorAll('.reic-app-window'));const returned=original.call(this,name);const result=returned instanceof Element?returned:[...document.querySelectorAll('.reic-app-window')].reverse().find(w=>!before.has(w))||null;
  if(name==='RILEMANAJER'||name==='RILE MANAJER'){
   const host=result?.querySelector?.('.reic-app-content');
   if(host&&!result.dataset.reicManagerMounted){
@@ -60,7 +60,7 @@ const wrapped=function(name){name=String(name||'').trim();if(!name)return null;
 wrapped.__reicWrapped=true;window.PB_REIC.openApp=wrapped;window.PB_REIC.openApplication=wrapped;return true;}
 function init(){openDB().then(()=>{state.ready=true;emit('storage:ready',{engine:'IndexedDB',database:DB_NAME});}).catch(e=>{state.lastError=e.message;emit('storage:error',{message:e.message});});
  let tries=0;const timer=setInterval(()=>{if(integrateRuntime()||++tries>30)clearInterval(timer);},100);
- const observer=new MutationObserver(()=>{document.querySelectorAll('.reic-app-window[data-reic-pid]').forEach(w=>{if(!w.isConnected)REICRuntime.close(w.dataset.reicPid);});});observer.observe(document.body,{childList:true,subtree:true});
+ const observer=new MutationObserver(records=>{records.forEach(record=>record.removedNodes.forEach(node=>{if(node.nodeType!==1)return;const removed=[node,...node.querySelectorAll?.('.reic-app-window[data-reic-pid]')||[]];removed.forEach(w=>{if(w.matches?.('.reic-app-window[data-reic-pid]'))REICRuntime.close(w.dataset.reicPid);});}));});observer.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('reic:launch',e=>{const n=e.detail?.name;if(n)emit('runtime:request',{name:n});});
  document.addEventListener('reic:os-event',e=>{const status=document.querySelector('#desktopSystemStatus');if(status&&e.detail?.type==='storage:ready')status.textContent='REIC CORE AKTIF · REICDB SIAP';});
  window.addEventListener('online',()=>{state.backend='online';emit('network:online')});window.addEventListener('offline',()=>{state.backend='offline';emit('network:offline')});
