@@ -1047,3 +1047,42 @@ a:hover{color:#0878c8}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* PLANETBINTANG UI FINISH — REMOVE NEON AND GLOW EFFECTS */
+html body,
+html body *:not(svg):not(path):not(img):not(video){
+  text-shadow:none!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,small,strong,em,span,
+  .brand-wordmark,.metric-card,.repo-card,.panel,.workspace-section,
+  .system-flow-block,.system-flow-card,.hero,.nav-dropdown-menu){
+  text-shadow:none!important;
+  filter:none!important;
+}
+html body :is(button,.button,.text-button,.icon-button,.repo-action,
+  .workspace-primary,.workspace-secondary,.main-nav a,.main-nav summary,
+  .nav-dropdown-menu,.panel,.workspace-section,.metric-card,.repo-card,
+  .host-card,.settings-panel,.common-site-menu-card,.vm-home-card,
+  .home-ai-card,.fm-github-repo-card,.system-flow-block,.system-flow-card){
+  box-shadow:0 2px 7px rgba(30,65,95,.07)!important;
+}
+html body :is(button,.button,.text-button,.icon-button,.repo-action,
+  .workspace-primary,.workspace-secondary,.main-nav a,.main-nav summary):hover{
+  box-shadow:0 3px 9px rgba(30,65,95,.09)!important;
+}
+html body :is(.system-flow-block,.system-flow-card){
+  background:#fff!important;
+  border:1px solid #c6dced!important;
+}
+html body :is(.system-flow-block,.system-flow-card)::before{
+  display:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+html body :is(.glow,.neon,.neon-text,.text-glow,.glow-effect,.neon-effect){
+  text-shadow:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
