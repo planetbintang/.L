@@ -1,0 +1,35 @@
+name: REIC Bulk Catalog Build
+on:
+  push:
+    branches: [io]
+    paths:
+      - "vmdesktopreic/layers/generated/build-reic-bulk-catalog.mjs"
+      - ".github/workflows/reic-bulk-catalog.yml"
+  workflow_dispatch:
+    inputs:
+      records:
+        description: "Number of catalog records (default 2500000)"
+        required: false
+        default: "2500000"
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate batches and sharded catalog
+        run: |
+          node vmdesktopreic/layers/generated/build-reic-bulk-catalog.mjs --modules-a 510 --modules-b 1000 --records "${{ github.event.inputs.records || '2500000' }}" --shard-size 10000 --out dist/reic-bulk
+      - name: Validate generated totals
+        run: |
+          node -e "const m=require('./dist/reic-bulk/manifest.json'); if(m.moduleBatches.batch510!==510||m.moduleBatches.batch1000!==1000||m.catalogRecords!==Number('${{ github.event.inputs.records || '2500000' }}')) process.exit(1); console.log(m)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reic-bulk-catalog
+          path: dist/reic-bulk/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 14
