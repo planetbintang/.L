@@ -1,0 +1,51 @@
+name: PLANETBINTANG Web Browser Container
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "index.html"
+      - "github-container.js"
+      - "github-container.css"
+      - ".github/browser-container.json"
+      - ".github/playwright.config.cjs"
+      - ".github/browser-tests/**"
+      - ".github/workflows/browser-container.yml"
+  pull_request:
+    branches: [io]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-container-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-browser:
+    name: Chromium Web Browser Container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Siapkan Python untuk server lokal
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Pasang Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Pasang browser Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Jalankan pengujian browser internal
+        run: npx playwright test --config=.github/playwright.config.cjs
