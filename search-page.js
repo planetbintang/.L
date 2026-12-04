@@ -102,6 +102,29 @@
     });
     return matched.length;
   }
+  let githubPagesIndexPromise = null;
+  async function loadGithubPagesIndex() {
+    if (githubPagesIndexPromise) return githubPagesIndexPromise;
+    githubPagesIndexPromise = fetchWithTimeout('./data/github-repositories.json', {cache:'no-cache'})
+      .then(response => { if (!response.ok) throw Error('GitHub Pages index HTTP ' + response.status); return response.json(); })
+      .then(data => Array.isArray(data.repositories) ? data.repositories : [])
+      .catch(error => { githubPagesIndexPromise = null; throw error; });
+    return githubPagesIndexPromise;
+  }
+  function renderGithubPages(query, repositories) {
+    const needle = String(query || '').trim().toLocaleLowerCase('id');
+    if (!needle) return 0;
+    const matches = repositories.filter(repo => repo && typeof repo.name === 'string' &&
+      (repo.name.toLocaleLowerCase('id').includes(needle) || String(repo.fullName || '').toLocaleLowerCase('id').includes(needle)));
+    matches.forEach(repo => addCard({
+      title: repo.fullName || ('planetbintang/' + repo.name),
+      url: repo.pagesUrl || ('https://planetbintang.github.io/' + encodeURIComponent(repo.name) + '/'),
+      description: 'Alamat GitHub Pages standar untuk repositori ini. Status Pages belum diverifikasi; repositori privat atau Pages yang belum diaktifkan mungkin tidak dapat diakses publik.',
+      icon: '↗', tag: 'GITHUB PAGES',
+      source: 'TARGET PAGES · ' + String(repo.visibility || 'visibilitas tidak diketahui').toUpperCase()
+    }));
+    return matches.length;
+  }
   function renderDirectUrl(query) {
     const raw=/^https?:\/\//i.test(query)?query:'https://'+query;
     try {
@@ -201,10 +224,13 @@
     }
     const domainTask=type==='web'?Promise.resolve(Object.assign([],{sources:{registry:false,media:false,mediaCount:0}})):loadDomainRecords();
     const wikiTask=(type==='all'||type==='web')?renderWiki(query):Promise.resolve(0);
-    const settled=await Promise.allSettled([domainTask,wikiTask]);
+    const pagesTask=loadGithubPagesIndex();
+    const settled=await Promise.allSettled([domainTask,wikiTask,pagesTask]);
     if(requestId!==searchSequence)return;
     const records=settled[0].status==='fulfilled'?settled[0].value:Object.assign([],{sources:{registry:false,media:false,mediaCount:0}});
     const webCount=settled[1].status==='fulfilled'?settled[1].value:0;
+    const pageRepos=settled[2].status==='fulfilled'?settled[2].value:[];
+    const pagesCount=renderGithubPages(query,pageRepos);
     let domainCount=0;
     if(type!=='web') domainCount=renderDomains(query,records);
     if(!domainCount&&type!=='web'&&validDomain(cleanDomain(query))) {
@@ -213,11 +239,11 @@
     }
     if(requestId!==searchSequence)return;
     const sourceNames=[records.sources.registry?'.NZ REGISTRY':'REGISTRY TIDAK TERSEDIA',records.sources.media?'AL.L DATA.MEDIA':'DATA.MEDIA TIDAK TERSEDIA'];
-    if(domainCount||webCount) resultsStatus.textContent='Selesai. Sumber yang berhasil dimuat ditampilkan; kegagalan satu sumber tidak menghambat sumber lainnya.';
+    if(domainCount||webCount||pagesCount) resultsStatus.textContent='Selesai. Hasil domain, referensi web, dan target GitHub Pages ditampilkan. Status aktif Pages belum diverifikasi.';
     else if((type==='all'||type==='web')&&settled[1].status==='rejected') resultsStatus.textContent='Referensi web tidak tersedia atau melewati batas waktu. Coba lagi.';
     else resultsStatus.textContent='Tidak ada kecocokan pada sumber data yang tersedia. Coba kata kunci lain.';
-    resultsCount.textContent=(domainCount+webCount)+' HASIL';
-    const sources=document.createElement('p');sources.className='safari-source-footnote';sources.textContent='SUMBER DATA: '+sourceNames.join(' · ')+' · '+records.length+' ENTRI DOMAIN DIMUAT ('+records.sources.mediaCount+' DARI AL.L SHARD TERSEDIA).';
+    resultsCount.textContent=(domainCount+webCount+pagesCount)+' HASIL';
+    const sources=document.createElement('p');sources.className='safari-source-footnote';sources.textContent='SUMBER DATA: '+sourceNames.join(' · ')+' · '+records.length+' ENTRI DOMAIN · '+pageRepos.length+' REPOSITORI GITHUB DALAM INDEKS ('+pagesCount+' COCOK). URL PAGES MERUPAKAN TARGET STANDAR, BUKAN VERIFIKASI STATUS AKTIF.';
     results.append(sources); applyResultLimit();
   }
   function applyResultLimit() {
