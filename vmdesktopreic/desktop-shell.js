@@ -15,6 +15,6 @@ function launch(name){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reic-open]');if(b)launch(b.dataset.reicOpen);});
 const form=$('.desktop-search');form?.addEventListener('submit',e=>{e.preventDefault();const q=search?.value.trim();if(!q)return;const suite=window.REICAppSuite;const hit=suite?.apps.find(a=>a.name.toLocaleLowerCase('id').includes(q.toLocaleLowerCase('id')));if(hit)launch(hit.name);else{launch('Pencarian Berkas');document.dispatchEvent(new CustomEvent('reic:desktop-search',{detail:{query:q}}));}});
-$('[data-reic-power]')?.addEventListener('click',()=>{if(window.REICLauncher){window.REICLauncher.showQuick('settings');window.REICLauncher.open();}else if(confirm('Muat ulang sesi VMDESKTOPREIC?'))location.reload();});
+$('[data-reic-power]')?.addEventListener('click',()=>{if(window.REICLauncher){window.REICLauncher.showQuick('settings');}else if(confirm('Muat ulang sesi VMDESKTOPREIC?'))location.reload();});
 document.addEventListener('reic:launch',e=>{const status=$('#desktopSystemStatus');if(status)status.textContent='MODUL AKTIF · '+(e.detail?.name||'REIC').toUpperCase();});
 })();
