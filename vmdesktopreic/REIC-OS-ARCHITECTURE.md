@@ -33,8 +33,16 @@ VMDESKTOP REIC bukan tiruan Windows, macOS, atau distribusi Linux. Sistem mengam
 - Pembuat Dokumen
 - Informasi Sistem
 
+## Integrasi web yang sudah diterapkan
+- `runtime.reicjs` menjadi jalur pembukaan aplikasi dan jendela desktop.
+- `reic-os-core.js` menyediakan registri layanan, pelacakan proses, dan API integrasi untuk Kernel, Runtime, Process Manager, serta REICDB.
+- `REICDB` memakai IndexedDB browser dengan ruang `files`, `apps`, `processes`, `settings`, `audit`, dan `kv`.
+- RILEMANAJER menulis dan memulihkan indeks berkasnya melalui ruang `files` REICDB, dengan localStorage lama sebagai cadangan/migrasi.
+- Data workspace aplikasi dan manifest paket juga dicadangkan ke REICDB.
+- Launcher mengarahkan permintaan pembukaan aplikasi ke satu jalur runtime; modul Pengelola Proses dan Penyimpanan menampilkan status layanan.
+
 ## Batas implementasi saat ini
-Halaman GitHub Pages menjalankan **desktop shell berbasis web**. CSS dan JavaScript di browser tidak dapat menggantikan kernel perangkat keras, melakukan boot mandiri, mengelola driver fisik, atau mengakses memori sistem seperti OS native. Karena itu, REIC Kernel pada tahap web adalah kontrak/layanan inti yang perlu dihubungkan ke backend atau citra sistem native untuk memperoleh kemampuan OS tingkat perangkat. Antarmuka desktop dan runtime web tidak boleh dipromosikan sebagai kernel native yang sudah aktif.
+Halaman GitHub Pages menjalankan **desktop shell dan service-kernel berbasis web**. IndexedDB adalah penyimpanan persisten pada profil browser/perangkat, bukan penyimpanan server bersama. `REIC_API_BASE` dapat dipakai oleh klien kapasitas backend yang sudah tersedia, tetapi operasi CRUD server belum diklaim aktif tanpa layanan backend yang benar-benar terpasang. CSS dan JavaScript browser tidak dapat menggantikan kernel perangkat keras, melakukan boot mandiri, mengelola driver fisik, atau mengakses memori sistem seperti OS native. Untuk memperoleh kemampuan OS tingkat perangkat, REIC masih memerlukan backend/VM dan kemudian citra boot native, kernel, HAL, serta driver. Jangan menyebut lapisan web ini sebagai kernel native.
 
 ## Tahapan menuju OS mandiri
 - Tahap 1: Desktop shell web, launcher, pencarian, jendela, dan aplikasi bawaan.
