@@ -48,7 +48,13 @@ jobs:
             return out;
           }
           const files=walk('.'); const issues=[];
-          if (/(^|\/)(\.env(?:\..*)?|id_rsa|id_ed25519|credentials\.json)$/i.test(f)) issues.push('Sensitive-looking path: '+f); if (/\.(?:js|mjs|cjs|ts|tsx|jsx|json|yml|yaml)$/i.test(f)) { const s=fs.readFileSync(f,'utf8'); if (/(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9]{30,})/.test(s)) issues.push('Possible hard-coded credential: '+f); }
+          for (const f of files) {
+            if (/(^|\\/)(\\.env(?:\\..*)?|id_rsa|id_ed25519|credentials\\.json)$/i.test(f)) issues.push('Sensitive-looking path: '+f);
+            if (/\\.(?:js|mjs|cjs|ts|tsx|jsx|json|yml|yaml)$/i.test(f)) {
+              const s=fs.readFileSync(f,'utf8');
+              if (/(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9]{30,})/.test(s)) issues.push('Possible hard-coded credential: '+f);
+            }
+          }
           const summary = '### '+process.env.AUDIT_NAME+'\nScanned '+files.length+' files. Findings: '+issues.length+'.\n';
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+(issues.length?'\n'+issues.map(x=>'- '+x).join('\n'):'\nNo findings.')+'\n');
           console.log(summary);
