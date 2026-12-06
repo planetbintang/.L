@@ -49,7 +49,7 @@ jobs:
             return out;
           }
           const files=walk('.'); const issues=[];
-          if (fs.existsSync('package.json')) { const p=JSON.parse(fs.readFileSync('package.json','utf8')); if(p.scripts?.test) { const r=spawnSync('npm',['test','--','--runInBand'],{stdio:'inherit'}); if(r.status!==0) issues.push('npm test failed or returned non-zero.'); } else if(fs.existsSync('tests')) { const r=spawnSync('node',['--test'],{stdio:'inherit'}); if(r.status!==0) issues.push('Node test suite failed.'); } else console.log('No test script or tests directory; skipped.'); } else console.log('No package.json; test execution skipped.');
+          if (fs.existsSync('package.json')) { const p=JSON.parse(fs.readFileSync('package.json','utf8')); if(p.scripts?.test) { const r=spawnSync('npm',['test'],{stdio:'inherit'}); if(r.status!==0) issues.push('npm test failed or returned non-zero.'); } else if(fs.existsSync('tests')) { const r=spawnSync('node',['--test'],{stdio:'inherit'}); if(r.status!==0) issues.push('Node test suite failed.'); } else console.log('No test script or tests directory; skipped.'); } else console.log('No package.json; test execution skipped.');
           const summary = '### '+process.env.AUDIT_NAME+'\nScanned '+files.length+' files. Findings: '+issues.length+'.\n';
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+(issues.length?'\n'+issues.map(x=>'- '+x).join('\n'):'\nNo findings.')+'\n');
           console.log(summary);
