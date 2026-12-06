@@ -38,7 +38,6 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
-          import { spawnSync } from 'node:child_process';
           const ignored = new Set(['.git','node_modules','vendor','.next','dist','build','coverage']);
           function walk(dir, out=[]) {
             for (const e of fs.readdirSync(dir,{withFileTypes:true})) {
