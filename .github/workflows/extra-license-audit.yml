@@ -1,0 +1,57 @@
+name: PlanetBintang License Audit
+
+on:
+  schedule:
+    - cron: '11,31,51 * * * *'
+  push:
+    branches: [io]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [planetbintang-system-maintenance]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetbintang-extra-audits-license-audit-io
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout branch io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run License Audit
+        env:
+          AUDIT_NAME: 'license-audit'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { spawnSync } from 'node:child_process';
+          const ignored = new Set(['.git','node_modules','vendor','.next','dist','build','coverage']);
+          function walk(dir, out=[]) {
+            for (const e of fs.readdirSync(dir,{withFileTypes:true})) {
+              if (ignored.has(e.name)) continue;
+              const p=path.join(dir,e.name);
+              if(e.isDirectory()) walk(p,out); else if(e.isFile()) out.push(p);
+            }
+            return out;
+          }
+          const files=walk('.'); const issues=[];
+          if (!files.some(f=>/^LICENSE(?:\.|$)/i.test(path.basename(f)))) issues.push('Repository license file not found; verify licensing before distribution.');
+          const summary = '### '+process.env.AUDIT_NAME+'\nScanned '+files.length+' files. Findings: '+issues.length+'.\n';
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+(issues.length?'\n'+issues.map(x=>'- '+x).join('\n'):'\nNo findings.')+'\n');
+          console.log(summary);
+          if(issues.length) { for(const x of issues) console.error(x); process.exitCode=1; }
+          NODE
