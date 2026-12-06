@@ -56,7 +56,6 @@ jobs:
               if (/(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9]{30,})/.test(s)) issues.push('Possible hard-coded credential: '+f);
             }
           }
-          }
           const summary = '### '+process.env.AUDIT_NAME+'\nScanned '+files.length+' files. Findings: '+issues.length+'.\n';
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+(issues.length?'\n'+issues.map(x=>'- '+x).join('\n'):'\nNo findings.')+'\n');
           console.log(summary);
