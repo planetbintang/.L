@@ -1,0 +1,13 @@
+{
+  "feature_id": "VD-004",
+  "code": "004",
+  "name": "Pencarian Seluruh Menu",
+  "version": "1.0.0",
+  "status": "implemented-local",
+  "entry": "index.reic",
+  "files": ["index.reic","layout.reic","controller.reicjs","service.reicjs","screen.reicss","tokens.reicss","schema.reicdb","seed.reicdb","manifest.reicg","tests.reicg"],
+  "capabilities": ["global-menu-search","category-filter","entity-type-filter","relevance-ranking","recent-searches","favorites","keyboard-shortcut","local-index","offline-fallback"],
+  "limits": {"max_visible_results":50,"history_items":8,"remote_index":"optional-configured-endpoint"},
+  "security": {"allowed_protocols":["relative","http","https"],"exclude_sensitive_records":true},
+  "production_requirements": ["Connect the canonical VendorDomain menu registry","Configure authenticated index API only if remote search is required","Run browser and accessibility tests"]
+}
