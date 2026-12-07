@@ -1,1 +1,49 @@
+name: VendorDomain Analytics Validation
 
+on:
+  push:
+    branches:
+      - io
+    paths:
+      - "vendordomain/advanced-center/analytics-center/**"
+      - "vendordomain/advanced-center/analytics-runtime.reicjs"
+      - ".github/workflows/.yml"
+  pull_request:
+    branches:
+      - io
+    paths:
+      - "vendordomain/advanced-center/analytics-center/**"
+      - "vendordomain/advanced-center/analytics-runtime.reicjs"
+      - ".github/workflows/.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vendordomain-analytics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-analytics:
+    name: Validate Analytics Center
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check analytics runtime syntax
+        run: node --check --input-type=commonjs < vendordomain/advanced-center/analytics-runtime.reicjs
+      - name: Verify analytics module entrypoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s vendordomain/advanced-center/analytics-center/index.html
+          test -s vendordomain/advanced-center/analytics-center/module.reicjs
+          test -s vendordomain/advanced-center/analytics-center/module.reicss
+          grep -q 'analytics-runtime.reicjs' vendordomain/advanced-center/analytics-center/module.reicjs
+          grep -q 'id="trend"' vendordomain/advanced-center/analytics-center/index.html
+          echo "Analytics Center entrypoints verified."
