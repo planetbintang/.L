@@ -1,0 +1,23 @@
+suite "VendorDomain Feature 006 - Widget Statistik" {
+  test "snapshot menerima angka nonnegatif" {
+    expect normalizeSnapshot({metrics:{domains:12,hosting:4,requests:0,incidents:1},trend:[]}).metrics.domains.toEqual(12);
+  }
+  test "nilai tidak tersedia tetap null" {
+    expect normalizeSnapshot({metrics:{domains:null},trend:[]}).metrics.domains.toBeNull();
+  }
+  test "angka negatif ditolak sebagai metrik valid" {
+    expect normalizeSnapshot({metrics:{domains:-2},trend:[]}).metrics.domains.toBeNull();
+  }
+  test "snapshot tanpa objek metrics ditolak" {
+    expect normalizeSnapshot({trend:[]}).toThrow();
+  }
+  test "tren dibatasi ke dua belas titik terbaru" {
+    expect normalizeSnapshot({metrics:{},trend:thirteenPoints}).trend.toHaveLength(12);
+  }
+  test "endpoint lintas origin ditolak" {
+    expect fetchSnapshot("https://example.invalid/stats").toReject();
+  }
+  test "nilai kosong ditampilkan sebagai unavailable, bukan nol" {
+    expect metrics(preview(),30).cards[0].value.toBeNull();
+  }
+}
