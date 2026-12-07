@@ -4,8 +4,23 @@
   "slug": "widget-statistik",
   "name": "Widget Statistik",
   "module": "Dashboard dan navigasi",
-  "description": "Widget Statistik merupakan fitur dashboard dan navigasi pada VendorDomain.",
-  "initialStatus": "draft",
+  "description": "Statistik tenant yang dibaca dari API terautentikasi; tidak ada angka sintetis.",
+  "initialStatus": "read-only",
   "sampleRecords": [],
-  "tenantScoped": true
+  "tenantScoped": true,
+  "sourceEndpoints": [
+    "GET /api/account/overview",
+    "GET /health"
+  ],
+  "defaultPeriodDays": 30,
+  "allowedPeriodDays": [
+    7,
+    30,
+    90
+  ],
+  "localPreferences": [
+    "compact",
+    "autoRefresh"
+  ],
+  "secretsStored": false
 }
