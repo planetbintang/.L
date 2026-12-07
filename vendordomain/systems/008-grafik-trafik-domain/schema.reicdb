@@ -1,5 +1,20 @@
-shared_table: vendordomain_system_records
-feature_code: 8
-tenant_scope: tenant_id
-fields: id(uuid), resource_name(varchar 253), detail(varchar 1000), status(enum), metadata(jsonb), created_by(uuid), timestamps
-secret_policy: never store private keys, tokens, passwords, PEM, PFX, or credentials
+table: vendordomain_traffic_analytics
+scope: tenant_id
+mode: aggregated-read-only-dashboard
+source: "authorized analytics adapter or server access-log aggregator"
+query:
+ endpoint: "GET /api/analytics/traffic"
+ parameters:
+  - domain: validated_hostname
+  - days: enum(7,30,90)
+response:
+ - domain: string
+ - totals: object(visits,requests,bytesIn,bytesOut,errors4xx,errors5xx)
+ - series: array(date,visits,requests,bytesIn,bytesOut,errors4xx,errors5xx)
+ - statusCodes: map(http_status_code,nonnegative_integer)
+security:
+ - tenant identity is derived from authenticated backend session
+ - domain ownership is checked server-side for every request
+ - aggregate only; do not expose raw visitor IPs or access log credentials
+ - no synthetic or seeded production metrics
+ - browser session token is never sent to a different origin
