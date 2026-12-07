@@ -233,13 +233,18 @@ export default async function handler(req, res) {
       );
       if (duplicate.rowCount) return json(res, 409, { error: 'Domain sudah tercatat pada workspace ini.', domain: duplicate.rows[0] });
       const source = String(body.purpose || 'domain-marketplace').slice(0, 80);
-      const row = (await client.query(
-        'INSERT INTO marketplace_domain_requests (tenant_id,created_by,domain_name,status,request_type,source,notes) VALUES ($1,$2,$3,\'draft\',\'registration_review\',$4,$5) RETURNING id,domain_name AS domain,status,request_type AS "requestType",source,notes,created_at AS "createdAt",updated_at AS "updatedAt"',
-        [auth.tenant_id, auth.user_id, domain, source, 'Draft tersimpan; ketersediaan dan harga harus dikonfirmasi melalui registrar resmi.']
-      )).rows[0];
-      await writeFileRecord(client, auth, 'hosting/accounts/domains/' + auth.tenant_id + '/' + row.id + '.reic', row.id + '.reic',
-        JSON.stringify({ schema: 'PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1', ...row, tenantId: auth.tenant_id, providerMode: 'draft' }, null, 2));
-      await audit(client, auth, 'marketplace.domain.draft.create', 'marketplace_domain_request', row.id, { domain });
+      // The partial unique index is the final concurrency guard. Keep the SQL row,
+      // REIC File Manager mirror, and audit event in one transaction.
+      const row = await transaction(db, async (tx) => {
+        const inserted = (await tx.query(
+          'INSERT INTO marketplace_domain_requests (tenant_id,created_by,domain_name,status,request_type,source,notes) VALUES ($1,$2,$3,\'draft\',\'registration_review\',$4,$5) RETURNING id,domain_name AS domain,status,request_type AS "requestType",source,notes,created_at AS "createdAt",updated_at AS "updatedAt"',
+          [auth.tenant_id, auth.user_id, domain, source, 'Draft tersimpan; ketersediaan dan harga harus dikonfirmasi melalui registrar resmi.']
+        )).rows[0];
+        await writeFileRecord(tx, auth, 'hosting/accounts/domains/' + auth.tenant_id + '/' + inserted.id + '.reic', inserted.id + '.reic',
+          JSON.stringify({ schema: 'PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1', ...inserted, tenantId: auth.tenant_id, providerMode: 'draft' }, null, 2));
+        await audit(tx, auth, 'marketplace.domain.draft.create', 'marketplace_domain_request', inserted.id, { domain });
+        return inserted;
+      });
       return json(res, 201, { domain: row, providerMode: 'draft', message: 'Draft domain tersimpan. Belum ada pembelian atau registrasi.' });
     }
     const marketplaceDomainMatch = route.match(/^account\/domains\/([0-9a-f-]{36})$/i);
@@ -625,9 +630,14 @@ export default async function handler(req, res) {
 
     return json(res,404,{error:'Endpoint Hosting API tidak ditemukan.',requestId});
   } catch (error) {
-    const status = error.status || (error.code === '42P01' ? 503 : 500);
+    const duplicateMarketplaceDomain = error.code === '23505' && error.constraint === 'marketplace_domain_requests_active_unique';
+    const status = error.status || (duplicateMarketplaceDomain ? 409 : error.code === '42P01' ? 503 : 500);
     if (status >= 500) console.error('Hosting API request failed', requestId, error.message);
-    return json(res,status,{error:status===503?'Database belum siap atau migrasi REIC belum diterapkan.':status>=500?'Kesalahan internal server.':error.message,requestId});
+    const message = duplicateMarketplaceDomain
+      ? 'Domain sudah tercatat pada workspace ini.'
+      : status === 503 ? 'Database belum siap atau migrasi REIC belum diterapkan.'
+      : status >= 500 ? 'Kesalahan internal server.' : error.message;
+    return json(res, status, { error: message, requestId });
   } finally {
     if (client) client.release();
   }
