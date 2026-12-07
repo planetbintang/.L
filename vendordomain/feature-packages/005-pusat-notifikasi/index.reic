@@ -1,0 +1,27 @@
+# VendorDomain — Pusat Notifikasi
+# Feature ID: VDOM-005
+# Status: client-ready; backend events require configured API
+component: notification-center
+version: 1.0.0
+entry: layout.reic
+controller: controller.reicjs
+styles: screen.reicss
+tokens: tokens.reicss
+service: service.reicjs
+schema: schema.reicdb
+seed: seed.reicdb
+capabilities:
+  - notification-list
+  - unread-read-state
+  - category-filter
+  - text-search
+  - mark-all-read
+  - delete-notification
+  - clear-read
+  - local-persistence
+  - optional-api-sync
+security:
+  - render-user-content-as-text
+  - validate-notification-shape
+  - same-origin-api-by-default
+  - no-secret-client-storage
