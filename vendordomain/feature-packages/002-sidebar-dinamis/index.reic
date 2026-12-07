@@ -1,0 +1,17 @@
+<section class="vd-feature vd-sidebar-feature" id="vd-feature-002" aria-labelledby="vd-title">
+  <header class="vd-feature__header"><div><p class="vd-eyebrow">VENDORDOMAIN / NAVIGASI</p><h1 id="vd-title">Sidebar Dinamis</h1><p>Kelola item navigasi, grup menu, urutan, dan visibilitas sidebar.</p></div><button type="button" data-action="reset">Pulihkan menu bawaan</button></header>
+  <div class="vd-sidebar-workspace">
+    <aside class="vd-preview"><h2>Pratinjau sidebar</h2><nav id="vd-preview-nav" aria-label="Pratinjau menu"></nav></aside>
+    <section class="vd-panel"><h2>Pengaturan item menu</h2>
+      <form id="vd-menu-form"><label>Nama menu<input name="label" maxlength="48" required placeholder="Contoh: Pusat Domain"></label>
+      <label>Alamat tujuan<input name="href" maxlength="180" required placeholder="/vendordomain/domains/"></label>
+      <label>Grup<select name="group"><option>Dashboard</option><option>Domain</option><option>Hosting</option><option>Operasional</option><option>Pengaturan</option></select></label>
+      <label class="vd-check"><input type="checkbox" name="visible" checked> Tampilkan di sidebar</label>
+      <button type="submit">Tambah menu</button></form>
+      <p id="vd-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="vd-panel"><h2>Daftar menu</h2><div class="vd-table-wrap"><table><thead><tr><th>Menu</th><th>Grup</th><th>Tujuan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="vd-menu-rows"></tbody></table></div></section>
+  <p class="vd-disclaimer">Konfigurasi disimpan lokal pada browser ini. Sinkronisasi akun memerlukan API VendorDomain.</p>
+</section>
+<link rel="stylesheet" href="screen.reicss"><script type="module" src="controller.reicjs"></script>
