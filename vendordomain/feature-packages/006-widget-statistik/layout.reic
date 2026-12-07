@@ -1,0 +1,18 @@
+<section class="vd-stats" aria-labelledby="vd-stats-title">
+  <header class="vd-stats__header">
+    <div><p class="vd-stats__eyebrow">VENDORDOMAIN / ANALITIK</p><h1 id="vd-stats-title">Widget Statistik</h1><p class="vd-stats__muted">Ringkasan metrik dan tren dashboard.</p></div>
+    <label class="vd-stats__period">Periode
+      <select data-role="period" aria-label="Pilih periode"><option value="7">7 hari</option><option value="30" selected>30 hari</option><option value="90">90 hari</option></select>
+    </label>
+  </header>
+  <div class="vd-stats__grid" data-role="cards" aria-live="polite"></div>
+  <section class="vd-stats__chart" aria-labelledby="vd-stats-chart-title">
+    <div class="vd-stats__chart-head"><h2 id="vd-stats-chart-title">Tren aktivitas</h2><span data-role="chart-period">30 hari terakhir</span></div>
+    <div class="vd-stats__bars" data-role="chart" role="img" aria-label="Grafik batang aktivitas"></div>
+    <p class="vd-stats__chart-summary" data-role="chart-summary"></p>
+  </section>
+  <p class="vd-stats__source" data-role="source">Pratinjau menggunakan data contoh. Metrik produksi memerlukan API yang terhubung.</p>
+  <p class="vd-stats__error" data-role="error" role="status" hidden></p>
+</section>
+<script src="./service.reicjs"></script>
+<script src="./controller.reicjs"></script>
