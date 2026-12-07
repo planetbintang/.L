@@ -31,5 +31,9 @@ test('Marketplace domain drafts are tenant-scoped, audited, and never treated as
   assert.ok(migration.includes('CREATE TABLE IF NOT EXISTS marketplace_domain_requests'));
   assert.ok(migration.includes('REFERENCES tenants(id) ON DELETE CASCADE'));
   assert.ok(migration.includes('marketplace_domain_requests_active_unique'));
+  assert.ok(api.includes("error.code === '23505'"));
+  assert.ok(api.includes("error.constraint === 'marketplace_domain_requests_active_unique'"));
+  assert.ok(api.includes('const duplicateMarketplaceDomain'));
+  assert.ok(api.includes('const row = await transaction(db, async (tx) =>'));
   assert.ok(api.includes('Belum ada pembelian atau registrasi'));
 });
