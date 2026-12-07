@@ -1,0 +1,19 @@
+{
+  "id": "VDOM-005",
+  "name": "Pusat Notifikasi",
+  "slug": "005-pusat-notifikasi",
+  "version": "1.0.0",
+  "entry": "index.reic",
+  "dependencies": [],
+  "permissions": ["local-storage", "same-origin-fetch"],
+  "dataMode": ["local-preview", "optional-api"],
+  "api": {
+    "configured": false,
+    "requiredFor": ["live-events", "cross-device-sync", "server-notifications"]
+  },
+  "accessibility": {
+    "semanticLandmarks": true,
+    "liveSummary": true,
+    "keyboardOperable": true
+  }
+}
