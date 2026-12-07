@@ -1,9 +1,9 @@
 const TOKEN_KEY="vd-account-session";
 function cleanBase(value){return String(value||"").trim().replace(/\/+$/,"")}
-export async function fetchServiceStatus({base,fetcher=fetch,storage=sessionStorage}={}){
+export async function fetchServiceStatus({base,fetcher=fetch,storage=sessionStorage,origin=globalThis.location?.origin}={}){
  const api=cleanBase(base);if(!api)throw new Error("URL API VendorDomain belum dikonfigurasi.");
  const url=new URL(api);if(!["https:","http:"].includes(url.protocol))throw new Error("Protokol API tidak didukung.");
- const headers={accept:"application/json"};const token=storage?.getItem(TOKEN_KEY);if(token)headers.authorization="Bearer "+token;
+ const headers={accept:"application/json"};const token=storage?.getItem(TOKEN_KEY);if(token&&origin&&url.origin===origin)headers.authorization="Bearer "+token;
  const response=await fetcher(api+"/api/status/services",{headers,cache:"no-store"});
  const payload=await response.json().catch(()=>({error:"Respons API bukan JSON valid."}));
  if(!response.ok)throw new Error(payload.error||"Status endpoint gagal (HTTP "+response.status+").");
