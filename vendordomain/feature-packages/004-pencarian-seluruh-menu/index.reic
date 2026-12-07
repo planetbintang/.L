@@ -1,0 +1,31 @@
+REIC-DOCUMENT 1.0
+FEATURE: VD-004
+NAME: Pencarian Seluruh Menu
+VERSION: 1.0.0
+ENTRY: layout.reic
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+STYLE: screen.reicss
+
+[VIEW]
+<main class="vd-feature vd-global-search" data-feature="vd-004">
+  <header class="feature-heading">
+    <div><span class="eyebrow">VENDORDOMAIN / DISCOVERY</span><h1>Pencarian Seluruh Menu</h1><p>Temukan menu, modul, kategori, dan halaman VendorDomain dari satu tempat.</p></div>
+    <span class="search-status" data-role="index-status">Indeks lokal siap</span>
+  </header>
+  <section class="search-console">
+    <label class="search-input-wrap"><span aria-hidden="true">⌕</span><input type="search" data-field="query" autocomplete="off" placeholder="Cari domain, DNS, hosting, tagihan, pengguna..." aria-label="Cari seluruh menu"><kbd>Ctrl K</kbd></label>
+    <button type="button" data-action="clear">Bersihkan</button>
+  </section>
+  <section class="search-filters" aria-label="Filter pencarian">
+    <label>Kategori <select data-field="category"><option value="all">Semua kategori</option></select></label>
+    <label>Jenis <select data-field="type"><option value="all">Semua jenis</option><option value="menu">Menu</option><option value="module">Modul</option><option value="page">Halaman</option></select></label>
+    <label>Urutan <select data-field="sort"><option value="relevance">Paling relevan</option><option value="name">Nama A–Z</option><option value="category">Kategori</option></select></label>
+    <label class="toggle"><input type="checkbox" data-field="favorites"> Hanya favorit</label>
+  </section>
+  <section class="results-header"><h2>Hasil pencarian</h2><span data-role="result-count">0 hasil</span></section>
+  <section data-role="results" class="search-results" aria-live="polite"></section>
+  <section data-role="empty" class="empty-state"><strong>Mulai pencarian</strong><p>Ketik kata kunci untuk menemukan fitur dan halaman VendorDomain.</p></section>
+  <section class="recent-panel"><div class="recent-heading"><h2>Pencarian terakhir</h2><button type="button" data-action="clear-history">Hapus riwayat</button></div><div data-role="recent-list" class="recent-list"></div></section>
+  <footer><span data-role="index-count">0 entri indeks</span><span>Pencarian berjalan pada indeks yang tersedia di perangkat ini.</span></footer>
+</main>
