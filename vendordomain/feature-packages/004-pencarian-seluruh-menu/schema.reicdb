@@ -1,0 +1,37 @@
+REICDB-SCHEMA 1.0
+DATABASE: vendordomain
+TABLE: search_catalogue
+PRIMARY_KEY: id
+FIELDS:
+  id          STRING(100) REQUIRED UNIQUE
+  title       STRING(160) REQUIRED
+  description TEXT NULLABLE
+  category    STRING(80) NULLABLE
+  module      STRING(100) NULLABLE
+  type        ENUM(menu,module,page) REQUIRED
+  href        STRING(500) REQUIRED
+  keywords    JSON NULLABLE
+  icon        STRING(12) NULLABLE
+  updated_at  DATETIME REQUIRED
+
+INDEXES:
+  idx_search_title(title)
+  idx_search_category(category)
+  idx_search_type(type)
+
+TABLE: search_preferences
+PRIMARY_KEY: preference_key
+FIELDS:
+  preference_key STRING(80) REQUIRED
+  preference_value TEXT REQUIRED
+  updated_at DATETIME REQUIRED
+
+PREFERENCE_KEYS:
+  global-search.history
+  global-search.favorites
+
+RULES:
+  Normalize Unicode and case before matching.
+  Only relative same-origin paths and HTTP/HTTPS destinations are navigable.
+  Never index secrets, passwords, API keys, or private customer records.
+  Search history is local to the current browser unless explicit account sync is added.
