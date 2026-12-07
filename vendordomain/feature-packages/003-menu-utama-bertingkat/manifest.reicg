@@ -1,0 +1,36 @@
+{
+  "feature_id": "VD-003",
+  "code": "003",
+  "name": "Menu Utama Bertingkat",
+  "version": "1.0.0",
+  "status": "implemented-local",
+  "entry": "index.reic",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "controller.reicjs",
+    "service.reicjs",
+    "screen.reicss",
+    "tokens.reicss",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "capabilities": [
+    "nested-navigation",
+    "menu-item-crud",
+    "parent-child-management",
+    "expand-collapse",
+    "visibility-filter",
+    "search",
+    "local-persistence",
+    "safe-destination-validation",
+    "restore-defaults"
+  ],
+  "constraints": {
+    "maximum_depth": 4,
+    "allowed_url_protocols": ["relative", "http", "https"],
+    "server_sync": "requires-api-and-authentication"
+  }
+}
