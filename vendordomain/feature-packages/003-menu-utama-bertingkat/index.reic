@@ -1,0 +1,41 @@
+REIC-DOCUMENT 1.0
+FEATURE: VD-003
+NAME: Menu Utama Bertingkat
+VERSION: 1.0.0
+ENTRY: layout.reic
+STYLE: screen.reicss
+CONTROLLER: controller.reicjs
+SERVICE: service.reicjs
+SCHEMA: schema.reicdb
+SEED: seed.reicdb
+MANIFEST: manifest.reicg
+
+[VIEW]
+<main class="vd-feature vd-hier-menu" data-feature="vd-003">
+  <header class="feature-heading">
+    <div><span class="eyebrow">VENDORDOMAIN / NAVIGASI</span><h1>Menu Utama Bertingkat</h1><p>Kelola struktur navigasi, submenu, dan urutan tampilan.</p></div>
+    <button type="button" data-action="add-root">Tambah menu utama</button>
+  </header>
+  <section class="toolbar" aria-label="Alat navigasi">
+    <label>Cari menu <input type="search" data-field="query" placeholder="Nama atau alamat menu"></label>
+    <label>Filter <select data-field="filter"><option value="all">Semua menu</option><option value="active">Aktif</option><option value="hidden">Disembunyikan</option></select></label>
+    <button type="button" data-action="expand-all">Buka semua</button>
+    <button type="button" data-action="collapse-all">Tutup semua</button>
+    <button type="button" data-action="restore">Pulihkan bawaan</button>
+  </section>
+  <div class="workspace">
+    <section class="tree-panel"><h2>Struktur menu</h2><p class="hint">Pilih item untuk mengubah nama, tujuan, induk, atau statusnya.</p><ul data-role="menu-tree" class="menu-tree" aria-label="Pohon menu"></ul><p data-role="empty-state" hidden>Belum ada menu yang cocok.</p></section>
+    <aside class="editor-panel"><h2>Editor item</h2><form data-role="editor">
+      <input type="hidden" name="id">
+      <label>Nama menu <input name="label" required maxlength="60"></label>
+      <label>Alamat tujuan <input name="href" placeholder="/vendordomain/domains/" maxlength="240"></label>
+      <label>Menu induk <select name="parentId"><option value="">Menu utama (tanpa induk)</option></select></label>
+      <label>Ikon / simbol <input name="icon" maxlength="12" placeholder="◇"></label>
+      <label class="check"><input type="checkbox" name="visible" checked> Tampilkan pada navigasi</label>
+      <label class="check"><input type="checkbox" name="expanded"> Buka submenu secara bawaan</label>
+      <div class="editor-actions"><button type="submit">Simpan perubahan</button><button type="button" data-action="add-child">Tambah submenu</button><button type="button" data-action="delete" class="danger">Hapus item</button></div>
+      <p data-role="editor-message" aria-live="polite"></p>
+    </form></aside>
+  </div>
+  <footer><span data-role="item-count">0 item</span><span data-role="save-state">Perubahan tersimpan lokal</span></footer>
+</main>
