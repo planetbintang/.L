@@ -1,0 +1,39 @@
+(function () {
+  "use strict";
+  const STORAGE_KEY = "vendordomain.notifications.v1";
+  const validCategories = ["system", "service", "activity", "security"];
+  function normalize(item) {
+    if (!item || typeof item !== "object") return null;
+    const id = String(item.id || "").slice(0, 120);
+    const title = String(item.title || "").slice(0, 180);
+    const message = String(item.message || "").slice(0, 2000);
+    const category = validCategories.includes(item.category) ? item.category : "system";
+    const date = new Date(item.createdAt || Date.now());
+    if (!id || !title || !Number.isFinite(date.getTime())) return null;
+    return {id, title, message, category, createdAt: date.toISOString(), read: Boolean(item.read)};
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.map(normalize).filter(Boolean) : [];
+      }
+    } catch (error) { console.warn("Notifikasi lokal tidak dapat dibaca.", error); }
+    return Array.isArray(window.VD_NOTIFICATION_SEED) ? window.VD_NOTIFICATION_SEED.map(normalize).filter(Boolean) : [];
+  }
+  function save(items) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.map(normalize).filter(Boolean))); return true; }
+    catch (error) { console.warn("Penyimpanan notifikasi gagal.", error); return false; }
+  }
+  async function fetchRemote(endpoint, options) {
+    const url = new URL(endpoint, window.location.href);
+    if (url.origin !== window.location.origin) throw new Error("Endpoint API harus satu origin.");
+    const response = await fetch(url, {credentials: "same-origin", headers: {"Accept": "application/json", ...(options && options.headers)}, ...options});
+    if (!response.ok) throw new Error("API notifikasi gagal: HTTP " + response.status);
+    const body = await response.json();
+    if (!Array.isArray(body)) throw new Error("Format respons API tidak valid.");
+    return body.map(normalize).filter(Boolean);
+  }
+  window.VDNotificationService = Object.freeze({load, save, fetchRemote, normalize});
+})();
