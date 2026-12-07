@@ -85,6 +85,52 @@ input,select,textarea,.result{background:#071321;border-color:#29415d;color:#eaf
 .vd-stack-actions button:focus-visible{outline:2px solid #73cfff;outline-offset:2px}
 @media(max-width:760px){.vd-stack-block{min-height:0}.vd-stack-actions{gap:6px}.vd-stack-actions button{flex:1 1 calc(50% - 6px)}}
 @media(max-width:420px){.vd-stack-actions button{flex:1 1 100%}}
+/* 2026-12-08 VendorDomain homepage refinement: remove duplicate legacy chrome, keep all existing modules/tools. */
+#vdProductionApp{min-height:100vh;background:radial-gradient(ellipse at 78% -15%,rgba(38,132,190,.2),transparent 42%),linear-gradient(180deg,#071321 0%,#050b15 100%);color:#edf6ff}
+.vd-app-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px clamp(14px,2.4vw,34px);background:rgba(5,14,27,.96);border-bottom:1px solid #294b69;box-shadow:0 8px 26px rgba(0,0,0,.22);backdrop-filter:blur(16px)}
+.vd-app-brand{flex:0 0 auto}
+.vd-topmenus{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:#315d80 transparent;padding:3px 0}
+.vd-topmenus>a,.vd-menu summary{white-space:nowrap;font-size:10px;letter-spacing:.055em;padding:9px 10px;border:1px solid transparent;color:#c5d9eb}
+.vd-menu{flex:0 0 auto}
+.vd-menu-pop{z-index:80;max-height:min(70vh,560px);overflow:auto;background:#0b1b2e;border:1px solid #315675;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.vd-menu-pop a,.vd-menu-pop button{width:100%;text-align:left;border:0;border-bottom:1px solid rgba(120,170,210,.12);padding:10px 13px;background:transparent;color:#dcecff}
+.vd-global-search{flex:0 1 220px;min-width:145px}
+.vd-global-search input{min-height:38px;border:1px solid #315675;background:#071321;color:#edf6ff;padding:9px 11px}
+.vd-app-layout{width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(12px,2.5vw,36px) 42px}
+.vd-main{width:100%;min-width:0}
+.vd-work-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px clamp(16px,2.5vw,34px);margin:18px 0 14px;border:1px solid #294b69;background:linear-gradient(120deg,#102b46,#09192b);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.vd-work-head h1{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:-.04em;color:#f2f8ff}
+.vd-work-head p{margin:5px 0 0;color:#9fb8d0;font-size:12px}
+.vd-work-actions{display:flex;gap:7px;flex-wrap:wrap}
+.vd-work-actions button{min-height:36px;padding:8px 13px;border:1px solid #315675;background:#0b2035;color:#d7edff;font-size:11px}
+.vd-work-actions button:first-child{background:#dff5ff;color:#08223a;border-color:#9edcf5;font-weight:800}
+.vd-frame-wrap{width:100%;min-height:0;border:0;background:transparent}
+.vd-welcome{width:100%;padding:clamp(18px,3vw,34px);border:1px solid #294b69!important;background:linear-gradient(145deg,rgba(12,29,49,.98),rgba(5,14,26,.99))!important}
+.vd-welcome>h2{font-size:clamp(25px,4vw,42px);letter-spacing:-.045em;margin:9px 0;color:#f0f8ff}
+.vd-welcome>p{max-width:850px;color:#a9bfd5;font-size:14px}
+.vd-stack-overview{margin-top:22px}
+.vd-five-stack{gap:10px}
+.vd-stack-block{min-height:0;transition:border-color .18s ease,box-shadow .18s ease}
+.vd-stack-block:hover{border-color:#5bbce9;box-shadow:0 14px 34px rgba(0,0,0,.28);transform:none}
+.vd-stack-content{padding:17px 20px}
+.vd-home-menu-section{margin-top:26px;border-color:#294b69;background:linear-gradient(145deg,#0d2238,#071321);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.vd-home-menu-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.vd-home-menu-card{min-height:145px;padding:13px;border-color:#294b69;background:linear-gradient(145deg,#102b45,#081827)}
+.vd-home-menu-card strong{font-size:13px;line-height:1.35}
+.vd-home-menu-card p{font-size:11px;line-height:1.5}
+.vd-reference-sidebar,.vd-reference-hero,#vd-shortcuts{display:none!important}
+.shell{max-width:1600px;margin:0 auto;padding-top:0}
+#services,#tools,#advanced-systems,#modules{scroll-margin-top:90px}
+#services .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tools .toolsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modules .featuretools{grid-template-columns:minmax(0,1fr) 190px 190px}
+#modules .featureitem{border-radius:0;background:#0a1a2b;border-color:#294b69}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #73cfff;outline-offset:3px}
+@media(max-width:1100px){.vd-home-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vd-app-top{flex-wrap:wrap}.vd-topmenus{order:3;flex:1 1 100%;width:100%}.vd-global-search{margin-left:auto}.vd-app-layout{padding-left:14px;padding-right:14px}}
+@media(max-width:760px){.vd-work-head{align-items:flex-start;flex-direction:column;padding:17px}.vd-work-actions{width:100%}.vd-work-actions button{flex:1}.vd-home-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-stack-details{grid-template-columns:1fr}.vd-stack-block{min-height:0}.vd-stack-content{padding:13px}.vd-stack-actions button{flex:1 1 calc(50% - 6px)}#services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vd-app-top{gap:8px;padding:9px 11px}.vd-app-brand{font-size:12px}.vd-global-search{order:2;flex:1 1 100%;max-width:none}.vd-topmenus{order:3;gap:4px}.vd-topmenus>a,.vd-menu summary{font-size:9px;padding:8px}.vd-home-menu-section{padding:14px}.vd-home-menu-grid{grid-template-columns:1fr 1fr;gap:7px}.vd-home-menu-card{min-height:135px;padding:10px}.vd-home-menu-card p{font-size:10px}.vd-stack-details>div{grid-template-columns:1fr 1fr}#services .grid,#tools .toolsgrid{grid-template-columns:1fr}#modules .featuretools{grid-template-columns:1fr 1fr}#modules .featuretools input{grid-column:1/-1}.vd-overview-stats>div{padding:10px}.vd-overview-stats strong{font-size:19px}}
+@media(max-width:360px){.vd-home-menu-grid{grid-template-columns:1fr}.vd-stack-actions button{flex-basis:100%}}
+
 </style>
 <link rel="stylesheet" href="./account.css?v=20261113-dashboard-v2">
  <link rel="stylesheet" href="../planetbintang-reic-grid-theme.css?v=20261113-grid-blue-v1"><style id="vd-home-menu-cards">
