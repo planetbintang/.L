@@ -1,2 +1,23 @@
-export const system007=Object.freeze({id:7,code:"007",slug:"kartu-status-layanan",name:"Kartu Status Layanan"});
-export function validate007(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}
+export const system007=Object.freeze({id:7,code:"007",slug:"kartu-status-layanan",name:"Kartu Status Layanan",route:"/vendordomain/pages/007-kartu-status-layanan.html"});
+const SERVICE_IDS=Object.freeze(["domain","dns","ssl","hosting","server","database","api","runtime"]);
+export function normalizeServiceStatus(payload={}){
+ const incoming=Array.isArray(payload.services)?payload.services:[];
+ const found=new Map();
+ for(const item of incoming){
+  if(!item||!SERVICE_IDS.includes(item.id))continue;
+  const status=["ok","warning","down"].includes(item.status)?item.status:"unknown";
+  found.set(item.id,{id:item.id,status,message:typeof item.message==="string"?item.message.slice(0,500):"",checkedAt:validDate(item.checkedAt),latencyMs:Number.isFinite(item.latencyMs)&&item.latencyMs>=0?item.latencyMs:null,expiresAt:validDate(item.expiresAt)});
+ }
+ return SERVICE_IDS.map(id=>found.get(id)||{id,status:"unknown",message:"Data tidak disediakan endpoint.",checkedAt:null,latencyMs:null,expiresAt:null});
+}
+function validDate(value){if(!value)return null;const n=Date.parse(value);return Number.isFinite(n)?new Date(n).toISOString():null}
+export function summarizeStatuses(items=[]){
+ return items.reduce((sum,item)=>{const key=["ok","warning","down"].includes(item.status)?item.status:"unknown";sum[key]++;return sum},{ok:0,warning:0,down:0,unknown:0});
+}
+export function buildStatusHistory(items=[],timestamp=new Date().toISOString()){
+ return items.map(item=>({serviceId:item.id,status:item.status,latencyMs:item.latencyMs??null,checkedAt:item.checkedAt||timestamp}));
+}
+export function toStatusCsv(rows=[]){
+ const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ return [["service_id","status","latency_ms","checked_at"],...rows.map(x=>[x.serviceId,x.status,x.latencyMs,x.checkedAt])].map(row=>row.map(quote).join(",")).join("\r\n");
+}
