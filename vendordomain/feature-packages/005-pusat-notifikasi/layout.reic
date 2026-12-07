@@ -1,0 +1,23 @@
+<section class="vd-notifications" aria-labelledby="vd-notifications-title">
+  <header class="vd-notifications__header">
+    <div><p class="vd-eyebrow">VENDORDOMAIN / PUSAT KENDALI</p><h1 id="vd-notifications-title">Pusat Notifikasi</h1><p class="vd-muted">Pantau pemberitahuan sistem, layanan, dan aktivitas.</p></div>
+    <div class="vd-notifications__actions">
+      <button type="button" data-action="mark-all-read">Tandai semua dibaca</button>
+      <button type="button" data-action="clear-read">Hapus yang dibaca</button>
+    </div>
+  </header>
+  <div class="vd-notifications__toolbar">
+    <label class="vd-sr-only" for="vd-notification-search">Cari notifikasi</label>
+    <input id="vd-notification-search" type="search" placeholder="Cari notifikasi..." autocomplete="off">
+    <label class="vd-sr-only" for="vd-notification-filter">Filter status</label>
+    <select id="vd-notification-filter"><option value="all">Semua</option><option value="unread">Belum dibaca</option><option value="read">Sudah dibaca</option></select>
+    <label class="vd-sr-only" for="vd-notification-category">Kategori</label>
+    <select id="vd-notification-category"><option value="all">Semua kategori</option><option value="system">Sistem</option><option value="service">Layanan</option><option value="activity">Aktivitas</option><option value="security">Keamanan</option></select>
+  </div>
+  <p class="vd-notifications__summary" aria-live="polite" data-role="summary"></p>
+  <ol class="vd-notification-list" data-role="list"></ol>
+  <p class="vd-notifications__empty" data-role="empty" hidden>Tidak ada notifikasi yang cocok.</p>
+  <p class="vd-notifications__source" data-role="source">Data awal contoh. Hubungkan API untuk menerima peristiwa produksi.</p>
+</section>
+<script src="./service.reicjs"></script>
+<script src="./controller.reicjs"></script>
