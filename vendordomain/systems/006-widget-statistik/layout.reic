@@ -2,9 +2,11 @@ system: "widget-statistik"
 code: "006"
 header: "VendorDomain / Sistem 006 / Widget Statistik"
 regions:
- - overview: tenant, environment, status
- - workspace: "Menyediakan panel informasi, validasi masukan, dan alur kerja lokal untuk fitur ini."
- - activity: audit history
- - actions: validate, save draft, export
+ - overview: "domain totals, active domains, workspace members, file metadata"
+ - activity: "daily activity chart derived from authenticated account overview"
+ - health: "account overview and health endpoint response states"
+ - history: "latest tenant activity rows with period filter"
+ - preferences: "compact display and refresh preference stored locally"
+ - actions: "refresh data, export CSV, filter 7/30/90 days"
 responsive: true
-accessibility: labelled controls, keyboard navigation, 44px targets
+accessibility: "semantic headings, labelled controls, aria-live status, keyboard access"
