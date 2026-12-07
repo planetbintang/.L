@@ -1,0 +1,18 @@
+feature: "002"
+name: "Sidebar Dinamis"
+module: "Dashboard dan navigasi"
+version: "1.0.0"
+entry: "index.reic"
+controller: "controller.reicjs"
+service: "service.reicjs"
+styles:
+  - "screen.reicss"
+  - "tokens.reicss"
+data:
+  schema: "schema.reicdb"
+  seed: "seed.reicdb"
+permissions:
+  - "navigation.read"
+  - "navigation.write"
+provider_access: "not_required"
+persistence: "local_browser_until_api_configured"
