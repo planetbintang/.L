@@ -1,0 +1,4 @@
+// 053 TLD Center: client-side draft controller.
+export const moduleInfo = Object.freeze({code:'053',name:'TLD Center'});
+export function validateRecord(input={}){const errors=[];if(!input||typeof input!=='object'||Array.isArray(input))return{valid:false,errors:['Record harus berupa objek.']};if(typeof input.name!=='string'||!input.name.trim())errors.push('Nama wajib diisi.');return{valid:errors.length===0,errors};}
+export function createDraft(input={}){const check=validateRecord(input);if(!check.valid)return{ok:false,errors:check.errors};return{ok:true,record:{...input,moduleCode:'053',status:'draft',createdAt:new Date().toISOString()}};}
