@@ -25,6 +25,10 @@ test('Marketplace domain drafts are tenant-scoped, audited, and never treated as
   const migration = await readFile(path.join(root, 'migrations/013_marketplace_domain_requests.sql'), 'utf8');
   assert.ok(api.includes("route === 'account/domains' && req.method === 'GET'"));
   assert.ok(api.includes("route === 'account/domains' && req.method === 'POST'"));
+  assert.ok(api.includes("marketplaceDomainMatch && req.method === 'PATCH'"));
+  assert.ok(api.includes("body.notes.length > 2000"));
+  assert.ok(api.includes('marketplace.domain.draft.update'));
+  assert.ok(api.includes("fields: ['notes']"));
   assert.ok(api.includes('marketplace_domain_requests WHERE tenant_id=$1'));
   assert.ok(api.includes('marketplace.domain.draft.create'));
   assert.ok(api.includes('PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1'));
