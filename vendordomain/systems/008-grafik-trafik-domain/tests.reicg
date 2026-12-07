@@ -1,9 +1,17 @@
 suite: "008-grafik-trafik-domain"
 cases:
- - unique system code and slug
- - active page route resolves
- - required resource name validation
- - secret and private-key rejection
- - tenant isolation on server operations
- - export excludes credentials
- - provider operations require adapter and approval
+ - module code and route remain unique
+ - domain is required and hostname input is bounded
+ - date range only accepts 7, 30, or 90 days
+ - API response must contain series array
+ - negative and non-finite metric values are rejected
+ - unknown HTTP status code keys are ignored
+ - daily series sorted by date
+ - metrics calculated from backend totals only
+ - tenant identity derived from authenticated backend session
+ - backend verifies domain ownership for requesting tenant
+ - session bearer token never sent to cross-origin endpoint
+ - request uses GET and disables browser cache
+ - failed fetch preserves last rendered payload
+ - CSV output escapes quotes and excludes visitor identifiers
+ - no synthetic traffic values shown as real analytics
