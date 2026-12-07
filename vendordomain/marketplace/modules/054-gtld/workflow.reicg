@@ -1,0 +1,8 @@
+REIC-WORKFLOW/1
+name: gTLD Directory
+purpose: katalog dan verifikasi metadata generic top-level domain
+steps: normalize_tld, load_iana_root_zone_metadata, resolve_rdap_bootstrap, display_registry_and_policy, save_tenant_shortlist, audit_mutation
+inputs: tld, search_query, tenant_id, actor_id
+outputs: tld_record, rdap_endpoint, shortlist_entry, audit_event
+guards: deny-by-default, tenant-isolation, read-only-registry-metadata, idempotency, no-purchase-without-registrar-adapter
+failure: preserve_existing_shortlist, report_source_unavailable, do_not_infer_availability
