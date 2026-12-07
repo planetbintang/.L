@@ -26,7 +26,7 @@ Jalankan pemeriksaan struktur dari root repository:
 node vendordomain/marketplace/verify-marketplace.mjs
 ```
 
-Gate ini memeriksa rentang ID 051–075, duplikasi kode, metadata, sepuluh nama file per modul, serta keberadaan seluruh file fisik yang terdaftar. Pemeriksaan tidak mengklaim bahwa registrar, transaksi, pembayaran, atau provider DNS telah terhubung. Jalankan gate ini sebelum perubahan katalog dan sebelum publikasi.
+Gate ini memeriksa rentang ID 051–075, jumlah 25 modul, duplikasi kode dan path direktori, metadata, sepuluh nama file unik per modul, jumlah total 250 file, keamanan path, serta keberadaan seluruh file fisik yang terdaftar. Pemeriksaan tidak mengklaim bahwa registrar, transaksi, pembayaran, atau provider DNS telah terhubung. Jalankan gate ini sebelum perubahan katalog dan sebelum publikasi.
 ## Runtime modul dinamis
 
 `module-runtime.js` dimuat setelah `marketplace.js`. Saat pengguna membuka `?module=NNN`, runtime membaca metadata modul dari `registry.json`, mengambil sepuluh file REIC dari direktori modul, lalu menampilkan hasil pemeriksaan pemuatan dan ringkasan definisi modul. Indikator file berhasil dimuat tidak berarti provider/registrar aktif; adapter eksternal tetap nonaktif sampai backend dan kredensial resmi dikonfigurasi.
