@@ -1,0 +1,13 @@
+REICDB-SEED 1.0
+DATASET: vendordomain-global-search
+UPSERT search_catalogue:
+  - {id: dashboard, title: Ringkasan Dashboard, category: Dashboard, type: menu, href: /vendordomain/dashboard/, keywords: [overview, beranda, ringkasan]}
+  - {id: domains, title: Manajemen Domain, category: Domain, type: menu, href: /vendordomain/domains/, keywords: [domain, registrasi, masa aktif]}
+  - {id: dns, title: DNS Management, category: Domain, type: module, href: /vendordomain/domains/dns/, keywords: [dns, nameserver, record]}
+  - {id: hosting, title: Hosting & Server, category: Hosting, type: menu, href: /vendordomain/hosting/, keywords: [hosting, server, vps]}
+  - {id: billing, title: Billing & Payment, category: Keuangan, type: menu, href: /vendordomain/billing/, keywords: [billing, invoice, tagihan]}
+  - {id: analytics, title: Analytics, category: Analitik, type: menu, href: /vendordomain/analytics/, keywords: [analytics, statistik, trafik]}
+  - {id: users, title: Manajemen Pengguna, category: Akun, type: module, href: /vendordomain/users/, keywords: [user, pengguna, role]}
+  - {id: security, title: Keamanan, category: Keamanan, type: menu, href: /vendordomain/security/, keywords: [security, audit, akses]}
+  - {id: api, title: API & Integrasi, category: Developer, type: module, href: /vendordomain/api/, keywords: [api, integrasi, developer]}
+  - {id: settings, title: Pengaturan Sistem, category: Sistem, type: menu, href: /vendordomain/settings/, keywords: [settings, konfigurasi]}
