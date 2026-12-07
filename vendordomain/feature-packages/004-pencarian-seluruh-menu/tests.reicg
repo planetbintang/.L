@@ -1,0 +1,65 @@
+REICG-TESTS 1.0
+SUITE: VD-004 global menu search
+
+CASE 001: built-in index loads without remote endpoint
+EXPECT: default catalogue is available
+
+CASE 002: exact title matching
+INPUT: DNS Management
+EXPECT: DNS result ranks first
+
+CASE 003: title prefix matching
+INPUT: dom
+EXPECT: Manajemen Domain appears above metadata-only matches
+
+CASE 004: keyword matching
+INPUT: nameserver
+EXPECT: DNS Management is returned
+
+CASE 005: diacritic and case normalization
+INPUT: mixed-case query
+EXPECT: matching is case-insensitive and Unicode-normalized
+
+CASE 006: category filter
+INPUT: category Domain
+EXPECT: only Domain category results remain
+
+CASE 007: type filter
+INPUT: type module
+EXPECT: only module entries remain
+
+CASE 008: favorites filter
+INPUT: favorites-only enabled
+EXPECT: only saved favorite entries remain
+
+CASE 009: unsafe URL is excluded
+INPUT: javascript: URL
+EXPECT: item cannot be opened
+
+CASE 010: recent history cap
+INPUT: submit more than eight unique queries
+EXPECT: only eight recent queries remain
+
+CASE 011: clear history
+INPUT: activate clear-history
+EXPECT: local history is empty
+
+CASE 012: keyboard shortcut
+INPUT: Ctrl+K or Cmd+K
+EXPECT: search input receives focus
+
+CASE 013: keyboard open result
+INPUT: Enter after query
+EXPECT: first matching result opens
+
+CASE 014: result cap
+INPUT: query matches more than 50 records
+EXPECT: maximum 50 visible results
+
+CASE 015: remote index unavailable
+INPUT: configured endpoint fails
+EXPECT: built-in local index remains available
+
+EXECUTION NOTE:
+Acceptance cases are authored for the project's REIC test runner or browser
+test harness. This file does not claim that automated tests have been executed.
