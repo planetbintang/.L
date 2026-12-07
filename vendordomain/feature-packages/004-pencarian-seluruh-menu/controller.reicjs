@@ -1,0 +1,174 @@
+/* VD-004 global menu search controller */
+import { GlobalSearchService } from "./service.reicjs";
+
+const ROOT = '[data-feature="vd-004"]';
+
+export class GlobalMenuSearchController {
+  constructor(root = document.querySelector(ROOT), service = new GlobalSearchService()) {
+    if (!root) throw new Error("VD-004 root element was not found");
+    this.root = root;
+    this.service = service;
+    this.entries = [];
+    this.query = "";
+    this.category = "all";
+    this.type = "all";
+    this.sort = "relevance";
+    this.favoritesOnly = false;
+    this.history = [];
+    this.timer = null;
+    this.bind();
+  }
+
+  async init() {
+    this.entries = await this.service.loadIndex();
+    this.history = this.service.loadHistory();
+    this.populateCategories();
+    this.render();
+    this.root.querySelector('[data-role="index-status"]').textContent = "Indeks lokal siap";
+    return this;
+  }
+
+  bind() {
+    const query = this.root.querySelector('[data-field="query"]');
+    query?.addEventListener("input", event => {
+      this.query = event.target.value;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.search(), 120);
+    });
+    this.root.addEventListener("change", event => {
+      const field = event.target.dataset.field;
+      if (field === "category") this.category = event.target.value;
+      if (field === "type") this.type = event.target.value;
+      if (field === "sort") this.sort = event.target.value;
+      if (field === "favorites") this.favoritesOnly = event.target.checked;
+      if (field) this.search();
+    });
+    this.root.addEventListener("click", event => {
+      const action = event.target.closest("[data-action]")?.dataset.action;
+      if (action === "clear") this.clear();
+      if (action === "clear-history") this.clearHistory();
+      const favorite = event.target.closest("[data-favorite-id]");
+      if (favorite) this.toggleFavorite(favorite.dataset.favoriteId);
+      const result = event.target.closest("[data-result-id]");
+      if (result) this.openResult(result.dataset.resultId);
+      const recent = event.target.closest("[data-recent-query]");
+      if (recent) this.runQuery(recent.dataset.recentQuery);
+    });
+    this.root.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.target.matches('[data-field="query"]')) {
+        const first = this.service.search(this.entries, this.query, this.filters())[0];
+        if (first) this.openResult(first.id);
+      }
+      if (event.key === "Escape" && event.target.matches('[data-field="query"]')) this.clear();
+    });
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        query?.focus();
+      }
+    });
+  }
+
+  filters() {
+    return { category:this.category, type:this.type, favoritesOnly:this.favoritesOnly, sort:this.sort };
+  }
+
+  populateCategories() {
+    const select = this.root.querySelector('[data-field="category"]');
+    if (!select) return;
+    const categories = [...new Set(this.entries.map(item => item.category).filter(Boolean))].sort();
+    select.innerHTML = '<option value="all">Semua kategori</option>' +
+      categories.map(value => `<option value="${this.escape(value)}">${this.escape(value)}</option>`).join("");
+  }
+
+  search() {
+    const results = this.service.search(this.entries, this.query, this.filters());
+    this.renderResults(results);
+    if (this.query.trim()) this.remember(this.query.trim());
+  }
+
+  render() {
+    this.root.querySelector('[data-role="index-count"]').textContent = `${this.entries.length} entri indeks`;
+    this.renderResults(this.service.search(this.entries, this.query, this.filters()));
+    this.renderHistory();
+  }
+
+  renderResults(results) {
+    const target = this.root.querySelector('[data-role="results"]');
+    const empty = this.root.querySelector('[data-role="empty"]');
+    const count = this.root.querySelector('[data-role="result-count"]');
+    if (!target) return;
+    count.textContent = `${results.length} hasil`;
+    empty.hidden = Boolean(this.query.trim()) || results.length > 0;
+    target.innerHTML = results.map(item => `
+      <article class="result-card" data-result-id="${this.escape(item.id)}" tabindex="0" role="button" aria-label="Buka ${this.escape(item.title)}">
+        <div class="result-icon">${this.escape(item.icon || "◇")}</div>
+        <div class="result-copy"><strong>${this.escape(item.title)}</strong><p>${this.escape(item.description || "")}</p><small>${this.escape(item.category || "Umum")} · ${this.escape(item.type || "menu")}</small></div>
+        <button type="button" class="favorite-button" data-favorite-id="${this.escape(item.id)}" aria-label="Ubah favorit">${this.service.isFavorite(item.id) ? "★" : "☆"}</button>
+        <span class="result-arrow" aria-hidden="true">›</span>
+      </article>`).join("");
+    target.querySelectorAll(".result-card").forEach(card => card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        this.openResult(card.dataset.resultId);
+      }
+    }));
+  }
+
+  remember(query) {
+    const normalized = query.toLocaleLowerCase();
+    if (this.history[0]?.toLocaleLowerCase() === normalized) return;
+    this.history = [query, ...this.history.filter(value => value.toLocaleLowerCase() !== normalized)].slice(0, 8);
+    this.service.saveHistory(this.history);
+    this.renderHistory();
+  }
+
+  renderHistory() {
+    const target = this.root.querySelector('[data-role="recent-list"]');
+    if (!target) return;
+    target.innerHTML = this.history.map(query => `<button type="button" data-recent-query="${this.escape(query)}">${this.escape(query)}</button>`).join("");
+  }
+
+  runQuery(value) {
+    this.query = value;
+    const input = this.root.querySelector('[data-field="query"]');
+    if (input) input.value = value;
+    this.search();
+  }
+
+  toggleFavorite(id) {
+    this.service.toggleFavorite(id);
+    this.search();
+  }
+
+  openResult(id) {
+    const item = this.entries.find(entry => entry.id === id);
+    if (!item || !this.service.safeHref(item.href)) return;
+    window.location.assign(item.href);
+  }
+
+  clear() {
+    this.query = "";
+    const input = this.root.querySelector('[data-field="query"]');
+    if (input) input.value = "";
+    this.search();
+    input?.focus();
+  }
+
+  clearHistory() {
+    this.history = [];
+    this.service.saveHistory([]);
+    this.renderHistory();
+  }
+
+  escape(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
+  }
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector(ROOT);
+    if (root) new GlobalMenuSearchController(root).init().catch(error => console.error("VD-004:", error));
+  }, { once:true });
+}
