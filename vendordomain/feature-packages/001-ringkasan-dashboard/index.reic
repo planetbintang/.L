@@ -1,0 +1,16 @@
+<!-- VendorDomain Feature 001: Ringkasan Dashboard -->
+<section class="vd-feature" id="vd-feature-001" data-feature="001">
+  <header class="vd-feature__header">
+    <div><p class="vd-eyebrow">VENDORDOMAIN / DASHBOARD</p><h1>Ringkasan Dashboard</h1><p>Ikhtisar operasional domain, hosting, DNS, tagihan, dan aktivitas akun.</p></div>
+    <button type="button" data-action="refresh">Perbarui data</button>
+  </header>
+  <div class="vd-feature__metrics" id="vd-metrics" aria-live="polite"></div>
+  <div class="vd-feature__grid">
+    <section class="vd-panel"><h2>Status layanan</h2><div id="vd-service-status"></div></section>
+    <section class="vd-panel"><h2>Aktivitas terbaru</h2><ol id="vd-activity"></ol></section>
+  </div>
+  <section class="vd-panel"><h2>Catatan operasional</h2><form id="vd-note-form"><label for="vd-note">Catatan</label><input id="vd-note" name="note" maxlength="240" required><button type="submit">Simpan catatan</button></form><ul id="vd-notes"></ul></section>
+  <p class="vd-disclaimer">Data ringkasan lokal. Status provider eksternal hanya tampil setelah API resmi dikonfigurasi.</p>
+</section>
+<link rel="stylesheet" href="screen.reicss">
+<script type="module" src="controller.reicjs"></script>
