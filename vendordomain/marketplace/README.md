@@ -16,3 +16,14 @@ Paket ini menambahkan 25 modul marketplace dan 250 file sistem fisik (10 per mod
 RDAP lookup adalah pemeriksaan informasi registry, bukan jaminan domain tersedia untuk dibeli. UI tidak membuat order palsu, tidak menampilkan harga rekaan, dan tidak melakukan pembayaran. Registrasi, transfer, renewal, lelang, escrow, reseller billing, dan transaksi broker memerlukan registrar/API partner, backend tenant, verifikasi identitas, payment gateway, audit, dan persetujuan operasional. API key/provider secret harus disimpan di server, tidak di browser.
 
 Shortlist disimpan lokal pada browser dan dapat diekspor sebagai JSON. Valuasi menghasilkan skor indikatif, bukan appraisal pasar.
+
+
+## Validasi integritas katalog
+
+Jalankan pemeriksaan struktur dari root repository:
+
+```bash
+node vendordomain/marketplace/verify-marketplace.mjs
+```
+
+Gate ini memeriksa rentang ID 051–075, duplikasi kode, metadata, sepuluh nama file per modul, serta keberadaan seluruh file fisik yang terdaftar. Pemeriksaan tidak mengklaim bahwa registrar, transaksi, pembayaran, atau provider DNS telah terhubung. Jalankan gate ini sebelum perubahan katalog dan sebelum publikasi.
