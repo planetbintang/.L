@@ -5,7 +5,7 @@
  * This checks repository files only; it does not contact registrar/provider APIs.
  */
 import { readFile, access } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -40,7 +40,9 @@ if (registry.range !== '051-075') errors.push('registry.range harus 051-075');
 if (registry.moduleCount !== 25) errors.push('registry.moduleCount harus 25');
 
 const modules = Array.isArray(registry.modules) ? registry.modules : [];
-const seen = new Set();
+const seenCodes = new Set();
+const seenPaths = new Set();
+let checkedFiles = 0;
 
 for (const module of modules) {
   const code = String(module.code ?? '');
@@ -48,8 +50,8 @@ for (const module of modules) {
     errors.push(`Kode modul di luar rentang: ${code || '(kosong)'}`);
     continue;
   }
-  if (seen.has(code)) errors.push(`Kode modul duplikat: ${code}`);
-  seen.add(code);
+  if (seenCodes.has(code)) errors.push(`Kode modul duplikat: ${code}`);
+  seenCodes.add(code);
 
   if (!module.name || !module.function || !module.slug) {
     errors.push(`Metadata wajib tidak lengkap pada modul ${code}`);
@@ -61,22 +63,42 @@ for (const module of modules) {
   for (const file of expectedFiles) {
     if (!module.files.includes(file)) errors.push(`Registry ${code} tidak mencantumkan ${file}`);
   }
-  if (module.files.length !== expectedFiles.length) {
-    errors.push(`Modul ${code} harus mencantumkan tepat ${expectedFiles.length} file`);
+  if (module.files.length !== expectedFiles.length || new Set(module.files).size !== expectedFiles.length) {
+    errors.push(`Modul ${code} harus mencantumkan tepat ${expectedFiles.length} nama file unik`);
   }
 
-  const moduleDir = resolve(root, module.path || '');
+  const modulePath = String(module.path ?? '');
+  if (!modulePath || !modulePath.endsWith('/') || modulePath.startsWith('/') || modulePath.includes('..')) {
+    errors.push(`Path modul ${code} tidak aman atau tidak valid: ${modulePath || '(kosong)'}`);
+    continue;
+  }
+  if (seenPaths.has(modulePath)) errors.push(`Path direktori duplikat: ${modulePath}`);
+  seenPaths.add(modulePath);
+
+  const moduleDir = resolve(root, modulePath);
+  const rel = relative(root, moduleDir);
+  if (!rel || rel.startsWith('..' + sep) || rel === '..') {
+    errors.push(`Path modul ${code} keluar dari direktori marketplace: ${modulePath}`);
+    continue;
+  }
   for (const file of expectedFiles) {
-    if (!(await exists(resolve(moduleDir, file)))) {
-      errors.push(`File fisik hilang: ${module.path || '(path kosong)'}${file}`);
+    const filePath = resolve(moduleDir, file);
+    if (!(await exists(filePath))) {
+      errors.push(`File fisik hilang: ${modulePath}${file}`);
+    } else {
+      checkedFiles++;
     }
   }
 }
 
 for (let id = 51; id <= 75; id++) {
   const code = String(id).padStart(3, '0');
-  if (!seen.has(code)) errors.push(`Modul ${code} belum terdaftar`);
+  if (!seenCodes.has(code)) errors.push(`Modul ${code} belum terdaftar`);
 }
+if (registry.physicalFiles !== modules.length * expectedFiles.length) {
+  errors.push(`registry.physicalFiles harus bernilai ${modules.length * expectedFiles.length}, bukan ${registry.physicalFiles}`);
+}
+if (modules.length !== 25) errors.push(`Jumlah modul harus 25, ditemukan ${modules.length}`);
 
 if (errors.length) {
   console.error(`[FAIL] Marketplace integrity: ${errors.length} masalah ditemukan.`);
@@ -86,5 +108,6 @@ if (errors.length) {
 
 console.log('[PASS] VendorDomain Marketplace 051–075');
 console.log(`[PASS] ${modules.length} modul unik dan metadata lengkap`);
-console.log(`[PASS] ${modules.length * expectedFiles.length} file fisik terdaftar dan tersedia`);
+console.log(`[PASS] ${checkedFiles}/${modules.length * expectedFiles.length} file fisik tersedia`);
+console.log('[PASS] Path direktori unik dan berada di dalam marketplace');
 console.log('[INFO] Pemeriksaan provider, registrar, pembayaran, dan DNS live berada di luar gate ini.');
