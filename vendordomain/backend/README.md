@@ -147,3 +147,16 @@ Apply `migrations/013_marketplace_domain_requests.sql` after migrations 001–01
 Drafts are stored in `marketplace_domain_requests`, mirrored to the tenant File Manager under `hosting/accounts/domains/{tenant-id}/`, and audited. The API rejects duplicate active domain names within the same tenant. It does not check availability, quote a price, register, renew, transfer, reserve, or broker a domain. Those actions require an authorized registrar adapter and explicit approval. The Marketplace browser client can use the existing `/api/hosting` base URL and the existing `vd-account-session` bearer token.
 
 Run `npm run verify:marketplace` from this backend directory to check the Marketplace 051–075 file registry. Apply the SQL migration to the configured PostgreSQL database before using these endpoints.
+
+
+## Marketplace Domain Workspace
+
+Apply `migrations/013_marketplace_domain_requests.sql` after the core tenant/account migrations (001–003) and before enabling Marketplace domain drafts. The tenant-scoped endpoints are:
+- `GET /api/hosting/account/domains` — list the active workspace's non-cancelled domain drafts.
+- `POST /api/hosting/account/domains` — create a registration-review draft only.
+- `PATCH /api/hosting/account/domains/{uuid}` — update the draft notes (maximum 2,000 characters).
+- `DELETE /api/hosting/account/domains/{uuid}` — cancel a draft.
+
+Writes require Owner/Admin/Operator membership. The active-domain unique index is the concurrency guard; a duplicate-key race is returned as HTTP 409. Database rows, File Manager REIC mirrors, and create/update audit events are written in the same transaction. The API does not query registrar availability, reserve names, register, renew, transfer, broker, or charge for domains. RDAP/WHOIS data is informational only. A real registrar adapter, server-side credentials, ownership/approval policy, and provider-specific tests are required before any live operation can be enabled.
+
+Run `npm test` from this backend directory after applying migration 013 in the configured database.
