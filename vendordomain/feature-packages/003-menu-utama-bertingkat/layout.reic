@@ -1,0 +1,37 @@
+REIC-LAYOUT 1.0
+COMPONENT: HierarchicalMenuWorkspace
+ROOT: [data-feature="vd-003"]
+
+[REGIONS]
+HEADER: title, description, primary-action
+TOOLBAR: search, visibility-filter, expand, collapse, restore
+CONTENT: tree-panel + editor-panel
+FOOTER: item-count + persistence-state
+
+[INTERACTION CONTRACT]
+- Tree items are buttons; keyboard focus is visible.
+- Expand/collapse controls expose aria-expanded.
+- Selecting a node loads its data into the editor.
+- The parent selector excludes the selected node and its descendants.
+- A menu item may have at most 4 levels including the root.
+- Hidden parents do not cause child records to be deleted.
+- Deletion asks for confirmation and reparents children to the deleted item's parent.
+- Invalid destinations are rejected before persistence.
+
+[RESPONSIVE]
+Wide: two-column tree/editor workspace.
+Narrow: single column, tree before editor.
+Small screens: toolbar wraps; controls remain touch accessible.
+
+[STATES]
+Loading: show local menu skeleton.
+Empty: show empty-state message.
+Selected: highlight current tree item.
+Dirty: save-state displays "Belum disimpan".
+Saved: save-state displays "Tersimpan".
+Error: announce validation or storage error in editor-message.
+
+[ACCESSIBILITY]
+Use semantic headings, labels, native form controls, aria-live feedback,
+aria-expanded on disclosure controls, and keyboard-operable actions.
+Do not rely on color alone to indicate selected or hidden items.
