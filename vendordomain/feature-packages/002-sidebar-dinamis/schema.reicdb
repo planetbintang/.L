@@ -1,0 +1,22 @@
+{
+ "schema":"vendordomain.feature.002","version":1,
+ "tables":{
+  "sidebar_items":{
+   "primaryKey":"id",
+   "fields":{
+    "id":{"type":"uuid","required":true},
+    "tenant_id":{"type":"uuid","required":true,"index":true},
+    "label":{"type":"string","required":true,"maxLength":48},
+    "href":{"type":"string","required":true,"maxLength":180},
+    "group_name":{"type":"string","required":true,"maxLength":40},
+    "position":{"type":"integer","required":true},
+    "visible":{"type":"boolean","required":true},
+    "created_at":{"type":"datetime","required":true},
+    "updated_at":{"type":"datetime","required":true}
+   },
+   "indexes":["tenant_id","position","visible"]
+  }
+ },
+ "constraints":["unique(tenant_id,label)","tenant_isolation"],
+ "security":{"authorizeWrites":true,"auditChanges":true,"sanitizeNavigationTargets":true}
+}
