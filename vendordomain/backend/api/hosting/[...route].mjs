@@ -211,6 +211,48 @@ export default async function handler(req, res) {
       await audit(client, auth, 'password.change', 'user', auth.user_id);
       return json(res, 200, { updated: true });
     }
+    // Marketplace domain workspace: tenant-scoped drafts only; no registrar operation is triggered.
+    if (route === 'account/domains' && req.method === 'GET') {
+      const rows = await client.query(
+        'SELECT id,domain_name AS domain,status,request_type AS "requestType",source,notes,created_at AS "createdAt",updated_at AS "updatedAt" FROM marketplace_domain_requests WHERE tenant_id=$1 AND status<>\'cancelled\' ORDER BY created_at DESC LIMIT 500',
+        [auth.tenant_id]
+      );
+      return json(res, 200, { domains: rows.rows, source: 'tenant_database', providerMode: 'draft' });
+    }
+    if (route === 'account/domains' && req.method === 'POST') {
+      requireRole(auth);
+      const body = await readBody(req);
+      const domain = String(body.domain || '').trim().toLowerCase().replace(/\\.$/, '');
+      const validDomain = domain.length <= 253 && domain.split('.').length >= 2 &&
+        domain.split('.').every(label => label.length >= 1 && label.length <= 63 &&
+          /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label));
+      if (!validDomain) return json(res, 400, { error: 'Nama domain tidak valid.' });
+      const duplicate = await client.query(
+        'SELECT id,status FROM marketplace_domain_requests WHERE tenant_id=$1 AND domain_name=$2 AND status<>\'cancelled\' LIMIT 1',
+        [auth.tenant_id, domain]
+      );
+      if (duplicate.rowCount) return json(res, 409, { error: 'Domain sudah tercatat pada workspace ini.', domain: duplicate.rows[0] });
+      const source = String(body.purpose || 'domain-marketplace').slice(0, 80);
+      const row = (await client.query(
+        'INSERT INTO marketplace_domain_requests (tenant_id,created_by,domain_name,status,request_type,source,notes) VALUES ($1,$2,$3,\'draft\',\'registration_review\',$4,$5) RETURNING id,domain_name AS domain,status,request_type AS "requestType",source,notes,created_at AS "createdAt",updated_at AS "updatedAt"',
+        [auth.tenant_id, auth.user_id, domain, source, 'Draft tersimpan; ketersediaan dan harga harus dikonfirmasi melalui registrar resmi.']
+      )).rows[0];
+      await writeFileRecord(client, auth, 'hosting/accounts/domains/' + auth.tenant_id + '/' + row.id + '.reic', row.id + '.reic',
+        JSON.stringify({ schema: 'PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1', ...row, tenantId: auth.tenant_id, providerMode: 'draft' }, null, 2));
+      await audit(client, auth, 'marketplace.domain.draft.create', 'marketplace_domain_request', row.id, { domain });
+      return json(res, 201, { domain: row, providerMode: 'draft', message: 'Draft domain tersimpan. Belum ada pembelian atau registrasi.' });
+    }
+    const marketplaceDomainMatch = route.match(/^account\\/domains\\/([0-9a-f-]{36})$/i);
+    if (marketplaceDomainMatch && req.method === 'DELETE') {
+      requireRole(auth);
+      const row = (await client.query(
+        'UPDATE marketplace_domain_requests SET status=\'cancelled\',updated_at=now() WHERE id=$1 AND tenant_id=$2 AND status<>\'cancelled\' RETURNING id,domain_name AS domain,status',
+        [marketplaceDomainMatch[1], auth.tenant_id]
+      )).rows[0];
+      if (!row) return json(res, 404, { error: 'Draft domain tidak ditemukan.' });
+      await audit(client, auth, 'marketplace.domain.draft.cancel', 'marketplace_domain_request', row.id, { domain: row.domain });
+      return json(res, 200, { cancelled: true, domain: row, providerMode: 'draft' });
+    }
     if (route === 'services' && req.method === 'GET') {
       const rows = await client.query('SELECT id,service_type AS type,name,status,notes,configuration,created_at,updated_at FROM hosting_services WHERE tenant_id=$1 AND status<>\'deleted\' ORDER BY created_at DESC', [auth.tenant_id]);
       return json(res, 200, { services: rows.rows });
