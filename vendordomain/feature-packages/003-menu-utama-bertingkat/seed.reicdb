@@ -1,0 +1,10 @@
+REICDB-SEED 1.0
+DATASET: default-navigation
+UPSERT navigation_items:
+  - {id: overview, label: Ringkasan, href: /vendordomain/dashboard/, parent_id: null, icon: "⌂", visible: true, expanded: false, sort_order: 0}
+  - {id: domains, label: Domain, href: /vendordomain/domains/, parent_id: null, icon: "◇", visible: true, expanded: true, sort_order: 1}
+  - {id: domain-list, label: Daftar Domain, href: /vendordomain/domains/list/, parent_id: domains, icon: "▤", visible: true, expanded: false, sort_order: 0}
+  - {id: dns, label: DNS Management, href: /vendordomain/domains/dns/, parent_id: domains, icon: "⌘", visible: true, expanded: false, sort_order: 1}
+  - {id: hosting, label: Hosting & Server, href: /vendordomain/hosting/, parent_id: null, icon: "▣", visible: true, expanded: false, sort_order: 2}
+  - {id: billing, label: Tagihan, href: /vendordomain/billing/, parent_id: null, icon: "▧", visible: true, expanded: false, sort_order: 3}
+  - {id: analytics, label: Analitik, href: /vendordomain/analytics/, parent_id: null, icon: "▥", visible: true, expanded: false, sort_order: 4}
