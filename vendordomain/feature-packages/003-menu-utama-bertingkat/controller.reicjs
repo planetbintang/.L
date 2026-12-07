@@ -1,0 +1,210 @@
+/* VD-003 controller: hierarchical navigation editor */
+import { MenuTreeService } from "./service.reicjs";
+
+const ROOT = '[data-feature="vd-003"]';
+const MAX_DEPTH = 4;
+
+export class HierarchicalMenuController {
+  constructor(root = document.querySelector(ROOT), service = new MenuTreeService()) {
+    if (!root) throw new Error("VD-003 root element was not found");
+    this.root = root;
+    this.service = service;
+    this.items = [];
+    this.selectedId = null;
+    this.query = "";
+    this.filter = "all";
+    this.expanded = new Set();
+    this.bind();
+  }
+
+  async init() {
+    this.items = await this.service.load();
+    this.items.forEach(item => { if (item.expanded) this.expanded.add(item.id); });
+    this.render();
+    return this;
+  }
+
+  bind() {
+    this.root.addEventListener("click", event => {
+      const action = event.target.closest("[data-action]")?.dataset.action;
+      const node = event.target.closest("[data-node-id]");
+      if (node && !action) this.select(node.dataset.nodeId);
+      if (action) this.handleAction(action, event);
+    });
+    this.root.querySelector('[data-field="query"]')?.addEventListener("input", event => {
+      this.query = event.target.value.trim().toLocaleLowerCase();
+      this.renderTree();
+    });
+    this.root.querySelector('[data-field="filter"]')?.addEventListener("change", event => {
+      this.filter = event.target.value;
+      this.renderTree();
+    });
+    this.root.querySelector('[data-role="editor"]')?.addEventListener("submit", event => {
+      event.preventDefault();
+      this.saveEditor(new FormData(event.currentTarget));
+    });
+  }
+
+  async handleAction(action) {
+    const selected = this.items.find(item => item.id === this.selectedId);
+    switch (action) {
+      case "add-root": this.createItem(null); break;
+      case "add-child": if (selected) this.createItem(selected.id); break;
+      case "delete": if (selected && confirm(`Hapus menu "${selected.label}"?`)) await this.removeSelected(); break;
+      case "expand-all": this.items.forEach(item => this.expanded.add(item.id)); this.renderTree(); break;
+      case "collapse-all": this.expanded.clear(); this.renderTree(); break;
+      case "restore":
+        if (confirm("Pulihkan struktur menu bawaan?")) {
+          this.items = this.service.defaults();
+          this.selectedId = null;
+          await this.persist();
+          this.render();
+        }
+        break;
+      default: break;
+    }
+  }
+
+  createItem(parentId) {
+    const id = this.service.makeId();
+    const item = { id, label: "Menu baru", href: "", parentId, icon: "◇", visible: true, expanded: false, order: this.items.length };
+    this.items.push(item);
+    if (parentId) this.expanded.add(parentId);
+    this.selectedId = id;
+    this.render();
+    this.message("Item baru dibuat. Lengkapi lalu simpan.");
+  }
+
+  select(id) {
+    if (!this.items.some(item => item.id === id)) return;
+    this.selectedId = id;
+    this.render();
+  }
+
+  async saveEditor(form) {
+    const id = String(form.get("id") || "");
+    const item = this.items.find(entry => entry.id === id);
+    if (!item) return this.message("Pilih item menu terlebih dahulu.");
+    const parentId = String(form.get("parentId") || "") || null;
+    const candidate = {
+      ...item,
+      label: String(form.get("label") || "").trim(),
+      href: String(form.get("href") || "").trim(),
+      parentId,
+      icon: String(form.get("icon") || "◇").trim(),
+      visible: form.get("visible") === "on",
+      expanded: form.get("expanded") === "on"
+    };
+    const validation = this.service.validate(candidate, this.items);
+    if (!validation.ok) return this.message(validation.error);
+    Object.assign(item, candidate);
+    if (item.expanded) this.expanded.add(item.id); else this.expanded.delete(item.id);
+    await this.persist();
+    this.render();
+    this.message("Perubahan menu berhasil disimpan.");
+  }
+
+  async removeSelected() {
+    const item = this.items.find(entry => entry.id === this.selectedId);
+    if (!item) return;
+    this.items = this.items.filter(entry => entry.id !== item.id)
+      .map(entry => entry.parentId === item.id ? { ...entry, parentId: item.parentId } : entry);
+    this.selectedId = item.parentId || null;
+    this.expanded.delete(item.id);
+    await this.persist();
+    this.render();
+  }
+
+  visibleItems() {
+    const matches = item => {
+      const text = `${item.label} ${item.href}`.toLocaleLowerCase();
+      const status = this.filter === "all" || (this.filter === "active" ? item.visible : !item.visible);
+      return status && (!this.query || text.includes(this.query));
+    };
+    const matchingIds = new Set(this.items.filter(matches).map(item => item.id));
+    // Include ancestors so a matching nested item remains reachable in the tree.
+    for (const id of [...matchingIds]) {
+      let parent = this.items.find(item => item.id === id)?.parentId;
+      while (parent) {
+        matchingIds.add(parent);
+        parent = this.items.find(item => item.id === parent)?.parentId;
+      }
+    }
+    return this.items.filter(item => matchingIds.has(item.id));
+  }
+
+  render() {
+    this.renderTree();
+    this.renderEditor();
+    this.root.querySelector('[data-role="item-count"]').textContent = `${this.items.length} item`;
+  }
+
+  renderTree() {
+    const list = this.root.querySelector('[data-role="menu-tree"]');
+    const empty = this.root.querySelector('[data-role="empty-state"]');
+    if (!list) return;
+    const visible = this.visibleItems();
+    const children = parentId => visible.filter(item => item.parentId === parentId).sort((a,b) => a.order-b.order);
+    const build = (parentId, depth = 0) => children(parentId).map(item => {
+      const hasChildren = children(item.id).length > 0;
+      const selected = item.id === this.selectedId ? " selected" : "";
+      const hidden = item.visible ? "" : " hidden-item";
+      const expanded = this.expanded.has(item.id);
+      return `<li class="tree-node${selected}${hidden}" style="--depth:${depth}">
+        <div class="tree-row">
+          ${hasChildren ? `<button type="button" data-action="toggle-node" data-toggle-id="${item.id}" aria-expanded="${expanded}" aria-label="Buka atau tutup ${this.escape(item.label)}">${expanded ? "−" : "+"}</button>` : "<span class=\"tree-spacer\"></span>"}
+          <button type="button" data-node-id="${item.id}" class="node-select"><span>${this.escape(item.icon || "◇")}</span>${this.escape(item.label)}${item.visible ? "" : " (tersembunyi)"}</button>
+        </div>
+        ${hasChildren && expanded ? `<ul>${build(item.id, depth + 1)}</ul>` : ""}
+      </li>`;
+    }).join("");
+    list.innerHTML = build(null);
+    if (empty) empty.hidden = visible.length > 0;
+    list.querySelectorAll('[data-action="toggle-node"]').forEach(button => button.addEventListener("click", () => {
+      const id = button.dataset.toggleId;
+      this.expanded.has(id) ? this.expanded.delete(id) : this.expanded.add(id);
+      this.renderTree();
+    }));
+  }
+
+  renderEditor() {
+    const form = this.root.querySelector('[data-role="editor"]');
+    if (!form) return;
+    const item = this.items.find(entry => entry.id === this.selectedId);
+    form.elements.id.value = item?.id || "";
+    form.elements.label.value = item?.label || "";
+    form.elements.href.value = item?.href || "";
+    form.elements.icon.value = item?.icon || "";
+    form.elements.visible.checked = item?.visible ?? true;
+    form.elements.expanded.checked = item?.expanded ?? false;
+    const descendants = item ? this.service.descendantIds(item.id, this.items) : new Set();
+    form.elements.parentId.innerHTML = '<option value="">Menu utama (tanpa induk)</option>' +
+      this.items.filter(entry => entry.id !== item?.id && !descendants.has(entry.id))
+        .map(entry => `<option value="${this.escape(entry.id)}">${this.escape(entry.label)}</option>`).join("");
+    form.elements.parentId.value = item?.parentId || "";
+    form.querySelectorAll("input,select,button").forEach(control => {
+      if (control.name !== "id") control.disabled = !item && control.type !== "submit";
+    });
+  }
+
+  async persist() {
+    await this.service.save(this.items);
+    this.root.querySelector('[data-role="save-state"]').textContent = "Tersimpan";
+  }
+
+  message(text) {
+    const target = this.root.querySelector('[data-role="editor-message"]');
+    if (target) target.textContent = text;
+  }
+
+  escape(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
+  }
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector(ROOT);
+    if (root) new HierarchicalMenuController(root).init().catch(error => console.error("VD-003:", error));
+  }, { once: true });
+}
