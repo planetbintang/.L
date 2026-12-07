@@ -1,0 +1,4 @@
+// 055 ccTLD: draft validation and record helpers.
+export const moduleInfo=Object.freeze({code:'055',name:'ccTLD'});
+export function validateRecord(input={}){if(!input||typeof input!=='object'||Array.isArray(input))return{valid:false,errors:['Record harus berupa objek.']};const errors=[];if(typeof input.name!=='string'||!input.name.trim())errors.push('Nama wajib diisi.');return{valid:errors.length===0,errors};}
+export function createDraft(input={}){const check=validateRecord(input);if(!check.valid)return{ok:false,errors:check.errors};return{ok:true,record:{...input,moduleCode:'055',status:'draft',createdAt:new Date().toISOString()}};}
