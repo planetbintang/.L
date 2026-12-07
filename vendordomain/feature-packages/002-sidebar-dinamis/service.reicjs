@@ -1,0 +1,21 @@
+/**
+ * Sidebar configuration API adapter.
+ * Local mode remains available when the server endpoint is not configured.
+ */
+const API_BASE = globalThis.VENDORDOMAIN_API_BASE || "";
+async function api(path, options = {}) {
+  if (!API_BASE) throw new Error("API navigation belum dikonfigurasi.");
+  const response = await fetch(new URL(path, API_BASE), {
+    ...options,
+    headers: {"Accept":"application/json","Content-Type":"application/json",...(options.headers || {})},
+    credentials:"same-origin"
+  });
+  if (!response.ok) throw new Error(`Request gagal: ${response.status}`);
+  return response.status === 204 ? null : response.json();
+}
+export function getSidebar() { return api("/api/v1/navigation/sidebar"); }
+export function saveSidebar(items) {
+  if (!Array.isArray(items)) throw new TypeError("Menu harus berupa array.");
+  return api("/api/v1/navigation/sidebar", {method:"PUT",body:JSON.stringify({items})});
+}
+export function isRemoteConfigured() { return Boolean(API_BASE); }
