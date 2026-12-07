@@ -12,6 +12,12 @@ if(stage&&!$('#apps',stage)){
 }
 const apps=$('#apps',stage),legacyFileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');
 let dynamicFileWindow=null;
+if(apps){
+ const windowRemovalObserver=new MutationObserver(()=>{
+  if(dynamicFileWindow&&!dynamicFileWindow.isConnected)dynamicFileWindow=null;
+ });
+ windowRemovalObserver.observe(apps,{childList:true});
+}
 const OWNER='planetbintang',API='https://api.github.com';
 let currentPath='Beranda',searchTerm='',pendingSearchQuery='',repoCache=null,repoBusy=false,treeCache=new Map(),windowZ=20;
 let APP_CATALOG=null,APP_BY_NAME=new Map(),APP_CATALOG_PROMISE=null;
@@ -115,7 +121,7 @@ function openApp(name){
   }
   const w=makeWindow(name,iconFor(name),appContent(name));
   dynamicFileWindow=w;
-  w.addEventListener('remove',()=>{if(dynamicFileWindow===w)dynamicFileWindow=null;});
+  // dynamicFileWindow is cleared by the close handler and the shared removal observer.
   loadRepos(w);
   return w;
 }
