@@ -26,6 +26,7 @@ test('Marketplace domain drafts are tenant-scoped, audited, and never treated as
   assert.ok(api.includes("route === 'account/domains' && req.method === 'GET'"));
   assert.ok(api.includes("route === 'account/domains' && req.method === 'POST'"));
   assert.ok(api.includes("marketplaceDomainMatch && req.method === 'PATCH'"));
+  assert.ok(api.includes("GET,POST,PUT,PATCH,DELETE,OPTIONS"));
   assert.ok(api.includes("body.notes.length > 2000"));
   assert.ok(api.includes('marketplace.domain.draft.update'));
   assert.ok(api.includes("fields: ['notes']"));
