@@ -1,0 +1,3 @@
+export const moduleInfo=Object.freeze({code:'060',name:'Business Domain'});
+export function validateRecord(x={}){const errors=[];if(!x||typeof x!=='object'||Array.isArray(x))return{valid:false,errors:['Record harus berupa objek.']};if(typeof x.name!=='string'||!x.name.trim())errors.push('Nama domain wajib diisi.');return{valid:!errors.length,errors};}
+export function createDraft(x={}){const v=validateRecord(x);return v.valid?{ok:true,record:{...x,moduleCode:'060',status:'draft',createdAt:new Date().toISOString()}}:{ok:false,errors:v.errors};}
