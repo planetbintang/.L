@@ -1,0 +1,4 @@
+REIC-WORKFLOW/1
+name: TLD Center
+steps: capture_and_validate, review_source_and_eligibility, approve_authorized_external_action, persist_tenant_draft_and_audit, verify_real_provider_response
+guards: deny-by-default, tenant-isolation, idempotency
