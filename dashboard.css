@@ -892,3 +892,17 @@ body:has(.dashboard-sidebar) .shell{padding-left:78px}
   .common-site-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .repo-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* PLANETBINTANG CARD SYSTEM — unified square geometry */
+:root{--card-radius:2px;--card-border:#c9d8e8;--card-accent:#0981D1;--card-shadow:0 5px 18px rgba(10,55,95,.055)}
+.panel,.metric-card,.repo-card,.repo-glyph,.visibility-badge,.root-chip,.sync-chip,.toolbar,.search-box,.select-wrap select,.text-button,.repo-action,.app-tag,.root-details,.logo-outline{border-radius:var(--card-radius)!important}
+.panel,.metric-card,.repo-card{border-color:var(--card-border)}
+.metric-card,.repo-card{box-shadow:var(--card-shadow)}
+.repo-card:hover{border-color:var(--card-accent);transform:translateY(-2px);box-shadow:0 9px 24px rgba(9,129,209,.10)}
+.repo-head,.repo-details,.repo-actions{min-width:0}
+.repo-action.primary{background:#0981D1;border-color:#0981D1}
+.repo-action.primary:hover,.repo-action:hover{background:#eaf5fc;color:#075f9b;border-color:#0981D1}
+:where(.panel,.metric-card,.repo-card,.toolbar,.search-box,.repo-action):focus-within{outline-color:#0981D1}
+@media(max-width:700px){.repo-grid{grid-template-columns:minmax(0,1fr);gap:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.repo-head{padding:14px}.repo-details{padding:12px 14px}.repo-actions{padding:0 14px 14px;flex-wrap:wrap}}
+
