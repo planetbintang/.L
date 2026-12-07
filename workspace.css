@@ -65,3 +65,18 @@
 @media(prefers-reduced-motion:reduce){.workspace-panel,.workspace-toast{animation:none;transition:none}}
 
 .fm-open-link[hidden]{display:none!important}
+
+
+/* PLANETBINTANG CARD SYSTEM — consistent across workspace modules */
+:root{--card-radius:2px;--card-border:#c9d8e8;--card-blue:#0981D1;--card-shadow:0 5px 18px rgba(10,55,95,.055)}
+.workspace-section,.workspace-identity,.workspace-nav button,.local-badge,.workspace-kpis article,.analytics-kpis article,.workspace-create-form,.workspace-primary,.workspace-secondary,.kanban-column,.task-card,.issue-workspace,.issue-filters,.issue-row,.issue-detail,.analytics-card,.account-form,.ai-tools,.ai-history-wrap,.workspace-empty{border-radius:var(--card-radius)!important}
+.workspace-section,.workspace-kpis article,.analytics-kpis article,.kanban-column,.task-card,.issue-workspace,.issue-row,.issue-detail{border-color:var(--card-border)}
+.workspace-section{box-shadow:var(--card-shadow)}
+.workspace-kpis article,.analytics-kpis article{background:#f4f9fe}
+.workspace-primary,.workspace-nav button[aria-selected=true]{background:var(--card-blue);border-color:var(--card-blue)}
+.workspace-secondary{border-color:#b8d4e8;color:#075f9b}
+.task-card{box-shadow:0 2px 7px rgba(10,55,95,.045)}
+.task-card:hover,.issue-row:hover{border-color:var(--card-blue)}
+.workspace-identity{background:#f4f9fe}
+@media(max-width:680px){.workspace-kpis,.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kanban-board{grid-template-columns:minmax(0,1fr)}.issue-workspace{grid-template-columns:minmax(0,1fr)}.issue-filters,.issue-list-pane{border-right:0;border-bottom:1px solid var(--card-border)}}
+
