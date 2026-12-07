@@ -1,0 +1,68 @@
+(function () {
+  "use strict";
+  const root = document.querySelector(".vd-notifications");
+  if (!root || !window.VDNotificationService) return;
+  const service = window.VDNotificationService;
+  const list = root.querySelector('[data-role="list"]');
+  const summary = root.querySelector('[data-role="summary"]');
+  const empty = root.querySelector('[data-role="empty"]');
+  const search = root.querySelector("#vd-notification-search");
+  const status = root.querySelector("#vd-notification-filter");
+  const category = root.querySelector("#vd-notification-category");
+  let items = service.load();
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function persist() { service.save(items); }
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase();
+    const filtered = items.filter(item => {
+      const matchesStatus = status.value === "all" || (status.value === "unread" ? !item.read : item.read);
+      const matchesCategory = category.value === "all" || item.category === category.value;
+      const haystack = [item.title, item.message, item.category].join(" ").toLocaleLowerCase();
+      return matchesStatus && matchesCategory && haystack.includes(q);
+    }).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    list.replaceChildren();
+    filtered.forEach(item => {
+      const li = element("li", "vd-notification" + (item.read ? " is-read" : " is-unread"));
+      const top = element("div", "vd-notification__top");
+      top.append(element("span", "vd-notification__category", item.category));
+      top.append(element("time", "vd-notification__time", new Date(item.createdAt).toLocaleString()));
+      const title = element("h2", "vd-notification__title", item.title);
+      const message = element("p", "vd-notification__message", item.message);
+      const actions = element("div", "vd-notification__actions");
+      const readButton = element("button", "", item.read ? "Tandai belum dibaca" : "Tandai dibaca");
+      readButton.type = "button";
+      readButton.addEventListener("click", () => {
+        items = items.map(x => x.id === item.id ? {...x, read: !x.read} : x);
+        persist(); render();
+      });
+      const deleteButton = element("button", "vd-button--quiet", "Hapus");
+      deleteButton.type = "button";
+      deleteButton.addEventListener("click", () => {
+        items = items.filter(x => x.id !== item.id);
+        persist(); render();
+      });
+      actions.append(readButton, deleteButton);
+      li.append(top, title, message, actions);
+      list.append(li);
+    });
+    const unread = items.filter(x => !x.read).length;
+    summary.textContent = filtered.length + " notifikasi ditampilkan · " + unread + " belum dibaca";
+    empty.hidden = filtered.length !== 0;
+  }
+  root.addEventListener("click", event => {
+    const action = event.target.closest("[data-action]")?.dataset.action;
+    if (action === "mark-all-read") {
+      items = items.map(x => ({...x, read: true})); persist(); render();
+    } else if (action === "clear-read") {
+      items = items.filter(x => !x.read); persist(); render();
+    }
+  });
+  [search, status, category].forEach(control => control.addEventListener("input", render));
+  render();
+})();
