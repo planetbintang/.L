@@ -6,3 +6,10 @@ entry: "../../pages/006-widget-statistik.html"
 controller: controller.reicjs
 service: service.reicjs
 schema: schema.reicdb
+capabilities:
+ - tenant-overview
+ - activity-timeline
+ - activity-period-filter
+ - csv-export
+ - local-display-preferences
+data_policy: "API-backed only; no synthetic production metrics"
