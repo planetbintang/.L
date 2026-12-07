@@ -1,0 +1,18 @@
+table vendor_metrics_snapshot {
+  id          varchar(120) primary key;
+  source      varchar(80) not null;
+  captured_at timestamp not null;
+  domains     bigint nullable;
+  hosting     bigint nullable;
+  requests    bigint nullable;
+  incidents   bigint nullable;
+}
+table vendor_metric_points {
+  id          varchar(120) primary key;
+  snapshot_id varchar(120) not null references vendor_metrics_snapshot(id);
+  label       varchar(24) not null;
+  value       decimal(18,2) nullable;
+  sequence    integer not null;
+}
+index vendor_metrics_captured_idx on vendor_metrics_snapshot(captured_at desc);
+index vendor_points_snapshot_idx on vendor_metric_points(snapshot_id, sequence);
