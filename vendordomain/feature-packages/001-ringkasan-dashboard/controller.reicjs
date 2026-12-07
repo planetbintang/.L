@@ -1,0 +1,81 @@
+const KEY = "vendordomain.feature.001.notes";
+const metrics = [
+  { label: "Domain terdaftar", value: "—", hint: "Hubungkan registrar untuk data langsung" },
+  { label: "Layanan hosting", value: "—", hint: "Menunggu koneksi backend" },
+  { label: "Zona DNS", value: "—", hint: "Belum disinkronkan" },
+  { label: "Tagihan terbuka", value: "—", hint: "Data keuangan belum terhubung" }
+];
+const services = [
+  ["Dashboard lokal", "Aktif", "ok"],
+  ["API VendorDomain", "Belum dikonfigurasi", "pending"],
+  ["Registrar / DNS provider", "Belum terhubung", "pending"],
+  ["Payment gateway", "Belum terhubung", "pending"]
+];
+const activities = [
+  "Ruang ringkasan dashboard dimuat",
+  "Pemeriksaan konfigurasi integrasi dijalankan",
+  "Menunggu sinkronisasi data layanan"
+];
+const $ = (selector) => document.querySelector(selector);
+const safeRead = () => {
+  try { const value = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(value) ? value : []; }
+  catch { return []; }
+};
+const safeWrite = (items) => localStorage.setItem(KEY, JSON.stringify(items.slice(0, 50)));
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[char]));
+function renderMetrics() {
+  $("#vd-metrics").innerHTML = metrics.map((item) => `
+    <article class="vd-metric"><span>${escapeHTML(item.label)}</span>
+    <strong>${escapeHTML(item.value)}</strong><small>${escapeHTML(item.hint)}</small></article>`).join("");
+}
+function renderServices() {
+  $("#vd-service-status").innerHTML = services.map(([name, status, kind]) => `
+    <div class="vd-status"><span>${escapeHTML(name)}</span>
+    <b class="vd-status__${kind}">${escapeHTML(status)}</b></div>`).join("");
+}
+function renderActivity() {
+  $("#vd-activity").innerHTML = activities.map((item) => `<li>${escapeHTML(item)}</li>`).join("");
+}
+function renderNotes() {
+  $("#vd-notes").innerHTML = safeRead().map((note, index) =>
+    `<li><span>${escapeHTML(note.text)}</span><button type="button" data-delete="${index}" aria-label="Hapus catatan">Hapus</button></li>`
+  ).join("");
+}
+function addNote(event) {
+  event.preventDefault();
+  const input = $("#vd-note");
+  const text = input.value.trim();
+  if (!text) return;
+  const notes = safeRead();
+  notes.unshift({ text, createdAt: new Date().toISOString() });
+  safeWrite(notes);
+  input.value = "";
+  renderNotes();
+}
+function deleteNote(index) {
+  const notes = safeRead();
+  if (!Number.isInteger(index) || index < 0 || index >= notes.length) return;
+  notes.splice(index, 1);
+  safeWrite(notes);
+  renderNotes();
+}
+function refresh() {
+  renderMetrics();
+  renderServices();
+  renderActivity();
+  renderNotes();
+  document.dispatchEvent(new CustomEvent("vendordomain:feature-ready", { detail: { feature: "001" } }));
+}
+document.addEventListener("submit", (event) => {
+  if (event.target?.id === "vd-note-form") addNote(event);
+});
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-delete], [data-action='refresh']");
+  if (!target) return;
+  if (target.hasAttribute("data-delete")) deleteNote(Number(target.dataset.delete));
+  if (target.dataset.action === "refresh") refresh();
+});
+refresh();
+export { refresh, renderNotes, safeRead };
