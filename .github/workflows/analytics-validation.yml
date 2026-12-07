@@ -1,0 +1,45 @@
+name: VendorDomain Analytics Validation
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "vendordomain/advanced-center/**"
+      - ".github/workflows/analytics-validation.yml"
+  pull_request:
+    branches: [io]
+    paths:
+      - "vendordomain/advanced-center/**"
+      - ".github/workflows/analytics-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analytics-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check --input-type=commonjs < vendordomain/advanced-center/analytics-runtime.reicjs
+          node --check --input-type=commonjs < vendordomain/advanced-center/github-monitor.reicjs
+      - name: Validate Analytics Center integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s vendordomain/advanced-center/analytics-center/index.html
+          grep -q 'id="githubMonitor"' vendordomain/advanced-center/analytics-center/index.html
+          grep -q 'github-monitor.reicjs' vendordomain/advanced-center/analytics-center/index.html
+          grep -q 'gh-workflows' vendordomain/advanced-center/analytics-center/index.html
+          echo "Analytics Center and GitHub monitor integration verified."
