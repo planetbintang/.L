@@ -6,3 +6,13 @@ entry: "../../pages/007-kartu-status-layanan.html"
 controller: controller.reicjs
 service: service.reicjs
 schema: schema.reicdb
+capabilities:
+ - domain-and-subdomain-status
+ - dns-and-nameserver-status
+ - ssl-certificate-expiry
+ - hosting-and-vps-status
+ - server-and-reicdb-status
+ - api-gateway-and-runtime-status
+ - status-history
+ - csv-export
+data_policy: "Only authenticated tenant-scoped API status; unknown when unavailable"
