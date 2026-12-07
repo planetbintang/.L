@@ -1,0 +1,23 @@
+# VendorDomain — Widget Statistik
+# Feature ID: VDOM-006
+version: 1.0.0
+entry: layout.reic
+controller: controller.reicjs
+service: service.reicjs
+styles: screen.reicss
+tokens: tokens.reicss
+schema: schema.reicdb
+seed: seed.reicdb
+manifest: manifest.reicg
+tests: tests.reicg
+capabilities:
+  - metric-cards
+  - period-filter
+  - trend-visualization
+  - accessible-data-summary
+  - local-preview-data
+  - optional-same-origin-api
+data_policy:
+  - demo-data-is-labelled
+  - no-fabricated-provider-metrics
+  - missing-values-render-as-unavailable
