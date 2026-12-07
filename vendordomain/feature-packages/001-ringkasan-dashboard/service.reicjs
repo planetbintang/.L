@@ -1,0 +1,28 @@
+/**
+ * Feature 001 service boundary.
+ * Browser-side dashboard never stores provider secrets.
+ */
+const API_BASE = globalThis.VENDORDOMAIN_API_BASE || "";
+async function request(path, options = {}) {
+  if (!API_BASE) throw new Error("VendorDomain API belum dikonfigurasi.");
+  const response = await fetch(new URL(path, API_BASE), {
+    ...options,
+    headers: { "Accept": "application/json", ...(options.headers || {}) },
+    credentials: "same-origin"
+  });
+  if (!response.ok) throw new Error(`API gagal: ${response.status}`);
+  return response.status === 204 ? null : response.json();
+}
+export async function getOverview() {
+  return request("/api/v1/dashboard/overview");
+}
+export async function getHealth() {
+  return request("/api/v1/system/health");
+}
+export async function getRecentActivity(limit = 10) {
+  const safeLimit = Math.min(50, Math.max(1, Number(limit) || 10));
+  return request(`/api/v1/audit/recent?limit=${safeLimit}`);
+}
+export function isConfigured() {
+  return Boolean(API_BASE);
+}
