@@ -1,0 +1,3 @@
+// 053: provider boundary; live actions remain disabled until verified.
+export const adapterStatus=Object.freeze({mode:'manual-or-backend-required',live:false});
+export function buildRequest(record){if(!record||record.moduleCode!=='053')throw new TypeError('Module code tidak cocok.');return{moduleCode:'053',payload:record,requiresApproval:true,idempotencyKey:record.idempotencyKey||null};}
