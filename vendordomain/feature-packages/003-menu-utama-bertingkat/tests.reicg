@@ -1,0 +1,65 @@
+REICG-TESTS 1.0
+SUITE: VD-003 hierarchical menu
+
+CASE 001: default seed contains root and child entries
+EXPECT: domains has children domain-list and dns
+
+CASE 002: menu item label is required
+INPUT: empty label
+EXPECT: validation fails
+
+CASE 003: unsafe destination rejected
+INPUT: javascript:alert(1)
+EXPECT: validation fails
+
+CASE 004: relative destination accepted
+INPUT: /vendordomain/domains/
+EXPECT: validation succeeds
+
+CASE 005: HTTPS destination accepted
+INPUT: https://example.com/help
+EXPECT: validation succeeds
+
+CASE 006: self-parent relationship rejected
+INPUT: item.parentId = item.id
+EXPECT: validation fails
+
+CASE 007: descendant cannot become parent
+INPUT: move parent under its child
+EXPECT: validation fails due to cycle
+
+CASE 008: maximum depth enforced
+INPUT: create fifth nested level
+EXPECT: validation fails
+
+CASE 009: delete parent preserves children
+INPUT: delete parent with child records
+EXPECT: children are reparented to deleted item's parent
+
+CASE 010: visibility filter
+INPUT: filter hidden
+EXPECT: only hidden matches and their ancestor path are rendered
+
+CASE 011: search nested menu
+INPUT: search "DNS"
+EXPECT: DNS entry and its ancestor path remain visible
+
+CASE 012: restore defaults
+INPUT: confirm restore action
+EXPECT: seed structure replaces local configuration
+
+CASE 013: local persistence
+INPUT: save a changed label and reload
+EXPECT: saved label is restored from localStorage
+
+CASE 014: editor parent choices
+INPUT: select a node
+EXPECT: current node and descendants are excluded from parent choices
+
+CASE 015: responsive workspace
+INPUT: viewport width below 760px
+EXPECT: tree and editor stack vertically
+
+EXECUTION NOTE:
+These are acceptance cases for the feature package. Run them in the project's
+REIC test runner or browser test harness before production release.
