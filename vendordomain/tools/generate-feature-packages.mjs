@@ -30,11 +30,11 @@ function make(f, p, kind) {
     marker+"Purpose: "+f.function+close,
     marker+"Entity: "+p[0]+close,
     marker+"Feature-specific package generated from features/index.json"+close,
-    "feature_code: "+f.code,
-    "feature_name: "+q(f.name),
-    "feature_slug: "+q(f.slug),
-    "module: "+q(f.module),
-    "description: "+q(f.description)
+    marker+"feature_code: "+f.code+close,
+    marker+"feature_name: "+q(f.name)+close,
+    marker+"feature_slug: "+q(f.slug)+close,
+    marker+"module: "+q(f.module)+close,
+    marker+"description: "+q(f.description)+close
   ];
   let body = [];
   if (kind==="index.reic") body = ["REIC/1.0","RUNTIME browser-local-first","LAYOUT feature-workspace","VIEW summary + editor + filters + records + audit","SECURITY deny-by-default","TENANT current-session","ACTION saveRecord","ACTION resetForm","ACTION exportData","STATE loading|ready|saving|error","EMPTY_STATE Buat data pertama","ERROR_STATE Tampilkan pesan aman","ACCESS viewer=read;operator=write;admin=manage","PROVIDER_ACTIONS approval-gated"];
