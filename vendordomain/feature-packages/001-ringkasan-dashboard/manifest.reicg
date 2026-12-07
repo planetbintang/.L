@@ -1,0 +1,18 @@
+feature: "001"
+name: "Ringkasan Dashboard"
+module: "Dashboard dan navigasi"
+version: "1.0.0"
+entry: "index.reic"
+controller: "controller.reicjs"
+service: "service.reicjs"
+styles:
+  - "screen.reicss"
+  - "tokens.reicss"
+data:
+  schema: "schema.reicdb"
+  seed: "seed.reicdb"
+permissions:
+  - "dashboard.read"
+  - "dashboard.note.write"
+provider_access: "disabled_until_server_configuration"
+healthcheck: "local-render"
