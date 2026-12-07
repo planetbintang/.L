@@ -1,0 +1,11 @@
+{
+  "feature": "001",
+  "name": "Ringkasan Dashboard",
+  "route": "/vendordomain/dashboard/overview",
+  "mount": "#vd-feature-001",
+  "regions": ["header", "metrics", "service-status", "activity", "notes"],
+  "actions": ["refresh", "create-note", "delete-note"],
+  "permissions": ["dashboard.read", "dashboard.note.write"],
+  "responsive": true,
+  "theme": {"accent":"#0981D1","surface":"#FFFFFF","text":"#183247","radius":"2px"}
+}
