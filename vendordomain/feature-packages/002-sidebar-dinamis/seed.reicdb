@@ -1,0 +1,12 @@
+{
+ "schema":"vendordomain.feature.002.seed","version":1,
+ "records":[
+  {"id":"dashboard","label":"Dashboard","href":"../dashboard/","group_name":"Dashboard","position":1,"visible":true},
+  {"id":"domains","label":"Domain Center","href":"../domains/","group_name":"Domain","position":2,"visible":true},
+  {"id":"dns","label":"DNS Manager","href":"../dns-management/","group_name":"Domain","position":3,"visible":true},
+  {"id":"hosting","label":"Hosting Manager","href":"../hosting/","group_name":"Hosting","position":4,"visible":true},
+  {"id":"billing","label":"Billing & Payment","href":"../billing-payment/","group_name":"Operasional","position":5,"visible":true},
+  {"id":"settings","label":"System Settings","href":"../system/","group_name":"Pengaturan","position":6,"visible":true}
+ ],
+ "note":"Seed defaults only; tenant-specific persistence requires authenticated backend."
+}
