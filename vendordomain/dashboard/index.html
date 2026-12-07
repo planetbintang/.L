@@ -94,6 +94,70 @@ html,body{background:#edf4fc;color:#102747}
   #suiteworkspace>section.panel{min-height:72vh}
   #suiteFrame{width:100%;height:72vh!important;min-height:520px!important}
 }
+
+/* 2026-12-08: transparent floating navigation; full-width dashboard canvas */
+.app{display:block!important;min-height:100vh}
+.sidebar{
+ position:fixed!important;z-index:20!important;top:76px!important;left:14px!important;right:14px!important;
+ width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;padding:0!important;background:transparent!important;
+ color:var(--ink)!important;pointer-events:none!important;box-shadow:none!important
+}
+.sidebar .brand,.sidebar .nav-caption,.sidebar>.navbtn,.sidebar .sidebar-foot{display:none!important}
+#moduleList{
+ display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;
+ width:100%!important;overflow-x:auto!important;overflow-y:visible!important;
+ padding:3px 2px 8px!important;background:transparent!important;
+ scrollbar-width:thin;scrollbar-color:#9bb9d6 transparent;pointer-events:auto!important
+}
+#moduleList .module{position:relative!important;flex:0 0 auto!important;background:transparent!important;border:0!important}
+#moduleList .module-head{
+ display:flex!important;align-items:center!important;gap:0!important;width:auto!important;min-height:34px!important;
+ padding:7px 10px!important;border:0!important;border-radius:4px!important;
+ background:transparent!important;color:#16436e!important;
+ font-size:11px!important;font-weight:750!important;white-space:nowrap!important;
+ box-shadow:none!important
+}
+#moduleList .module-head:hover,#moduleList .module.open>.module-head{
+ color:#0877e8!important;background:#ffffffd9!important;box-shadow:0 2px 12px #174b7a12!important
+}
+#moduleList .module-head .modno,#moduleList .module-head .count,
+#moduleList .module-head .arrow,#moduleList>.navbtn .ico,
+#moduleList>.navbtn .count{display:none!important}
+#moduleList>.navbtn{
+ flex:0 0 auto!important;width:auto!important;min-height:34px!important;
+ padding:7px 10px!important;margin:0!important;border:0!important;border-radius:4px!important;
+ background:transparent!important;color:#16436e!important;font-size:11px!important;
+ font-weight:750!important;white-space:nowrap!important;box-shadow:none!important
+}
+#moduleList>.navbtn:hover,#moduleList>.navbtn.active{
+ color:#0877e8!important;background:#ffffffd9!important;box-shadow:0 2px 12px #174b7a12!important
+}
+#moduleList .subnav{
+ display:none;position:absolute!important;top:100%!important;left:0!important;z-index:30!important;
+ min-width:230px!important;max-width:min(340px,85vw)!important;max-height:65vh!important;
+ overflow:auto!important;padding:7px!important;background:#fff!important;
+ border:1px solid #dce8f5!important;border-radius:5px!important;
+ box-shadow:0 12px 32px #12365b20!important
+}
+#moduleList .module.open .subnav{display:grid!important}
+#moduleList .subnav button{
+ color:#294866!important;border-left:2px solid transparent!important;
+ padding:8px 9px!important;background:transparent!important;font-size:10px!important
+}
+#moduleList .subnav button:hover,#moduleList .subnav button.selected{
+ color:#0877e8!important;background:#edf6ff!important;border-color:#0877e8!important
+}
+.main{width:100%!important;min-width:0!important;margin:0!important}
+.topbar{width:100%!important}
+.content{width:100%!important;max-width:none!important;margin:0!important;padding:18px clamp(14px,2vw,28px) 42px!important}
+@media(max-width:760px){
+ .sidebar{top:62px!important;left:8px!important;right:8px!important}
+ #moduleList{gap:2px!important;padding:2px 0 6px!important}
+ #moduleList .module-head,#moduleList>.navbtn{min-height:32px!important;padding:6px 8px!important;font-size:10px!important}
+ .content{padding:14px 11px 30px!important}
+}
+
 </style><link rel="stylesheet" href="../../vmdesktopreic/planetbintang-system-core.reicss?v=1.0.0">  <link rel="stylesheet" href="../../planetbintang-rounded-1px.css?v=20261120-radius-1px">
 </head>
 <body>
