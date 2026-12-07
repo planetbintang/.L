@@ -222,7 +222,7 @@ export default async function handler(req, res) {
     if (route === 'account/domains' && req.method === 'POST') {
       requireRole(auth);
       const body = await readBody(req);
-      const domain = String(body.domain || '').trim().toLowerCase().replace(/\\.$/, '');
+      const domain = String(body.domain || '').trim().toLowerCase().replace(/\.$/, '');
       const validDomain = domain.length <= 253 && domain.split('.').length >= 2 &&
         domain.split('.').every(label => label.length >= 1 && label.length <= 63 &&
           /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label));
@@ -242,7 +242,7 @@ export default async function handler(req, res) {
       await audit(client, auth, 'marketplace.domain.draft.create', 'marketplace_domain_request', row.id, { domain });
       return json(res, 201, { domain: row, providerMode: 'draft', message: 'Draft domain tersimpan. Belum ada pembelian atau registrasi.' });
     }
-    const marketplaceDomainMatch = route.match(/^account\\/domains\\/([0-9a-f-]{36})$/i);
+    const marketplaceDomainMatch = route.match(/^account\/domains\/([0-9a-f-]{36})$/i);
     if (marketplaceDomainMatch && req.method === 'DELETE') {
       requireRole(auth);
       const row = (await client.query(
