@@ -248,6 +248,27 @@ export default async function handler(req, res) {
       return json(res, 201, { domain: row, providerMode: 'draft', message: 'Draft domain tersimpan. Belum ada pembelian atau registrasi.' });
     }
     const marketplaceDomainMatch = route.match(/^account\/domains\/([0-9a-f-]{36})$/i);
+    if (marketplaceDomainMatch && req.method === 'PATCH') {
+      requireRole(auth);
+      const body = await readBody(req);
+      if (body.notes !== undefined && (typeof body.notes !== 'string' || body.notes.length > 2000)) {
+        return json(res, 400, { error: 'Catatan domain harus berupa teks maksimal 2.000 karakter.' });
+      }
+      if (body.notes === undefined) return json(res, 400, { error: 'Tidak ada kolom draft yang diperbarui.' });
+      const row = await transaction(db, async (tx) => {
+        const updated = (await tx.query(
+          'UPDATE marketplace_domain_requests SET notes=$1,updated_at=now() WHERE id=$2 AND tenant_id=$3 AND status<>\'cancelled\' RETURNING id,domain_name AS domain,status,request_type AS "requestType",source,notes,created_at AS "createdAt",updated_at AS "updatedAt"',
+          [body.notes.trim(), marketplaceDomainMatch[1], auth.tenant_id]
+        )).rows[0];
+        if (!updated) return null;
+        await writeFileRecord(tx, auth, 'hosting/accounts/domains/' + auth.tenant_id + '/' + updated.id + '.reic', updated.id + '.reic',
+          JSON.stringify({ schema: 'PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1', ...updated, tenantId: auth.tenant_id, providerMode: 'draft' }, null, 2));
+        await audit(tx, auth, 'marketplace.domain.draft.update', 'marketplace_domain_request', updated.id, { fields: ['notes'] });
+        return updated;
+      });
+      if (!row) return json(res, 404, { error: 'Draft domain tidak ditemukan.' });
+      return json(res, 200, { domain: row, providerMode: 'draft', message: 'Catatan draft diperbarui; tidak ada operasi registrar.' });
+    }
     if (marketplaceDomainMatch && req.method === 'DELETE') {
       requireRole(auth);
       const row = (await client.query(
