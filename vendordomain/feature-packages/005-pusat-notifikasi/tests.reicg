@@ -1,0 +1,23 @@
+suite "VendorDomain Feature 005 - Pusat Notifikasi" {
+  test "normalisasi menerima notifikasi valid" {
+    expect normalize({id:"a",title:"Info",message:"Pesan",category:"system",createdAt:"2026-12-07T00:00:00Z",read:false}).toBeValid();
+  }
+  test "normalisasi menolak ID atau judul kosong" {
+    expect normalize({id:"",title:"",createdAt:"2026-12-07T00:00:00Z"}).toBeNull();
+  }
+  test "kategori tidak dikenal menjadi system" {
+    expect normalize({id:"b",title:"Info",category:"unknown",createdAt:"2026-12-07T00:00:00Z"}).category.toEqual("system");
+  }
+  test "pesan pengguna dirender sebagai teks, bukan HTML" {
+    expect renderMessage("<img src=x onerror=alert(1)>").toUseTextContent();
+  }
+  test "tandai semua dibaca mempertahankan jumlah item" {
+    expect markAllRead([{id:"a",read:false},{id:"b",read:true}])).toHaveLength(2);
+  }
+  test "hapus yang dibaca hanya menghapus item read" {
+    expect clearRead([{id:"a",read:true},{id:"b",read:false}])).toEqual([{id:"b",read:false}]);
+  }
+  test "API eksternal ditolak" {
+    expect fetchRemote("https://example.invalid/notifications").toReject();
+  }
+}
