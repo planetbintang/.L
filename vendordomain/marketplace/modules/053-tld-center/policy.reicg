@@ -1,0 +1,5 @@
+REIC-POLICY/1
+module: 053
+owner: PLANETBINTANG
+roles: owner, admin, operator, viewer
+rules: viewer_read_only; authenticated_role_required_for_write; provider_action_disabled_until_verified_adapter_and_approval; secrets_server_side_only; audit_mutations
