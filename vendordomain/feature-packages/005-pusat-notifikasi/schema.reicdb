@@ -1,0 +1,13 @@
+table notifications {
+  id           varchar(120) primary key;
+  title        varchar(180) not null;
+  message      varchar(2000) not null default "";
+  category     enum("system","service","activity","security") not null;
+  created_at   timestamp not null;
+  is_read      boolean not null default false;
+  source       varchar(120) nullable;
+  metadata     json nullable;
+}
+index notifications_created_at_idx on notifications(created_at desc);
+index notifications_unread_idx on notifications(is_read, created_at desc);
+index notifications_category_idx on notifications(category, created_at desc);
