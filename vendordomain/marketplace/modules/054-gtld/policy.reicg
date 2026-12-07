@@ -1,0 +1,5 @@
+REIC-POLICY/1
+module: 054
+owner: PLANETBINTANG
+roles: owner, admin, operator, viewer
+rules: public_tld_metadata_read; viewer_read_only; authenticated_role_required_for_shortlist_write; tenant_isolation_required; registry_data_source_must_be_attributed; rdap_record_is_not_purchase_availability; registrar_price_and_registration_disabled_without_verified_provider; payment_requires_server_side_gateway_and_audit; secrets_server_side_only; audit_mutations
