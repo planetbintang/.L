@@ -4,7 +4,7 @@
   "code": "006",
   "slug": "widget-statistik",
   "name": "Widget Statistik",
-  "description": "Widget Statistik merupakan fitur dashboard dan navigasi pada VendorDomain.",
+  "description": "Widget statistik tenant dengan grafik aktivitas, status sumber data, filter periode, dan ekspor CSV.",
   "route": "/vendordomain/pages/006-widget-statistik.html",
   "files": [
     "index.reic",
@@ -20,5 +20,6 @@
   ],
   "active": true,
   "tenantScoped": true,
-  "providerMode": "draft"
+  "providerMode": "read-only-api",
+  "dataPolicy": "no-synthetic-metrics"
 }
