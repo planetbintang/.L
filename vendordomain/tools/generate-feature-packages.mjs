@@ -22,12 +22,14 @@ function profile(f) {
   return [f.name,["name","reference","category","status","owner","createdAt","updatedAt"],["validateInput","createRecord","updateRecord","filterRecords","exportReport"]];
 }
 function make(f, p, kind) {
+  const marker = kind.endsWith("reicjs") ? "// " : (kind.endsWith("reicss") ? "/* " : "# ");
+  const close = kind.endsWith("reicss") ? " */" : "";
   const common = [
-    "# FEATURE "+f.code+" "+f.name,
-    "# Module: "+f.module,
-    "# Purpose: "+f.function,
-    "# Entity: "+p[0],
-    "# Feature-specific package; generated from features/index.json",
+    marker+"FEATURE "+f.code+" "+f.name+close,
+    marker+"Module: "+f.module+close,
+    marker+"Purpose: "+f.function+close,
+    marker+"Entity: "+p[0]+close,
+    marker+"Feature-specific package generated from features/index.json"+close,
     "feature_code: "+f.code,
     "feature_name: "+q(f.name),
     "feature_slug: "+q(f.slug),
@@ -59,7 +61,9 @@ function make(f, p, kind) {
   if (kind==="tests.reicg") body = ["suite: feature-"+f.code,"test.registry: feature metadata tersedia","test.ui: heading memakai nama fitur","test.ui: form memakai field khusus","test.ui: empty state tersedia","test.validation: field kosong ditolak","test.storage: draft lokal tersimpan","test.storage: tenant scope diterapkan","test.export: JSON valid","test.access: viewer read-only","test.provider: operasi eksternal terkunci","assert: featureCode == "+q(f.code),"assert: entity == "+q(p[0]),"manual: mobile viewport","manual: desktop viewport","manual: keyboard navigation"];
   const out = common.concat(body);
   let i=0;
-  while(out.length<150){ i++; out.push("# "+f.code+" "+kind+" contract detail "+String(i).padStart(3,"0")+" — review, validation, access policy and operational boundary."); }
+  const notePrefix = kind.endsWith("reicjs") ? "// " : (kind.endsWith("reicss") ? "/* " : "# ");
+  const noteSuffix = kind.endsWith("reicss") ? " */" : "";
+  while(out.length<150){ i++; out.push(notePrefix+f.code+" "+kind+" contract detail "+String(i).padStart(3,"0")+" — review, validation, access policy and operational boundary."+noteSuffix); }
   return out.slice(0,150).join("\n")+"\n";
 }
 const kinds=["index.reic","layout.reic","controller.reicjs","service.reicjs","screen.reicss","tokens.reicss","schema.reicdb","seed.reicdb","manifest.reicg","tests.reicg"];
