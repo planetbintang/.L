@@ -1,9 +1,17 @@
 suite: "006-widget-statistik"
 cases:
- - unique system code and slug
- - active page route resolves
- - required resource name validation
- - secret and private-key rejection
- - tenant isolation on server operations
- - export excludes credentials
- - provider operations require adapter and approval
+ - module id, code, slug, and route are unique
+ - period accepts only 7, 30, and 90 days
+ - negative and non-integer counts are normalized to null
+ - missing count fields remain unavailable and are not replaced with zero
+ - activity rows require a parseable timestamp
+ - activity period filter excludes records outside the selected range
+ - API requests use the configured base URL and bearer session
+ - health request does not send the account bearer token
+ - failed API responses expose a safe error message
+ - CSV export contains only tenant API values
+ - CSV escaping handles commas, quotes, and line breaks
+ - API tokens and credentials never enter exported content
+ - preferences remain local to the current browser
+ - no synthetic production metrics are rendered
+ - keyboard focus and reduced-motion preferences are respected
