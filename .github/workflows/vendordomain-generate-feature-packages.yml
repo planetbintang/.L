@@ -1,5 +1,10 @@
 name: Generate VendorDomain feature packages
 on:
+  push:
+    branches: [io]
+    paths:
+      - 'vendordomain/tools/generate-feature-packages.mjs'
+      - '.github/workflows/vendordomain-generate-feature-packages.yml'
   workflow_dispatch:
     inputs:
       confirm:
@@ -21,6 +26,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate generator syntax
+        run: node --check vendordomain/tools/generate-feature-packages.mjs
       - name: Generate packages
         run: node vendordomain/tools/generate-feature-packages.mjs
       - name: Verify totals
@@ -32,6 +39,8 @@ jobs:
           if(r.generatedFiles!==r.registryFeatureCount*10) throw new Error('File count mismatch');
           if(r.generatedLines!==r.registryFeatureCount*1500) throw new Error('Line count mismatch');
           console.log(r);
+          import { execFileSync } from 'node:child_process';
+          execFileSync('bash',['-lc',"find vendordomain/feature-packages -name '*.reicjs' -print0 | xargs -0 -n1 node --check"],{stdio:'inherit'});
           NODE
       - name: Commit generated packages
         run: |
