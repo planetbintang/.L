@@ -1,2 +1,12 @@
-export const system008=Object.freeze({id:8,code:"008",slug:"grafik-trafik-domain",name:"Grafik Trafik Domain"});
-export function validate008(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}
+export const system008=Object.freeze({id:8,code:"008",slug:"grafik-trafik-domain",name:"Grafik Trafik Domain",endpoint:"GET /api/analytics/traffic"});
+const FIELDS=["visits","requests","bytesIn","bytesOut","errors4xx","errors5xx"];
+export function normalizeTrafficPayload(payload={}){
+ if(!Array.isArray(payload.series))throw new Error("Respons analitik wajib memiliki series[].");
+ const series=payload.series.filter(x=>x&&typeof x.date==="string").map(x=>{const row={date:x.date};for(const key of FIELDS){const value=Number(x[key]??0);if(!Number.isFinite(value)||value<0)throw new Error("Nilai metrik tidak valid: "+key);row[key]=value}return row}).sort((a,b)=>a.date.localeCompare(b.date));
+ const totals={};for(const key of FIELDS){const value=Number(payload.totals?.[key]??0);if(!Number.isFinite(value)||value<0)throw new Error("Total metrik tidak valid: "+key);totals[key]=value}
+ const statusCodes={};for(const [code,value] of Object.entries(payload.statusCodes||{})){if(!/^\d{3}$/.test(code)||!Number.isFinite(Number(value))||Number(value)<0)continue;statusCodes[code]=Number(value)}
+ return{domain:typeof payload.domain==="string"?payload.domain:"",totals,series,statusCodes};
+}
+export function summarizeTraffic(payload){const p=normalizeTrafficPayload(payload);const errors=p.totals.errors4xx+p.totals.errors5xx;return{visits:p.totals.visits,requests:p.totals.requests,bytes:p.totals.bytesIn+p.totals.bytesOut,errorRate:p.totals.requests?errors/p.totals.requests:0,days:p.series.length}}
+export function trafficCsv(payload){const p=normalizeTrafficPayload(payload),keys=["date",...FIELDS];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';return[keys.map(q).join(","),...p.series.map(x=>keys.map(k=>q(x[k])).join(","))].join("\r\n")}
+export function validateDomain(value){const domain=String(value||"").trim().toLowerCase();if(!domain||domain.length>253||/[\s/]/.test(domain))return{valid:false,error:"Nama domain tidak valid."};return{valid:true,value:domain}}
