@@ -135,3 +135,15 @@ Operational boundaries: payment creation is disabled when `MIDTRANS_SERVER_KEY` 
 
 Domain registry responsibilities remain separate from billing: IANA provides root/TLD and RDAP bootstrap data; APNIC manages regional IP address and ASN resources; PANDI manages the `.id` namespace. Actual domain registration, renewal, transfer and availability transactions require an authorized registrar/API partner and are not created by these registry lookups.
 
+
+
+## Domain Marketplace workspace API
+
+Apply `migrations/013_marketplace_domain_requests.sql` after migrations 001–012. The authenticated tenant-scoped endpoints are:
+- `GET /api/hosting/account/domains` — list saved domain request drafts for the active workspace.
+- `POST /api/hosting/account/domains` — create a validated domain draft; requires Owner/Admin/Operator.
+- `DELETE /api/hosting/account/domains/{uuid}` — cancel a draft; requires Owner/Admin/Operator.
+
+Drafts are stored in `marketplace_domain_requests`, mirrored to the tenant File Manager under `hosting/accounts/domains/{tenant-id}/`, and audited. The API rejects duplicate active domain names within the same tenant. It does not check availability, quote a price, register, renew, transfer, reserve, or broker a domain. Those actions require an authorized registrar adapter and explicit approval. The Marketplace browser client can use the existing `/api/hosting` base URL and the existing `vd-account-session` bearer token.
+
+Run `npm run verify:marketplace` from this backend directory to check the Marketplace 051–075 file registry. Apply the SQL migration to the configured PostgreSQL database before using these endpoints.
