@@ -1,2 +1,18 @@
-export async function listSystem007(base,token){if(!base||!token)throw new Error("Sesi akun dan API VendorDomain diperlukan.");const r=await fetch(base.replace(/\\/$/,"")+"/systems/007",{headers:{authorization:"Bearer "+token},cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.error||"API error");return j}
-export async function createSystem007(base,token,payload){if(!base||!token)throw new Error("Sesi akun dan API VendorDomain diperlukan.");const r=await fetch(base.replace(/\\/$/,"")+"/systems/007",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw new Error(j.error||"API error");return j}
+const TOKEN_KEY="vd-account-session";
+function cleanBase(value){return String(value||"").trim().replace(/\/+$/,"")}
+export async function fetchServiceStatus({base,fetcher=fetch,storage=sessionStorage}={}){
+ const api=cleanBase(base);if(!api)throw new Error("URL API VendorDomain belum dikonfigurasi.");
+ const url=new URL(api);if(!["https:","http:"].includes(url.protocol))throw new Error("Protokol API tidak didukung.");
+ const headers={accept:"application/json"};const token=storage?.getItem(TOKEN_KEY);if(token)headers.authorization="Bearer "+token;
+ const response=await fetcher(api+"/api/status/services",{headers,cache:"no-store"});
+ const payload=await response.json().catch(()=>({error:"Respons API bukan JSON valid."}));
+ if(!response.ok)throw new Error(payload.error||"Status endpoint gagal (HTTP "+response.status+").");
+ if(!Array.isArray(payload.services))throw new Error("Kontrak API tidak memiliki array services.");
+ return payload;
+}
+export function validateServiceStatusPayload(payload){
+ if(!payload||!Array.isArray(payload.services))return{valid:false,error:"services harus berupa array."};
+ const allowed=new Set(["domain","dns","ssl","hosting","server","database","api","runtime"]);
+ for(const item of payload.services){if(!item||!allowed.has(item.id))return{valid:false,error:"ID layanan tidak dikenal."};if(!["ok","warning","down"].includes(item.status))return{valid:false,error:"Status layanan tidak valid."}}
+ return{valid:true};
+}
