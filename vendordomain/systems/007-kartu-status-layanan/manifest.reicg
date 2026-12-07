@@ -4,7 +4,7 @@
   "code": "007",
   "slug": "kartu-status-layanan",
   "name": "Kartu Status Layanan",
-  "description": "Kartu Status Layanan merupakan fitur dashboard dan navigasi pada VendorDomain.",
+  "description": "Pemantauan status domain, DNS, SSL, hosting, VPS, server, REICDB, API Gateway, dan REIC Runtime.",
   "route": "/vendordomain/pages/007-kartu-status-layanan.html",
   "files": [
     "index.reic",
@@ -20,5 +20,6 @@
   ],
   "active": true,
   "tenantScoped": true,
-  "providerMode": "draft"
+  "providerMode": "read-only-api",
+  "dataPolicy": "unknown-unless-reported-by-authorized-api"
 }
