@@ -1,0 +1,4 @@
+REICDB-QUERIES/1
+list: SELECT id,name,status,created_at FROM generic_domain_records WHERE tenant_id=:tenant_id ORDER BY created_at DESC
+get: SELECT * FROM generic_domain_records WHERE tenant_id=:tenant_id AND id=:id
+insert: INSERT INTO generic_domain_records (id,tenant_id,name,status,metadata) VALUES (:id,:tenant_id,:name,'draft',:metadata)

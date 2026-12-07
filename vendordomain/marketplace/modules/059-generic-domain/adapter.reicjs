@@ -1,0 +1,2 @@
+export const adapterStatus=Object.freeze({live:false,mode:'manual-or-backend-required'});
+export function buildRequest(record){if(record?.moduleCode!=='059')throw new TypeError('Module code tidak cocok.');return{moduleCode:'059',payload:record,requiresApproval:true};}

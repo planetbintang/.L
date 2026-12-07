@@ -1,3 +1,2 @@
-// 055: external registry/provider integration boundary.
 export const adapterStatus=Object.freeze({live:false,mode:'manual-or-backend-required'});
 export function buildRequest(record){if(record?.moduleCode!=='055')throw new TypeError('Module code tidak cocok.');return{moduleCode:'055',payload:record,requiresApproval:true};}

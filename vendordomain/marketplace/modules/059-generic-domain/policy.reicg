@@ -1,0 +1,5 @@
+REIC-POLICY/1
+module: 059
+owner: PLANETBINTANG
+roles: owner, admin, operator, viewer
+rules: viewer_read_only; tenant_scoped_write; source_required_for_registry_data; provider_action_disabled_until_verified; secrets_server_side_only; audit_mutations
