@@ -1,0 +1,4 @@
+// 054 gTLD: client-side draft controller.
+export const moduleInfo = Object.freeze({code:'054',name:'gTLD'});
+export function validateRecord(input={}){const errors=[];if(!input||typeof input!=='object'||Array.isArray(input))return{valid:false,errors:['Record harus berupa objek.']};if(typeof input.name!=='string'||!input.name.trim())errors.push('Nama wajib diisi.');return{valid:errors.length===0,errors};}
+export function createDraft(input={}){const check=validateRecord(input);if(!check.valid)return{ok:false,errors:check.errors};return{ok:true,record:{...input,moduleCode:'054',status:'draft',createdAt:new Date().toISOString()}};}
