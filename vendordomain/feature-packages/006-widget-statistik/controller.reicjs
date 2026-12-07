@@ -1,0 +1,63 @@
+(function () {
+  "use strict";
+  const root = document.querySelector(".vd-stats");
+  if (!root || !window.VDStatsService) return;
+  const service = window.VDStatsService;
+  const cards = root.querySelector('[data-role="cards"]');
+  const chart = root.querySelector('[data-role="chart"]');
+  const period = root.querySelector('[data-role="period"]');
+  const error = root.querySelector('[data-role="error"]');
+  const source = root.querySelector('[data-role="source"]');
+  const chartSummary = root.querySelector('[data-role="chart-summary"]');
+  const chartPeriod = root.querySelector('[data-role="chart-period"]');
+  let snapshot = service.preview();
+
+  function node(tag, cls, value) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  }
+  function format(value) {
+    return value === null || value === undefined ? "—" : new Intl.NumberFormat("id-ID").format(value);
+  }
+  function render() {
+    const days = Number(period.value);
+    const metrics = service.metrics(snapshot, days);
+    cards.replaceChildren();
+    metrics.cards.forEach(metric => {
+      const card = node("article", "vd-stat-card");
+      card.append(node("p", "vd-stat-card__label", metric.label));
+      card.append(node("p", "vd-stat-card__value", format(metric.value)));
+      card.append(node("p", "vd-stat-card__detail", metric.detail || "Belum tersedia"));
+      cards.append(card);
+    });
+    chart.replaceChildren();
+    const points = metrics.trend;
+    const max = Math.max(1, ...points.map(point => Number(point.value) || 0));
+    points.forEach(point => {
+      const item = node("div", "vd-stats__bar-item");
+      const value = Number(point.value) || 0;
+      const bar = node("div", "vd-stats__bar");
+      bar.style.height = Math.max(3, value / max * 100) + "%";
+      bar.setAttribute("aria-hidden", "true");
+      item.append(node("span", "vd-stats__bar-value", format(value)), bar, node("span", "vd-stats__bar-label", point.label));
+      chart.append(item);
+    });
+    chartSummary.textContent = points.length ? "Total aktivitas pada titik data yang ditampilkan: " + format(points.reduce((sum, p) => sum + (Number(p.value) || 0), 0)) : "Belum ada data tren.";
+    chartPeriod.textContent = days + " hari terakhir";
+  }
+  period.addEventListener("change", render);
+  window.addEventListener("vd:stats-updated", event => {
+    try {
+      snapshot = service.normalizeSnapshot(event.detail);
+      source.textContent = "Data diperbarui dari integrasi aplikasi.";
+      error.hidden = true;
+      render();
+    } catch (err) {
+      error.textContent = "Data statistik tidak valid: " + err.message;
+      error.hidden = false;
+    }
+  });
+  render();
+})();
