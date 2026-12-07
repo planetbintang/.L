@@ -3,9 +3,26 @@
   "featureCode": "007",
   "slug": "kartu-status-layanan",
   "name": "Kartu Status Layanan",
-  "module": "Dashboard dan navigasi",
-  "description": "Kartu Status Layanan merupakan fitur dashboard dan navigasi pada VendorDomain.",
-  "initialStatus": "draft",
   "sampleRecords": [],
-  "tenantScoped": true
+  "initialStatus": "unknown",
+  "tenantScoped": true,
+  "providerMode": "read-only-api",
+  "statusEndpoint": "GET /api/status/services",
+  "services": [
+    "domain",
+    "dns",
+    "ssl",
+    "hosting",
+    "server",
+    "database",
+    "api",
+    "runtime"
+  ],
+  "allowedStatuses": [
+    "ok",
+    "warning",
+    "down"
+  ],
+  "missingDataStatus": "unknown",
+  "secretsStored": false
 }
