@@ -366,3 +366,80 @@ body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu button:hover{
 @media(prefers-reduced-motion:reduce){
   body:has(.pb-home-hero) .topbar>.main-nav>*{transition:none!important}
 }
+
+
+/* 2026-12-08 — .L: hapus panel sidebar, jadikan menu tombol transparan mengambang */
+body:has(.pb-home-hero) .topbar>.main-nav{
+  position:fixed!important;z-index:1450!important;
+  top:76px!important;left:10px!important;right:10px!important;bottom:auto!important;
+  width:auto!important;min-width:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:5px 7px!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:4px 7px!important;
+  overflow:visible!important;overscroll-behavior:initial!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  pointer-events:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>*{
+  pointer-events:auto!important;flex:0 0 auto!important;width:auto!important;
+  min-width:0!important;min-height:30px!important;height:auto!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  border-bottom:1px solid transparent!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#075da8!important;transform:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>a,
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:0!important;
+  min-height:30px!important;padding:5px 9px!important;
+  color:#075da8!important;font-size:10px!important;font-weight:850!important;
+  letter-spacing:.035em!important;text-align:left!important;text-decoration:none!important;
+  text-transform:uppercase!important;white-space:nowrap!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav>a::before,
+body:has(.pb-home-hero) .topbar>.main-nav>details>summary::before{display:none!important;content:none!important}
+body:has(.pb-home-hero) .topbar>.main-nav>*:hover,
+body:has(.pb-home-hero) .topbar>.main-nav>details[open]{
+  border:0!important;border-bottom:1px solid #0877df!important;
+  background:rgba(255,255,255,.72)!important;color:#034b91!important;
+  box-shadow:none!important;transform:none!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu{
+  position:absolute!important;top:100%!important;left:0!important;
+  width:max-content!important;min-width:190px!important;max-width:min(85vw,320px)!important;
+  max-height:60vh!important;overflow:auto!important;margin:3px 0 0!important;padding:5px!important;
+  border:1px solid #c5def4!important;border-left:2px solid #0981D1!important;
+  background:rgba(255,255,255,.97)!important;box-shadow:0 8px 24px rgba(9,55,95,.14)!important;
+}
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu a,
+body:has(.pb-home-hero) .topbar>.main-nav .nav-dropdown-menu button{
+  min-height:32px!important;padding:7px 9px!important;border:0!important;
+  border-bottom:1px solid #e1edf8!important;background:transparent!important;
+  color:#174f7d!important;font-size:10px!important;text-transform:uppercase!important;
+}
+body:has(.pb-home-hero) .shell{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:0 12px 30px!important;
+}
+body:has(.pb-home-hero) .pb-home-hero{padding-top:24px!important}
+@media(max-width:760px){
+  body:has(.pb-home-hero) .topbar>.main-nav{
+    top:66px!important;left:5px!important;right:5px!important;
+    width:auto!important;height:auto!important;max-height:calc(100dvh - 72px)!important;
+    padding:3px 4px!important;gap:2px 3px!important;
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:visible!important;
+    scrollbar-width:none!important;
+  }
+  body:has(.pb-home-hero) .topbar>.main-nav::-webkit-scrollbar{display:none!important}
+  body:has(.pb-home-hero) .topbar>.main-nav>*{flex:0 0 auto!important;min-height:28px!important}
+  body:has(.pb-home-hero) .topbar>.main-nav>a,
+  body:has(.pb-home-hero) .topbar>.main-nav>details>summary{
+    min-height:28px!important;padding:4px 7px!important;font-size:9px!important
+  }
+  body:has(.pb-home-hero) .shell{width:100%!important;margin:0!important;padding:0 7px 24px!important}
+  body:has(.pb-home-hero) .pb-home-hero{padding-top:18px!important}
+}
+@media(prefers-reduced-motion:reduce){body:has(.pb-home-hero) .topbar>.main-nav>*{transition:none!important}}
+
