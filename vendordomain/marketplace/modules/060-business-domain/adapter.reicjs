@@ -1,0 +1,2 @@
+export const providerStatus={live:false,mode:'manual-or-backend-required'};
+export function buildRequest(record){if(record?.moduleCode!=='060')throw new TypeError('Module code mismatch');return{moduleCode:'060',payload:record,requiresApproval:true};}
