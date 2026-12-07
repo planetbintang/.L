@@ -1,0 +1,113 @@
+/* VD-004 catalogue index, scoring, filters, and browser persistence */
+const HISTORY_KEY = "vendordomain.global-search.history.v1";
+const FAVORITES_KEY = "vendordomain.global-search.favorites.v1";
+const INDEX_ENDPOINT = "";
+
+const DEFAULT_INDEX = [
+  {id:"dashboard",title:"Ringkasan Dashboard",description:"Ikhtisar akun, domain, hosting, tagihan, dan aktivitas.",category:"Dashboard",type:"menu",href:"/vendordomain/dashboard/",keywords:["overview","beranda","ringkasan"],icon:"⌂"},
+  {id:"domains",title:"Manajemen Domain",description:"Kelola daftar domain dan informasi registrasi.",category:"Domain",type:"menu",href:"/vendordomain/domains/",keywords:["domain","registrasi","masa aktif"],icon:"◇"},
+  {id:"dns",title:"DNS Management",description:"Kelola record DNS, nameserver, dan zona domain.",category:"Domain",type:"module",href:"/vendordomain/domains/dns/",keywords:["dns","nameserver","a record","mx","txt"],icon:"⌘"},
+  {id:"hosting",title:"Hosting & Server",description:"Panel layanan hosting, server, dan resource.",category:"Hosting",type:"menu",href:"/vendordomain/hosting/",keywords:["hosting","server","vps","resource"],icon:"▣"},
+  {id:"billing",title:"Billing & Payment",description:"Tagihan, pembayaran, invoice, dan riwayat transaksi.",category:"Keuangan",type:"menu",href:"/vendordomain/billing/",keywords:["billing","invoice","tagihan","payment"],icon:"▧"},
+  {id:"analytics",title:"Analytics",description:"Analisis penggunaan, performa, dan trafik layanan.",category:"Analitik",type:"menu",href:"/vendordomain/analytics/",keywords:["analytics","statistik","trafik","laporan"],icon:"▥"},
+  {id:"users",title:"Manajemen Pengguna",description:"Pengaturan pengguna, peran, dan hak akses.",category:"Akun",type:"module",href:"/vendordomain/users/",keywords:["user","pengguna","role","akses"],icon:"♙"},
+  {id:"security",title:"Keamanan",description:"Pengaturan keamanan akun dan aktivitas akses.",category:"Keamanan",type:"menu",href:"/vendordomain/security/",keywords:["security","keamanan","akses","audit"],icon:"⬡"},
+  {id:"api",title:"API & Integrasi",description:"Dokumentasi dan konfigurasi integrasi API.",category:"Developer",type:"module",href:"/vendordomain/api/",keywords:["api","integrasi","developer","token"],icon:"⌘"},
+  {id:"settings",title:"Pengaturan Sistem",description:"Preferensi dan konfigurasi VendorDomain.",category:"Sistem",type:"menu",href:"/vendordomain/settings/",keywords:["settings","pengaturan","konfigurasi"],icon:"⚙"}
+];
+
+export class GlobalSearchService {
+  normalize(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
+  }
+
+  async loadIndex() {
+    let entries = DEFAULT_INDEX;
+    if (INDEX_ENDPOINT) {
+      try {
+        const response = await fetch(INDEX_ENDPOINT, { headers:{Accept:"application/json"} });
+        if (!response.ok) throw new Error(`Index request failed: ${response.status}`);
+        const remote = await response.json();
+        if (Array.isArray(remote)) entries = [...DEFAULT_INDEX, ...remote];
+      } catch (error) {
+        console.warn("Using built-in search index:", error);
+      }
+    }
+    const unique = new Map();
+    entries.forEach(item => {
+      if (item?.id && item?.title && this.safeHref(item.href)) unique.set(item.id, item);
+    });
+    return [...unique.values()];
+  }
+
+  search(entries, query, filters = {}) {
+    const needle = this.normalize(query);
+    const favorites = this.loadFavorites();
+    const matches = entries.map(item => {
+      const title = this.normalize(item.title);
+      const description = this.normalize(item.description);
+      const category = this.normalize(item.category);
+      const module = this.normalize(item.module);
+      const keywords = this.normalize((item.keywords || []).join(" "));
+      const href = this.normalize(item.href);
+      let score = 0;
+      if (needle) {
+        if (title === needle) score = 100;
+        else if (title.startsWith(needle)) score = 75;
+        else if (title.includes(needle)) score = 55;
+        else if (keywords.includes(needle)) score = 40;
+        else if (category.includes(needle) || module.includes(needle)) score = 30;
+        else if (description.includes(needle) || href.includes(needle)) score = 15;
+        else return null;
+      }
+      if (filters.category && filters.category !== "all" && item.category !== filters.category) return null;
+      if (filters.type && filters.type !== "all" && item.type !== filters.type) return null;
+      if (filters.favoritesOnly && !favorites.includes(item.id)) return null;
+      return { ...item, score };
+    }).filter(Boolean);
+
+    if (filters.sort === "name") matches.sort((a,b) => a.title.localeCompare(b.title));
+    else if (filters.sort === "category") matches.sort((a,b) => String(a.category).localeCompare(String(b.category)) || a.title.localeCompare(b.title));
+    else matches.sort((a,b) => b.score-a.score || a.title.localeCompare(b.title));
+    return matches.slice(0, 50);
+  }
+
+  safeHref(value) {
+    if (typeof value !== "string" || !value.trim()) return false;
+    if (/^(javascript|data|vbscript):/i.test(value)) return false;
+    if (value.startsWith("/") && !value.startsWith("//")) return true;
+    try { return ["http:","https:"].includes(new URL(value).protocol); }
+    catch { return false; }
+  }
+
+  loadHistory() {
+    try {
+      const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(value) ? value.filter(item => typeof item === "string").slice(0,8) : [];
+    } catch { return []; }
+  }
+
+  saveHistory(history) {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0,8)));
+  }
+
+  loadFavorites() {
+    try {
+      const value = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch { return []; }
+  }
+
+  isFavorite(id) {
+    return this.loadFavorites().includes(id);
+  }
+
+  toggleFavorite(id) {
+    const favorites = this.loadFavorites();
+    const next = favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites,id];
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+    return next;
+  }
+}
+
+export { DEFAULT_INDEX, HISTORY_KEY, FAVORITES_KEY };
