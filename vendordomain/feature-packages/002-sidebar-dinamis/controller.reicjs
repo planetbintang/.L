@@ -1,0 +1,106 @@
+const STORAGE_KEY = "vendordomain.feature.002.sidebar";
+const defaults = [
+  {id:"dashboard",label:"Dashboard",href:"../dashboard/",group:"Dashboard",visible:true},
+  {id:"domains",label:"Domain Center",href:"../domains/",group:"Domain",visible:true},
+  {id:"dns",label:"DNS Manager",href:"../dns-management/",group:"Domain",visible:true},
+  {id:"hosting",label:"Hosting Manager",href:"../hosting/",group:"Hosting",visible:true},
+  {id:"billing",label:"Billing & Payment",href:"../billing-payment/",group:"Operasional",visible:true},
+  {id:"settings",label:"System Settings",href:"../system/",group:"Pengaturan",visible:true}
+];
+const $ = (s) => document.querySelector(s);
+const escapeHTML = (v) => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function readMenus() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    return Array.isArray(data) ? data.filter(validMenu) : defaults.map(x => ({...x}));
+  } catch { return defaults.map(x => ({...x})); }
+}
+function validMenu(item) {
+  return item && typeof item.id === "string" && typeof item.label === "string" &&
+    typeof item.href === "string" && typeof item.group === "string" &&
+    typeof item.visible === "boolean";
+}
+function saveMenus(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+function safeHref(value) {
+  const href = String(value).trim();
+  if (!href || /^(javascript|data|vbscript):/i.test(href)) return null;
+  if (/^https?:\/\//i.test(href)) {
+    try { const url = new URL(href); return ["http:", "https:"].includes(url.protocol) ? url.href : null; }
+    catch { return null; }
+  }
+  return href.startsWith("/") || href.startsWith("./") || href.startsWith("../") ? href : null;
+}
+function renderPreview(items) {
+  const visible = items.filter(x => x.visible);
+  const groups = [...new Set(visible.map(x => x.group))];
+  $("#vd-preview-nav").innerHTML = groups.map(group => {
+    const links = visible.filter(x => x.group === group);
+    return `<div class="vd-nav-group"><h3>${escapeHTML(group)}</h3>${links.map(x =>
+      `<a href="${escapeHTML(safeHref(x.href) || "#")}" data-preview-link>${escapeHTML(x.label)}</a>`
+    ).join("")}</div>`;
+  }).join("") || "<p>Belum ada menu yang ditampilkan.</p>";
+}
+function renderRows(items) {
+  $("#vd-menu-rows").innerHTML = items.map(x => `<tr>
+    <td>${escapeHTML(x.label)}</td><td>${escapeHTML(x.group)}</td>
+    <td><code>${escapeHTML(x.href)}</code></td>
+    <td><label class="vd-switch"><input type="checkbox" data-toggle="${escapeHTML(x.id)}" ${x.visible ? "checked" : ""}><span>${x.visible ? "Tampil" : "Disembunyikan"}</span></label></td>
+    <td><button type="button" class="vd-danger" data-delete="${escapeHTML(x.id)}">Hapus</button></td>
+  </tr>`).join("");
+}
+function render() {
+  const items = readMenus();
+  renderPreview(items);
+  renderRows(items);
+}
+function addMenu(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const label = String(data.get("label") || "").trim();
+  const href = safeHref(data.get("href"));
+  const group = String(data.get("group") || "Dashboard");
+  if (!label || !href) {
+    $("#vd-feedback").textContent = "Nama menu wajib diisi dan alamat harus berupa path relatif atau URL HTTP(S).";
+    return;
+  }
+  const items = readMenus();
+  if (items.some(x => x.label.toLowerCase() === label.toLowerCase())) {
+    $("#vd-feedback").textContent = "Nama menu sudah digunakan.";
+    return;
+  }
+  items.push({id: crypto.randomUUID ? crypto.randomUUID() : `menu-${Date.now()}`,label,href,group,visible:data.get("visible") === "on"});
+  saveMenus(items);
+  form.reset();
+  $("#vd-feedback").textContent = "Menu berhasil ditambahkan pada penyimpanan lokal.";
+  render();
+}
+function handleClick(event) {
+  const remove = event.target.closest("[data-delete]");
+  if (!remove) return;
+  const items = readMenus().filter(x => x.id !== remove.dataset.delete);
+  saveMenus(items);
+  render();
+}
+function handleChange(event) {
+  const toggle = event.target.closest("[data-toggle]");
+  if (!toggle) return;
+  const items = readMenus().map(x => x.id === toggle.dataset.toggle ? {...x,visible:toggle.checked} : x);
+  saveMenus(items);
+  render();
+}
+function reset() {
+  saveMenus(defaults.map(x => ({...x})));
+  $("#vd-feedback").textContent = "Menu bawaan dipulihkan.";
+  render();
+}
+document.addEventListener("submit", e => { if (e.target.id === "vd-menu-form") addMenu(e); });
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-delete]")) handleClick(e);
+  if (e.target.closest("[data-action='reset']")) reset();
+});
+document.addEventListener("change", handleChange);
+render();
+export { readMenus, render, safeHref };
