@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import bcrypt from 'bcryptjs';
 import Database from 'better-sqlite3';
 import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const app=express(), here=path.dirname(fileURLToPath(import.meta.url));
@@ -15,6 +16,8 @@ CREATE TABLE IF NOT EXISTS articles(id INTEGER PRIMARY KEY,slug TEXT UNIQUE,titl
 CREATE TABLE IF NOT EXISTS revisions(id INTEGER PRIMARY KEY,article_id INTEGER REFERENCES articles(id),editor_id INTEGER REFERENCES users(id),title TEXT,category TEXT,body TEXT,summary TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_revisions_article ON revisions(article_id,id DESC);
 `);
+const seedPath=path.join(here,'../data/articles.json');
+try { const seed=JSON.parse(readFileSync(seedPath,'utf8')); const insert=db.prepare('INSERT OR IGNORE INTO articles(slug,title,category,body,status) VALUES(?,?,?,?,?)'); const seedAll=db.transaction(items=>{for(const a of items)insert.run(a.slug,a.title,a.category,a.body,'draft')}); seedAll(seed.articles||[]); } catch(error) { console.error('Article seed skipped:',error.message); }
 app.disable('x-powered-by');app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:'256kb'}));app.use(cookieParser());
 const secret=process.env.WIKI_SESSION_SECRET;if(!secret||secret.length<32){console.error('Set WIKI_SESSION_SECRET (minimum 32 characters).');process.exit(1)}
 const secure=process.env.NODE_ENV==='production';
@@ -26,7 +29,7 @@ app.post('/api/auth/register',(req,res)=>{const {identity,password,displayName}=
 app.post('/api/auth/login',(req,res)=>{const {identity,password}=req.body||{},u=db.prepare('SELECT * FROM users WHERE (email=? OR username=?) AND is_active=1').get(String(identity||''),String(identity||''));if(!u||!bcrypt.compareSync(String(password||''),u.password_hash))return res.status(401).json({error:'Identitas atau kata sandi salah.'});res.cookie('pbwiki',sessionToken(u.id),{httpOnly:true,secure,sameSite:'strict',maxAge:7*86400000,path:'/'});res.json({user:{id:u.id,username:u.username,email:u.email,displayName:u.display_name,role:u.role}})});
 app.post('/api/auth/logout',(req,res)=>res.clearCookie('pbwiki',{httpOnly:true,secure,sameSite:'strict',path:'/'}).json({ok:true}));
 app.get('/api/auth/me',auth,(req,res)=>res.json({user:req.user}));
-app.get('/api/articles',(req,res)=>res.json({articles:db.prepare('SELECT slug,title,category,body,status,updated_at AS updatedAt FROM articles ORDER BY title').all()}));
+app.get('/api/articles',(req,res)=>res.json({articles:db.prepare('SELECT slug,title,category,body,status,updated_at AS updatedAt,('Artikel ensiklopedia dalam kategori '||category||'.') AS description FROM articles ORDER BY title').all()}));
 app.post('/api/articles',auth,(req,res)=>{const {title,category,body,summary}=req.body||{};if(!title||!category||!body||!summary||String(body).length>100000)return res.status(400).json({error:'Lengkapi judul, kategori, isi, dan ringkasan.'});const slug=String(title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');try{const x=db.prepare('INSERT INTO articles(slug,title,category,body,created_by,updated_by) VALUES(?,?,?,?,?,?)').run(slug,title,category,body,req.user.id,req.user.id);db.prepare('INSERT INTO revisions(article_id,editor_id,title,category,body,summary) VALUES(?,?,?,?,?,?)').run(x.lastInsertRowid,req.user.id,title,category,body,summary);res.status(201).json({slug})}catch{return res.status(409).json({error:'Judul artikel sudah digunakan atau tidak valid.'})}});
 app.put('/api/articles/:slug',auth,(req,res)=>{const {title,category,body,summary}=req.body||{},a=db.prepare('SELECT * FROM articles WHERE slug=?').get(req.params.slug);if(!a)return res.status(404).json({error:'Artikel tidak ditemukan.'});if(!title||!category||!body||!summary||String(body).length>100000)return res.status(400).json({error:'Data revisi tidak lengkap.'});const update=db.transaction(()=>{db.prepare('UPDATE articles SET title=?,category=?,body=?,updated_by=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(title,category,body,req.user.id,a.id);db.prepare('INSERT INTO revisions(article_id,editor_id,title,category,body,summary) VALUES(?,?,?,?,?,?)').run(a.id,req.user.id,title,category,body,summary)});update();res.json({ok:true})});
 app.get('/api/articles/:slug/history',(req,res)=>res.json({revisions:db.prepare('SELECT r.id,r.title,r.summary,r.created_at,u.username FROM revisions r JOIN users u ON u.id=r.editor_id JOIN articles a ON a.id=r.article_id WHERE a.slug=? ORDER BY r.id DESC LIMIT 100').all(req.params.slug)}));
