@@ -1,0 +1,43 @@
+name: Generate VendorDomain feature packages
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type GENERATE-ALL to generate all catalog entries
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  generate:
+    if: github.event.inputs.confirm == 'GENERATE-ALL'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout io branch
+        uses: actions/checkout@v4
+        with:
+          ref: io
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate packages
+        run: node vendordomain/tools/generate-feature-packages.mjs
+      - name: Verify totals
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('vendordomain/feature-packages/generation-report.json','utf8'));
+          if(r.generatedFeatureCount!==r.registryFeatureCount) throw new Error('Feature count mismatch');
+          if(r.generatedFiles!==r.registryFeatureCount*10) throw new Error('File count mismatch');
+          if(r.generatedLines!==r.registryFeatureCount*1500) throw new Error('Line count mismatch');
+          console.log(r);
+          NODE
+      - name: Commit generated packages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendordomain/feature-packages
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Generate feature-specific VendorDomain packages"
+          git push origin HEAD:io
