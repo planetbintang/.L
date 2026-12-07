@@ -6,3 +6,5 @@ entry: "../../pages/008-grafik-trafik-domain.html"
 controller: controller.reicjs
 service: service.reicjs
 schema: schema.reicdb
+endpoint: "GET /api/analytics/traffic"
+data_policy: "tenant-scoped provider or internal analytics data; no synthetic metrics"
