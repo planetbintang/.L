@@ -1,0 +1,32 @@
+REIC-LAYOUT 1.0
+COMPONENT: GlobalMenuSearch
+ROOT: [data-feature="vd-004"]
+
+[REGIONS]
+HEADER: feature-title, index-status
+SEARCH: query-input, clear-action, keyboard-shortcut
+FILTERS: category, entity-type, sort-order, favorites-only
+RESULTS: result-count, result-list, empty-state
+HISTORY: recent-query-list, clear-history
+FOOTER: indexed-entry-count, index-scope
+
+[SEARCH BEHAVIOR]
+- Search label, description, category, module, keywords, and destination.
+- Normalize case and diacritics before matching.
+- Rank exact title, title prefix, title substring, then metadata matches.
+- Apply filters after scoring.
+- Debounce input by 120 milliseconds.
+- Limit visible results to 50; preserve total match count.
+- Enter opens the first eligible result.
+- Escape clears the query.
+- Ctrl+K or Cmd+K focuses the search field.
+
+[DATA]
+Initial entries come from the built-in local catalogue.
+An optional JSON index can be loaded from a configured same-origin endpoint.
+Remote data is optional; the feature must remain useful offline.
+Do not present unavailable modules as live provider services.
+
+[PRIVACY]
+Search terms and recent history remain in browser localStorage.
+No query is sent to a remote service unless an explicit endpoint is configured.
