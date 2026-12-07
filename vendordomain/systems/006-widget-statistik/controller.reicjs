@@ -1,2 +1,18 @@
-export const system006=Object.freeze({id:6,code:"006",slug:"widget-statistik",name:"Widget Statistik"});
-export function validate006(input={}){const name=String(input.resourceName||"").trim();if(!name||name.length>253)return{valid:false,error:"Nama resource wajib diisi (maksimal 253 karakter)."};if(/-----BEGIN .*PRIVATE KEY-----/i.test(JSON.stringify(input)))return{valid:false,error:"Material private key dilarang."};return{valid:true,value:{...input,resourceName:name,status:input.status||"draft"}}}
+export const system006=Object.freeze({id:6,code:"006",slug:"widget-statistik",name:"Widget Statistik",route:"/vendordomain/pages/006-widget-statistik.html"});
+const MAX_ACTIVITY=500;
+export function validate006(input={}){
+ const allowed=new Set(["7","30","90"]);
+ const period=String(input.period||"30");
+ if(!allowed.has(period))return{valid:false,error:"Periode harus 7, 30, atau 90 hari."};
+ const compact=Boolean(input.compact),autoRefresh=Boolean(input.autoRefresh);
+ return{valid:true,value:{period,compact,autoRefresh}};
+}
+export function normalizeOverview(payload={}){
+ const counts=payload.counts&&typeof payload.counts==="object"?payload.counts:{};
+ const safeCount=value=>Number.isSafeInteger(value)&&value>=0?value:null;
+ return{counts:{domains:safeCount(counts.domains),activeDomains:safeCount(counts.activeDomains),members:safeCount(counts.members),files:safeCount(counts.files)},recentActivity:Array.isArray(payload.recentActivity)?payload.recentActivity.slice(0,MAX_ACTIVITY):[]};
+}
+export function summarizeActivity(items=[],now=Date.now(),days=30){
+ const cutoff=now-Math.max(1,Math.min(90,days))*86400000;
+ return items.filter(item=>item&&Number.isFinite(Date.parse(item.createdAt))&&Date.parse(item.createdAt)>=cutoff);
+}
