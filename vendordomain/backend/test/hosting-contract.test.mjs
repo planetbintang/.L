@@ -23,13 +23,13 @@ test('Hosting API contract uses tenant-scoped PostgreSQL and File Manager record
 test('Marketplace domain drafts are tenant-scoped, audited, and never treated as live registration', async () => {
   const api = await readFile(path.join(root, 'api/hosting/[...route].mjs'), 'utf8');
   const migration = await readFile(path.join(root, 'migrations/013_marketplace_domain_requests.sql'), 'utf8');
-  assert.match(api, /route === 'account\\/domains' && req\\.method === 'GET'/);
-  assert.match(api, /route === 'account\\/domains' && req\\.method === 'POST'/);
-  assert.match(api, /marketplace_domain_requests WHERE tenant_id=\\$1/);
-  assert.match(api, /marketplace\\.domain\\.draft\\.create/);
-  assert.match(api, /PB\\.VENDORDOMAIN\\.MARKETPLACE-DOMAIN\\/1/);
-  assert.match(migration, /CREATE TABLE IF NOT EXISTS marketplace_domain_requests/);
-  assert.match(migration, /REFERENCES tenants\\(id\\) ON DELETE CASCADE/);
-  assert.match(migration, /marketplace_domain_requests_active_unique/);
-  assert.match(api, /Belum ada pembelian atau registrasi/);
+  assert.ok(api.includes("route === 'account/domains' && req.method === 'GET'"));
+  assert.ok(api.includes("route === 'account/domains' && req.method === 'POST'"));
+  assert.ok(api.includes('marketplace_domain_requests WHERE tenant_id=$1'));
+  assert.ok(api.includes('marketplace.domain.draft.create'));
+  assert.ok(api.includes('PB.VENDORDOMAIN.MARKETPLACE-DOMAIN/1'));
+  assert.ok(migration.includes('CREATE TABLE IF NOT EXISTS marketplace_domain_requests'));
+  assert.ok(migration.includes('REFERENCES tenants(id) ON DELETE CASCADE'));
+  assert.ok(migration.includes('marketplace_domain_requests_active_unique'));
+  assert.ok(api.includes('Belum ada pembelian atau registrasi'));
 });
