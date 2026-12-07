@@ -1,5 +1,19 @@
-shared_table: vendordomain_system_records
+table: vendordomain_system_records
 feature_code: 6
+feature_slug: widget-statistik
 tenant_scope: tenant_id
-fields: id(uuid), resource_name(varchar 253), detail(varchar 1000), status(enum), metadata(jsonb), created_by(uuid), timestamps
-secret_policy: never store private keys, tokens, passwords, PEM, PFX, or credentials
+read_sources:
+ - GET /api/account/overview
+ - GET /health
+fields:
+ - counts.domains: integer nullable
+ - counts.activeDomains: integer nullable
+ - counts.members: integer nullable
+ - counts.files: integer nullable
+ - recentActivity: array of tenant activity records
+activity_fields:
+ - action: string
+ - resourceType: string nullable
+ - createdAt: timestamp
+persistence: "No new persistent statistics table; dashboard reads existing tenant-owned API records."
+secret_policy: "Never store API keys, bearer tokens, passwords, private keys, PEM, PFX, or provider credentials."
