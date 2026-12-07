@@ -1,0 +1,34 @@
+import express from 'express';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import bcrypt from 'bcryptjs';
+import Database from 'better-sqlite3';
+import crypto from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const app=express(), here=path.dirname(fileURLToPath(import.meta.url));
+const db=new Database(process.env.WIKI_DB_PATH||path.join(here,'wiki.sqlite'));
+db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
+db.exec(`
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,username TEXT UNIQUE COLLATE NOCASE,email TEXT UNIQUE COLLATE NOCASE,display_name TEXT,password_hash TEXT,role TEXT DEFAULT 'contributor',created_at TEXT DEFAULT CURRENT_TIMESTAMP,is_active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS articles(id INTEGER PRIMARY KEY,slug TEXT UNIQUE,title TEXT,category TEXT,body TEXT,status TEXT DEFAULT 'draft',created_by INTEGER REFERENCES users(id),updated_by INTEGER REFERENCES users(id),created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS revisions(id INTEGER PRIMARY KEY,article_id INTEGER REFERENCES articles(id),editor_id INTEGER REFERENCES users(id),title TEXT,category TEXT,body TEXT,summary TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_revisions_article ON revisions(article_id,id DESC);
+`);
+app.disable('x-powered-by');app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:'256kb'}));app.use(cookieParser());
+const secret=process.env.WIKI_SESSION_SECRET;if(!secret||secret.length<32){console.error('Set WIKI_SESSION_SECRET (minimum 32 characters).');process.exit(1)}
+const secure=process.env.NODE_ENV==='production';
+function sessionToken(uid){const exp=Date.now()+7*86400000,payload=Buffer.from(JSON.stringify({uid,exp})).toString('base64url'),sig=crypto.createHmac('sha256',secret).update(payload).digest('base64url');return payload+'.'+sig}
+function auth(req,res,next){try{const [p,s]=String(req.cookies.pbwiki||'').split('.'),expected=crypto.createHmac('sha256',secret).update(p).digest('base64url');if(!p||!crypto.timingSafeEqual(Buffer.from(s||''),Buffer.from(expected)))throw Error();const v=JSON.parse(Buffer.from(p,'base64url'));if(v.exp<Date.now())throw Error();const u=db.prepare('SELECT id,username,email,display_name,role FROM users WHERE id=? AND is_active=1').get(v.uid);if(!u)throw Error();req.user=u;next()}catch{return res.status(401).json({error:'Silakan masuk terlebih dahulu.'})}}
+const sameOrigin=(req,res,next)=>{const origin=req.get('origin');if(origin&&new URL(origin).host!==req.get('host'))return res.status(403).json({error:'Origin tidak diizinkan.'});next()};
+app.use('/api',sameOrigin);
+app.post('/api/auth/register',(req,res)=>{const {identity,password,displayName}=req.body||{};const email=String(identity||'').trim().toLowerCase(),name=String(displayName||'').trim(),pw=String(password||'');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||name.length<2||name.length>60||pw.length<10||pw.length>200)return res.status(400).json({error:'Isi email valid, nama 2–60 karakter, dan kata sandi 10–200 karakter.'});const username=email.split('@')[0].replace(/[^a-z0-9_.-]/g,'').slice(0,30)||'anggota';try{const info=db.prepare('INSERT INTO users(username,email,display_name,password_hash) VALUES(?,?,?,?)').run(username,email,name,bcrypt.hashSync(pw,12));res.cookie('pbwiki',sessionToken(info.lastInsertRowid),{httpOnly:true,secure,sameSite:'strict',maxAge:7*86400000,path:'/'});res.status(201).json({user:db.prepare('SELECT id,username,email,display_name AS displayName,role FROM users WHERE id=?').get(info.lastInsertRowid)})}catch(e){res.status(409).json({error:'Email atau nama pengguna sudah terdaftar.'})}});
+app.post('/api/auth/login',(req,res)=>{const {identity,password}=req.body||{},u=db.prepare('SELECT * FROM users WHERE (email=? OR username=?) AND is_active=1').get(String(identity||''),String(identity||''));if(!u||!bcrypt.compareSync(String(password||''),u.password_hash))return res.status(401).json({error:'Identitas atau kata sandi salah.'});res.cookie('pbwiki',sessionToken(u.id),{httpOnly:true,secure,sameSite:'strict',maxAge:7*86400000,path:'/'});res.json({user:{id:u.id,username:u.username,email:u.email,displayName:u.display_name,role:u.role}})});
+app.post('/api/auth/logout',(req,res)=>res.clearCookie('pbwiki',{httpOnly:true,secure,sameSite:'strict',path:'/'}).json({ok:true}));
+app.get('/api/auth/me',auth,(req,res)=>res.json({user:req.user}));
+app.get('/api/articles',(req,res)=>res.json({articles:db.prepare('SELECT slug,title,category,body,status,updated_at AS updatedAt FROM articles ORDER BY title').all()}));
+app.post('/api/articles',auth,(req,res)=>{const {title,category,body,summary}=req.body||{};if(!title||!category||!body||!summary||String(body).length>100000)return res.status(400).json({error:'Lengkapi judul, kategori, isi, dan ringkasan.'});const slug=String(title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');try{const x=db.prepare('INSERT INTO articles(slug,title,category,body,created_by,updated_by) VALUES(?,?,?,?,?,?)').run(slug,title,category,body,req.user.id,req.user.id);db.prepare('INSERT INTO revisions(article_id,editor_id,title,category,body,summary) VALUES(?,?,?,?,?,?)').run(x.lastInsertRowid,req.user.id,title,category,body,summary);res.status(201).json({slug})}catch{return res.status(409).json({error:'Judul artikel sudah digunakan atau tidak valid.'})}});
+app.put('/api/articles/:slug',auth,(req,res)=>{const {title,category,body,summary}=req.body||{},a=db.prepare('SELECT * FROM articles WHERE slug=?').get(req.params.slug);if(!a)return res.status(404).json({error:'Artikel tidak ditemukan.'});if(!title||!category||!body||!summary||String(body).length>100000)return res.status(400).json({error:'Data revisi tidak lengkap.'});const update=db.transaction(()=>{db.prepare('UPDATE articles SET title=?,category=?,body=?,updated_by=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(title,category,body,req.user.id,a.id);db.prepare('INSERT INTO revisions(article_id,editor_id,title,category,body,summary) VALUES(?,?,?,?,?,?)').run(a.id,req.user.id,title,category,body,summary)});update();res.json({ok:true})});
+app.get('/api/articles/:slug/history',(req,res)=>res.json({revisions:db.prepare('SELECT r.id,r.title,r.summary,r.created_at,u.username FROM revisions r JOIN users u ON u.id=r.editor_id JOIN articles a ON a.id=r.article_id WHERE a.slug=? ORDER BY r.id DESC LIMIT 100').all(req.params.slug)}));
+app.get('/api/recent-changes',(req,res)=>res.json({changes:db.prepare('SELECT a.slug,a.title,r.summary,r.created_at,u.username FROM revisions r JOIN articles a ON a.id=r.article_id JOIN users u ON u.id=r.editor_id ORDER BY r.id DESC LIMIT 30').all()}));
+const port=Number(process.env.PORT||3000);app.listen(port,()=>console.log('PlanetBintang Wiki API listening on '+port));
