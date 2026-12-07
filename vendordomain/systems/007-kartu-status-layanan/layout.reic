@@ -2,9 +2,10 @@ system: "kartu-status-layanan"
 code: "007"
 header: "VendorDomain / Sistem 007 / Kartu Status Layanan"
 regions:
- - overview: tenant, environment, status
- - workspace: "Menyediakan panel informasi, validasi masukan, dan alur kerja lokal untuk fitur ini."
- - activity: audit history
- - actions: validate, save draft, export
+ - summary: "healthy, attention, unknown, monitored components"
+ - service_cards: "domain, DNS, SSL, hosting, server, REICDB, API, runtime"
+ - history: "chronological service checks and response latency"
+ - api_contract: "read-only status endpoint contract and authentication policy"
+ - actions: "refresh service status and export CSV"
 responsive: true
-accessibility: labelled controls, keyboard navigation, 44px targets
+status_vocabulary: ["ok","warning","down","unknown"]
