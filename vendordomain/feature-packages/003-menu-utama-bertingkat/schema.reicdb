@@ -1,0 +1,37 @@
+REICDB-SCHEMA 1.0
+DATABASE: vendordomain
+TABLE: navigation_items
+PRIMARY_KEY: id
+FIELDS:
+  id          STRING(80)   REQUIRED UNIQUE
+  label       STRING(60)   REQUIRED
+  href        STRING(240)  NULLABLE
+  parent_id   STRING(80)   NULLABLE REFERENCES navigation_items.id
+  icon        STRING(12)   NULLABLE
+  visible     BOOLEAN      REQUIRED DEFAULT TRUE
+  expanded    BOOLEAN      REQUIRED DEFAULT FALSE
+  sort_order  INTEGER      REQUIRED DEFAULT 0
+  created_at  DATETIME     REQUIRED
+  updated_at  DATETIME     REQUIRED
+
+INDEXES:
+  idx_navigation_parent(parent_id)
+  idx_navigation_order(parent_id, sort_order)
+  idx_navigation_visible(visible)
+
+CONSTRAINTS:
+  maximum_depth = 4
+  parent_id != id
+  href_protocol_allowlist = [relative_path, http, https]
+  prevent_parent_cycles = true
+
+TABLE: navigation_preferences
+PRIMARY_KEY: preference_key
+FIELDS:
+  preference_key STRING(80) REQUIRED
+  preference_value TEXT REQUIRED
+  updated_at DATETIME REQUIRED
+
+NOTES:
+  Browser localStorage is the current fallback adapter.
+  Server persistence requires authenticated API implementation and migration.
