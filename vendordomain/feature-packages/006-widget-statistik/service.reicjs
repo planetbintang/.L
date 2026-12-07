@@ -1,0 +1,41 @@
+(function () {
+  "use strict";
+  const labels = {domains:"Domain terdaftar",hosting:"Paket hosting",requests:"Permintaan API",incidents:"Insiden terbuka"};
+  function finiteOrNull(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
+  function normalizeSnapshot(input) {
+    if (!input || typeof input !== "object" || !input.metrics || typeof input.metrics !== "object") throw new Error("Struktur snapshot tidak valid.");
+    const metrics = {};
+    Object.keys(labels).forEach(key => { metrics[key] = finiteOrNull(input.metrics[key]); });
+    const trend = Array.isArray(input.trend) ? input.trend.slice(-12).map(point => {
+      if (!point || typeof point.label !== "string") throw new Error("Titik tren tidak valid.");
+      return {label: point.label.slice(0, 24), value: finiteOrNull(point.value)};
+    }) : [];
+    return {metrics, trend, source: String(input.source || "unknown").slice(0, 80), updatedAt: input.updatedAt || null};
+  }
+  function preview() {
+    return normalizeSnapshot({
+      metrics: {domains:null,hosting:null,requests:null,incidents:null},
+      trend: [{label:"M-4",value:0},{label:"M-3",value:0},{label:"M-2",value:0},{label:"M-1",value:0},{label:"Kini",value:0}],
+      source:"preview"
+    });
+  }
+  function metrics(snapshot, days) {
+    const s = normalizeSnapshot(snapshot);
+    return {
+      cards: Object.keys(labels).map(key => ({key,label:labels[key],value:s.metrics[key],detail:s.metrics[key] === null ? "Menunggu koneksi data produksi" : "Data terhubung"})),
+      trend: s.trend
+    };
+  }
+  async function fetchSnapshot(endpoint) {
+    const url = new URL(endpoint, window.location.href);
+    if (url.origin !== window.location.origin) throw new Error("Endpoint harus berasal dari origin yang sama.");
+    const response = await fetch(url, {credentials:"same-origin",headers:{Accept:"application/json"}});
+    if (!response.ok) throw new Error("API statistik merespons HTTP " + response.status);
+    return normalizeSnapshot(await response.json());
+  }
+  window.VDStatsService = Object.freeze({preview, normalizeSnapshot, metrics, fetchSnapshot});
+})();
