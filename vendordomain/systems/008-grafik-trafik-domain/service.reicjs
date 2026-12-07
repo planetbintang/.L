@@ -1,2 +1,9 @@
-export async function listSystem008(base,token){if(!base||!token)throw new Error("Sesi akun dan API VendorDomain diperlukan.");const r=await fetch(base.replace(/\\/$/,"")+"/systems/008",{headers:{authorization:"Bearer "+token},cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.error||"API error");return j}
-export async function createSystem008(base,token,payload){if(!base||!token)throw new Error("Sesi akun dan API VendorDomain diperlukan.");const r=await fetch(base.replace(/\\/$/,"")+"/systems/008",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw new Error(j.error||"API error");return j}
+export async function fetchTrafficAnalytics({base,domain,days=30,fetcher=fetch,storage=sessionStorage,origin=globalThis.location?.origin}={}){
+ const api=String(base||"").trim().replace(/\/+$/,"");if(!api)throw new Error("URL API belum dikonfigurasi.");
+ const url=new URL(api);if(!["http:","https:"].includes(url.protocol))throw new Error("Protokol API tidak didukung.");
+ const target=String(domain||"").trim();if(!target||target.length>253||/[\s/]/.test(target))throw new Error("Nama domain tidak valid.");
+ const period=Number(days);if(![7,30,90].includes(period))throw new Error("Rentang analitik harus 7, 30, atau 90 hari.");
+ const endpoint=new URL(api+"/api/analytics/traffic");endpoint.searchParams.set("domain",target);endpoint.searchParams.set("days",String(period));
+ const headers={accept:"application/json"};let token="";try{token=storage?.getItem("vd-account-session")||""}catch{}if(token&&origin&&url.origin===origin)headers.authorization="Bearer "+token;
+ const response=await fetcher(endpoint,{headers,cache:"no-store"});const payload=await response.json().catch(()=>({error:"Respons API bukan JSON valid."}));if(!response.ok)throw new Error(payload.error||"Analytics API HTTP "+response.status);return payload;
+}
