@@ -2,9 +2,11 @@ system: "grafik-trafik-domain"
 code: "008"
 header: "VendorDomain / Sistem 008 / Grafik Trafik Domain"
 regions:
- - overview: tenant, environment, status
- - workspace: "Menyediakan panel informasi, validasi masukan, dan alur kerja lokal untuk fitur ini."
- - activity: audit history
- - actions: validate, save draft, export
+ - filters: "domain, date range 7/30/90 days, API endpoint"
+ - metric_cards: "visits, HTTP requests, bandwidth, error rate"
+ - traffic_chart: "visits and requests time series"
+ - http_status: "HTTP response code distribution"
+ - daily_table: "daily visits, requests, bandwidth, 4xx and 5xx"
+ - actions: "refresh analytics and export CSV"
 responsive: true
-accessibility: labelled controls, keyboard navigation, 44px targets
+accessibility: "labelled controls, canvas accessible label, keyboard operable buttons"
