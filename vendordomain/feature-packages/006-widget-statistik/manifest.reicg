@@ -1,0 +1,12 @@
+{
+  "id": "VDOM-006",
+  "name": "Widget Statistik",
+  "slug": "006-widget-statistik",
+  "version": "1.0.0",
+  "entry": "index.reic",
+  "permissions": ["same-origin-fetch"],
+  "dataMode": ["preview", "optional-api"],
+  "metrics": ["domains", "hosting", "requests", "incidents"],
+  "api": {"configured": false, "requiredFor": ["live-metrics", "historical-trends"]},
+  "accessibility": {"semanticCards": true, "chartTextSummary": true, "keyboardOperable": true}
+}
