@@ -4,7 +4,7 @@
   "code": "008",
   "slug": "grafik-trafik-domain",
   "name": "Grafik Trafik Domain",
-  "description": "Grafik Trafik Domain merupakan fitur dashboard dan navigasi pada VendorDomain.",
+  "description": "Analitik trafik domain, kunjungan, HTTP request, bandwidth, response code, dan error rate dari backend.",
   "route": "/vendordomain/pages/008-grafik-trafik-domain.html",
   "files": [
     "index.reic",
@@ -20,5 +20,6 @@
   ],
   "active": true,
   "tenantScoped": true,
-  "providerMode": "draft"
+  "providerMode": "read-only-analytics-api",
+  "dataPolicy": "no-synthetic-metrics"
 }
