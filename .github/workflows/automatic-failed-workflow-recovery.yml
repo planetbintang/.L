@@ -28,7 +28,11 @@ jobs:
               { owner, repo, branch: "io", status: "failure", per_page: 100 }
             );
 
-            const candidates = runs.slice(0, 100);
+            const batchSize = 100;
+            const batchCount = Math.max(1, Math.ceil(runs.length / batchSize));
+            const batchIndex = Math.floor(Date.now() / 1200000) % batchCount;
+            const candidates = runs.slice(batchIndex * batchSize, (batchIndex + 1) * batchSize);
+
             let retried = 0;
             let skippedNoFailedJobs = 0;
             let skippedAttemptLimit = 0;
@@ -64,6 +68,7 @@ jobs:
               .addHeading("Automatic recovery summary")
               .addList([
                 `Failed runs discovered on branch io: ${runs.length}`,
+                `Batch: ${batchIndex + 1}/${batchCount}`,
                 `Runs inspected this cycle: ${candidates.length}`,
                 `Failed-job retries requested: ${retried}`,
                 `Skipped (no failed jobs): ${skippedNoFailedJobs}`,
