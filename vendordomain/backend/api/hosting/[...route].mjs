@@ -33,7 +33,7 @@ function cors(req, res) {
   if (origin && !allowed.includes(origin)) return false;
   if (origin) res.setHeader('access-control-allow-origin', origin);
   res.setHeader('vary', 'Origin');
-  res.setHeader('access-control-allow-methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('access-control-allow-methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
   res.setHeader('access-control-allow-headers', 'Authorization,Content-Type,X-Request-ID');
   res.setHeader('access-control-max-age', '600');
   return true;
