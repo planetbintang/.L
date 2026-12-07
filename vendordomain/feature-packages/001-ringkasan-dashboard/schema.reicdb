@@ -1,0 +1,30 @@
+{
+  "schema": "vendordomain.feature.001",
+  "version": 1,
+  "tables": {
+    "dashboard_notes": {
+      "primaryKey": "id",
+      "fields": {
+        "id": {"type":"uuid","required":true},
+        "user_id": {"type":"string","required":true,"index":true},
+        "body": {"type":"string","required":true,"maxLength":240},
+        "created_at": {"type":"datetime","required":true},
+        "updated_at": {"type":"datetime","required":true}
+      },
+      "indexes": ["user_id", "created_at"]
+    },
+    "dashboard_snapshots": {
+      "primaryKey": "id",
+      "fields": {
+        "id": {"type":"uuid","required":true},
+        "captured_at": {"type":"datetime","required":true},
+        "domain_count": {"type":"integer","nullable":true},
+        "hosting_count": {"type":"integer","nullable":true},
+        "dns_zone_count": {"type":"integer","nullable":true},
+        "open_invoice_count": {"type":"integer","nullable":true},
+        "source": {"type":"string","required":true}
+      }
+    }
+  },
+  "security": {"tenantIsolation":true,"encryptAtRest":true,"auditWrites":true}
+}
