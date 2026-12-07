@@ -1,0 +1,5 @@
+REICDB-SCHEMA/1
+entity: country_domain_records
+primary_key: id
+fields: id uuid; tenant_id uuid; name string(255); status enum(draft,verified,archived); metadata json; created_at timestamp; updated_at timestamp
+constraints: tenant_id_required, tenant_isolation, audit_mutations
