@@ -1,0 +1,103 @@
+/* VD-003 data, validation, and persistence service */
+const STORAGE_KEY = "vendordomain.menu-tree.v1";
+const MAX_DEPTH = 4;
+
+export class MenuTreeService {
+  defaults() {
+    return [
+      { id:"overview", label:"Ringkasan", href:"/vendordomain/dashboard/", parentId:null, icon:"⌂", visible:true, expanded:false, order:0 },
+      { id:"domains", label:"Domain", href:"/vendordomain/domains/", parentId:null, icon:"◇", visible:true, expanded:true, order:1 },
+      { id:"domain-list", label:"Daftar Domain", href:"/vendordomain/domains/list/", parentId:"domains", icon:"▤", visible:true, expanded:false, order:0 },
+      { id:"dns", label:"DNS Management", href:"/vendordomain/domains/dns/", parentId:"domains", icon:"⌘", visible:true, expanded:false, order:1 },
+      { id:"hosting", label:"Hosting & Server", href:"/vendordomain/hosting/", parentId:null, icon:"▣", visible:true, expanded:false, order:2 },
+      { id:"billing", label:"Tagihan", href:"/vendordomain/billing/", parentId:null, icon:"▧", visible:true, expanded:false, order:3 },
+      { id:"analytics", label:"Analitik", href:"/vendordomain/analytics/", parentId:null, icon:"▥", visible:true, expanded:false, order:4 }
+    ];
+  }
+
+  makeId() {
+    return `menu-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
+  }
+
+  async load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return this.defaults();
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error("Format penyimpanan menu tidak valid");
+      return parsed;
+    } catch (error) {
+      console.warn("Menu tree storage could not be read:", error);
+      return this.defaults();
+    }
+  }
+
+  async save(items) {
+    const result = this.validateCollection(items);
+    if (!result.ok) throw new Error(result.error);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    return { saved:true, count:items.length, storage:"localStorage" };
+  }
+
+  validate(item, allItems) {
+    if (!item.label || item.label.length > 60) return { ok:false, error:"Nama menu wajib diisi (maksimal 60 karakter)." };
+    if (item.href && !this.isSafeDestination(item.href)) return { ok:false, error:"Alamat tujuan harus berupa path lokal atau URL HTTP/HTTPS yang aman." };
+    if (item.parentId === item.id) return { ok:false, error:"Item tidak dapat menjadi induknya sendiri." };
+    if (item.parentId && !allItems.some(entry => entry.id === item.parentId)) return { ok:false, error:"Menu induk tidak ditemukan." };
+    const descendants = this.descendantIds(item.id, allItems);
+    if (item.parentId && descendants.has(item.parentId)) return { ok:false, error:"Pemindahan ini akan membentuk siklus menu." };
+    const depth = this.depthOf(item.parentId, allItems);
+    if (depth + 1 > MAX_DEPTH) return { ok:false, error:"Struktur menu dibatasi hingga 4 tingkat." };
+    return { ok:true };
+  }
+
+  validateCollection(items) {
+    const ids = new Set();
+    for (const item of items) {
+      if (!item.id || ids.has(item.id)) return { ok:false, error:"ID menu kosong atau duplikat." };
+      ids.add(item.id);
+    }
+    for (const item of items) {
+      const result = this.validate(item, items);
+      if (!result.ok) return result;
+    }
+    return { ok:true };
+  }
+
+  isSafeDestination(value) {
+    if (/^(javascript|data|vbscript):/i.test(value)) return false;
+    if (value.startsWith("/") && !value.startsWith("//")) return true;
+    try {
+      const url = new URL(value);
+      return ["http:", "https:"].includes(url.protocol);
+    } catch { return false; }
+  }
+
+  descendantIds(id, items) {
+    const found = new Set();
+    const visit = parent => items.filter(item => item.parentId === parent).forEach(item => {
+      if (found.has(item.id)) return;
+      found.add(item.id);
+      visit(item.id);
+    });
+    visit(id);
+    return found;
+  }
+
+  depthOf(parentId, items) {
+    let depth = 0;
+    let cursor = parentId;
+    const seen = new Set();
+    while (cursor) {
+      if (seen.has(cursor)) return MAX_DEPTH;
+      seen.add(cursor);
+      const parent = items.find(item => item.id === cursor);
+      if (!parent) break;
+      depth += 1;
+      cursor = parent.parentId;
+    }
+    return depth;
+  }
+}
+
+export { STORAGE_KEY, MAX_DEPTH };
