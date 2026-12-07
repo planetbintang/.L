@@ -159,3 +159,20 @@
   .topbar > .main-nav { column-gap: .78rem !important; }
   .topbar > .main-nav > *:not(:last-child)::after { right: -.46rem; }
 }
+
+
+/* PLANETBINTANG CARD SYSTEM — shared portal/menu cards */
+:root{--pb-card-radius:2px;--pb-card-border:rgba(137,190,224,.34);--pb-card-blue:#0981D1}
+.common-site-menu,.common-site-search-link,.common-site-menu-card,.common-site-menu-icon,.common-site-menu-footer button,.common-portal-dropdown>.nav-dropdown-menu{border-radius:var(--pb-card-radius)!important}
+.common-site-menu{border-color:var(--pb-card-border);background:linear-gradient(135deg,#f8fbff,#edf6fd);color:#142b42;box-shadow:0 8px 26px rgba(9,75,125,.07)}
+.common-site-menu-heading p:not(.eyebrow),.common-site-menu-copy small,.common-site-menu-footer{color:#5e7489}
+.common-site-search-link{border-color:#9dc8e5;background:#fff;color:#075f9b}
+.common-site-menu-card{border-color:#c9dceb;background:#fff;color:#142b42;box-shadow:0 2px 8px rgba(9,75,125,.035)}
+.common-site-menu-card:hover{border-color:var(--pb-card-blue);background:#f2f9fe;box-shadow:0 7px 18px rgba(9,129,209,.10);transform:translateY(-2px)}
+.common-site-menu-icon{border-color:#b9d8ec;background:#eaf5fc;color:#0875b9}
+.common-site-menu-arrow{color:#0875b9}
+.common-site-menu-footer{border-color:#d7e6f1}
+.common-site-menu-footer button{border-color:#b9d8ec;background:#fff;color:#075f9b}
+.common-site-menu-footer button:hover{background:#0981D1;color:#fff}
+@media(max-width:600px){.common-site-menu{padding:14px}.common-site-menu-card{min-height:72px}}
+
