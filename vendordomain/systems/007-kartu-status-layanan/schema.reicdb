@@ -1,5 +1,19 @@
-shared_table: vendordomain_system_records
-feature_code: 7
-tenant_scope: tenant_id
-fields: id(uuid), resource_name(varchar 253), detail(varchar 1000), status(enum), metadata(jsonb), created_by(uuid), timestamps
-secret_policy: never store private keys, tokens, passwords, PEM, PFX, or credentials
+table: service_status_snapshots
+scope: tenant_id
+mode: read-only-dashboard
+source:
+ - GET /api/status/services
+fields:
+ - id: enum(domain,dns,ssl,hosting,server,database,api,runtime)
+ - status: enum(ok,warning,down)
+ - message: string_optional_max_500
+ - checkedAt: timestamp_optional
+ - latencyMs: nonnegative_integer_optional
+ - expiresAt: timestamp_optional
+policy:
+ - tenant identity must be derived and verified by backend session
+ - status must be derived from provider or internal health checks
+ - missing service records must be rendered as unknown
+ - never accept status assertions from browser local storage
+ - never expose provider credentials or private keys
+retention: "UI keeps a bounded in-memory history; persistence belongs to backend monitoring service."
