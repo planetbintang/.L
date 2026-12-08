@@ -43,6 +43,8 @@ jobs:
             "scripts/validate-production-surface.py"
             "vendordomain/features/verify-feature-system.mjs"
             ".github/workflows/deploy-pages.yml"
+            "site-retro-blue-theme.css"
+            "scripts/apply-site-theme.mjs"
           )
           for file in "${required[@]}"; do
             if [[ "$file" == ".nojekyll" ]]; then
