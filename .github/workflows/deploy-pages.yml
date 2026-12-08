@@ -52,6 +52,14 @@ jobs:
       - name: Apply shared CARTON design to every HTML page
         run: python3 scripts/apply-carton-theme.py
 
+      - name: Set up Node.js for site-wide theme rollout
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Apply retro white-blue theme to every generated HTML page
+        run: node scripts/apply-site-theme.mjs
+
       - name: Build privacy-minimal snapshot freshness status
         run: python3 scripts/build-public-monitor-status.py
 
