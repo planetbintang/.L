@@ -60,6 +60,9 @@ jobs:
       - name: Apply retro white-blue theme to every generated HTML page
         run: node scripts/apply-site-theme.mjs
 
+      - name: Verify shared theme coverage and nested asset paths
+        run: python3 scripts/validate-site-theme.py
+
       - name: Build privacy-minimal snapshot freshness status
         run: python3 scripts/build-public-monitor-status.py
 
