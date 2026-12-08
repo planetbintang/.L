@@ -1,0 +1,67 @@
+name: PlanetBintang Retro Blue Theme — Continuous Rollout
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - "**/*.html"
+      - "site-retro-blue-theme.css"
+      - "scripts/apply-site-theme.mjs"
+      - ".github/workflows/retro-blue-theme.yml"
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retro-blue-theme-io
+  cancel-in-progress: false
+
+jobs:
+  apply-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current io branch
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify shared theme stylesheet
+        run: |
+          test -s site-retro-blue-theme.css
+          grep -q -- "--pb-blue:#0981D1" site-retro-blue-theme.css
+          grep -q "prefers-reduced-motion" site-retro-blue-theme.css
+
+      - name: Apply theme link to every site HTML page
+        run: node scripts/apply-site-theme.mjs
+
+      - name: Commit missing theme links
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- '*.html'
+            git commit -m "chore(theme): extend retro white-blue skin [skip ci]"
+            git push origin HEAD:io
+          else
+            echo "All HTML pages already use the shared theme."
+          fi
+
+      - name: Publish coverage summary
+        if: always()
+        run: |
+          {
+            echo "## PlanetBintang .L — Retro white-blue theme"
+            echo "- Shared stylesheet: `site-retro-blue-theme.css`"
+            echo "- Primary accent: `#0981D1`"
+            echo "- Rollout target: every HTML page with a complete head element"
+            echo "- Trigger: push to `io`, weekly schedule, or manual dispatch"
+          } >> "$GITHUB_STEP_SUMMARY"
