@@ -2,6 +2,7 @@
 """Verify that every publishable HTML page loads the shared PlanetBintang theme."""
 from __future__ import annotations
 
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -30,18 +31,11 @@ class StylesheetParser(HTMLParser):
 
 def html_files() -> list[Path]:
     found: list[Path] = []
-    for directory in ROOT.rglob("*"):
-        if not directory.is_dir():
-            continue
-        if any(part in SKIP_DIRS for part in directory.relative_to(ROOT).parts):
-            continue
-    for path in ROOT.rglob("*.html"):
-        relative = path.relative_to(ROOT)
-        if any(part in SKIP_DIRS for part in relative.parts[:-1]):
-            continue
-        if path.name.lower() in SKIP_FILES:
-            continue
-        found.append(path)
+    for current, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(name for name in dirs if name not in SKIP_DIRS)
+        for name in files:
+            if name.lower().endswith(".html") and name.lower() not in SKIP_FILES:
+                found.append(Path(current) / name)
     return sorted(found)
 
 
@@ -54,18 +48,18 @@ for page in pages:
     parser = StylesheetParser()
     parser.feed(page.read_text(encoding="utf-8"))
     if len(parser.theme_hrefs) != 1:
-        errors.append(f"{page}: expected exactly one shared theme link, found {len(parser.theme_hrefs)}")
+        errors.append(f"{page.relative_to(ROOT)}: expected exactly one shared theme link, found {len(parser.theme_hrefs)}")
         continue
 
     href = parser.theme_hrefs[0]
     parsed = urlsplit(href)
     if parsed.query != f"v={THEME_VERSION}":
-        errors.append(f"{page}: unexpected theme version in {href}")
+        errors.append(f"{page.relative_to(ROOT)}: unexpected theme version in {href}")
         continue
 
     target = (page.parent / parsed.path).resolve()
     if not target.is_file():
-        errors.append(f"{page}: theme asset does not resolve: {href}")
+        errors.append(f"{page.relative_to(ROOT)}: theme asset does not resolve: {href}")
 
 css_path = ROOT / THEME_NAME
 if not css_path.is_file():
