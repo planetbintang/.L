@@ -41,6 +41,7 @@ jobs:
             "scripts/build-public-monitor-status.py"
             "scripts/validate-live-monitor.py"
             "scripts/validate-production-surface.py"
+            "scripts/validate-site-theme.py"
             "vendordomain/features/verify-feature-system.mjs"
             ".github/workflows/deploy-pages.yml"
             "site-retro-blue-theme.css"
@@ -71,6 +72,7 @@ jobs:
               Path("scripts/build-public-monitor-status.py"),
               Path("scripts/validate-live-monitor.py"),
               Path("scripts/validate-production-surface.py"),
+              Path("scripts/validate-site-theme.py"),
           ]
           for file in files:
               ast.parse(file.read_text(encoding="utf-8"), filename=str(file))
