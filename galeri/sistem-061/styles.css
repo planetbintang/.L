@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #16334b;
+  background: #edf5fb;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px clamp(18px,5vw,64px); color:#fff; background:linear-gradient(110deg,#075b9c,#0789cf); }
+.brand { color:#fff; text-decoration:none; font-weight:850; letter-spacing:.06em; }
+.brand span { color:#c9efff; margin-left:8px; }
+.menu-code { padding:7px 11px; border:1px solid #ffffff70; border-radius:8px; font-size:12px; font-weight:800; }
+.layout { width:min(1120px,calc(100% - 32px)); margin:34px auto; display:grid; grid-template-columns:minmax(220px,.72fr) minmax(0,1.8fr); gap:22px; align-items:start; }
+.intro,.workspace { background:#fff; border:1px solid #d5e5f0; border-radius:18px; box-shadow:0 12px 32px #17466a0b; }
+.intro { padding:26px; position:sticky; top:20px; }
+.eyebrow { color:#087fc7; font-size:11px; font-weight:850; letter-spacing:.12em; }
+h1 { margin:12px 0; color:#075f9f; font-size:clamp(25px,4vw,38px); line-height:1.1; }
+.intro p:not(.eyebrow) { color:#587086; line-height:1.65; }
+.summary { display:grid; gap:3px; margin-top:28px; padding:16px; background:#eef8ff; border:1px solid #cde8f8; border-radius:12px; }
+.summary strong { color:#087fc7; font-size:30px; }
+.summary span { color:#607b90; font-size:12px; }
+.workspace { padding:22px; }
+.toolbar { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:18px; }
+input,select,textarea,button { font:inherit; }
+input,select,textarea { width:100%; min-width:0; padding:11px 12px; color:#18364e; background:#fbfdff; border:1px solid #c7dbe9; border-radius:9px; }
+.toolbar input { flex:1 1 230px; }
+.toolbar select { flex:0 1 160px; }
+button { padding:11px 15px; border:0; border-radius:9px; color:#fff; background:#087fc7; font-weight:750; cursor:pointer; }
+button:hover { filter:brightness(.94); }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #7bcaff; outline-offset:2px; }
+button.secondary { color:#17618f; background:#e9f5fc; border:1px solid #c7e2f2; }
+.editor { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:18px; background:#f4f9fd; border:1px solid #dcebf5; border-radius:13px; }
+.editor h2 { grid-column:1/-1; margin:0; font-size:17px; }
+.editor label { display:grid; gap:6px; color:#526e83; font-size:12px; font-weight:700; }
+.editor label:nth-of-type(3) { grid-column:1/-1; }
+.form-actions { grid-column:1/-1; display:flex; gap:8px; }
+.list-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:23px 0 12px; }
+.list-head h2 { margin:0; font-size:18px; }
+.list-head span { color:#6a8193; font-size:12px; }
+.records { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:11px; }
+.record { padding:15px; border:1px solid #d8e7f1; border-radius:12px; background:#fff; overflow-wrap:anywhere; }
+.record h3 { margin:0 0 7px; color:#155d8b; font-size:15px; }
+.record p { margin:5px 0; color:#60788b; font-size:12px; line-height:1.5; }
+.pill { display:inline-block; margin:3px 0 8px; padding:4px 8px; border-radius:20px; color:#126b9f; background:#e7f5fd; font-size:10px; font-weight:800; }
+.actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.actions button { padding:7px 9px; font-size:11px; }
+.actions .danger { background:#fff0f0; color:#a22b36; border:1px solid #f1d1d4; }
+.empty { grid-column:1/-1; padding:28px; text-align:center; color:#71879a; border:1px dashed #b8d0e1; border-radius:12px; }
+.status { min-height:20px; color:#53758e; font-size:12px; }
+footer { padding:22px; text-align:center; color:#71899b; font-size:11px; }
+@media(max-width:760px) { .layout { grid-template-columns:1fr; margin:18px auto; } .intro { position:static; } .workspace { padding:14px; } }
+@media(max-width:480px) { .editor { grid-template-columns:1fr; } .editor h2,.editor label:nth-of-type(3),.form-actions { grid-column:1; } .toolbar select { flex:1 1 100%; } }
