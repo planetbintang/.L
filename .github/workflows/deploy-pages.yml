@@ -1,9 +1,6 @@
 name: Deploy Planetbintang REIC to GitHub Pages
 
 on:
-  # Production pushes are coordinated by workflow-center.yml, which runs
-  # preflight once and then calls this workflow. Keeping push here would
-  # launch a duplicate Pages deployment and cancel it via shared concurrency.
   workflow_dispatch:
   workflow_call:
 
@@ -12,9 +9,11 @@ permissions:
   pages: write
   id-token: write
 
+# Do not cancel an active production deployment.
+# The workflow center coalesces pending pushes so the newest commit is next.
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -28,6 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 1
 
       - name: Verify checkout matches workflow SHA
         shell: bash
@@ -43,9 +43,7 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        # Do not request repository-level Pages enablement from the workflow token.
-        # The repository Pages site must be enabled administratively once; this job
-        # only configures the build for an already-enabled site.
+
       - name: Build and verify browser pages from canonical REIC files
         run: python3 scripts/build-reic-pages.py
 
