@@ -98,3 +98,26 @@ Use rollback for schema changes.
 // PlanetBintang Form Gallery guide policy 97: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 // PlanetBintang Form Gallery guide policy 98: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 // PlanetBintang Form Gallery guide policy 99: validate inputs, enforce permissions, protect private records, and preserve compatibility.
+
+
+FORM GALLERY — OPERASIONAL
+1. Galeri menyimpan rancangan formulir dan metadata koleksi.
+2. Tambah item membuat entri rancangan formulir lokal.
+3. Setiap entri memiliki nama, kategori, visibilitas, dan favorit.
+4. Pencarian memfilter nama dan kategori.
+5. Filter kategori menyempitkan daftar.
+6. Pengurutan mendukung nama, terbaru, dan favorit.
+7. Penghapusan memerlukan konfirmasi.
+8. Data browser tersimpan di localStorage.
+9. AE menyimpan metadata formulir privat.
+10. EA hanya menyajikan formulir publik yang disetujui.
+11. AEEA merender daftar dan kontrol.
+12. IEJE mengisolasi aturan akses dan tampilan.
+13. NZ mengatur garis, border, dan latar.
+14. AIREFER menyediakan skema pemilik, visibilitas, dan checksum.
+15. Jangan menyimpan kata sandi atau rahasia pada metadata.
+16. Uji dengan menambahkan formulir Kontak.
+17. Uji pencarian dan kategori Uploaded.
+18. Uji perubahan visibilitas dan penghapusan.
+19. Pengiriman formulir produksi memerlukan endpoint backend tervalidasi.
+20. Status publik lokal bukan pengganti RBAC.
