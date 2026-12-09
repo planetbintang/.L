@@ -407,7 +407,92 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
     <link rel="stylesheet" href="./main-menu-sidebar-white-blue.css?v=20261208-floating-text-menu-v2" />
       <link rel="stylesheet" href="./site-retro-blue-theme.css?v=20261208-retro-white-blue-v1" />
       <link rel="stylesheet" href="./homepage-galeri-theme.css?v=20261209-galeri199-unified-v1" />
-</head>
+
+    <style id="pb-square-primary-navigation">
+      /* Navigasi utama sejajar dengan brand; item tetap satu baris dan dapat digeser pada layar sempit. */
+      body:has(.pb-home-hero) .topbar {
+        display:flex !important; flex-flow:row nowrap !important;
+        align-items:center !important; gap:10px !important; min-width:0;
+      }
+      body:has(.pb-home-hero) .topbar .brand {
+        flex:0 0 auto !important; min-width:max-content; white-space:nowrap;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav {
+        display:flex !important; flex:1 1 auto !important; flex-flow:row nowrap !important;
+        align-items:center !important; justify-content:flex-start !important;
+        min-width:0 !important; max-width:100%; gap:5px !important;
+        overflow-x:auto !important; overflow-y:hidden !important;
+        white-space:nowrap !important; flex-wrap:nowrap !important;
+        overscroll-behavior-x:contain; scrollbar-width:thin;
+        padding:3px 2px 6px;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav > * {
+        display:inline-flex !important; flex:0 0 auto !important;
+        align-items:center !important; min-height:36px !important;
+        white-space:nowrap !important;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav > * + *::before {
+        content:none !important; display:none !important;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav > a,
+      body:has(.pb-home-hero) .topbar > .main-nav > details > summary {
+        box-sizing:border-box; display:inline-flex !important;
+        align-items:center !important; justify-content:center !important;
+        min-height:36px !important; padding:7px 11px !important;
+        border:1px solid rgba(177,220,255,.72) !important;
+        border-radius:0 !important; background:rgba(4,39,75,.76) !important;
+        color:#f4fbff !important; font-size:clamp(9px,.78vw,12px) !important;
+        font-weight:850 !important; line-height:1.2 !important;
+        text-decoration:none !important; text-shadow:none !important;
+        white-space:nowrap !important; cursor:pointer;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav > a:hover,
+      body:has(.pb-home-hero) .topbar > .main-nav > details > summary:hover,
+      body:has(.pb-home-hero) .topbar > .main-nav > a:focus-visible,
+      body:has(.pb-home-hero) .topbar > .main-nav > details > summary:focus-visible {
+        background:#0878c9 !important; border-color:#b9e4ff !important;
+        outline-offset:2px;
+      }
+      body:has(.pb-home-hero) .topbar > .main-nav .nav-dropdown-menu {
+        white-space:normal !important;
+      }
+      body:has(.pb-home-hero) .topbar > .topbar-actions {
+        flex:0 0 auto !important; min-width:max-content;
+      }
+      @media(max-width:760px) {
+        body:has(.pb-home-hero) .topbar {
+          gap:6px !important; padding:6px 8px !important;
+        }
+        body:has(.pb-home-hero) .topbar .brand {
+          gap:5px !important; padding-right:7px !important;
+        }
+        body:has(.pb-home-hero) .topbar .brand-icon-frame {
+          width:42px !important; height:38px !important;
+        }
+        body:has(.pb-home-hero) .topbar .brand-icon-frame img {
+          width:40px !important; height:36px !important;
+        }
+        body:has(.pb-home-hero) .topbar .brand-wordmark strong {
+          font-size:clamp(11px,3vw,15px) !important;
+        }
+        body:has(.pb-home-hero) .topbar .brand-wordmark small {
+          font-size:10px !important;
+        }
+        body:has(.pb-home-hero) .topbar > .main-nav {
+          flex:1 1 0 !important; gap:4px !important;
+        }
+        body:has(.pb-home-hero) .topbar > .main-nav > a,
+        body:has(.pb-home-hero) .topbar > .main-nav > details > summary {
+          min-height:32px !important; padding:6px 8px !important;
+          font-size:9px !important;
+        }
+        body:has(.pb-home-hero) .topbar > .topbar-actions {
+          display:none !important;
+        }
+      }
+    </style>
+
+  </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
     <header class="topbar" id="top">
