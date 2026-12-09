@@ -98,3 +98,26 @@ Use rollback for schema changes.
 // PlanetBintang Gallery Administration guide policy 97: validate inputs, protect private data, enforce permissions, and preserve compatibility.
 // PlanetBintang Gallery Administration guide policy 98: validate inputs, protect private data, enforce permissions, and preserve compatibility.
 // PlanetBintang Gallery Administration guide policy 99: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+
+
+GALLERY ADMINISTRATION — OPERASIONAL
+1. Sistem menyediakan kontrol administrasi koleksi galeri.
+2. Tambah item membuat rekaman metadata lokal.
+3. Pencarian membantu menemukan rekaman.
+4. Favorit menandai rekaman penting.
+5. Visibilitas mengubah metadata publik/privat lokal.
+6. Penghapusan memerlukan konfirmasi.
+7. Data browser tersimpan pada localStorage.
+8. Status UI tidak membuktikan status publik server.
+9. Operasi produksi harus memakai autentikasi dan RBAC.
+10. AE menyimpan rekaman privat dan metadata administratif.
+11. EA hanya memproyeksikan data yang disetujui.
+12. AEEA menyajikan dashboard dan kontrol.
+13. IEJE menjadi lapisan izin dan validasi.
+14. NZ menyediakan garis, border, dan latar UI.
+15. AIREFER mencatat owner, resource key, visibility, checksum, dan waktu.
+16. Perubahan backend wajib masuk audit log.
+17. Jangan menaruh token atau kredensial di frontend.
+18. Uji pencarian, favorit, visibilitas, dan hapus.
+19. Uji akses publik dan privat pada backend sebelum rilis.
+20. Integrasi administrasi server memerlukan API terautentikasi.
