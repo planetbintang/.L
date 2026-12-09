@@ -1,0 +1,100 @@
+// PlanetBintang GIF JS
+(()=>{
+"use strict";
+const el=id=>document.getElementById(id);
+const state={query:""};
+function render(){const root=el("workspace");root.replaceChildren();const card=document.createElement("article");const h=document.createElement("h2");h.textContent="GIF";const p=document.createElement("p");p.textContent="Workspace siap. Pencarian: "+state.query;card.append(h,p);root.append(card);}
+function init(){el("q").addEventListener("input",e=>{state.query=e.target.value;render();});el("refresh").addEventListener("click",()=>{state.query="";el("q").value="";render();el("status").textContent="Diperbarui.";});render();}
+document.addEventListener("DOMContentLoaded",init,{once:true});
+})();
+// PlanetBintang GIF JS rule 9: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 10: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 11: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 12: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// PlanetBintang GIF JS rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
