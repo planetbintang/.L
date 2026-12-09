@@ -203,7 +203,95 @@
     setSetting, getSetting, validateMedia, notify
   });
 
-  openDatabase().then(() => emit('ready', { database: DB_NAME })).catch(error => {
+  function mountLocalPanel() {
+    if (!document.getElementById('appView') || document.getElementById('aireberLocalPanel')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      #aireberLocalPanel{position:fixed;right:18px;bottom:18px;z-index:9999;font:14px/1.45 system-ui,sans-serif;color:#16324a}
+      #aireberLocalPanel button,#aireberLocalPanel input{font:inherit}
+      #aireberToggle{border:0;border-radius:999px;background:#0981d1;color:#fff;padding:12px 18px;box-shadow:0 5px 22px #1234;cursor:pointer;font-weight:700}
+      #aireberDrawer{display:none;width:min(370px,calc(100vw - 32px));max-height:70vh;overflow:auto;margin-bottom:10px;padding:16px;background:#fff;border:1px solid #c9dfef;border-radius:16px;box-shadow:0 12px 38px #1233}
+      #aireberDrawer.open{display:block}#aireberDrawer h2{margin:0 0 8px;font-size:18px}
+      #aireberDrawer input{box-sizing:border-box;width:100%;margin:6px 0;padding:9px;border:1px solid #c6d7e4;border-radius:8px}
+      #aireberDrawer button.action{border:0;border-radius:8px;padding:8px 10px;margin:4px 4px 4px 0;background:#e8f3fb;color:#075b94;cursor:pointer}
+      #aireberItems{padding:0;list-style:none}#aireberItems li{padding:9px 0;border-bottom:1px solid #e5edf3;overflow-wrap:anywhere}
+      #aireberStatus{font-size:12px;color:#456579;margin:8px 0}#aireberNotice{min-height:20px;color:#075b94}
+    `;
+    document.head.appendChild(style);
+    const root = document.createElement('section');
+    root.id = 'aireberLocalPanel';
+    root.innerHTML = '<div id="aireberDrawer" aria-label="Penyimpanan lokal AIREBER"><h2>AIREBER — Penyimpanan Lokal</h2><p id="aireberStatus">Memeriksa IndexedDB…</p><label>Judul media<input id="aireberTitle" maxlength="180" placeholder="Judul media"></label><label>Pilih gambar/video<input id="aireberFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label><button class="action" id="aireberSave">Simpan ke perangkat</button><p id="aireberNotice" role="status" aria-live="polite"></p><h3>Media tersimpan</h3><ul id="aireberItems"></ul></div><button id="aireberToggle" aria-expanded="false">AIREBER</button>';
+    document.body.appendChild(root);
+    const drawer = root.querySelector('#aireberDrawer');
+    const toggle = root.querySelector('#aireberToggle');
+    const notice = root.querySelector('#aireberNotice');
+    const items = root.querySelector('#aireberItems');
+    const statusNode = root.querySelector('#aireberStatus');
+    toggle.addEventListener('click', async () => {
+      drawer.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(drawer.classList.contains('open')));
+      if (drawer.classList.contains('open')) await refreshPanel();
+    });
+    async function refreshPanel() {
+      const state = await status();
+      statusNode.textContent = state.ready
+        ? state.storage + ' · ' + state.mediaCount + ' aktif · ' + state.trashedCount + ' di sampah. Data hanya tersimpan pada browser/perangkat ini.'
+        : 'Belum siap: ' + state.error;
+      const records = await listMedia({ includeDeleted: true });
+      items.replaceChildren();
+      if (!records.length) {
+        const empty = document.createElement('li');
+        empty.textContent = 'Belum ada media lokal.';
+        items.appendChild(empty);
+      }
+      records.forEach(record => {
+        const li = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = record.title + (record.deletedAt ? ' (Sampah)' : '');
+        const meta = document.createElement('div');
+        meta.textContent = record.fileName + ' · ' + Math.ceil(record.sizeBytes / 1024) + ' KB';
+        li.append(title, meta);
+        const action = document.createElement('button');
+        action.className = 'action';
+        action.textContent = record.deletedAt ? 'Pulihkan' : 'Pindahkan ke sampah';
+        action.addEventListener('click', async () => {
+          try {
+            if (record.deletedAt) await restoreMedia(record.id);
+            else await moveToTrash(record.id);
+            notice.textContent = 'Perubahan tersimpan di AIREBER.';
+            await refreshPanel();
+          } catch (error) { notice.textContent = error.message; }
+        });
+        li.appendChild(action);
+        if (record.deletedAt) {
+          const purge = document.createElement('button');
+          purge.className = 'action';
+          purge.textContent = 'Hapus permanen';
+          purge.addEventListener('click', async () => {
+            if (!window.confirm('Hapus media lokal ini secara permanen?')) return;
+            await permanentlyDelete(record.id);
+            await refreshPanel();
+          });
+          li.appendChild(purge);
+        }
+        items.appendChild(li);
+      });
+    }
+    root.querySelector('#aireberSave').addEventListener('click', async () => {
+      const fileInput = root.querySelector('#aireberFile');
+      const file = fileInput.files && fileInput.files[0];
+      try {
+        if (!file) throw new Error('Pilih berkas media terlebih dahulu.');
+        await saveMedia(file, { title: root.querySelector('#aireberTitle').value || file.name });
+        fileInput.value = '';
+        root.querySelector('#aireberTitle').value = '';
+        notice.textContent = 'Media berhasil disimpan secara lokal.';
+        await refreshPanel();
+      } catch (error) { notice.textContent = error.message; }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLocalPanel, { once: true });\n  else mountLocalPanel();\n\n  openDatabase().then(() => emit('ready', { database: DB_NAME })).catch(error => {
     console.warn('[AIREBER Gallery] Penyimpanan lokal belum siap:', error.message);
     emit('error', { message: error.message });
   });
