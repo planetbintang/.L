@@ -96,3 +96,15 @@ async function start() {
 }
 document.addEventListener("DOMContentLoaded", start, { once:true });
 })();
+function getSafeAssetLabel(asset) {
+  const title = String(asset?.title || "Aset tanpa judul").trim();
+  return title.slice(0,180);
+}
+function getAssetCountByCategory(assets) {
+  return assets.reduce((result,asset) => {
+    const category = normalizeCategory(asset.category);
+    result[category] = (result[category] || 0) + 1;
+    return result;
+  },{});
+}
+window.PBPhotoGalleryHelpers = Object.freeze({getSafeAssetLabel,getAssetCountByCategory});

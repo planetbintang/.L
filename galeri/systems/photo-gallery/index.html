@@ -31,10 +31,75 @@
   </section>
   <section id="about" class="info-panel"><h2>Pengelolaan yang aman</h2><p>Modul ini hanya menampilkan aset yang tercatat pada registri publik. Unggahan dan perubahan data memerlukan layanan penyimpanan yang terautentikasi.</p></section>
   <section id="system" class="info-panel"><h2>Lapisan sistem</h2><p>AE adalah penyimpanan utama, EA adalah penyimpanan publik, AEEA mengatur tampilan dan fungsi, IEJE mengatur lapisan tampilan, dan NZ mengatur inti serta buffer latar dan garis tepi.</p><p id="runtimeStatus" role="status">Runtime sedang diperiksa…</p></section>
+<section class="info-panel" id="capabilities"><h2>Kapabilitas Modul</h2><p>Daftar kemampuan yang disiapkan pada Photo Gallery.</p><ul class="capability-list">
+<li data-capability="photo-001">Pencarian aset berdasarkan judul dan deskripsi</li>
+<li data-capability="photo-002">Filter berdasarkan kategori media</li>
+<li data-capability="photo-003">Pengurutan berdasarkan tanggal unggah</li>
+<li data-capability="photo-004">Pengurutan alfabetis berdasarkan judul</li>
+<li data-capability="photo-005">Kartu gambar dengan rasio adaptif</li>
+<li data-capability="photo-006">Pemuatan gambar secara bertahap</li>
+<li data-capability="photo-007">Pratinjau gambar dalam dialog</li>
+<li data-capability="photo-008">Penutupan dialog dengan tombol Escape</li>
+<li data-capability="photo-009">Navigasi keyboard untuk kontrol utama</li>
+<li data-capability="photo-010">Status runtime yang dapat dibaca pembaca layar</li>
+<li data-capability="photo-011">Pesan saat koleksi tidak memiliki hasil</li>
+<li data-capability="photo-012">Validasi metadata sebelum kartu dibuat</li>
+<li data-capability="photo-013">Penyaringan MIME image yang didukung</li>
+<li data-capability="photo-014">Pencegahan sumber gambar lintas origin</li>
+<li data-capability="photo-015">Normalisasi teks Unicode untuk pencarian</li>
+<li data-capability="photo-016">Penggunaan textContent untuk teks tidak tepercaya</li>
+<li data-capability="photo-017">Pemisahan registri publik dan storage privat</li>
+<li data-capability="photo-018">Pemisahan kontrak tampilan dan fungsi</li>
+<li data-capability="photo-019">Pemisahan kontrak lapisan antarmuka</li>
+<li data-capability="photo-020">Pemisahan kontrak buffer latar dan garis tepi</li>
+<li data-capability="photo-021">Kontrak database untuk metadata aset</li>
+<li data-capability="photo-022">Kontrak storage utama AE</li>
+<li data-capability="photo-023">Kontrak storage publik EA</li>
+<li data-capability="photo-024">Dokumentasi operasional REICG</li>
+<li data-capability="photo-025">Struktur sistem REIC</li>
+<li data-capability="photo-026">Kontrak gaya REICSS</li>
+<li data-capability="photo-027">Adaptor runtime browser JavaScript standar</li>
+<li data-capability="photo-028">Dukungan tata letak layar ponsel</li>
+<li data-capability="photo-029">Dukungan tata letak tablet dan desktop</li>
+<li data-capability="photo-030">Fokus keyboard dengan indikator terlihat</li>
+<li data-capability="photo-031">Preferensi pengurangan animasi</li>
+<li data-capability="photo-032">Pemeriksaan respons HTTP registri</li>
+<li data-capability="photo-033">Penanganan kesalahan saat registri gagal</li>
+<li data-capability="photo-034">Penyegaran data secara manual</li>
+<li data-capability="photo-035">Penghitungan jumlah foto yang ditemukan</li>
+<li data-capability="photo-036">Pengurutan stabil berdasarkan tanggal</li>
+<li data-capability="photo-037">Penyaringan kategori tanpa memuat ulang halaman</li>
+<li data-capability="photo-038">Deskripsi alternatif untuk aksesibilitas</li>
+<li data-capability="photo-039">Pencegahan HTML injection pada judul</li>
+<li data-capability="photo-040">Pencegahan HTML injection pada deskripsi</li>
+<li data-capability="photo-041">Kunci aset yang stabil</li>
+<li data-capability="photo-042">Metadata checksum untuk integritas</li>
+<li data-capability="photo-043">Metadata ukuran berkas</li>
+<li data-capability="photo-044">Metadata dimensi gambar</li>
+<li data-capability="photo-045">Metadata pemilik aset</li>
+<li data-capability="photo-046">Metadata waktu pembuatan</li>
+<li data-capability="photo-047">Metadata waktu pembaruan</li>
+<li data-capability="photo-048">Status visibilitas aset</li>
+<li data-capability="photo-049">Status izin akses aset</li>
+<li data-capability="photo-050">Kebijakan publikasi yang eksplisit</li>
+<li data-capability="photo-051">Kebijakan tanpa token rahasia statis</li>
+<li data-capability="photo-052">Pemisahan API dan antarmuka</li>
+<li data-capability="photo-053">Penyimpanan produksi melalui backend</li>
+<li data-capability="photo-054">Kompatibilitas hosting statis GitHub Pages</li>
+<li data-capability="photo-055">Fallback saat browser tidak mendukung dialog</li>
+<li data-capability="photo-056">Penyegaran tanpa cache untuk manifest</li>
+<li data-capability="photo-057">Kredensial same-origin saat membaca registri</li>
+<li data-capability="photo-058">Penolakan URL modul eksternal</li>
+<li data-capability="photo-059">Kontrak versi modul</li>
+<li data-capability="photo-060">Pemeriksaan format kontrak</li>
+<li data-capability="photo-061">Pemeriksaan checksum SHA-256 opsional</li>
+<li data-capability="photo-062">Event runtime dengan namespace khusus</li>
+<li data-capability="photo-063">Pemeriksaan status runtime saat startup</li>
+</ul></section>
 </main>
 <dialog id="previewDialog" aria-labelledby="previewTitle"><button id="closePreview" class="close" type="button" aria-label="Tutup pratinjau">×</button><img id="previewImage" alt=""><div><h2 id="previewTitle"></h2><p id="previewDescription"></p></div></dialog>
 <footer>PLANETBINTANG · PHOTO GALLERY · <span id="moduleVersion">1.0.0</span></footer>
-<script src="./runtime.reicjs" defer></script>
+<script src="./runtime.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>

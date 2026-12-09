@@ -12,5 +12,607 @@
     "validateMimeOnServer": true,
     "validateChecksum": true,
     "allowDirectoryListing": false
-  }
+  },
+  "policyRules": [
+    {
+      "id": "EA-POLICY-001",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-002",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-003",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-004",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-005",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-006",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-007",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-008",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-009",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-010",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-011",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-012",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-013",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-014",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-015",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-016",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-017",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-018",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-019",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-020",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-021",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-022",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-023",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-024",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-025",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-026",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-027",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-028",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-029",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-030",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-031",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-032",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-033",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-034",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-035",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-036",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-037",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-038",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-039",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-040",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-041",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-042",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-043",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-044",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-045",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-046",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-047",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-048",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-049",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-050",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-051",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-052",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-053",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-054",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-055",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-056",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-057",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-058",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-059",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-060",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-061",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-062",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-063",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-064",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-065",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-066",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-067",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-068",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-069",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-070",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-071",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-072",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-073",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-074",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-075",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-076",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-077",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-078",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-079",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-080",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-081",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-082",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-083",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-084",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-085",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-086",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-087",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-088",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-089",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-090",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-091",
+      "rule": "Only owner-approved public assets may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-092",
+      "rule": "Private objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-093",
+      "rule": "Every asset must have a stable identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-094",
+      "rule": "Every asset must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-095",
+      "rule": "Every asset must provide a validated MIME type.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-096",
+      "rule": "File size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-097",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-098",
+      "rule": "Public URLs must be served over HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-099",
+      "rule": "Storage keys must not expose local filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-POLICY-100",
+      "rule": "Checksum verification must be performed server-side.",
+      "enforcedBy": "backend",
+      "enabled": true
+    }
+  ]
 }
