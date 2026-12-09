@@ -1,0 +1,20 @@
+/* PlanetBintang runtime adapter — Bulk Editor */
+(() => {
+  "use strict";
+  const systemId = "galeri-89-bulk-editor";
+  const runtime = {
+    systemId,
+    version: '1.0.0',
+    ready: true,
+    emit(name, detail) {
+      window.dispatchEvent(new CustomEvent(name, { detail: { systemId, ...detail } }));
+    },
+    receive(name, handler) {
+      window.addEventListener(name, handler);
+      return () => window.removeEventListener(name, handler);
+    },
+    getApiConfig() { return window.PB_AIREFER_API || window.PB_GALERI_API_URL || null; }
+  };
+  window.PBGallerySystems = window.PBGallerySystems || {};
+  window.PBGallerySystems[systemId] = runtime;
+})();
