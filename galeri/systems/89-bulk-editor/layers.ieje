@@ -1,0 +1,35 @@
+{
+  "format": "PLANETBINTANG-IEJE-LAYERS",
+  "system_id": "galeri-89-bulk-editor",
+  "layers": [
+    {
+      "name": "presentation",
+      "file": "index.html"
+    },
+    {
+      "name": "style",
+      "file": "style.css"
+    },
+    {
+      "name": "interaction",
+      "file": "app.js"
+    },
+    {
+      "name": "runtime",
+      "file": "runtime.reicjs"
+    },
+    {
+      "name": "storage",
+      "file": "storage.ae"
+    },
+    {
+      "name": "public-projection",
+      "file": "public.ea"
+    }
+  ],
+  "events": [
+    "pb:gallery:assets",
+    "pb:gallery:bulk-edited",
+    "pb:gallery:ai-generated"
+  ]
+}
