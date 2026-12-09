@@ -1,0 +1,64 @@
+{
+  "schema": "AIREFER.gallery.record.v1",
+  "systemId": 72,
+  "required": [
+    "id",
+    "systemId",
+    "title",
+    "category",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "systemId": {
+      "type": "integer",
+      "const": 72
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "protocol": "https"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Foto",
+        "Video",
+        "Ilustrasi",
+        "Dokumen",
+        "Lainnya"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "favorite": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": "integer"
+    },
+    "updatedAt": {
+      "type": "integer"
+    }
+  },
+  "storage": {
+    "primary": "AE",
+    "public": "EA",
+    "display": "AEEA",
+    "layers": "IEJE",
+    "core": "NZ"
+  },
+  "sync": {
+    "enabled": false,
+    "reason": "Aktifkan hanya setelah backend AIREFER terkonfigurasi."
+  }
+}
