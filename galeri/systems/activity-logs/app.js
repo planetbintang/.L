@@ -81,3 +81,25 @@ document.addEventListener("DOMContentLoaded",init,{once:true});
 // Activity Logs contract 63: validate inputs, retain local state, expose status, and keep private assets out of public views.
 // Activity Logs contract 64: validate inputs, retain local state, expose status, and keep private assets out of public views.
 // Activity Logs contract 65: validate inputs, retain local state, expose status, and keep private assets out of public views.
+// Activity Logs operational note 1: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 2: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 3: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 4: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 5: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 6: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 7: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 8: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 9: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 10: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 11: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 12: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 13: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 14: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 15: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 16: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 17: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 18: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 19: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 20: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 21: local browser storage is not a substitute for authenticated server-side persistence.
+// Activity Logs operational note 22: local browser storage is not a substitute for authenticated server-side persistence.
