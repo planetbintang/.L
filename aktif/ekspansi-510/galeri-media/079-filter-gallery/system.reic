@@ -1,0 +1,11 @@
+AIREBER/1
+SYSTEM=79
+NAME=filter-gallery
+TITLE=Filter Gallery
+PURPOSE=Penyaringan aset berdasarkan kategori, jenis, ukuran, dan tanggal.
+PRESERVE_EXISTING=true
+DESTRUCTIVE_OPERATIONS=false
+LIFECYCLE=validate,initialize,health,shutdown
+ENTRY=app.js
+STATE=persistent
+FAILURE=visible

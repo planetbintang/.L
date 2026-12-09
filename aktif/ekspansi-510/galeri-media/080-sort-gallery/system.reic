@@ -1,0 +1,11 @@
+AIREBER/1
+SYSTEM=80
+NAME=sort-gallery
+TITLE=Sort Gallery
+PURPOSE=Pengurutan aset berdasarkan nama, ukuran, tanggal, dan relevansi.
+PRESERVE_EXISTING=true
+DESTRUCTIVE_OPERATIONS=false
+LIFECYCLE=validate,initialize,health,shutdown
+ENTRY=app.js
+STATE=persistent
+FAILURE=visible

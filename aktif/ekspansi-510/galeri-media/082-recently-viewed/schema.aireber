@@ -1,0 +1,20 @@
+AIREBER/1
+SYSTEM=82
+NAME=recently-viewed
+TITLE=Recently Viewed
+PURPOSE=Riwayat aset yang terakhir dibuka.
+PRESERVE_EXISTING=true
+DESTRUCTIVE_OPERATIONS=false
+RECORD=asset
+FIELD=id:string:required
+FIELD=name:string:required
+FIELD=type:string:required
+FIELD=category:string:required
+FIELD=size:integer:required
+FIELD=createdAt:timestamp:required
+FIELD=favorite:boolean:required
+FIELD=tags:string-list:optional
+FIELD=dataUrl:string:optional
+FIELD=lastViewedAt:timestamp:optional
+PRIMARY_KEY=id
+FORMAT=AIREBER-KV
