@@ -44,3 +44,69 @@
  if(key==='gallery-administration'){const note=$('p',{},'Administrasi: tinjau jumlah item, ubah status publik/privat, hapus data lokal, dan gunakan pencarian untuk audit koleksi.');root.append(note)}
  const status=document.getElementById('status');if(status)status.textContent=title+' aktif · penyimpanan browser siap.';render();
 })();
+
+/* Additional operations shared by all six gallery systems. */
+(()=>{
+ 'use strict';
+ const root=document.getElementById('workspace');
+ if(!root)return;
+ const toolbar=root.querySelector('.pb-tools');
+ const storageKey='pb-gallery-'+(document.querySelector('h1')?.textContent||'Gallery').replace('PlanetBintang ','').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const status=document.getElementById('status');
+ const announce=message=>{if(status)status.textContent=message;};
+ const exportButton=document.createElement('button');
+ exportButton.type='button';
+ exportButton.textContent='Ekspor data';
+ exportButton.setAttribute('aria-label','Ekspor metadata galeri sebagai JSON');
+ exportButton.addEventListener('click',()=>{
+  let rows=[];
+  try{rows=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(error){announce('Data lokal tidak dapat dibaca.');return}
+  const blob=new Blob([JSON.stringify({system:storageKey,exportedAt:new Date().toISOString(),records:rows},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=storageKey+'.json';link.click();URL.revokeObjectURL(url);
+  announce('Metadata berhasil diekspor dari penyimpanan browser.');
+ });
+ if(toolbar)toolbar.append(exportButton);
+ const importInput=document.createElement('input');
+ importInput.type='file';importInput.accept='application/json';importInput.hidden=true;
+ importInput.setAttribute('aria-label','Impor metadata JSON');
+ const importButton=document.createElement('button');
+ importButton.type='button';importButton.textContent='Impor JSON';
+ importButton.addEventListener('click',()=>importInput.click());
+ importInput.addEventListener('change',async()=>{
+  const file=importInput.files&&importInput.files[0];if(!file)return;
+  if(file.size>2*1024*1024){announce('Berkas impor melebihi batas 2 MB.');return}
+  try{
+   const parsed=JSON.parse(await file.text());
+   const records=Array.isArray(parsed)?parsed:parsed.records;
+   if(!Array.isArray(records))throw new Error('Format records tidak ditemukan');
+   const valid=records.filter(row=>row&&typeof row.id==='string'&&typeof row.name==='string');
+   if(valid.length!==records.length)throw new Error('Ada rekaman dengan struktur tidak valid');
+   localStorage.setItem(storageKey,JSON.stringify(valid));
+   announce(valid.length+' rekaman diimpor. Muat ulang halaman untuk menyegarkan tampilan.');
+  }catch(error){announce('Impor ditolak: '+error.message)}
+  importInput.value='';
+ });
+ if(toolbar){toolbar.append(importButton,importInput)}
+ document.addEventListener('keydown',event=>{
+  if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+   const search=root.querySelector('input[type=search]');if(search){event.preventDefault();search.focus()}
+  }
+  if(event.key==='Escape'){
+   const search=root.querySelector('input[type=search]');
+   if(search&&document.activeElement===search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}))}
+  }
+ });
+ root.addEventListener('dragover',event=>{event.preventDefault();root.classList.add('pb-drop-ready')});
+ root.addEventListener('dragleave',event=>{if(!root.contains(event.relatedTarget))root.classList.remove('pb-drop-ready')});
+ root.addEventListener('drop',event=>{
+  event.preventDefault();root.classList.remove('pb-drop-ready');
+  const files=Array.from(event.dataTransfer?.files||[]);
+  const accepted=files.filter(file=>file.type.startsWith('image/'));
+  announce(accepted.length+' gambar dikenali. Gunakan tombol unggah untuk menambahkannya ke koleksi.');
+ });
+ const note=document.createElement('p');
+ note.className='pb-count';
+ note.textContent='Pintasan: tekan / untuk mencari, Escape untuk mengosongkan pencarian. Ekspor/impor hanya memindahkan metadata lokal.';
+ root.append(note);
+})();
