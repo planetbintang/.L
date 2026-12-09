@@ -1,0 +1,19 @@
+AIREBER SCHEMA · 031
+ENTITY GalleryCollection {
+ id: string required unique
+ title: string required
+ description: string optional
+ media_type: enum(image,video)
+ created_at: datetime optional
+ owner: string optional
+ visibility: enum(private,shared,public) default private
+}
+ENTITY MediaAsset {
+ id: string required unique
+ collection_id: string required reference GalleryCollection.id
+ filename: string required
+ mime_type: string required
+ size_bytes: integer required
+ source: enum(local,remote) default local
+}
+VALIDATION: MIME type and file size must be checked by trusted server before remote storage.
