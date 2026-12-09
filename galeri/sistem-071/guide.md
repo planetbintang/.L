@@ -25,7 +25,7 @@ JPG, JPEG, PNG, WEBP, MP4, MP3.
 9. schema.aireber — skema data.
 10. runtime.reicjs — runtime.
 11. guide.reicg — panduan runtime.
-12. metadata.json — identitas sistem.
+12. metadata.aireber — identitas sistem.
 13. integrity.sha256 — checksum rilis.
 
 ## Cara penggunaan
