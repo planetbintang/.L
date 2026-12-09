@@ -11,7 +11,7 @@ Intro, outro, lower-third, storyboard, dan template video.
 - Penghapusan aset.
 
 ## Format
-mp4, webm, json, svg, zip
+mp4, webm, svg, zip
 
 ## Tiga belas berkas
 1. index.html — antarmuka.
@@ -25,7 +25,7 @@ mp4, webm, json, svg, zip
 9. schema.aireber — skema data.
 10. runtime.reicjs — runtime.
 11. guide.reicg — panduan.
-12. metadata.json — metadata.
+12. metadata.aireber — metadata.
 13. integrity.sha256 — integritas.
 
 ## Prosedur
