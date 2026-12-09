@@ -1,0 +1,43 @@
+PLANETBINTANG BACKGROUND DESIGNER
+SYSTEM ID: background
+SCHEMA: AIREBER/1.0
+VERSION: 1.0.0
+PURPOSE: Integrated Gallery system, not an isolated module.
+
+ARCHITECTURE
+AE: local primary data storage.
+EA: approved public data projection; private by default.
+AEEA: user interface and interaction layer.
+IEJE: display layer ordering and lifecycle.
+NZ: core rules, border, background, and layout constraints.
+AIREBER: data schema, validation, versioning, and relationships.
+
+OPERATIONS
+1. Open index.html from the Gallery systems directory.
+2. Change controls and use Terapkan to update preview.
+3. Use Simpan to persist a private local record.
+4. Search records using the search field.
+5. Export creates a JSON snapshot using AIREBER/1.0.
+6. Delete removes only the selected local record.
+7. Use navigation links to return to the parent gallery.
+
+SECURITY
+Data is stored in browser localStorage on this device only.
+No remote sync is claimed unless a verified backend is configured.
+Never store passwords, access tokens, or sensitive personal data.
+Render user values as text; do not inject untrusted HTML.
+Public visibility requires explicit approval by a future backend.
+
+TEST PLAN
+- Load page without JavaScript errors.
+- Change every input and verify preview updates.
+- Save multiple records and search them.
+- Delete one record and confirm remaining records persist.
+- Export JSON and validate schema and system identifier.
+- Reload page and verify local records are restored.
+
+MAINTENANCE
+Preserve all existing system files and parent gallery links.
+Use additive migrations when extending AIREBER schema.
+Keep the 13-file system contract stable for compatibility.
+Test responsive layout, keyboard access, and reduced motion.

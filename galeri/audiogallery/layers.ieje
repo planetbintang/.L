@@ -1,0 +1,608 @@
+{
+  "system": "009",
+  "name": "Audio Gallery",
+  "version": "1.0.0",
+  "description": "Galeri audio dengan pemutar, pencarian, kategori, dan daftar putar.",
+  "role": "display-layer-composition",
+  "layers": [
+    {
+      "name": "background",
+      "z": 0
+    },
+    {
+      "name": "surface",
+      "z": 1
+    },
+    {
+      "name": "gallery-content",
+      "z": 2
+    },
+    {
+      "name": "toolbar",
+      "z": 3
+    },
+    {
+      "name": "dialog",
+      "z": 10
+    }
+  ],
+  "rules": {
+    "preserveCoreBorders": true,
+    "allowThemeOverride": true,
+    "avoidLayoutCollision": true
+  },
+  "records": [
+    {
+      "id": "009-001",
+      "name": "initialize",
+      "enabled": true,
+      "description": "Audio Gallery initialize contract"
+    },
+    {
+      "id": "009-002",
+      "name": "read",
+      "enabled": true,
+      "description": "Audio Gallery read contract"
+    },
+    {
+      "id": "009-003",
+      "name": "write",
+      "enabled": true,
+      "description": "Audio Gallery write contract"
+    },
+    {
+      "id": "009-004",
+      "name": "update",
+      "enabled": true,
+      "description": "Audio Gallery update contract"
+    },
+    {
+      "id": "009-005",
+      "name": "remove",
+      "enabled": true,
+      "description": "Audio Gallery remove contract"
+    },
+    {
+      "id": "009-006",
+      "name": "validate",
+      "enabled": true,
+      "description": "Audio Gallery validate contract"
+    },
+    {
+      "id": "009-007",
+      "name": "normalize",
+      "enabled": true,
+      "description": "Audio Gallery normalize contract"
+    },
+    {
+      "id": "009-008",
+      "name": "filter",
+      "enabled": true,
+      "description": "Audio Gallery filter contract"
+    },
+    {
+      "id": "009-009",
+      "name": "search",
+      "enabled": true,
+      "description": "Audio Gallery search contract"
+    },
+    {
+      "id": "009-010",
+      "name": "sort",
+      "enabled": true,
+      "description": "Audio Gallery sort contract"
+    },
+    {
+      "id": "009-011",
+      "name": "paginate",
+      "enabled": true,
+      "description": "Audio Gallery paginate contract"
+    },
+    {
+      "id": "009-012",
+      "name": "snapshot",
+      "enabled": true,
+      "description": "Audio Gallery snapshot contract"
+    },
+    {
+      "id": "009-013",
+      "name": "restore",
+      "enabled": true,
+      "description": "Audio Gallery restore contract"
+    },
+    {
+      "id": "009-014",
+      "name": "export",
+      "enabled": true,
+      "description": "Audio Gallery export contract"
+    },
+    {
+      "id": "009-015",
+      "name": "import",
+      "enabled": true,
+      "description": "Audio Gallery import contract"
+    },
+    {
+      "id": "009-016",
+      "name": "audit",
+      "enabled": true,
+      "description": "Audio Gallery audit contract"
+    },
+    {
+      "id": "009-017",
+      "name": "permission-check",
+      "enabled": true,
+      "description": "Audio Gallery permission-check contract"
+    },
+    {
+      "id": "009-018",
+      "name": "error-report",
+      "enabled": true,
+      "description": "Audio Gallery error-report contract"
+    },
+    {
+      "id": "009-019",
+      "name": "health-check",
+      "enabled": true,
+      "description": "Audio Gallery health-check contract"
+    },
+    {
+      "id": "009-020",
+      "name": "compatibility-check",
+      "enabled": true,
+      "description": "Audio Gallery compatibility-check contract"
+    }
+  ],
+  "policyLines": [
+    {
+      "rule": "PB-009-001",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 1 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-002",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 2 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-003",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 3 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-004",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 4 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-005",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 5 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-006",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 6 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-007",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 7 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-008",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 8 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-009",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 9 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-010",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 10 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-011",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 11 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-012",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 12 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-013",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 13 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-014",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 14 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-015",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 15 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-016",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 16 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-017",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 17 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-018",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 18 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-019",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 19 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-020",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 20 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-021",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 21 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-022",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 22 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-023",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 23 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-024",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 24 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-025",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 25 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-026",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 26 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-027",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 27 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-028",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 28 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-029",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 29 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-030",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 30 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-031",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 31 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-032",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 32 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-033",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 33 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-034",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 34 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-035",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 35 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-036",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 36 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-037",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 37 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-038",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 38 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-039",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 39 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-040",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 40 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-041",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 41 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-042",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 42 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-043",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 43 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-044",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 44 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-045",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 45 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-046",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 46 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-047",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 47 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-048",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 48 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-049",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 49 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-050",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 50 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-051",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 51 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-052",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 52 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-053",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 53 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-054",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 54 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-055",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 55 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-056",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 56 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-057",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 57 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-058",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 58 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-059",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 59 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-060",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 60 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-061",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 61 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-062",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 62 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-063",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 63 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-064",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 64 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-065",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 65 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-066",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 66 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-067",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 67 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-068",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 68 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-069",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 69 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-070",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 70 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-071",
+      "scope": "data",
+      "enabled": true,
+      "statement": "Rule 71 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-072",
+      "scope": "display",
+      "enabled": true,
+      "statement": "Rule 72 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-073",
+      "scope": "security",
+      "enabled": true,
+      "statement": "Rule 73 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-074",
+      "scope": "integrity",
+      "enabled": true,
+      "statement": "Rule 74 must preserve Audio Gallery data and predictable operation."
+    },
+    {
+      "rule": "PB-009-075",
+      "scope": "compatibility",
+      "enabled": true,
+      "statement": "Rule 75 must preserve Audio Gallery data and predictable operation."
+    }
+  ]
+}

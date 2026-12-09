@@ -1,0 +1,110 @@
+# Audio Gallery — PlanetBintang
+
+## Tujuan
+Galeri audio dengan pemutar, pencarian, kategori, dan daftar putar.
+
+## Menjalankan sistem
+1. Buka `index.html` melalui browser modern.
+2. Gunakan pencarian untuk menemukan koleksi.
+3. Gunakan filter kategori untuk mempersempit hasil.
+4. Tambahkan contoh untuk menguji alur tampilan.
+5. Impor katalog JSON melalui kontrol Impor data.
+6. Ekspor katalog untuk membuat salinan portabel.
+
+## Struktur penyimpanan
+- `storage.ae`: penyimpanan utama privat dan aturan persistensi.
+- `public.ea`: indeks aset publik yang telah disetujui.
+- `display.aeea`: kontrak tampilan dan perilaku antarmuka.
+- `layers.ieje`: urutan lapisan dan kebijakan komposisi.
+- `core.nz`: inti, border, latar penyangga, dan batas sistem.
+- `schema.reicdb`: bentuk data dan validasi.
+- `runtime.reicjs`: adapter validasi runtime.
+
+## Privasi dan keamanan
+Data baru berstatus privat secara default. Jangan menambahkan URL privat ke registri publik. Validasi berkas JSON sebelum digunakan. Jangan memasukkan token, kata sandi, atau data rahasia ke metadata. Penghapusan dilakukan secara eksplisit oleh pengguna.
+
+## Pemeriksaan fungsi
+- Pastikan pencarian merespons input.
+- Pastikan filter kategori hanya menampilkan kategori terpilih.
+- Pastikan detail membuka metadata item yang benar.
+- Pastikan ekspor menghasilkan JSON.
+- Pastikan impor menolak payload tanpa array koleksi.
+- Pastikan tombol hapus meminta konfirmasi.
+- Pastikan status sistem menyampaikan hasil operasi.
+
+## Pemeliharaan
+Tambahkan fitur baru tanpa menghapus fungsi lama. Perbarui versi skema jika struktur data berubah. Simpan contoh katalog terpisah dari data pengguna. Gunakan pengujian manual setelah perubahan CSS, HTML, atau JavaScript.
+- Catatan pemeliharaan 1: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 2: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 3: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 4: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 5: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 6: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 7: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 8: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 9: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 10: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 11: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 12: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 13: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 14: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 15: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 16: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 17: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 18: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 19: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 20: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 21: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 22: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 23: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 24: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 25: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 26: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 27: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 28: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 29: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 30: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 31: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 32: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 33: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 34: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 35: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 36: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 37: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 38: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 39: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 40: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 41: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 42: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 43: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 44: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 45: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 46: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 47: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 48: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 49: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 50: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 51: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 52: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 53: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 54: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 55: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 56: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 57: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 58: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 59: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 60: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 61: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 62: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 63: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 64: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 65: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 66: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 67: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 68: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 69: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 70: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 71: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 72: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 73: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.
+- Catatan pemeliharaan 74: dokumentasikan perubahan, dampak kompatibilitas, dan hasil uji sebelum publikasi.

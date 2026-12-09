@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100 — Shared Gallery | PlanetBintang</title>
+  <meta name="description" content="Sistem Galeri PlanetBintang terintegrasi.">
+  <meta name="theme-color" content="#087dff">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#workspace">Lewati ke isi galeri</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      PLANETBINTANG <span>GALERI</span>
+    </a>
+    <span class="system-number">SISTEM 100 / 100</span>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">GALERI TERINTEGRASI · PUBLIC COLLECTIONS</p>
+      <h1 id="page-title">Shared Gallery</h1>
+      <p>Kurasi koleksi publik yang disetujui melalui penyimpanan EA.</p>
+    </section>
+    <section class="toolbar" aria-label="Kontrol galeri">
+      <label class="searchbox">
+        <span class="sr-only">Cari nama, tag, jenis, atau deskripsi</span>
+        <input id="q" type="search" placeholder="Cari nama, tag, atau deskripsi…" autocomplete="off">
+      </label>
+      <label>
+        <span class="sr-only">Filter koleksi</span>
+        <select id="filter">
+          <option value="all">Semua aset</option>
+          <option value="image">Gambar</option>
+          <option value="video">Video</option>
+          <option value="document">Dokumen</option>
+          <option value="favorite">Favorit</option>
+          <option value="public">Disetujui EA</option>
+        </select>
+      </label>
+      <label>
+        <span class="sr-only">Urutkan aset</span>
+        <select id="sort">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="name">Nama A–Z</option>
+        </select>
+      </label>
+      <button id="upload" class="primary" type="button">Tambah aset</button>
+      <input id="fileInput" type="file" accept="image/*,video/*,.pdf,.txt,.md" multiple hidden>
+    </section>
+    <section class="actions" aria-label="Aksi koleksi">
+      <button id="export" type="button">Ekspor AE</button>
+      <button id="import" type="button">Impor JSON</button>
+      <input id="importInput" type="file" accept="application/json,.json" hidden>
+      <button id="publish" type="button">Setujui pilihan ke EA</button>
+      <span id="status" role="status" aria-live="polite">Siap digunakan · AIREFER lokal</span>
+    </section>
+    <section class="summary" aria-label="Ringkasan koleksi">
+      <div><strong id="total">0</strong><span>Total aset AE</span></div>
+      <div><strong id="visible">0</strong><span>Aset ditampilkan</span></div>
+      <div><strong id="publicCount">0</strong><span>Aset disetujui EA</span></div>
+    </section>
+    <section id="workspace" class="gallery-grid" aria-label="Isi galeri"></section>
+    <section id="empty" class="empty" hidden>
+      <h2>Belum ada aset yang cocok</h2>
+      <p>Tambahkan file atau ubah kata kunci dan filter pencarian.</p>
+    </section>
+    <section class="system-note" aria-labelledby="storage-title">
+      <h2 id="storage-title">Integrasi penyimpanan</h2>
+      <p>AE menyimpan koleksi privat pada ruang lokal perangkat.</p>
+      <p>EA hanya menerima item yang disetujui secara eksplisit.</p>
+      <p>AIREFER mengatur metadata dan identitas aset.</p>
+      <p>AEEA, IEJE, serta NZ mengatur presentasi, lapisan, dan inti sistem.</p>
+    </section>
+    <section class="system-note" aria-labelledby="how-title">
+      <h2 id="how-title">Cara kerja singkat</h2>
+      <p>Unggah file untuk membuat rekaman aset privat.</p>
+      <p>Gunakan pencarian, filter, favorit, dan Edit info untuk mengelola koleksi.</p>
+      <p>Pilih aset sebelum menekan tombol persetujuan EA.</p>
+      <p>Ekspor menghasilkan berkas JSON yang dapat diunduh dari browser.</p>
+    </section>
+    <details class="system-note">
+      <summary>Panduan format AIREFER</summary>
+      <p>Setiap rekaman menyimpan identitas, nama, jenis, ukuran, waktu, tag, deskripsi, status favorit, dan status persetujuan.</p>
+      <p>Impor JSON mengembalikan aset sebagai privat. Persetujuan publik harus dilakukan ulang.</p>
+    </details>
+    <details class="system-note">
+      <summary>Batas penyimpanan lokal</summary>
+      <p>Data AE disimpan pada localStorage origin ini dan bukan cadangan server.</p>
+      <p>Pratinjau file berukuran besar mungkin memerlukan unggah ulang setelah halaman dimuat kembali.</p>
+      <p>Ekspor koleksi sebelum membersihkan data browser atau berpindah perangkat.</p>
+    </details>
+    <noscript><p class="system-note">Aktifkan JavaScript untuk menggunakan fungsi galeri.</p></noscript>
+  </main>
+  <footer>
+    <p>PlanetBintang · Sistem Galeri Terpadu</p>
+    <p class="sr-only">Kontrak aksesibilitas 102: navigasi keyboard dan status perubahan tersedia.</p>
+    <p class="sr-only">Kontrak aksesibilitas 103: navigasi keyboard dan status perubahan tersedia.</p>
+    <p class="sr-only">Kontrak aksesibilitas 104: navigasi keyboard dan status perubahan tersedia.</p>
+    <p>Data privat tetap di AE sampai disetujui untuk EA.</p>
+  </footer>
+</body>
+</html>

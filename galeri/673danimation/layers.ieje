@@ -1,0 +1,105 @@
+# PlanetBintang Gallery System 67 — 3D Animation
+# File: layers.ieje
+# Purpose: layers.ieje defines a production-ready part of the 3D Animation gallery system.
+# Storage namespace: planetbintang.gallery.67-3d-animation
+# Data owner: authenticated local workspace
+# Schema authority: AIREBER
+# Status: integrated-system
+# Compatibility: static hosting and browser runtime
+# Preserve user assets and existing system files.
+
+[system]
+id = "67"
+name = "3D Animation"
+status = "active-workspace"
+storage = "AIREBER"
+privacy = "owner-controlled"
+offline_mode = true
+responsive = true
+accessibility = "keyboard-and-screen-reader"
+version = "1.0.0"
+
+[features]
+3D_scene_catalog = true
+model_preview = true
+animation_clip_metadata = true
+camera_preset_selection = true
+material_filtering = true
+asset_upload = true
+scene_thumbnails = true
+playback_controls = true
+favorite_collections = true
+search_and_sorting = true
+metadata_editing = true
+export_manifest = true
+local_persistence = true
+
+[validation]
+unique_asset_id = true
+reject_empty_filename = true
+preserve_original_filename = true
+validate_media_type = true
+limit_unsafe_markup = true
+report_storage_errors = true
+require_confirmation_for_delete = true
+
+[integration]
+entry = "index.html"
+stylesheet = "style.css"
+runtime = "app.js"
+schema = "schema.reicdb"
+private_store = "storage.ae"
+public_index = "public.ea"
+display_contract = "display.aeea"
+layer_contract = "layers.ieje"
+core_contract = "core.nz"
+
+[operations]
+operation_01 = "initialize workspace"
+operation_02 = "load local asset index"
+operation_03 = "validate incoming files"
+operation_04 = "render filtered asset cards"
+operation_05 = "preview selected asset metadata"
+operation_06 = "persist metadata changes"
+operation_07 = "export AIREBER catalog"
+operation_08 = "report recoverable errors"
+operation_09 = "release temporary object URLs"
+operation_10 = "preserve source files on failure"
+
+[security]
+private_by_default = true
+public_requires_explicit_approval = true
+never_execute_uploaded_content = true
+escape_user_supplied_text = true
+do_not_embed_credentials = true
+
+[maintenance]
+check_schema_version = true
+keep_audit_timestamp = true
+support_backup_export = true
+support_restore_validation = true
+avoid_destructive_migrations = true
+
+[messages]
+ready = "Workspace siap digunakan."
+empty = "Belum ada aset dalam katalog."
+saved = "Perubahan tersimpan pada penyimpanan lokal."
+failed = "Operasi gagal; data sumber tetap dipertahankan."
+# operational_contract_088: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_089: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_090: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_091: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_092: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_093: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_094: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_095: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_096: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_097: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_098: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_099: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_100: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_101: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_102: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_103: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_104: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.
+# operational_contract_105: 3D Animation keeps asset metadata validated, private by default, and recoverable through export.

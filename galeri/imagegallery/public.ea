@@ -1,0 +1,687 @@
+{
+  "$format": "PLANETBINTANG.EA.1",
+  "name": "Image Gallery Public Registry",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "image-gallery",
+  "visibility": "public-only",
+  "assets": [
+    {
+      "id": "pb-image-001",
+      "title": "Eksplorasi Antariksa",
+      "description": "Koleksi gambar sains dan ruang angkasa.",
+      "category": "science",
+      "src": "../../1783464948.png",
+      "mimeType": "image/png",
+      "tags": [
+        "sains",
+        "antariksa"
+      ],
+      "createdAt": "2026-12-09T00:00:00Z",
+      "altText": "Visual eksplorasi antariksa",
+      "visibility": "public"
+    },
+    {
+      "id": "pb-image-002",
+      "title": "Keajaiban Alam",
+      "description": "Gambar keanekaragaman hayati dan keindahan bumi.",
+      "category": "nature",
+      "src": "../../1783464953.png",
+      "mimeType": "image/png",
+      "tags": [
+        "alam",
+        "hayati"
+      ],
+      "createdAt": "2026-12-08T00:00:00Z",
+      "altText": "Keajaiban alam",
+      "visibility": "public"
+    },
+    {
+      "id": "pb-image-003",
+      "title": "Flora dan Fauna",
+      "description": "Koleksi gambar alam PlanetBintang.",
+      "category": "nature",
+      "src": "../../1792841119.png",
+      "mimeType": "image/png",
+      "tags": [
+        "flora",
+        "fauna"
+      ],
+      "createdAt": "2026-12-07T00:00:00Z",
+      "altText": "Flora dan fauna",
+      "visibility": "public"
+    },
+    {
+      "id": "pb-image-004",
+      "title": "Arsip Visual",
+      "description": "Dokumentasi gambar dari arsip galeri.",
+      "category": "design",
+      "src": "../../2610271456346.jpg",
+      "mimeType": "image/jpeg",
+      "tags": [
+        "arsip",
+        "visual"
+      ],
+      "createdAt": "2026-12-06T00:00:00Z",
+      "altText": "Arsip visual",
+      "visibility": "public"
+    },
+    {
+      "id": "pb-image-005",
+      "title": "Alunivers",
+      "description": "Koleksi gambar Alunivers PlanetBintang.",
+      "category": "technology",
+      "src": "../../ALUNIVERS.jpg",
+      "mimeType": "image/jpeg",
+      "tags": [
+        "alunivers",
+        "planetbintang"
+      ],
+      "createdAt": "2026-12-05T00:00:00Z",
+      "altText": "Visual Alunivers",
+      "visibility": "public"
+    }
+  ],
+  "policyRules": [
+    {
+      "id": "EA-IMAGE-001",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-002",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-003",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-004",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-005",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-006",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-007",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-008",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-009",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-010",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-011",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-012",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-013",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-014",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-015",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-016",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-017",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-018",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-019",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-020",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-021",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-022",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-023",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-024",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-025",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-026",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-027",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-028",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-029",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-030",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-031",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-032",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-033",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-034",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-035",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-036",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-037",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-038",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-039",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-040",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-041",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-042",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-043",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-044",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-045",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-046",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-047",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-048",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-049",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-050",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-051",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-052",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-053",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-054",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-055",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-056",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-057",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-058",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-059",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-060",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-061",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-062",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-063",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-064",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-065",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-066",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-067",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-068",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-069",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-070",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-071",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-072",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-073",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-074",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-075",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-076",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-077",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-078",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-079",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-080",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-081",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-082",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-083",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-084",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-085",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-086",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-087",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-088",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-089",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-090",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-091",
+      "rule": "Only approved public images may appear in this registry.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-092",
+      "rule": "Private image objects must never be listed in a public manifest.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-093",
+      "rule": "Every image must have a stable unique identifier.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-094",
+      "rule": "Every image must have a non-empty title.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-095",
+      "rule": "MIME type must be validated by the backend.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-096",
+      "rule": "Image dimensions must be derived from trusted decoding.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-097",
+      "rule": "Image byte size must be checked by the storage service.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-098",
+      "rule": "Public image URLs must use HTTPS in production.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-099",
+      "rule": "Storage keys must not expose filesystem paths.",
+      "enforcedBy": "backend",
+      "enabled": true
+    },
+    {
+      "id": "EA-IMAGE-100",
+      "rule": "Checksums must be verified before publication.",
+      "enforcedBy": "backend",
+      "enabled": true
+    }
+  ]
+}
