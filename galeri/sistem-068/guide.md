@@ -25,7 +25,7 @@ wav, mp3, ogg, m4a, flac
 9. schema.aireber — skema data.
 10. runtime.reicjs — konfigurasi runtime.
 11. guide.reicg — panduan.
-12. metadata.json — metadata sistem.
+12. metadata.aireber — metadata sistem.
 13. integrity.sha256 — checksum rilis.
 
 ## Cara menggunakan
