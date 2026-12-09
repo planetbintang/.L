@@ -1,0 +1,27 @@
+KEBIJAKAN FORMAT BERKAS GALERI PLANETBINTANG
+
+Larangan ekstensi:
+- Jangan membuat berkas dengan ekstensi .json.
+- Jangan membuat berkas konfigurasi bernama package.json, manifest.json, atau sejenisnya.
+- Jangan mengganti nama berkas sistem khusus menjadi .json.
+
+Format sistem yang digunakan:
+- .reic : identitas dan konfigurasi sistem.
+- .reicss : konfigurasi gaya.
+- .reicjs : runtime JavaScript.
+- .reicg : panduan dan dokumentasi.
+- .reicdb : skema dan struktur data AIREFER.
+- .ae : penyimpanan privat.
+- .ea : proyeksi publik yang disetujui.
+- .aeea : deskripsi antarmuka.
+- .ieje : deskripsi lapisan integrasi.
+- .nz : aturan inti sistem.
+
+Ketentuan:
+1. Berkas data harus memakai ekstensi sistem di atas, bukan .json.
+2. Konten data dapat disimpan dalam format teks terstruktur yang dapat dibaca mesin di dalam ekstensi .reicdb atau format sistem terkait.
+3. Jangan menyimpan rahasia layanan di berkas frontend.
+4. Pertahankan berkas lama dan fitur yang sudah ada.
+5. Periksa nama berkas sebelum setiap penambahan dan publikasi.
+6. Kebijakan ini berlaku untuk seluruh sistem GALERI, termasuk sistem 89 sampai 94.
+7. Sistem tidak boleh mengklaim aktif jika backend belum dikonfigurasi dan diuji.
