@@ -1,100 +1,105 @@
--- PlanetBintang Audio Visualization schema
--- Reference schema; authenticated backend migrations only.
-PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS audio_visualization_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_audio_visualization_owner ON audio_visualization_records(owner_id);
-CREATE INDEX IF NOT EXISTS idx_audio_visualization_visibility ON audio_visualization_records(visibility,created_at);
-// PlanetBintang Audio Visualization schema validation 6: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 7: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 8: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 9: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 10: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 11: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 12: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 13: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 14: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 15: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 16: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 17: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 18: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 19: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 20: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 21: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 22: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 23: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 24: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 25: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 26: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 27: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 28: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 29: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 30: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 31: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 32: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 33: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 34: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 35: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 36: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 37: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 38: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 39: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 40: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 41: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 42: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 43: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 44: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 45: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 46: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 47: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 48: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 49: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 50: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 51: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 52: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 53: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 54: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 55: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 56: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 57: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 58: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 59: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 60: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 61: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 62: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 63: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 64: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 65: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 66: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 67: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 68: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 69: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 70: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 71: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 72: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 73: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 74: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 75: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 76: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 77: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 78: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 79: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 80: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 81: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 82: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 83: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 84: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 85: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 86: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 87: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 88: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 89: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 90: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 91: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 92: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 93: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 94: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 95: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 96: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+# PLANETBINTANG AUDIO VISUALIZATION
+# System ID: audio-visualization
+# Format: schema.reicdb
+# Contract: AIREFER/1.0
+# Parent: GALERI/PLANETBINTANG
+
+schema: AIREFER/1.0
+system_id: audio-visualization
+entity: GalleryRecord
+fields:
+  id: string|required|unique
+  title: string|required|max:180
+  kind: string|required
+  data: object|validated
+  created_at: datetime|required
+  visibility: enum(private,public)|default(private)
+  checksum: string|optional
+indexes:
+  - id
+  - title
+  - kind
+  - created_at
+policies:
+  - validate_before_write
+  - escape_before_render
+  - private_by_default
+  - preserve_unknown_fields
+migration:
+  version: 1.0.0
+  strategy: additive
+# Contract line 031 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 032 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 033 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 034 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 035 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 036 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 037 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 038 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 039 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 040 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 041 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 042 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 043 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 044 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 045 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 046 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 047 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 048 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 049 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 050 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 051 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 052 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 053 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 054 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 055 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 056 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 057 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 058 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 059 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 060 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 061 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 062 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 063 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 064 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 065 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 066 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 067 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 068 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 069 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 070 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 071 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 072 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 073 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 074 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 075 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 076 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 077 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 078 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 079 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 080 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 081 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 082 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 083 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 084 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 085 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 086 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 087 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 088 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 089 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 090 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 091 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 092 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 093 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 094 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 095 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 096 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 097 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 098 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 099 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 100 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 101 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 102 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 103 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 104 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 105 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.

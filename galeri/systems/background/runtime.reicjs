@@ -1,624 +1,105 @@
-{
-  "$format": "PLANETBINTANG.REICJS.RUNTIME.1",
-  "name": "Background Designer",
-  "version": "1.0.0",
-  "owner": "PlanetBintang",
-  "module": "background",
-  "sequence": 5,
-  "runtime": "browser-native",
-  "processing": "local-only",
-  "networkRequests": [],
-  "features": [
-    "solid-color",
-    "linear-gradient",
-    "radial-gradient",
-    "pattern",
-    "css-export",
-    "copy-css"
-  ],
-  "aiGeneration": false,
-  "cloudSync": false,
-  "backendRequirement": "AIREFER authenticated API required",
-  "rules": [
-    {
-      "id": "M5-001",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 1: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-002",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 2: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-003",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 3: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-004",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 4: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-005",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 5: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-006",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 6: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-007",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 7: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-008",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 8: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-009",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 9: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-010",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 10: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-011",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 11: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-012",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 12: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-013",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 13: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-014",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 14: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-015",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 15: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-016",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 16: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-017",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 17: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-018",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 18: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-019",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 19: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-020",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 20: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-021",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 21: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-022",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 22: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-023",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 23: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-024",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 24: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-025",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 25: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-026",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 26: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-027",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 27: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-028",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 28: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-029",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 29: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-030",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 30: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-031",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 31: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-032",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 32: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-033",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 33: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-034",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 34: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-035",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 35: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-036",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 36: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-037",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 37: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-038",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 38: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-039",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 39: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-040",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 40: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-041",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 41: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-042",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 42: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-043",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 43: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-044",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 44: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-045",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 45: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-046",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 46: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-047",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 47: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-048",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 48: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-049",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 49: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-050",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 50: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-051",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 51: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-052",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 52: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-053",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 53: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-054",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 54: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-055",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 55: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-056",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 56: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-057",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 57: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-058",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 58: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-059",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 59: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-060",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 60: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-061",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 61: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-062",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 62: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-063",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 63: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-064",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 64: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-065",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 65: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-066",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 66: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-067",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 67: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-068",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 68: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-069",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 69: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-070",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 70: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-071",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 71: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-072",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 72: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-073",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 73: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-074",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 74: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-075",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 75: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-076",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 76: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-077",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 77: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-078",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 78: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-079",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 79: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-080",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 80: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-081",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 81: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-082",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 82: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-083",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 83: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-084",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 84: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-085",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 85: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-086",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 86: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-087",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 87: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-088",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 88: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-089",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 89: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-090",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 90: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-091",
-      "control": "ownership",
-      "enabled": true,
-      "description": "Background Designer operational rule 91: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-092",
-      "control": "validation",
-      "enabled": true,
-      "description": "Background Designer operational rule 92: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-093",
-      "control": "integrity",
-      "enabled": true,
-      "description": "Background Designer operational rule 93: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-094",
-      "control": "accessibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 94: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-095",
-      "control": "local-processing",
-      "enabled": true,
-      "description": "Background Designer operational rule 95: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-096",
-      "control": "privacy",
-      "enabled": true,
-      "description": "Background Designer operational rule 96: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-097",
-      "control": "audit",
-      "enabled": true,
-      "description": "Background Designer operational rule 97: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-098",
-      "control": "retention",
-      "enabled": true,
-      "description": "Background Designer operational rule 98: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-099",
-      "control": "compatibility",
-      "enabled": true,
-      "description": "Background Designer operational rule 99: validate data, preserve ownership, and report failures."
-    },
-    {
-      "id": "M5-100",
-      "control": "recovery",
-      "enabled": true,
-      "description": "Background Designer operational rule 100: validate data, preserve ownership, and report failures."
-    }
-  ]
-}
+# PLANETBINTANG BACKGROUND DESIGNER
+# System ID: background
+# Format: runtime.reicjs
+# Contract: AIREFER/1.0
+# Parent: GALERI/PLANETBINTANG
+
+runtime: REICJS
+entry: app.js
+strict_mode: true
+dom_ready: true
+storage_adapter: AE
+schema_adapter: AIREFER
+display_adapter: AEEA
+layer_adapter: IEJE
+core_adapter: NZ
+public_adapter: EA
+error_policy: report_and_recover
+network_policy: no_network_by_default
+# Contract line 019 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 020 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 021 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 022 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 023 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 024 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 025 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 026 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 027 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 028 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 029 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 030 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 031 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 032 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 033 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 034 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 035 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 036 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 037 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 038 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 039 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 040 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 041 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 042 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 043 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 044 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 045 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 046 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 047 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 048 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 049 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 050 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 051 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 052 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 053 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 054 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 055 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 056 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 057 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 058 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 059 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 060 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 061 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 062 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 063 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 064 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 065 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 066 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 067 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 068 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 069 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 070 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 071 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 072 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 073 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 074 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 075 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 076 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 077 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 078 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 079 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 080 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 081 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 082 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 083 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 084 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 085 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 086 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 087 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 088 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 089 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 090 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 091 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 092 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 093 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 094 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 095 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 096 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 097 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 098 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 099 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 100 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 101 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 102 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 103 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 104 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 105 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.

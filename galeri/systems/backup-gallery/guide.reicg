@@ -1,100 +1,110 @@
-# PlanetBintang Backup Gallery guide
-# PlanetBintang Backup Gallery operator guide
-Purpose: dedicated gallery module.
-AE stores private primary data.
-EA publishes approved public records only.
-AEEA defines display and feature behavior.
-IEJE defines interface layer order.
-NZ defines border and background support.
-Authenticate private operations.
-Authorize protected writes.
-Validate input on backend.
-Escape untrusted text.
-Keep credentials out of static files.
-Verify SHA-256 checksums.
-Back up before migrations.
-Use rollback for schema changes.
-// PlanetBintang Backup Gallery guide policy 16: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 17: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 18: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 19: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 20: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 21: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 22: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 23: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 24: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 25: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 26: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 27: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 28: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 29: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 30: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 31: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 32: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 33: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 34: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 35: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 36: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 37: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 38: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 39: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 40: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 41: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 42: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 43: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 44: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 45: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 46: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 47: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 48: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 49: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 50: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 51: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 52: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 53: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 54: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 55: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 56: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 57: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 58: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 59: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 60: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 61: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 62: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 63: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 64: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 65: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 66: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 67: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 68: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 69: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 70: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 71: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 72: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 73: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 74: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 75: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 76: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 77: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 78: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 79: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 80: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 81: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 82: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 83: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 84: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 85: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 86: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 87: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 88: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 89: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 90: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 91: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 92: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 93: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 94: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 95: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 96: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 97: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 98: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Backup Gallery guide policy 99: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+PLANETBINTANG BACKUP GALLERY · GUIDE.REICG
+Versi: 1.0.0
+Status: sistem galeri terpadu
+Pemilik: PlanetBintang
+Ruang: galeri/systems/backup-gallery
+
+TUJUAN
+Sistem ini merupakan bagian dari Galeri PlanetBintang. Sistem tidak berdiri sebagai modul terpisah.
+
+ARSITEKTUR
+AE: penyimpanan utama lokal dan pengelolaan metadata.
+EA: proyeksi data yang diizinkan tampil pada area publik.
+AEEA: lapisan antarmuka, tampilan, dan fungsi interaktif.
+IEJE: pengaturan lapisan tampilan dan urutan render AEEA.
+NZ: aturan inti, batas, border, latar, dan perlindungan komponen.
+AIREFER: skema data, validasi, versi, dan relasi rekaman.
+
+OPERASI
+1. Buka index.html melalui Galeri utama atau URL Pages.
+2. Isi pengaturan di panel workspace.
+3. Tekan Terapkan untuk memperbarui pratinjau.
+4. Tekan Simpan lokal untuk menyimpan catatan di perangkat.
+5. Tekan Ekspor untuk mengunduh data AIREFER JSON.
+6. Gunakan pencarian untuk memfilter catatan tersimpan.
+7. Gunakan tautan Galeri utama untuk kembali ke induk.
+
+KEAMANAN DAN BATASAN
+Data lokal disimpan pada localStorage browser yang sedang digunakan.
+Ekspor JSON dihasilkan di sisi klien dan tidak mengunggah data ke server.
+Tidak ada klaim sinkronisasi cloud tanpa backend yang dikonfigurasi.
+Jangan menyimpan kata sandi, token rahasia, atau data pribadi sensitif.
+Validasi masukan dan batasi konten yang ditampilkan sebagai teks.
+
+KOMPATIBILITAS
+HTML semantik, CSS responsif, JavaScript modern tanpa dependensi eksternal.
+Navigasi keyboard, label input, dan status aria-live disediakan.
+Hormati prefers-reduced-motion dan tampilan layar kecil.
+
+PEMELIHARAAN
+Pertahankan nama file dan kontrak integrasi yang telah ada.
+Perubahan skema harus menaikkan versi dan menyertakan migrasi.
+Uji simpan, baca, pencarian, hapus, ekspor, dan pratinjau setelah perubahan.
+Jangan menghapus fitur lama saat memperbarui sistem.
+
+PENGUJIAN
+- Muat halaman tanpa kesalahan console.
+- Ubah seluruh input dan pastikan pratinjau ikut berubah.
+- Simpan dua catatan dan cari salah satunya.
+- Hapus satu catatan dan pastikan catatan lain tetap ada.
+- Ekspor file JSON dan validasi struktur schema.
+- Muat ulang halaman dan pastikan data lokal dipulihkan.
+
+KETERKAITAN GALERI
+Sistem memakai navigasi Galeri utama dan kembali ke direktori sistem.
+Kartu sistem dapat ditautkan oleh indeks galeri melalui path relatif.
+File ini menjadi kontrak dokumentasi untuk pemelihara berikutnya.
+CATATAN 057 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 058 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 059 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 060 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 061 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 062 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 063 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 064 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 065 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 066 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 067 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 068 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 069 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 070 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 071 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 072 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 073 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 074 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 075 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 076 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 077 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 078 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 079 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 080 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 081 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 082 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 083 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 084 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 085 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 086 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 087 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 088 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 089 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 090 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 091 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 092 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 093 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 094 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 095 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 096 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 097 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 098 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 099 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 100 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 101 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 102 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 103 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 104 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 105 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 106 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 107 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 108 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 109 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 110 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.

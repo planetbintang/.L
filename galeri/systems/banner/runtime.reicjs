@@ -1,100 +1,105 @@
-// PlanetBintang Banner runtime
-/* PlanetBintang extension runtime */
-(function(g){
-"use strict";
-const MODULE="banner";
-const EXTENSIONS=["index.html","style.css","app.js","system.reic","style.reicss","runtime.reicjs","guide.reicg","schema.reicdb","storage.ae","public.ea","display.aeea","layers.ieje","core.nz"];
-function extension(p){const m=String(p||"").toUpperCase().match(/\.[A-Z0-9]+$/);return m?m[0]:"";}
-function supported(p){return EXTENSIONS.some(x=>x.toUpperCase()===extension(p));}
-function normalize(v){return String(v??"").normalize("NFKC").toLocaleLowerCase("id-ID").trim();}
-function publicAllowed(x){return Boolean(x&&x.visibility==="public"&&x.approved===true);}
-function valid(x){return Boolean(x&&typeof x.id==="string"&&x.id.length>0);}
-if(g)g.PBModuleRuntime=Object.freeze({MODULE,EXTENSIONS,supported,normalize,publicAllowed,valid});
-})(typeof window!=="undefined"?window:globalThis);
-// PlanetBintang Banner runtime rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Banner runtime rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+# PLANETBINTANG BANNER STUDIO
+# System ID: banner
+# Format: runtime.reicjs
+# Contract: AIREFER/1.0
+# Parent: GALERI/PLANETBINTANG
+
+runtime: REICJS
+entry: app.js
+strict_mode: true
+dom_ready: true
+storage_adapter: AE
+schema_adapter: AIREFER
+display_adapter: AEEA
+layer_adapter: IEJE
+core_adapter: NZ
+public_adapter: EA
+error_policy: report_and_recover
+network_policy: no_network_by_default
+# Contract line 019 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 020 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 021 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 022 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 023 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 024 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 025 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 026 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 027 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 028 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 029 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 030 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 031 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 032 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 033 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 034 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 035 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 036 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 037 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 038 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 039 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 040 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 041 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 042 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 043 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 044 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 045 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 046 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 047 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 048 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 049 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 050 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 051 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 052 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 053 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 054 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 055 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 056 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 057 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 058 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 059 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 060 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 061 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 062 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 063 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 064 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 065 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 066 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 067 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 068 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 069 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 070 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 071 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 072 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 073 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 074 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 075 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 076 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 077 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 078 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 079 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 080 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 081 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 082 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 083 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 084 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 085 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 086 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 087 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 088 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 089 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 090 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 091 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 092 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 093 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 094 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 095 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 096 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 097 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 098 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 099 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 100 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 101 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 102 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 103 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 104 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+# Contract line 105 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.

@@ -1,114 +1,110 @@
-# Background Designer — Panduan Operasional
+PLANETBINTANG BACKGROUND DESIGNER · GUIDE.REICG
+Versi: 1.0.0
+Status: sistem galeri terpadu
+Pemilik: PlanetBintang
+Ruang: galeri/systems/background
 
-Rancang warna solid, linear gradient, radial gradient, dan pola garis. Pratinjau perubahan secara langsung lalu salin CSS hasil desain.
+TUJUAN
+Sistem ini merupakan bagian dari Galeri PlanetBintang. Sistem tidak berdiri sebagai modul terpisah.
 
-## Langkah penggunaan
-1. Pilih jenis latar.
-2. Pilih warna A dan warna B.
-3. Atur sudut gradien bila tersedia.
-4. Periksa pratinjau.
-5. Salin CSS ke proyek tujuan.
-6. Uji kontras teks di atas latar sebelum dipublikasikan.
+ARSITEKTUR
+AE: penyimpanan utama lokal dan pengelolaan metadata.
+EA: proyeksi data yang diizinkan tampil pada area publik.
+AEEA: lapisan antarmuka, tampilan, dan fungsi interaktif.
+IEJE: pengaturan lapisan tampilan dan urutan render AEEA.
+NZ: aturan inti, batas, border, latar, dan perlindungan komponen.
+AIREFER: skema data, validasi, versi, dan relasi rekaman.
 
-## Penyimpanan
-AE adalah kontrak penyimpanan utama privat. Preferensi dapat disimpan lokal pada browser. AIREFER backend diperlukan untuk penyimpanan cloud privat dan sinkronisasi lintas perangkat. EA tetap kosong secara default dan publikasi membutuhkan persetujuan eksplisit.
+OPERASI
+1. Buka index.html melalui Galeri utama atau URL Pages.
+2. Isi pengaturan di panel workspace.
+3. Tekan Terapkan untuk memperbarui pratinjau.
+4. Tekan Simpan lokal untuk menyimpan catatan di perangkat.
+5. Tekan Ekspor untuk mengunduh data AIREFER JSON.
+6. Gunakan pencarian untuk memfilter catatan tersimpan.
+7. Gunakan tautan Galeri utama untuk kembali ke induk.
 
-## Lapisan sistem
-AEEA mengatur panel kontrol dan preview. IEJE mengatur lapisan antarmuka. NZ mengatur border, latar, dan token warna.
+KEAMANAN DAN BATASAN
+Data lokal disimpan pada localStorage browser yang sedang digunakan.
+Ekspor JSON dihasilkan di sisi klien dan tidak mengunggah data ke server.
+Tidak ada klaim sinkronisasi cloud tanpa backend yang dikonfigurasi.
+Jangan menyimpan kata sandi, token rahasia, atau data pribadi sensitif.
+Validasi masukan dan batasi konten yang ditampilkan sebagai teks.
 
-## Keamanan
-Jangan menyimpan token rahasia di frontend. Validasi kode warna dan nilai CSS. Jangan memasukkan CSS dari sumber tidak tepercaya. Tinjau hasil sebelum dipakai di produksi.
+KOMPATIBILITAS
+HTML semantik, CSS responsif, JavaScript modern tanpa dependensi eksternal.
+Navigasi keyboard, label input, dan status aria-live disediakan.
+Hormati prefers-reduced-motion dan tampilan layar kecil.
 
-## Batasan
-Modul ini menghasilkan CSS pada sisi browser. Modul tidak mengubah pengaturan sistem operasi, tidak mengunggah data, dan tidak menyediakan layanan cloud tanpa backend AIREFER.
+PEMELIHARAAN
+Pertahankan nama file dan kontrak integrasi yang telah ada.
+Perubahan skema harus menaikkan versi dan menyertakan migrasi.
+Uji simpan, baca, pencarian, hapus, ekspor, dan pratinjau setelah perubahan.
+Jangan menghapus fitur lama saat memperbarui sistem.
 
-Catatan operasional 1: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 2: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 3: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 4: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 5: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 6: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 7: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 8: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 9: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 10: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 11: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 12: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 13: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 14: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 15: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 16: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 17: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 18: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 19: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 20: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 21: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 22: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 23: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 24: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 25: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 26: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 27: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 28: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 29: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 30: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 31: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 32: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 33: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 34: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 35: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 36: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 37: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 38: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 39: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 40: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 41: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 42: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 43: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 44: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 45: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 46: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 47: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 48: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 49: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 50: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 51: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 52: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 53: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 54: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 55: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 56: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 57: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 58: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 59: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 60: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 61: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 62: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 63: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 64: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 65: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 66: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 67: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 68: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 69: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 70: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 71: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 72: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 73: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 74: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 75: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 76: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 77: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 78: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 79: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 80: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 81: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 82: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 83: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 84: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 85: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 86: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 87: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 88: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 89: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 90: jaga keterbacaan, kontras, dan konsistensi token visual.
+PENGUJIAN
+- Muat halaman tanpa kesalahan console.
+- Ubah seluruh input dan pastikan pratinjau ikut berubah.
+- Simpan dua catatan dan cari salah satunya.
+- Hapus satu catatan dan pastikan catatan lain tetap ada.
+- Ekspor file JSON dan validasi struktur schema.
+- Muat ulang halaman dan pastikan data lokal dipulihkan.
+
+KETERKAITAN GALERI
+Sistem memakai navigasi Galeri utama dan kembali ke direktori sistem.
+Kartu sistem dapat ditautkan oleh indeks galeri melalui path relatif.
+File ini menjadi kontrak dokumentasi untuk pemelihara berikutnya.
+CATATAN 057 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 058 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 059 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 060 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 061 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 062 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 063 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 064 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 065 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 066 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 067 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 068 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 069 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 070 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 071 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 072 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 073 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 074 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 075 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 076 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 077 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 078 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 079 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 080 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 081 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 082 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 083 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 084 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 085 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 086 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 087 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 088 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 089 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 090 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 091 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 092 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 093 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 094 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 095 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 096 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 097 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 098 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 099 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 100 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 101 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 102 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 103 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 104 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 105 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 106 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 107 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 108 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 109 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
+CATATAN 110 · Kontrak sistem Galeri PlanetBintang dijaga, dapat diaudit, dan kompatibel.
