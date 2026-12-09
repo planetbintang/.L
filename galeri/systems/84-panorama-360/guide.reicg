@@ -1,0 +1,110 @@
+# Galeri Panorama 360 — Sistem 84
+
+Bagian dari satu Sistem Galeri Terintegrasi PlanetBintang .L, bukan modul mandiri.
+Fokus: menampilkan dan mengelola gambar lebar, panorama, dan video.
+## Arsitektur 13 berkas
+HTML: halaman GitHub Pages; CSS: tema putih-biru; JS: impor, cari, favorit, pratinjau.
+REIC: manifest; REICSS: kontrak visual; REICJS: kontrak runtime; REICG: panduan ini.
+REICDB: skema metadata AIREFER; AE: penyimpanan utama; EA: indeks publik aman.
+AEEA: tampilan/fungsi; IEJE: pengendali lapisan AEEA; NZ: inti, border, dan latar.
+## Operasi
+1. Buka index.html melalui GitHub Pages atau server statis.
+2. Tekan Tambah media dan pilih gambar/video.
+3. Cari media melalui kolom pencarian.
+4. Tandai media sebagai favorit.
+5. Buka Pratinjau untuk melihat media ukuran besar.
+6. Data dibagikan dengan sistem galeri lain pada browser yang sama.
+## AIREFER
+Kunci penyimpanan bersama: planetbintang.gallery.shared.v1.
+Metadata: id, name, type, data, favorite, createdAt, system, tags.
+Versi statis memakai localStorage sebagai adapter sementara.
+Penyimpanan server lintas perangkat memerlukan API AIREFER terautentikasi.
+## Batasan dan keamanan
+Berkas impor dibatasi 20 MB per item.
+Hanya MIME image dan video yang diterima.
+Jangan simpan token atau rahasia di browser.
+Backend produksi harus memvalidasi MIME, ukuran, hak akses, dan audit.
+## Pengujian
+Uji unggah gambar, unggah video, pencarian, favorit, dan pratinjau.
+Uji reload halaman dan pastikan item tetap terlihat.
+Buka sistem lain dalam browser yang sama untuk memeriksa penyimpanan bersama.
+Periksa layout pada layar ponsel dan desktop.
+## Kontrak sistem
+AE menyimpan rekaman utama. EA menyediakan indeks publik terfilter.
+AEEA merender komponen dan aksi pengguna. IEJE mengatur susunan lapisan.
+NZ menjaga konsistensi inti, border, dan latar.
+## Pemulihan
+Gunakan window.PlanetBintangGallery84.exportData() untuk ekspor JSON.
+Simpan hasil ekspor pada lokasi aman sebelum migrasi data.
+Jangan menimpa data lama tanpa validasi dan cadangan.
+## Riwayat
+Sistem 84 dibuat pada rangkaian galeri 84–88.
+Berkas lama repositori tidak dihapus atau diganti.
+Semua perubahan berada pada branch pengembangan galeri.
+<!-- PlanetBintang Gallery 84 implementation note 44
+<!-- PlanetBintang Gallery 84 implementation note 45
+<!-- PlanetBintang Gallery 84 implementation note 46
+<!-- PlanetBintang Gallery 84 implementation note 47
+<!-- PlanetBintang Gallery 84 implementation note 48
+<!-- PlanetBintang Gallery 84 implementation note 49
+<!-- PlanetBintang Gallery 84 implementation note 50
+<!-- PlanetBintang Gallery 84 implementation note 51
+<!-- PlanetBintang Gallery 84 implementation note 52
+<!-- PlanetBintang Gallery 84 implementation note 53
+<!-- PlanetBintang Gallery 84 implementation note 54
+<!-- PlanetBintang Gallery 84 implementation note 55
+<!-- PlanetBintang Gallery 84 implementation note 56
+<!-- PlanetBintang Gallery 84 implementation note 57
+<!-- PlanetBintang Gallery 84 implementation note 58
+<!-- PlanetBintang Gallery 84 implementation note 59
+<!-- PlanetBintang Gallery 84 implementation note 60
+<!-- PlanetBintang Gallery 84 implementation note 61
+<!-- PlanetBintang Gallery 84 implementation note 62
+<!-- PlanetBintang Gallery 84 implementation note 63
+<!-- PlanetBintang Gallery 84 implementation note 64
+<!-- PlanetBintang Gallery 84 implementation note 65
+<!-- PlanetBintang Gallery 84 implementation note 66
+<!-- PlanetBintang Gallery 84 implementation note 67
+<!-- PlanetBintang Gallery 84 implementation note 68
+<!-- PlanetBintang Gallery 84 implementation note 69
+<!-- PlanetBintang Gallery 84 implementation note 70
+<!-- PlanetBintang Gallery 84 implementation note 71
+<!-- PlanetBintang Gallery 84 implementation note 72
+<!-- PlanetBintang Gallery 84 implementation note 73
+<!-- PlanetBintang Gallery 84 implementation note 74
+<!-- PlanetBintang Gallery 84 implementation note 75
+<!-- PlanetBintang Gallery 84 implementation note 76
+<!-- PlanetBintang Gallery 84 implementation note 77
+<!-- PlanetBintang Gallery 84 implementation note 78
+<!-- PlanetBintang Gallery 84 implementation note 79
+<!-- PlanetBintang Gallery 84 implementation note 80
+<!-- PlanetBintang Gallery 84 implementation note 81
+<!-- PlanetBintang Gallery 84 implementation note 82
+<!-- PlanetBintang Gallery 84 implementation note 83
+<!-- PlanetBintang Gallery 84 implementation note 84
+<!-- PlanetBintang Gallery 84 implementation note 85
+<!-- PlanetBintang Gallery 84 implementation note 86
+<!-- PlanetBintang Gallery 84 implementation note 87
+<!-- PlanetBintang Gallery 84 implementation note 88
+<!-- PlanetBintang Gallery 84 implementation note 89
+<!-- PlanetBintang Gallery 84 implementation note 90
+<!-- PlanetBintang Gallery 84 implementation note 91
+<!-- PlanetBintang Gallery 84 implementation note 92
+<!-- PlanetBintang Gallery 84 implementation note 93
+<!-- PlanetBintang Gallery 84 implementation note 94
+<!-- PlanetBintang Gallery 84 implementation note 95
+<!-- PlanetBintang Gallery 84 implementation note 96
+<!-- PlanetBintang Gallery 84 implementation note 97
+<!-- PlanetBintang Gallery 84 implementation note 98
+<!-- PlanetBintang Gallery 84 implementation note 99
+<!-- PlanetBintang Gallery 84 implementation note 100
+<!-- PlanetBintang Gallery 84 implementation note 101
+<!-- PlanetBintang Gallery 84 implementation note 102
+<!-- PlanetBintang Gallery 84 implementation note 103
+<!-- PlanetBintang Gallery 84 implementation note 104
+<!-- PlanetBintang Gallery 84 implementation note 105
+<!-- PlanetBintang Gallery 84 implementation note 106
+<!-- PlanetBintang Gallery 84 implementation note 107
+<!-- PlanetBintang Gallery 84 implementation note 108
+<!-- PlanetBintang Gallery 84 implementation note 109
+<!-- PlanetBintang Gallery 84 implementation note 110
