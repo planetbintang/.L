@@ -27,7 +27,7 @@ MP4, WEBM, GIF, SVG, PNG
 9. `schema.aireber` — skema data AIREBER.
 10. `runtime.reicjs` — konfigurasi runtime.
 11. `guide.reicg` — panduan operasi.
-12. `metadata.json` — identitas dan format sistem.
+12. `metadata.aireber` — identitas dan format sistem.
 13. `integrity.sha256` — petunjuk integritas berkas.
 
 ## Cara penggunaan
