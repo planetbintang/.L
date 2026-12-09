@@ -1,100 +1,646 @@
--- PlanetBintang Wallpaper database
--- Reference schema; use authenticated backend migrations only.
-PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS wallpaper_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_wallpaper_owner ON wallpaper_records(owner_id);
-CREATE INDEX IF NOT EXISTS idx_wallpaper_visibility ON wallpaper_records(visibility,created_at);
-// PlanetBintang Wallpaper database rule 6: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 7: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 8: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 9: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 10: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 11: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 12: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Wallpaper database rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+{
+  "$format": "PLANETBINTANG.AIREFER.SCHEMA.1",
+  "name": "Wallpaper Studio",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "wallpaper",
+  "sequence": 4,
+  "database": "AIREFER",
+  "tables": {
+    "media_projects": {
+      "primaryKey": "project_id",
+      "fields": [
+        "project_id:string",
+        "owner_id:string",
+        "title:string",
+        "media_type:string",
+        "metadata:json",
+        "created_at:datetime",
+        "updated_at:datetime"
+      ]
+    },
+    "media_assets": {
+      "primaryKey": "asset_id",
+      "fields": [
+        "asset_id:string",
+        "project_id:string",
+        "mime_type:string",
+        "storage_key:string",
+        "checksum_sha256:string",
+        "visibility:private|public"
+      ]
+    }
+  },
+  "constraints": [
+    "owner_id required",
+    "MIME allowlist",
+    "size limit required",
+    "private by default"
+  ],
+  "migrations": {
+    "version": 1,
+    "rollbackRequired": true
+  },
+  "rules": [
+    {
+      "id": "M4-001",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 1: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-002",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 2: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-003",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 3: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-004",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 4: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-005",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 5: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-006",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 6: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-007",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 7: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-008",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 8: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-009",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 9: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-010",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 10: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-011",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 11: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-012",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 12: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-013",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 13: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-014",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 14: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-015",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 15: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-016",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 16: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-017",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 17: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-018",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 18: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-019",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 19: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-020",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 20: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-021",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 21: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-022",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 22: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-023",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 23: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-024",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 24: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-025",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 25: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-026",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 26: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-027",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 27: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-028",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 28: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-029",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 29: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-030",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 30: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-031",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 31: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-032",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 32: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-033",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 33: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-034",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 34: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-035",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 35: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-036",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 36: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-037",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 37: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-038",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 38: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-039",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 39: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-040",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 40: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-041",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 41: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-042",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 42: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-043",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 43: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-044",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 44: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-045",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 45: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-046",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 46: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-047",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 47: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-048",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 48: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-049",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 49: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-050",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 50: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-051",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 51: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-052",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 52: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-053",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 53: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-054",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 54: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-055",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 55: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-056",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 56: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-057",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 57: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-058",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 58: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-059",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 59: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-060",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 60: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-061",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 61: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-062",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 62: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-063",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 63: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-064",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 64: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-065",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 65: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-066",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 66: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-067",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 67: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-068",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 68: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-069",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 69: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-070",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 70: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-071",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 71: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-072",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 72: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-073",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 73: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-074",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 74: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-075",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 75: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-076",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 76: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-077",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 77: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-078",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 78: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-079",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 79: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-080",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 80: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-081",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 81: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-082",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 82: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-083",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 83: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-084",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 84: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-085",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 85: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-086",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 86: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-087",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 87: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-088",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 88: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-089",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 89: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-090",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 90: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-091",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 91: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-092",
+      "control": "validation",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 92: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-093",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 93: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-094",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 94: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-095",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 95: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-096",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 96: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-097",
+      "control": "audit",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 97: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-098",
+      "control": "retention",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 98: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-099",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 99: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M4-100",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Wallpaper Studio operational rule 100: validate data, preserve ownership, and report failures."
+    }
+  ]
+}
