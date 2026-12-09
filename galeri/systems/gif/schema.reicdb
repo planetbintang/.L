@@ -1,100 +1,626 @@
--- PlanetBintang GIF database
--- Reference schema; use authenticated backend migrations only.
-PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS gif_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_gif_owner ON gif_records(owner_id);
-CREATE INDEX IF NOT EXISTS idx_gif_visibility ON gif_records(visibility,created_at);
-// PlanetBintang GIF database rule 6: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 7: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 8: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 9: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 10: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 11: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 12: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF database rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+{
+  "$format": "PLANETBINTANG.AIREFER.SCHEMA.1",
+  "name": "GIF Viewer and Timeline Schema",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "gif",
+  "sequence": 7,
+  "rules": [
+    {
+      "id": "GIF-1",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 1 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-2",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 2 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-3",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 3 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-4",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 4 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-5",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 5 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-6",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 6 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-7",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 7 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-8",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 8 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-9",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 9 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-10",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 10 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-11",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 11 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-12",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 12 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-13",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 13 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-14",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 14 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-15",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 15 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-16",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 16 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-17",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 17 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-18",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 18 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-19",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 19 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-20",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 20 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-21",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 21 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-22",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 22 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-23",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 23 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-24",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 24 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-25",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 25 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-26",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 26 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-27",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 27 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-28",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 28 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-29",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 29 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-30",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 30 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-31",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 31 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-32",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 32 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-33",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 33 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-34",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 34 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-35",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 35 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-36",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 36 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-37",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 37 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-38",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 38 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-39",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 39 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-40",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 40 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-41",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 41 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-42",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 42 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-43",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 43 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-44",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 44 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-45",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 45 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-46",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 46 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-47",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 47 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-48",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 48 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-49",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 49 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-50",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 50 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-51",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 51 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-52",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 52 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-53",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 53 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-54",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 54 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-55",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 55 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-56",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 56 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-57",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 57 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-58",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 58 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-59",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 59 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-60",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 60 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-61",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 61 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-62",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 62 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-63",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 63 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-64",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 64 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-65",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 65 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-66",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 66 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-67",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 67 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-68",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 68 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-69",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 69 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-70",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 70 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-71",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 71 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-72",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 72 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-73",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 73 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-74",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 74 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-75",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 75 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-76",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 76 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-77",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 77 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-78",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 78 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-79",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 79 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-80",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 80 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-81",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 81 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-82",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 82 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-83",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 83 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-84",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 84 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-85",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 85 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-86",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 86 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-87",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 87 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-88",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 88 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-89",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 89 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-90",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 90 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-91",
+      "rule": "ownership",
+      "enabled": true,
+      "description": "GIF viewer safeguard 91 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-92",
+      "rule": "mime-validation",
+      "enabled": true,
+      "description": "GIF viewer safeguard 92 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-93",
+      "rule": "integrity",
+      "enabled": true,
+      "description": "GIF viewer safeguard 93 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-94",
+      "rule": "accessibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 94 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-95",
+      "rule": "local-processing",
+      "enabled": true,
+      "description": "GIF viewer safeguard 95 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-96",
+      "rule": "privacy",
+      "enabled": true,
+      "description": "GIF viewer safeguard 96 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-97",
+      "rule": "audit",
+      "enabled": true,
+      "description": "GIF viewer safeguard 97 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-98",
+      "rule": "retention",
+      "enabled": true,
+      "description": "GIF viewer safeguard 98 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-99",
+      "rule": "compatibility",
+      "enabled": true,
+      "description": "GIF viewer safeguard 99 validates local media and preserves privacy."
+    },
+    {
+      "id": "GIF-100",
+      "rule": "recovery",
+      "enabled": true,
+      "description": "GIF viewer safeguard 100 validates local media and preserves privacy."
+    }
+  ],
+  "database": "AIREFER",
+  "tables": {
+    "gif_assets": {
+      "primaryKey": "asset_id",
+      "fields": [
+        "owner_id",
+        "file_name",
+        "mime_type",
+        "byte_size",
+        "width",
+        "height",
+        "checksum",
+        "created_at"
+      ]
+    }
+  }
+}
