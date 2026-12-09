@@ -1,0 +1,32 @@
+{
+  "schema": "AIREBER.gallery.asset.v1",
+  "system_id": 66,
+  "fields": {
+    "id": "uuid",
+    "system": "integer",
+    "name": "string",
+    "extension": "string",
+    "mime": "string",
+    "size": "integer",
+    "blob": "binary",
+    "createdAt": "datetime",
+    "visibility": "private|public"
+  },
+  "indexes": [
+    "system",
+    "createdAt"
+  ],
+  "limits": {
+    "maxBytes": 262144000,
+    "extensions": [
+      "mp4",
+      "webm",
+      "gif",
+      "svg",
+      "png"
+    ]
+  },
+  "defaults": {
+    "visibility": "private"
+  }
+}
