@@ -21,7 +21,7 @@ function loadLocal(){
  catch(error){records=[];status.textContent="Data lokal tidak dapat dibaca."}
 }
 function sourceRecords(){
- return IMAGE_NAMES.map((name,index)=>({id:"repo-"+index,name,src:"../"+name,category:index<9?"Visual":index<12?"Perangkat":"Antarmuka",origin:"Repositori",favorite:false,tags:[]})).concat(records);
+ return IMAGE_NAMES.map((name,index)=>({id:"repo-"+index,name,src:"../../"+name,category:index<9?"Visual":index<12?"Perangkat":"Antarmuka",origin:"Repositori",favorite:false,tags:[]})).concat(records);
 }
 function persist(){
  try{localStorage.setItem(KEY,JSON.stringify(records));return true}
