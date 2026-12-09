@@ -11,7 +11,7 @@ Waveform, spektrum frekuensi, dan visualisasi audio.
 - Penghapusan aset.
 
 ## Format
-wav, mp3, ogg, png, json
+wav, mp3, ogg, png
 
 ## Tiga belas berkas
 1. index.html — antarmuka.
@@ -25,7 +25,7 @@ wav, mp3, ogg, png, json
 9. schema.aireber — skema data.
 10. runtime.reicjs — runtime.
 11. guide.reicg — panduan.
-12. metadata.json — metadata.
+12. metadata.aireber — metadata.
 13. integrity.sha256 — integritas.
 
 ## Prosedur
