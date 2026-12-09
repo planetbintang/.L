@@ -92,3 +92,14 @@ search.addEventListener("input",render);category.addEventListener("change",rende
 loadLocal();render();
 window.PBGallery={system:SYSTEM,refresh:render,exportMetadata};
 })();
+
+// Initialize after the deferred script is parsed.
+// Isolate records under a unique storage key.
+// Reject malformed local records before rendering.
+// Keep repository assets read-only.
+// Never write to the remote repository from browser code.
+// Limit image size before data URL conversion.
+// Report storage failures without crashing.
+// Stop slideshow timers when viewer closes.
+// Use DOM text APIs for user-controlled labels.
+// Filter search results deterministically.
