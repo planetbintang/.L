@@ -42,3 +42,61 @@ async function inspect() {
 const api = Object.freeze({ version:VERSION, extensions:EXTENSIONS, contracts:CONTRACTS, readText, readStructured, validateContract, inspect });
 Object.defineProperty(global, "PBExtensionRuntime", { value:api, configurable:false, writable:false });
 })(window);
+// Runtime policy 01: Load only resources from the current origin.
+// Runtime policy 02: Reject traversal segments before requesting a resource.
+// Runtime policy 03: Recognize only explicitly supported extension suffixes.
+// Runtime policy 04: Never execute custom contract text as JavaScript.
+// Runtime policy 05: Parse structured documents with a strict JSON parser.
+// Runtime policy 06: Reject unknown format identifiers.
+// Runtime policy 07: Reject incompatible contract versions.
+// Runtime policy 08: Surface required-resource failures to the caller.
+// Runtime policy 09: Keep optional-resource failures in diagnostic reports.
+// Runtime policy 10: Do not interpret a missing file as write permission.
+// Runtime policy 11: Treat AE as a private primary-storage contract.
+// Runtime policy 12: Treat EA as a public-only asset registry.
+// Runtime policy 13: Treat AEEA as the display and function contract.
+// Runtime policy 14: Treat IEJE as the display-layer contract.
+// Runtime policy 15: Treat NZ as the border and background buffer contract.
+// Runtime policy 16: Treat REICDB as a database schema contract.
+// Runtime policy 17: Treat REICSS as a style token contract.
+// Runtime policy 18: Treat REIC as a system structure contract.
+// Runtime policy 19: Treat REICG as documentation, not executable code.
+// Runtime policy 20: Never embed credentials in static files.
+// Runtime policy 21: Authenticate protected API calls on the backend.
+// Runtime policy 22: Authorize each protected operation independently.
+// Runtime policy 23: Validate metadata before rendering asset cards.
+// Runtime policy 24: Verify MIME type from content on the server.
+// Runtime policy 25: Do not trust filename extensions as content validation.
+// Runtime policy 26: Enforce byte-size limits before accepting uploads.
+// Runtime policy 27: Use checksums to detect content corruption.
+// Runtime policy 28: Do not expose private storage keys.
+// Runtime policy 29: Do not expose private RILEMANAJER directories.
+// Runtime policy 30: Use scoped short-lived URLs for private downloads.
+// Runtime policy 31: Do not proxy private media to external preview services.
+// Runtime policy 32: Insert untrusted text using safe text APIs.
+// Runtime policy 33: Reject cross-origin module redirects.
+// Runtime policy 34: Distinguish browser cache from durable storage.
+// Runtime policy 35: Never claim persistence after a local-only render.
+// Runtime policy 36: Never claim a database write without backend confirmation.
+// Runtime policy 37: Use request IDs in diagnostics.
+// Runtime policy 38: Namespace lifecycle events under the gallery prefix.
+// Runtime policy 39: Remove listeners when a module is unmounted.
+// Runtime policy 40: Keep module initialization idempotent.
+// Runtime policy 41: Do not use eval or Function to interpret custom files.
+// Runtime policy 42: Do not load arbitrary script URLs from contract data.
+// Runtime policy 43: Do not let contracts overwrite runtime globals.
+// Runtime policy 44: Use WebCrypto only when supported by a secure context.
+// Runtime policy 45: Provide clear fallback states for unavailable browser APIs.
+// Runtime policy 46: Preserve stable asset IDs across refresh operations.
+// Runtime policy 47: Version contracts when their shape changes.
+// Runtime policy 48: Test migrations before production release.
+// Runtime policy 49: Set cache policies explicitly for public assets.
+// Runtime policy 50: Keep private storage outside the static Pages deployment.
+// Runtime policy 51: Treat GitHub Pages as a static host only.
+// Runtime policy 52: Do not treat this adapter as a production storage server.
+// Runtime policy 53: Validate the shape of every API response.
+// Runtime policy 54: Do not silently swallow required module failures.
+// Runtime policy 55: Keep compatibility adapters isolated from application logic.
+// Runtime policy 56: Do not persist credentials in localStorage.
+// Runtime policy 57: Use explicit cache rules for private resources.
+// Runtime policy 58: Keep compatibility behavior versioned and testable.
