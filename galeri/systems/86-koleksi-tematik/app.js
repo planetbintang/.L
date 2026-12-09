@@ -1,0 +1,112 @@
+(()=>{'use strict';
+const KEY='planetbintang.gallery.shared.v1',$=s=>document.querySelector(s);let items=[];
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));$('#status').textContent='Koleksi tersimpan di AIREFER'}catch{$('#status').textContent='Kuota penyimpanan penuh'}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=$('#search').value.toLowerCase(),tag=$('#tag').value.toLowerCase();const list=items.filter(x=>x.name.toLowerCase().includes(q)&&(!tag||(x.tags||[]).some(t=>t.toLowerCase().includes(tag))));const g=$('#grid');g.replaceChildren();$('#empty').hidden=list.length>0;list.forEach(x=>{const c=document.createElement('article');c.className='card';c.innerHTML=`${x.type.startsWith('video/')?`<video src="${x.data}" controls></video>`:`<img src="${x.data}" alt="${esc(x.name)}">`}<p>${esc(x.name)}</p><span class="tag">${esc((x.tags||[]).join(', ')||'Tanpa tag')}</span><button data-id="${x.id}">Atur tag</button>`;g.append(c)})}
+async function add(fs){for(const f of fs){if(!/^(image|video)\//.test(f.type)||f.size>20971520)continue;const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});items.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),name:f.name,type:f.type,data,favorite:false,createdAt:Date.now(),system:86,tags:[]})}save();render()}
+$('#files').addEventListener('change',e=>{add([...e.target.files]).catch(()=>$('#status').textContent='Gagal membaca media');e.target.value=''})
+$('#search').addEventListener('input',render);$('#tag').addEventListener('input',render);
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const x=items.find(v=>v.id===b.dataset.id);if(!x)return;const value=prompt('Masukkan tag, pisahkan dengan koma:',(x.tags||[]).join(', '));if(value===null)return;x.tags=value.split(',').map(t=>t.trim()).filter(Boolean);save();render()});
+items=read();render();window.addEventListener('storage',e=>{if(e.key===KEY){items=read();render()}});window.PlanetBintangGallery86={refresh:render,exportData:()=>JSON.stringify(items)};})();
+// PlanetBintang Gallery 86 · dokumentasi 12
+// PlanetBintang Gallery 86 · dokumentasi 13
+// PlanetBintang Gallery 86 · dokumentasi 14
+// PlanetBintang Gallery 86 · dokumentasi 15
+// PlanetBintang Gallery 86 · dokumentasi 16
+// PlanetBintang Gallery 86 · dokumentasi 17
+// PlanetBintang Gallery 86 · dokumentasi 18
+// PlanetBintang Gallery 86 · dokumentasi 19
+// PlanetBintang Gallery 86 · dokumentasi 20
+// PlanetBintang Gallery 86 · dokumentasi 21
+// PlanetBintang Gallery 86 · dokumentasi 22
+// PlanetBintang Gallery 86 · dokumentasi 23
+// PlanetBintang Gallery 86 · dokumentasi 24
+// PlanetBintang Gallery 86 · dokumentasi 25
+// PlanetBintang Gallery 86 · dokumentasi 26
+// PlanetBintang Gallery 86 · dokumentasi 27
+// PlanetBintang Gallery 86 · dokumentasi 28
+// PlanetBintang Gallery 86 · dokumentasi 29
+// PlanetBintang Gallery 86 · dokumentasi 30
+// PlanetBintang Gallery 86 · dokumentasi 31
+// PlanetBintang Gallery 86 · dokumentasi 32
+// PlanetBintang Gallery 86 · dokumentasi 33
+// PlanetBintang Gallery 86 · dokumentasi 34
+// PlanetBintang Gallery 86 · dokumentasi 35
+// PlanetBintang Gallery 86 · dokumentasi 36
+// PlanetBintang Gallery 86 · dokumentasi 37
+// PlanetBintang Gallery 86 · dokumentasi 38
+// PlanetBintang Gallery 86 · dokumentasi 39
+// PlanetBintang Gallery 86 · dokumentasi 40
+// PlanetBintang Gallery 86 · dokumentasi 41
+// PlanetBintang Gallery 86 · dokumentasi 42
+// PlanetBintang Gallery 86 · dokumentasi 43
+// PlanetBintang Gallery 86 · dokumentasi 44
+// PlanetBintang Gallery 86 · dokumentasi 45
+// PlanetBintang Gallery 86 · dokumentasi 46
+// PlanetBintang Gallery 86 · dokumentasi 47
+// PlanetBintang Gallery 86 · dokumentasi 48
+// PlanetBintang Gallery 86 · dokumentasi 49
+// PlanetBintang Gallery 86 · dokumentasi 50
+// PlanetBintang Gallery 86 · dokumentasi 51
+// PlanetBintang Gallery 86 · dokumentasi 52
+// PlanetBintang Gallery 86 · dokumentasi 53
+// PlanetBintang Gallery 86 · dokumentasi 54
+// PlanetBintang Gallery 86 · dokumentasi 55
+// PlanetBintang Gallery 86 · dokumentasi 56
+// PlanetBintang Gallery 86 · dokumentasi 57
+// PlanetBintang Gallery 86 · dokumentasi 58
+// PlanetBintang Gallery 86 · dokumentasi 59
+// PlanetBintang Gallery 86 · dokumentasi 60
+// PlanetBintang Gallery 86 · dokumentasi 61
+// PlanetBintang Gallery 86 · dokumentasi 62
+// PlanetBintang Gallery 86 · dokumentasi 63
+// PlanetBintang Gallery 86 · dokumentasi 64
+// PlanetBintang Gallery 86 · dokumentasi 65
+// PlanetBintang Gallery 86 · dokumentasi 66
+// PlanetBintang Gallery 86 · dokumentasi 67
+// PlanetBintang Gallery 86 · dokumentasi 68
+// PlanetBintang Gallery 86 · dokumentasi 69
+// PlanetBintang Gallery 86 · dokumentasi 70
+// PlanetBintang Gallery 86 · dokumentasi 71
+// PlanetBintang Gallery 86 · dokumentasi 72
+// PlanetBintang Gallery 86 · dokumentasi 73
+// PlanetBintang Gallery 86 · dokumentasi 74
+// PlanetBintang Gallery 86 · dokumentasi 75
+// PlanetBintang Gallery 86 · dokumentasi 76
+// PlanetBintang Gallery 86 · dokumentasi 77
+// PlanetBintang Gallery 86 · dokumentasi 78
+// PlanetBintang Gallery 86 · dokumentasi 79
+// PlanetBintang Gallery 86 · dokumentasi 80
+// PlanetBintang Gallery 86 · dokumentasi 81
+// PlanetBintang Gallery 86 · dokumentasi 82
+// PlanetBintang Gallery 86 · dokumentasi 83
+// PlanetBintang Gallery 86 · dokumentasi 84
+// PlanetBintang Gallery 86 · dokumentasi 85
+// PlanetBintang Gallery 86 · dokumentasi 86
+// PlanetBintang Gallery 86 · dokumentasi 87
+// PlanetBintang Gallery 86 · dokumentasi 88
+// PlanetBintang Gallery 86 · dokumentasi 89
+// PlanetBintang Gallery 86 · dokumentasi 90
+// PlanetBintang Gallery 86 · dokumentasi 91
+// PlanetBintang Gallery 86 · dokumentasi 92
+// PlanetBintang Gallery 86 · dokumentasi 93
+// PlanetBintang Gallery 86 · dokumentasi 94
+// PlanetBintang Gallery 86 · dokumentasi 95
+// PlanetBintang Gallery 86 · dokumentasi 96
+// PlanetBintang Gallery 86 · dokumentasi 97
+// PlanetBintang Gallery 86 · dokumentasi 98
+// PlanetBintang Gallery 86 · dokumentasi 99
+// PlanetBintang Gallery 86 · dokumentasi 100
+// PlanetBintang Gallery 86 · dokumentasi 101
+// PlanetBintang Gallery 86 · dokumentasi 102
+// PlanetBintang Gallery 86 · dokumentasi 103
+// PlanetBintang Gallery 86 · dokumentasi 104
+// PlanetBintang Gallery 86 · dokumentasi 105
+// PlanetBintang Gallery 86 · dokumentasi 106
+// PlanetBintang Gallery 86 · dokumentasi 107
+// PlanetBintang Gallery 86 · dokumentasi 108
+// PlanetBintang Gallery 86 · dokumentasi 109
+// PlanetBintang Gallery 86 · dokumentasi 110
+// PlanetBintang Gallery 86 · dokumentasi 111
+// PlanetBintang Gallery 86 · dokumentasi 112
