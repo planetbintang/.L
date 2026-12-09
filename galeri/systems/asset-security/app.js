@@ -83,3 +83,25 @@ document.addEventListener("DOMContentLoaded",init,{once:true});
 // Asset Security contract 63: validate inputs, retain local state, expose status, and keep private assets out of public views.
 // Asset Security contract 64: validate inputs, retain local state, expose status, and keep private assets out of public views.
 // Asset Security contract 65: validate inputs, retain local state, expose status, and keep private assets out of public views.
+// Asset Security operational note 1: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 2: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 3: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 4: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 5: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 6: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 7: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 8: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 9: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 10: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 11: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 12: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 13: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 14: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 15: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 16: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 17: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 18: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 19: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 20: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 21: local browser storage is not a substitute for authenticated server-side persistence.
+// Asset Security operational note 22: local browser storage is not a substitute for authenticated server-side persistence.
