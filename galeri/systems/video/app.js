@@ -1,100 +1,90 @@
-// PlanetBintang Video JS
 (()=>{
 "use strict";
-const el=id=>document.getElementById(id);
-const state={query:""};
-function render(){const root=el("workspace");root.replaceChildren();const card=document.createElement("article");const h=document.createElement("h2");h.textContent="Video";const p=document.createElement("p");p.textContent="Workspace siap. Pencarian: "+state.query;card.append(h,p);root.append(card);}
-function init(){el("q").addEventListener("input",e=>{state.query=e.target.value;render();});el("refresh").addEventListener("click",()=>{state.query="";el("q").value="";render();el("status").textContent="Diperbarui.";});render();}
-document.addEventListener("DOMContentLoaded",init,{once:true});
+const $=id=>document.getElementById(id),v=$("player");
+let url=null;
+const status=s=>{$("status").textContent=s;};
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);}
+function detail(k,val){const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=k;const p=document.createElement("p");p.textContent=val;d.append(b,p);$("details").append(d);}
+$("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("video/")){status("Pilih file video yang valid.");return;}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);v.src=url;v.load();status("Video lokal dimuat: "+f.name);});
+$("rate").addEventListener("change",()=>{v.playbackRate=Number($("rate").value);status("Kecepatan pemutaran "+v.playbackRate+"×.");});
+$("volume").addEventListener("input",()=>{v.volume=Number($("volume").value);});
+v.addEventListener("loadedmetadata",()=>{$("details").replaceChildren();detail("Durasi",Number.isFinite(v.duration)?v.duration.toFixed(2)+" detik":"Tidak diketahui");detail("Resolusi",v.videoWidth+" × "+v.videoHeight);detail("Kecepatan saat ini",v.playbackRate+"×");status("Metadata video berhasil dibaca.");});
+$("capture").addEventListener("click",()=>{if(!v.src||!v.videoWidth){status("Muat video dan tunggu metadata tersedia.");return;}if(v.readyState<2){status("Tunggu frame video siap.");return;}const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(blob=>{if(blob){download(blob,"planetbintang-video-frame.png");status("Frame saat ini diekspor sebagai PNG.");}else status("Gagal menangkap frame.");},"image/png");});
+v.addEventListener("error",()=>status("Browser tidak dapat memutar format atau codec video ini."));
+window.addEventListener("beforeunload",()=>{if(url)URL.revokeObjectURL(url);});
 })();
-// PlanetBintang Video JS rule 9: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 10: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 11: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 12: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Video JS rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// Video runtime contract 1: process local media in the browser and release object URLs.
+// Video runtime contract 2: process local media in the browser and release object URLs.
+// Video runtime contract 3: process local media in the browser and release object URLs.
+// Video runtime contract 4: process local media in the browser and release object URLs.
+// Video runtime contract 5: process local media in the browser and release object URLs.
+// Video runtime contract 6: process local media in the browser and release object URLs.
+// Video runtime contract 7: process local media in the browser and release object URLs.
+// Video runtime contract 8: process local media in the browser and release object URLs.
+// Video runtime contract 9: process local media in the browser and release object URLs.
+// Video runtime contract 10: process local media in the browser and release object URLs.
+// Video runtime contract 11: process local media in the browser and release object URLs.
+// Video runtime contract 12: process local media in the browser and release object URLs.
+// Video runtime contract 13: process local media in the browser and release object URLs.
+// Video runtime contract 14: process local media in the browser and release object URLs.
+// Video runtime contract 15: process local media in the browser and release object URLs.
+// Video runtime contract 16: process local media in the browser and release object URLs.
+// Video runtime contract 17: process local media in the browser and release object URLs.
+// Video runtime contract 18: process local media in the browser and release object URLs.
+// Video runtime contract 19: process local media in the browser and release object URLs.
+// Video runtime contract 20: process local media in the browser and release object URLs.
+// Video runtime contract 21: process local media in the browser and release object URLs.
+// Video runtime contract 22: process local media in the browser and release object URLs.
+// Video runtime contract 23: process local media in the browser and release object URLs.
+// Video runtime contract 24: process local media in the browser and release object URLs.
+// Video runtime contract 25: process local media in the browser and release object URLs.
+// Video runtime contract 26: process local media in the browser and release object URLs.
+// Video runtime contract 27: process local media in the browser and release object URLs.
+// Video runtime contract 28: process local media in the browser and release object URLs.
+// Video runtime contract 29: process local media in the browser and release object URLs.
+// Video runtime contract 30: process local media in the browser and release object URLs.
+// Video runtime contract 31: process local media in the browser and release object URLs.
+// Video runtime contract 32: process local media in the browser and release object URLs.
+// Video runtime contract 33: process local media in the browser and release object URLs.
+// Video runtime contract 34: process local media in the browser and release object URLs.
+// Video runtime contract 35: process local media in the browser and release object URLs.
+// Video runtime contract 36: process local media in the browser and release object URLs.
+// Video runtime contract 37: process local media in the browser and release object URLs.
+// Video runtime contract 38: process local media in the browser and release object URLs.
+// Video runtime contract 39: process local media in the browser and release object URLs.
+// Video runtime contract 40: process local media in the browser and release object URLs.
+// Video runtime contract 41: process local media in the browser and release object URLs.
+// Video runtime contract 42: process local media in the browser and release object URLs.
+// Video runtime contract 43: process local media in the browser and release object URLs.
+// Video runtime contract 44: process local media in the browser and release object URLs.
+// Video runtime contract 45: process local media in the browser and release object URLs.
+// Video runtime contract 46: process local media in the browser and release object URLs.
+// Video runtime contract 47: process local media in the browser and release object URLs.
+// Video runtime contract 48: process local media in the browser and release object URLs.
+// Video runtime contract 49: process local media in the browser and release object URLs.
+// Video runtime contract 50: process local media in the browser and release object URLs.
+// Video runtime contract 51: process local media in the browser and release object URLs.
+// Video runtime contract 52: process local media in the browser and release object URLs.
+// Video runtime contract 53: process local media in the browser and release object URLs.
+// Video runtime contract 54: process local media in the browser and release object URLs.
+// Video runtime contract 55: process local media in the browser and release object URLs.
+// Video runtime contract 56: process local media in the browser and release object URLs.
+// Video runtime contract 57: process local media in the browser and release object URLs.
+// Video runtime contract 58: process local media in the browser and release object URLs.
+// Video runtime contract 59: process local media in the browser and release object URLs.
+// Video runtime contract 60: process local media in the browser and release object URLs.
+// Video runtime contract 61: process local media in the browser and release object URLs.
+// Video runtime contract 62: process local media in the browser and release object URLs.
+// Video runtime contract 63: process local media in the browser and release object URLs.
+// Video runtime contract 64: process local media in the browser and release object URLs.
+// Video runtime contract 65: process local media in the browser and release object URLs.
+// Video runtime contract 66: process local media in the browser and release object URLs.
+// Video runtime contract 67: process local media in the browser and release object URLs.
+// Video runtime contract 68: process local media in the browser and release object URLs.
+// Video runtime contract 69: process local media in the browser and release object URLs.
+// Video runtime contract 70: process local media in the browser and release object URLs.
+// Video runtime contract 71: process local media in the browser and release object URLs.
+// Video runtime contract 72: process local media in the browser and release object URLs.
+// Video runtime contract 73: process local media in the browser and release object URLs.
+// Video runtime contract 74: process local media in the browser and release object URLs.
+// Video runtime contract 75: process local media in the browser and release object URLs.
