@@ -1,116 +1,114 @@
-# Background Designer — Operator Guide
+# Background Designer — Panduan Operasional
 
-## Purpose
-Rancang latar warna, gradient, pola, dan ekspor kode CSS untuk antarmuka.
+Rancang warna solid, linear gradient, radial gradient, dan pola garis. Pratinjau perubahan secara langsung lalu salin CSS hasil desain.
 
-## Supported functions
-- solid-color
-- linear-gradient
-- radial-gradient
-- pattern
-- css-export
-- copy-css
+## Langkah penggunaan
+1. Pilih jenis latar.
+2. Pilih warna A dan warna B.
+3. Atur sudut gradien bila tersedia.
+4. Periksa pratinjau.
+5. Salin CSS ke proyek tujuan.
+6. Uji kontras teks di atas latar sebelum dipublikasikan.
 
-## Instructions
-1. Open the module in a modern browser.
-2. Select only trusted local media files.
-3. Review the preview before saving or exporting.
-4. Use the available controls to adjust the workspace.
-5. Export only the source or metadata formats explicitly supported.
-6. Keep an independent backup of important source media.
-7. Close the page when local processing is complete.
+## Penyimpanan
+AE adalah kontrak penyimpanan utama privat. Preferensi dapat disimpan lokal pada browser. AIREFER backend diperlukan untuk penyimpanan cloud privat dan sinkronisasi lintas perangkat. EA tetap kosong secara default dan publikasi membutuhkan persetujuan eksplisit.
 
-## Storage model
-AE is the primary private-storage contract. This browser workspace processes selected files locally and does not upload them. AIREFER backend integration is required for authenticated private cloud storage and cross-device synchronization. EA is a public registry and remains empty by default; publication requires explicit owner consent.
+## Lapisan sistem
+AEEA mengatur panel kontrol dan preview. IEJE mengatur lapisan antarmuka. NZ mengatur border, latar, dan token warna.
 
-## System layers
-AEEA defines the display and functions. IEJE defines the interface layer order. NZ provides core border, background, and buffer rules. The browser interface is not a replacement for a server-side AIREFER service.
+## Keamanan
+Jangan menyimpan token rahasia di frontend. Validasi kode warna dan nilai CSS. Jangan memasukkan CSS dari sumber tidak tepercaya. Tinjau hasil sebelum dipakai di produksi.
 
-## Security and privacy
-Never place API keys, passwords, or private tokens in frontend files. Validate MIME types and file sizes. Treat file names as untrusted input. Do not publish private assets without consent. Use HTTPS for production backend integrations. Provide clear status messages for failures.
+## Batasan
+Modul ini menghasilkan CSS pada sisi browser. Modul tidak mengubah pengaturan sistem operasi, tidak mengunggah data, dan tidak menyediakan layanan cloud tanpa backend AIREFER.
 
-## Limitations
-This module generates browser-side previews and configuration output. It does not change operating-system settings or upload assets to a cloud service.
-
-## Troubleshooting
-- If a file is rejected, verify its extension and MIME type.
-- If preview is blank, try a smaller supported file.
-- If export fails, check browser download permissions.
-- If local storage is cleared, locally saved settings may be lost.
-- For cross-device sync, deploy an authenticated AIREFER backend.
-
-Operational note 1: keep module 005 data validated, private by default, and recoverable.
-Operational note 2: keep module 005 data validated, private by default, and recoverable.
-Operational note 3: keep module 005 data validated, private by default, and recoverable.
-Operational note 4: keep module 005 data validated, private by default, and recoverable.
-Operational note 5: keep module 005 data validated, private by default, and recoverable.
-Operational note 6: keep module 005 data validated, private by default, and recoverable.
-Operational note 7: keep module 005 data validated, private by default, and recoverable.
-Operational note 8: keep module 005 data validated, private by default, and recoverable.
-Operational note 9: keep module 005 data validated, private by default, and recoverable.
-Operational note 10: keep module 005 data validated, private by default, and recoverable.
-Operational note 11: keep module 005 data validated, private by default, and recoverable.
-Operational note 12: keep module 005 data validated, private by default, and recoverable.
-Operational note 13: keep module 005 data validated, private by default, and recoverable.
-Operational note 14: keep module 005 data validated, private by default, and recoverable.
-Operational note 15: keep module 005 data validated, private by default, and recoverable.
-Operational note 16: keep module 005 data validated, private by default, and recoverable.
-Operational note 17: keep module 005 data validated, private by default, and recoverable.
-Operational note 18: keep module 005 data validated, private by default, and recoverable.
-Operational note 19: keep module 005 data validated, private by default, and recoverable.
-Operational note 20: keep module 005 data validated, private by default, and recoverable.
-Operational note 21: keep module 005 data validated, private by default, and recoverable.
-Operational note 22: keep module 005 data validated, private by default, and recoverable.
-Operational note 23: keep module 005 data validated, private by default, and recoverable.
-Operational note 24: keep module 005 data validated, private by default, and recoverable.
-Operational note 25: keep module 005 data validated, private by default, and recoverable.
-Operational note 26: keep module 005 data validated, private by default, and recoverable.
-Operational note 27: keep module 005 data validated, private by default, and recoverable.
-Operational note 28: keep module 005 data validated, private by default, and recoverable.
-Operational note 29: keep module 005 data validated, private by default, and recoverable.
-Operational note 30: keep module 005 data validated, private by default, and recoverable.
-Operational note 31: keep module 005 data validated, private by default, and recoverable.
-Operational note 32: keep module 005 data validated, private by default, and recoverable.
-Operational note 33: keep module 005 data validated, private by default, and recoverable.
-Operational note 34: keep module 005 data validated, private by default, and recoverable.
-Operational note 35: keep module 005 data validated, private by default, and recoverable.
-Operational note 36: keep module 005 data validated, private by default, and recoverable.
-Operational note 37: keep module 005 data validated, private by default, and recoverable.
-Operational note 38: keep module 005 data validated, private by default, and recoverable.
-Operational note 39: keep module 005 data validated, private by default, and recoverable.
-Operational note 40: keep module 005 data validated, private by default, and recoverable.
-Operational note 41: keep module 005 data validated, private by default, and recoverable.
-Operational note 42: keep module 005 data validated, private by default, and recoverable.
-Operational note 43: keep module 005 data validated, private by default, and recoverable.
-Operational note 44: keep module 005 data validated, private by default, and recoverable.
-Operational note 45: keep module 005 data validated, private by default, and recoverable.
-Operational note 46: keep module 005 data validated, private by default, and recoverable.
-Operational note 47: keep module 005 data validated, private by default, and recoverable.
-Operational note 48: keep module 005 data validated, private by default, and recoverable.
-Operational note 49: keep module 005 data validated, private by default, and recoverable.
-Operational note 50: keep module 005 data validated, private by default, and recoverable.
-Operational note 51: keep module 005 data validated, private by default, and recoverable.
-Operational note 52: keep module 005 data validated, private by default, and recoverable.
-Operational note 53: keep module 005 data validated, private by default, and recoverable.
-Operational note 54: keep module 005 data validated, private by default, and recoverable.
-Operational note 55: keep module 005 data validated, private by default, and recoverable.
-Operational note 56: keep module 005 data validated, private by default, and recoverable.
-Operational note 57: keep module 005 data validated, private by default, and recoverable.
-Operational note 58: keep module 005 data validated, private by default, and recoverable.
-Operational note 59: keep module 005 data validated, private by default, and recoverable.
-Operational note 60: keep module 005 data validated, private by default, and recoverable.
-Operational note 61: keep module 005 data validated, private by default, and recoverable.
-Operational note 62: keep module 005 data validated, private by default, and recoverable.
-Operational note 63: keep module 005 data validated, private by default, and recoverable.
-Operational note 64: keep module 005 data validated, private by default, and recoverable.
-Operational note 65: keep module 005 data validated, private by default, and recoverable.
-Operational note 66: keep module 005 data validated, private by default, and recoverable.
-Operational note 67: keep module 005 data validated, private by default, and recoverable.
-Operational note 68: keep module 005 data validated, private by default, and recoverable.
-Operational note 69: keep module 005 data validated, private by default, and recoverable.
-Operational note 70: keep module 005 data validated, private by default, and recoverable.
-Operational note 71: keep module 005 data validated, private by default, and recoverable.
-Operational note 72: keep module 005 data validated, private by default, and recoverable.
-Operational note 73: keep module 005 data validated, private by default, and recoverable.
-Operational note 74: keep module 005 data validated, private by default, and recoverable.
-Operational note 75: keep module 005 data validated, private by default, and recoverable.
+Catatan operasional 1: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 2: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 3: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 4: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 5: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 6: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 7: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 8: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 9: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 10: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 11: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 12: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 13: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 14: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 15: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 16: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 17: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 18: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 19: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 20: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 21: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 22: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 23: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 24: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 25: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 26: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 27: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 28: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 29: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 30: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 31: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 32: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 33: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 34: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 35: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 36: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 37: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 38: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 39: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 40: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 41: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 42: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 43: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 44: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 45: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 46: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 47: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 48: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 49: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 50: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 51: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 52: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 53: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 54: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 55: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 56: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 57: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 58: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 59: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 60: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 61: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 62: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 63: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 64: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 65: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 66: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 67: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 68: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 69: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 70: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 71: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 72: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 73: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 74: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 75: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 76: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 77: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 78: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 79: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 80: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 81: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 82: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 83: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 84: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 85: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 86: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 87: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 88: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 89: jaga keterbacaan, kontras, dan konsistensi token visual.
+Catatan operasional 90: jaga keterbacaan, kontras, dan konsistensi token visual.
