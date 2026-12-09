@@ -1,0 +1,16 @@
+[EA.public]
+namespace = "planetbintang.gallery.public.66"
+role = "approved-public-index"
+source = "AE.primary"
+publication = "explicit-consent-required"
+
+[fields]
+asset_id = "public-id"
+title = "sanitized-title"
+preview_uri = "approved-preview-uri"
+format = "validated-extension"
+
+[security]
+strip_private_metadata = true
+check_access_policy = true
+never_expose_storage_credentials = true
