@@ -1,0 +1,29 @@
+name: Build functional gallery modules
+on:
+  push:
+    branches:
+      - feature/galeri-systems-phase-01
+    paths:
+      - .github/workflows/gallery-module-builder.yml
+permissions:
+  contents: write
+jobs:
+  build-gallery-modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/galeri-systems-phase-01
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate 118 module workspaces
+        run: node scripts/build-gallery-modules.mjs
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add galeri/systems
+          git diff --cached --quiet || git commit -m "Build functional 118 gallery module workspaces"
+          git push origin HEAD:feature/galeri-systems-phase-01
