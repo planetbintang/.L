@@ -1,0 +1,20 @@
+{
+  "format": "PLANETBINTANG-NZ-CORE",
+  "system_id": "galeri-89-bulk-editor",
+  "rules": [
+    "preserve-existing-gallery-files",
+    "validate-input-before-processing",
+    "do-not-publish-private-assets",
+    "never-report-unconfirmed-backend-success",
+    "keep-secrets-on-server",
+    "require-owner-authorization-for-publishing"
+  ],
+  "limits": {
+    "max_prompt_characters": 4000,
+    "max_field_name_characters": 64
+  },
+  "dependencies": [
+    "AIREFER",
+    "GALERI"
+  ]
+}
