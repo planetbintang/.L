@@ -1,14 +1,16 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { access, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
 const THEME_FILE = "site-retro-blue-theme.css";
-const THEME_VERSION = "20261209-ketiklab-blue-gold-v2";
+const THEME_VERSION = "20261209-ketiklab-blue-gold-v3";
 const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "dist", "build", ".next"]);
 const SKIP_FILES = new Set(["404.html"]);
 let scanned = 0;
 let updated = 0;
 let alreadyCurrent = 0;
+
+await access(path.join(ROOT, THEME_FILE));
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
