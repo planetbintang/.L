@@ -492,6 +492,55 @@ body:has(.pb-home-hero) .topbar>.main-nav summary:focus-visible{
       }
     </style>
 
+  
+    <style id="pb-square-topbar-actions">
+      /* Tombol aksi di sisi kanan navigasi: Shell, Pengaturan, Hub, IRC, dan login. */
+      body:has(.pb-home-hero) .topbar > .topbar-actions {
+        display:flex !important; flex-flow:row nowrap !important;
+        align-items:center !important; justify-content:flex-end !important;
+        gap:6px !important; min-width:0; white-space:nowrap;
+      }
+      body:has(.pb-home-hero) .topbar > .topbar-actions > button,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > a,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > .icon-button {
+        box-sizing:border-box !important;
+        display:inline-flex !important; flex:0 0 auto !important;
+        align-items:center !important; justify-content:center !important;
+        min-width:38px !important; min-height:36px !important;
+        padding:7px 11px !important;
+        border:1px solid rgba(177,220,255,.78) !important;
+        border-radius:0 !important;
+        background:linear-gradient(145deg,rgba(12,91,151,.96),rgba(3,47,91,.98)) !important;
+        color:#f5fbff !important;
+        font-size:clamp(9px,.76vw,12px) !important;
+        font-weight:850 !important; line-height:1.2 !important;
+        text-decoration:none !important; text-shadow:none !important;
+        white-space:nowrap !important; box-shadow:inset 0 1px rgba(255,255,255,.16) !important;
+      }
+      body:has(.pb-home-hero) .topbar > .topbar-actions > button:hover,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > a:hover,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > .icon-button:hover,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > button:focus-visible,
+      body:has(.pb-home-hero) .topbar > .topbar-actions > a:focus-visible {
+        background:#0878c9 !important; border-color:#d0edff !important;
+        outline-offset:2px;
+      }
+      body:has(.pb-home-hero) .topbar > .topbar-actions > button:disabled {
+        opacity:.65; cursor:not-allowed;
+      }
+      @media(max-width:760px) {
+        body:has(.pb-home-hero) .topbar > .topbar-actions {
+          display:flex !important; flex:0 0 auto !important; gap:4px !important;
+        }
+        body:has(.pb-home-hero) .topbar > .topbar-actions > button,
+        body:has(.pb-home-hero) .topbar > .topbar-actions > a,
+        body:has(.pb-home-hero) .topbar > .topbar-actions > .icon-button {
+          min-width:32px !important; min-height:32px !important;
+          padding:5px 7px !important; font-size:9px !important;
+        }
+      }
+    </style>
+
   </head>
   <body>
     <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
