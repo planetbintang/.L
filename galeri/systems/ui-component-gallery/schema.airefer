@@ -1,6 +1,6 @@
 {
 "$schema":"https://json-schema.org/draft/2020-12/schema",
-"title":"UI Component Gallery AIREFER schema",
+"title":"UI Component Gallery AIREBER schema",
 "type":"object",
 "required":["id","system","name","type","dataUrl","createdAt"],
 "properties":{
@@ -15,7 +15,7 @@
 "dataUrl":{"type":"string"},
 "favorite":{"type":"boolean"},
 "createdAt":{"type":"integer"},
-"storage":{"enum":["AE","EA","AIREFER"]},
+"storage":{"enum":["AE","EA","AIREBER"]},
 "visibility":{"enum":["private","public"]}
 }
 }
