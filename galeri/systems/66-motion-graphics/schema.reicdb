@@ -1,0 +1,36 @@
+{
+  "schema": "AIREFER.gallery.asset.v1",
+  "system_id": 66,
+  "system_name": "Motion Graphics",
+  "primary_key": "asset_id",
+  "fields": {
+    "asset_id": "string",
+    "system_id": "integer",
+    "name": "string",
+    "extension": "string",
+    "mime_type": "string",
+    "size_bytes": "integer",
+    "visibility": "private|public",
+    "storage_target": "AE|EA",
+    "created_at": "datetime",
+    "owner_id": "string",
+    "checksum_sha256": "string"
+  },
+  "indexes": [
+    "system_id",
+    "owner_id",
+    "created_at",
+    "visibility"
+  ],
+  "constraints": {
+    "max_size_bytes": 262144000,
+    "allowed_extensions": [
+      "mp4",
+      "webm",
+      "gif",
+      "svg",
+      "json"
+    ],
+    "public_requires_authorization": true
+  }
+}
