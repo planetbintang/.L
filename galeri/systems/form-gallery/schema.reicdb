@@ -99,9 +99,9 @@ CREATE INDEX IF NOT EXISTS idx_form_gallery_visibility ON form_gallery_records(v
 // PlanetBintang Form Gallery database policy 98: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 // PlanetBintang Form Gallery database policy 99: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 
--- AIREFER canonical gallery schema extension
+-- AIREBER canonical gallery schema extension
 -- This file is a reference migration; execute only through an authenticated backend migration runner.
-CREATE TABLE IF NOT EXISTS airefer_gallery_records (
+CREATE TABLE IF NOT EXISTS aireber_gallery_records (
   record_id TEXT PRIMARY KEY,
   system_key TEXT NOT NULL DEFAULT 'form-gallery',
   owner_id TEXT NOT NULL,
@@ -112,8 +112,8 @@ CREATE TABLE IF NOT EXISTS airefer_gallery_records (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_airefer_gallery_owner ON airefer_gallery_records(system_key, owner_id);
-CREATE INDEX IF NOT EXISTS idx_airefer_gallery_public ON airefer_gallery_records(system_key, visibility, updated_at);
+CREATE INDEX IF NOT EXISTS idx_aireber_gallery_owner ON aireber_gallery_records(system_key, owner_id);
+CREATE INDEX IF NOT EXISTS idx_aireber_gallery_public ON aireber_gallery_records(system_key, visibility, updated_at);
 -- Public reads must be filtered by visibility='public' and server-side approval.
 -- Private records must never be returned by the public EA adapter.
 -- AE stores private metadata; EA exposes only approved public projections.
