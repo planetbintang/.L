@@ -1,114 +1,43 @@
-# Background Designer — Panduan Operasional
+PLANETBINTANG BACKGROUND DESIGNER
+SYSTEM ID: background
+SCHEMA: AIREBER/1.0
+VERSION: 1.0.0
+PURPOSE: Integrated Gallery system, not an isolated module.
 
-Rancang warna solid, linear gradient, radial gradient, dan pola garis. Pratinjau perubahan secara langsung lalu salin CSS hasil desain.
+ARCHITECTURE
+AE: local primary data storage.
+EA: approved public data projection; private by default.
+AEEA: user interface and interaction layer.
+IEJE: display layer ordering and lifecycle.
+NZ: core rules, border, background, and layout constraints.
+AIREBER: data schema, validation, versioning, and relationships.
 
-## Langkah penggunaan
-1. Pilih jenis latar.
-2. Pilih warna A dan warna B.
-3. Atur sudut gradien bila tersedia.
-4. Periksa pratinjau.
-5. Salin CSS ke proyek tujuan.
-6. Uji kontras teks di atas latar sebelum dipublikasikan.
+OPERATIONS
+1. Open index.html from the Gallery systems directory.
+2. Change controls and use Terapkan to update preview.
+3. Use Simpan to persist a private local record.
+4. Search records using the search field.
+5. Export creates a JSON snapshot using AIREBER/1.0.
+6. Delete removes only the selected local record.
+7. Use navigation links to return to the parent gallery.
 
-## Penyimpanan
-AE adalah kontrak penyimpanan utama privat. Preferensi dapat disimpan lokal pada browser. AIREFER backend diperlukan untuk penyimpanan cloud privat dan sinkronisasi lintas perangkat. EA tetap kosong secara default dan publikasi membutuhkan persetujuan eksplisit.
+SECURITY
+Data is stored in browser localStorage on this device only.
+No remote sync is claimed unless a verified backend is configured.
+Never store passwords, access tokens, or sensitive personal data.
+Render user values as text; do not inject untrusted HTML.
+Public visibility requires explicit approval by a future backend.
 
-## Lapisan sistem
-AEEA mengatur panel kontrol dan preview. IEJE mengatur lapisan antarmuka. NZ mengatur border, latar, dan token warna.
+TEST PLAN
+- Load page without JavaScript errors.
+- Change every input and verify preview updates.
+- Save multiple records and search them.
+- Delete one record and confirm remaining records persist.
+- Export JSON and validate schema and system identifier.
+- Reload page and verify local records are restored.
 
-## Keamanan
-Jangan menyimpan token rahasia di frontend. Validasi kode warna dan nilai CSS. Jangan memasukkan CSS dari sumber tidak tepercaya. Tinjau hasil sebelum dipakai di produksi.
-
-## Batasan
-Modul ini menghasilkan CSS pada sisi browser. Modul tidak mengubah pengaturan sistem operasi, tidak mengunggah data, dan tidak menyediakan layanan cloud tanpa backend AIREFER.
-
-Catatan operasional 1: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 2: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 3: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 4: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 5: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 6: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 7: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 8: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 9: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 10: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 11: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 12: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 13: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 14: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 15: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 16: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 17: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 18: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 19: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 20: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 21: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 22: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 23: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 24: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 25: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 26: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 27: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 28: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 29: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 30: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 31: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 32: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 33: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 34: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 35: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 36: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 37: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 38: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 39: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 40: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 41: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 42: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 43: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 44: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 45: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 46: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 47: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 48: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 49: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 50: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 51: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 52: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 53: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 54: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 55: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 56: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 57: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 58: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 59: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 60: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 61: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 62: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 63: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 64: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 65: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 66: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 67: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 68: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 69: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 70: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 71: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 72: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 73: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 74: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 75: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 76: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 77: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 78: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 79: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 80: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 81: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 82: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 83: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 84: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 85: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 86: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 87: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 88: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 89: jaga keterbacaan, kontras, dan konsistensi token visual.
-Catatan operasional 90: jaga keterbacaan, kontras, dan konsistensi token visual.
+MAINTENANCE
+Preserve all existing system files and parent gallery links.
+Use additive migrations when extending AIREBER schema.
+Keep the 13-file system contract stable for compatibility.
+Test responsive layout, keyboard access, and reduced motion.

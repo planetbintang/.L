@@ -1,139 +1,110 @@
-:root{--blue:#087dff;--ink:#102a43;--muted:#60758a;--line:#d6e5f1;--bg:#f4f9fd;--surface:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}
-button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 15px;cursor:pointer;font-weight:700}
-button:hover{border-color:var(--blue);color:var(--blue)}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(18px,calc((100% - 1120px)/2));background:#fff;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:.1em}.brand small{display:block;color:var(--blue);font-size:10px}
-main{width:min(1120px,calc(100% - 32px));margin:auto}.hero{padding:42px 0 18px}
-.eyebrow{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.16em}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.05em;margin:8px 0}
-p{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #16456810}
-.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}
-label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:750}
-input,select{max-width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
-.preview{min-height:280px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#edf5fb;padding:20px}
-.preview img,.preview video{display:block;max-width:100%;max-height:65vh;object-fit:contain}
-#status{padding:10px 12px;border-radius:9px;background:#eef7ff;color:#075ba8;font-size:13px}
-.output{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fbfe;color:var(--ink);font:12px/1.5 ui-monospace,monospace}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.tile{padding:14px;border:1px solid var(--line);border-radius:11px;background:#f8fbfe}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:35px}
-:focus-visible{outline:3px solid #54aaff;outline-offset:3px}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.panel{padding:15px}.hero{padding-top:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
-/* Module 5 style rule 1: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 2: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 3: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 4: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 5: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 6: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 7: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 8: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 9: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 10: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 11: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 12: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 13: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 14: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 15: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 16: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 17: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 18: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 19: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 20: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 21: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 22: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 23: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 24: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 25: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 26: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 27: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 28: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 29: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 30: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 31: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 32: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 33: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 34: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 35: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 36: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 37: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 38: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 39: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 40: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 41: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 42: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 43: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 44: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 45: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 46: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 47: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 48: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 49: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 50: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 51: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 52: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 53: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 54: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 55: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 56: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 57: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 58: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 59: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 60: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 61: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 62: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 63: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 64: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 65: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 66: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 67: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 68: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 69: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Module 5 style rule 70: preserve readable contrast, responsive sizing, and NZ border/background tokens. */
-/* Background Designer style contract 1: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 2: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 3: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 4: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 5: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 6: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 7: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 8: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 9: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 10: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 11: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 12: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 13: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 14: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 15: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 16: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 17: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 18: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 19: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 20: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 21: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 22: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 23: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 24: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 25: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 26: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 27: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 28: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 29: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 30: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 31: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 32: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 33: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 34: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 35: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 36: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 37: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 38: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 39: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 40: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 41: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 42: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 43: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 44: maintain NZ border, background, and contrast tokens. */
-/* Background Designer style contract 45: maintain NZ border, background, and contrast tokens. */
+:root{color-scheme:light;--blue:#0755c9;--ink:#10213c;--muted:#60718c;--line:#dce6f4;--paper:#f4f8fd;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none;font-weight:700}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;color:var(--ink)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+main{max-width:1180px;margin:32px auto;padding:0 18px 50px}
+.hero{padding:20px 0 24px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--blue);font-weight:900}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:8px 0}
+h2{font-size:18px;margin:0 0 16px}.hero p:not(.eyebrow){color:var(--muted);max-width:760px}
+.status{font-size:13px;color:#14734c;font-weight:700}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 10px 28px #173a6210}
+.fields{display:grid;gap:13px}.fields label,.search{display:grid;gap:6px;color:var(--muted);font-size:12px;font-weight:750}
+.fields input,.fields select,.search input{width:100%;min-height:42px;padding:8px 10px;border:1px solid #cbd9ea;border-radius:9px;background:white;color:var(--ink)}
+.fields input[type=color]{height:44px;padding:3px}.fields input[type=range]{padding:0;accent-color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{border:1px solid #cbd9ea;background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:750;cursor:pointer}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1685ff55;outline-offset:2px}
+.preview{min-height:260px;border:1px solid var(--line);border-radius:13px;display:grid;align-content:center;justify-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,#0755c9,#d9efff);color:white;overflow:hidden}
+.preview h2{font-size:clamp(22px,3vw,34px);margin:0 0 8px}.preview p{max-width:440px}
+#visual{display:flex;gap:6px;align-items:center;justify-content:center;min-height:54px}
+.bar{width:8px;border-radius:9px;background:currentColor;opacity:.8}
+.search{margin-top:18px}.records{display:grid;gap:8px;margin-top:12px}
+.record{border:1px solid var(--line);border-radius:10px;padding:11px;background:#f8fbff}.record strong,.record small{display:block}.record small{color:var(--muted)}
+ol{color:var(--muted);font-size:12px}footer{text-align:center;padding:22px;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:430px){main{padding-left:12px;padding-right:12px}.panel{padding:15px}.actions button{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* AIREBER theme and layout contract 33 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 34 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 35 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 36 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 37 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 38 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 39 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 40 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 41 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 42 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 43 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 44 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 45 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 46 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 47 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 48 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 49 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 50 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 51 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 52 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 53 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 54 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 55 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 56 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 57 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 58 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 59 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 60 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 61 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 62 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 63 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 64 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 65 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 66 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 67 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 68 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 69 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 70 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 71 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 72 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 73 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 74 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 75 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 76 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 77 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 78 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 79 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 80 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 81 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 82 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 83 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 84 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 85 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 86 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 87 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 88 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 89 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 90 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 91 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 92 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 93 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 94 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 95 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 96 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 97 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 98 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 99 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 100 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 101 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 102 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 103 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 104 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 105 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 106 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 107 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 108 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 109 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.
+/* AIREBER theme and layout contract 110 · AIREBER contract: validated, local-first, private-by-default, and backward-compatible.

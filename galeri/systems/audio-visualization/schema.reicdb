@@ -1,100 +1,43 @@
--- PlanetBintang Audio Visualization schema
--- Reference schema; authenticated backend migrations only.
-PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS audio_visualization_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_audio_visualization_owner ON audio_visualization_records(owner_id);
-CREATE INDEX IF NOT EXISTS idx_audio_visualization_visibility ON audio_visualization_records(visibility,created_at);
-// PlanetBintang Audio Visualization schema validation 6: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 7: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 8: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 9: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 10: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 11: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 12: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 13: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 14: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 15: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 16: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 17: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 18: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 19: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 20: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 21: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 22: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 23: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 24: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 25: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 26: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 27: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 28: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 29: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 30: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 31: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 32: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 33: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 34: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 35: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 36: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 37: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 38: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 39: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 40: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 41: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 42: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 43: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 44: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 45: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 46: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 47: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 48: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 49: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 50: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 51: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 52: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 53: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 54: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 55: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 56: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 57: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 58: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 59: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 60: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 61: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 62: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 63: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 64: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 65: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 66: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 67: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 68: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 69: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 70: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 71: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 72: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 73: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 74: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 75: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 76: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 77: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 78: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 79: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 80: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 81: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 82: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 83: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 84: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 85: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 86: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 87: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 88: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 89: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 90: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 91: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 92: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 93: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 94: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 95: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 96: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Audio Visualization schema validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+PLANETBINTANG AUDIO VISUALIZATION
+SYSTEM ID: audio-visualization
+SCHEMA: AIREBER/1.0
+VERSION: 1.0.0
+PURPOSE: Integrated Gallery system, not an isolated module.
+
+ARCHITECTURE
+AE: local primary data storage.
+EA: approved public data projection; private by default.
+AEEA: user interface and interaction layer.
+IEJE: display layer ordering and lifecycle.
+NZ: core rules, border, background, and layout constraints.
+AIREBER: data schema, validation, versioning, and relationships.
+
+OPERATIONS
+1. Open index.html from the Gallery systems directory.
+2. Change controls and use Terapkan to update preview.
+3. Use Simpan to persist a private local record.
+4. Search records using the search field.
+5. Export creates a JSON snapshot using AIREBER/1.0.
+6. Delete removes only the selected local record.
+7. Use navigation links to return to the parent gallery.
+
+SECURITY
+Data is stored in browser localStorage on this device only.
+No remote sync is claimed unless a verified backend is configured.
+Never store passwords, access tokens, or sensitive personal data.
+Render user values as text; do not inject untrusted HTML.
+Public visibility requires explicit approval by a future backend.
+
+TEST PLAN
+- Load page without JavaScript errors.
+- Change every input and verify preview updates.
+- Save multiple records and search them.
+- Delete one record and confirm remaining records persist.
+- Export JSON and validate schema and system identifier.
+- Reload page and verify local records are restored.
+
+MAINTENANCE
+Preserve all existing system files and parent gallery links.
+Use additive migrations when extending AIREBER schema.
+Keep the 13-file system contract stable for compatibility.
+Test responsive layout, keyboard access, and reduced motion.
