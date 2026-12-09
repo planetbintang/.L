@@ -98,3 +98,26 @@ Use rollback for schema changes.
 // PlanetBintang Filter Gallery guide validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Filter Gallery guide validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Filter Gallery guide validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+
+
+FILTER GALLERY — OPERASIONAL
+1. Tujuan: menyaring item galeri menurut kata kunci, kategori, favorit, dan status visibilitas.
+2. Pencarian berjalan pada nama dan kategori tanpa mengirim data ke layanan eksternal.
+3. Kategori awal: Brand, Workspace, System, dan Uploaded.
+4. Urutan mendukung nama, item terbaru, dan favorit lebih dahulu.
+5. Tombol Tambah item membuat entri metadata lokal.
+6. Unggah menerima gambar melalui pemilih berkas browser.
+7. Favorit dapat diaktifkan dan dinonaktifkan per item.
+8. Status publik/privat pada antarmuka hanya metadata lokal, bukan kontrol keamanan server.
+9. Hapus meminta konfirmasi sebelum menghapus entri lokal.
+10. Data contoh dibuat otomatis saat penyimpanan lokal masih kosong.
+11. AE menyimpan metadata privat pada rancangan penyimpanan.
+12. EA hanya boleh menampilkan rekaman yang telah disetujui backend.
+13. AEEA merender daftar, kartu, dan kontrol filter.
+14. IEJE memisahkan tampilan dari aturan akses.
+15. NZ menyediakan token warna, border, dan latar penyangga.
+16. AIREFER menjadi skema acuan metadata dan indeks.
+17. Uji pencarian dengan kata Blue dan kategori Brand.
+18. Uji status favorit lalu muat ulang halaman untuk memeriksa persistensi lokal.
+19. Uji tampilan seluler pada lebar 360 piksel.
+20. Migrasi database harus dijalankan melalui backend terautentikasi.
