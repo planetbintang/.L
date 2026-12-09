@@ -1,12 +1,9 @@
-name: PlanetBintang GitHub Pages Auto Publish
+name: PlanetBintang GitHub Pages Manual Publish
 
+# Automatic production publishing is handled by workflow-center.yml on every
+# push to branch io. This legacy entry point is manual-only to prevent a
+# second independent deployment from racing the central production pipeline.
 on:
-  schedule:
-    # Run every 20 minutes (UTC)
-    - cron: "*/20 * * * *"
-  push:
-    branches:
-      - io
   workflow_dispatch:
 
 permissions:
@@ -14,40 +11,12 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
-
 jobs:
   publish:
-    name: Build and publish GitHub Pages
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: io
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Validate publish source
-        run: |
-          test -f index.html || {
-            echo "::error::index.html was not found at the repository root."
-            exit 1
-          }
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    name: Publish through the shared production pipeline
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets: inherit
