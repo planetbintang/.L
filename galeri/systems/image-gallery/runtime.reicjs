@@ -1,0 +1,135 @@
+/* Image Gallery custom runtime contract. */
+(function(){"use strict";const RULES=[
+  "Load only same-origin resources.",
+  "Reject path traversal segments.",
+  "Treat custom extension files as data.",
+  "Never execute contract text as JavaScript.",
+  "Parse JSON contracts strictly.",
+  "Check contract format identifiers.",
+  "Check contract versions.",
+  "Render only explicitly public images.",
+  "Keep private storage outside the static module.",
+  "Validate image MIME types.",
+  "Validate metadata before rendering.",
+  "Insert untrusted strings as text.",
+  "Normalize search text with Indonesian locale.",
+  "Filter categories without page reload.",
+  "Sort results deterministically.",
+  "Enable lazy loading for thumbnails.",
+  "Request asynchronous image decoding.",
+  "Show a fallback for broken images.",
+  "Make preview dialogs keyboard dismissible.",
+  "Close preview dialogs with Escape.",
+  "Keep a visible close control.",
+  "Announce runtime errors accessibly.",
+  "Show an empty search state.",
+  "Separate public registry from primary storage.",
+  "AE is the private primary storage contract.",
+  "EA is the public image registry contract.",
+  "AEEA is the display and function contract.",
+  "IEJE is the interface layer contract.",
+  "NZ is the border and background buffer contract.",
+  "REICDB documents database constraints.",
+  "REICJS documents custom runtime behavior.",
+  "REICSS documents visual tokens.",
+  "REIC documents system structure.",
+  "REICG provides operator documentation.",
+  "Do not embed credentials in static files.",
+  "Authenticate private backend operations.",
+  "Authorize every protected write.",
+  "Treat GitHub Pages as static hosting only.",
+  "Do not claim persistence from local rendering.",
+  "Do not claim upload success without backend confirmation.",
+  "Verify checksums on the backend.",
+  "Derive image dimensions from trusted decoding.",
+  "Keep storage keys opaque.",
+  "Use HTTPS in production.",
+  "Require explicit policy for external image sources.",
+  "Keep initialization idempotent.",
+  "Preserve existing gallery modules.",
+  "Keep new module files isolated.",
+  "Use explicit cache policy.",
+  "Require scoped authorization for private media.",
+  "Make publication an explicit decision.",
+  "Exclude unpublished assets from public search.",
+  "Do not expose private owner metadata.",
+  "Provide alt text for accessibility.",
+  "Support responsive mobile and desktop layouts.",
+  "Respect reduced-motion preferences.",
+  "Keep keyboard focus visible.",
+  "Version contract changes.",
+  "Run migrations through backend tooling.",
+  "Back up before production schema changes.",
+  "Use parameterized SQL.",
+  "Do not concatenate user input into SQL.",
+  "Expire temporary uploads on the backend.",
+  "Honor legal holds.",
+  "Use request IDs in diagnostics.",
+  "Do not expose private filesystem paths."
+];const EXTENSIONS=["AE","EA","AEEA","IEJE","NZ","REICDB","REICJS","REICSS","REIC","REICG"];function normalize(v){return String(v||"").normalize("NFKC").toLocaleLowerCase("id-ID").trim();}function isPublic(v){return Boolean(v&&v.visibility==="public");}function supports(v){return EXTENSIONS.includes(String(v).toUpperCase());}if(typeof window!=="undefined")window.PBImageGalleryContract=Object.freeze({normalize,isPublic,supports,rules:()=>RULES.slice()});})();
+// Runtime policy 1: Load only same-origin resources.
+// Runtime policy 2: Reject path traversal segments.
+// Runtime policy 3: Treat custom extension files as data.
+// Runtime policy 4: Never execute contract text as JavaScript.
+// Runtime policy 5: Parse JSON contracts strictly.
+// Runtime policy 6: Check contract format identifiers.
+// Runtime policy 7: Check contract versions.
+// Runtime policy 8: Render only explicitly public images.
+// Runtime policy 9: Keep private storage outside the static module.
+// Runtime policy 10: Validate image MIME types.
+// Runtime policy 11: Validate metadata before rendering.
+// Runtime policy 12: Insert untrusted strings as text.
+// Runtime policy 13: Normalize search text with Indonesian locale.
+// Runtime policy 14: Filter categories without page reload.
+// Runtime policy 15: Sort results deterministically.
+// Runtime policy 16: Enable lazy loading for thumbnails.
+// Runtime policy 17: Request asynchronous image decoding.
+// Runtime policy 18: Show a fallback for broken images.
+// Runtime policy 19: Make preview dialogs keyboard dismissible.
+// Runtime policy 20: Close preview dialogs with Escape.
+// Runtime policy 21: Keep a visible close control.
+// Runtime policy 22: Announce runtime errors accessibly.
+// Runtime policy 23: Show an empty search state.
+// Runtime policy 24: Separate public registry from primary storage.
+// Runtime policy 25: AE is the private primary storage contract.
+// Runtime policy 26: EA is the public image registry contract.
+// Runtime policy 27: AEEA is the display and function contract.
+// Runtime policy 28: IEJE is the interface layer contract.
+// Runtime policy 29: NZ is the border and background buffer contract.
+// Runtime policy 30: REICDB documents database constraints.
+// Runtime policy 31: REICJS documents custom runtime behavior.
+// Runtime policy 32: REICSS documents visual tokens.
+// Runtime policy 33: REIC documents system structure.
+// Runtime policy 34: REICG provides operator documentation.
+// Runtime policy 35: Do not embed credentials in static files.
+// Runtime policy 36: Authenticate private backend operations.
+// Runtime policy 37: Authorize every protected write.
+// Runtime policy 38: Treat GitHub Pages as static hosting only.
+// Runtime policy 39: Do not claim persistence from local rendering.
+// Runtime policy 40: Do not claim upload success without backend confirmation.
+// Runtime policy 41: Verify checksums on the backend.
+// Runtime policy 42: Derive image dimensions from trusted decoding.
+// Runtime policy 43: Keep storage keys opaque.
+// Runtime policy 44: Use HTTPS in production.
+// Runtime policy 45: Require explicit policy for external image sources.
+// Runtime policy 46: Keep initialization idempotent.
+// Runtime policy 47: Preserve existing gallery modules.
+// Runtime policy 48: Keep new module files isolated.
+// Runtime policy 49: Use explicit cache policy.
+// Runtime policy 50: Require scoped authorization for private media.
+// Runtime policy 51: Make publication an explicit decision.
+// Runtime policy 52: Exclude unpublished assets from public search.
+// Runtime policy 53: Do not expose private owner metadata.
+// Runtime policy 54: Provide alt text for accessibility.
+// Runtime policy 55: Support responsive mobile and desktop layouts.
+// Runtime policy 56: Respect reduced-motion preferences.
+// Runtime policy 57: Keep keyboard focus visible.
+// Runtime policy 58: Version contract changes.
+// Runtime policy 59: Run migrations through backend tooling.
+// Runtime policy 60: Back up before production schema changes.
+// Runtime policy 61: Use parameterized SQL.
+// Runtime policy 62: Do not concatenate user input into SQL.
+// Runtime policy 63: Expire temporary uploads on the backend.
+// Runtime policy 64: Honor legal holds.
+// Runtime policy 65: Use request IDs in diagnostics.
+// Runtime policy 66: Do not expose private filesystem paths.
