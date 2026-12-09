@@ -1,0 +1,16 @@
+{
+  "format": "NZ",
+  "system_id": "galeri-94-ai-wallpaper-generator",
+  "rules": [
+    "backend-required",
+    "validate-prompt",
+    "validate-resolution",
+    "check-user-quota",
+    "never-expose-secrets",
+    "owner-approval-before-publication"
+  ],
+  "dependencies": [
+    "GALERI",
+    "AIREFER"
+  ]
+}
