@@ -1,0 +1,14 @@
+{
+  "format": "AIREFER-AE-PRIVATE-STORAGE",
+  "system_id": "galeri-89-bulk-editor",
+  "role": "primary-private-storage",
+  "records": [
+    "asset_metadata",
+    "operation_history",
+    "owner_reference"
+  ],
+  "write_policy": "authenticated-and-authorized",
+  "encryption": "server-side-at-rest",
+  "retention": "governed-by-owner-policy",
+  "public_access": false
+}
