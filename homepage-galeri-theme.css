@@ -1,0 +1,115 @@
+/* PlanetBintang · Galeri 199 unified homepage theme
+   Shared white-blue surfaces, borders and accents. Existing layouts and behavior are preserved. */
+:root{
+  --pb-gallery-blue:#0759df;
+  --pb-gallery-blue-strong:#0649bd;
+  --pb-gallery-ink:#17385d;
+  --pb-gallery-muted:#6c8299;
+  --pb-gallery-line:#c8dcf4;
+  --pb-gallery-soft:#eaf4ff;
+  --pb-gallery-paper:#ffffff;
+  --pb-gallery-shadow:0 8px 24px rgba(23,76,133,.075);
+  --pb-gallery-wash:linear-gradient(110deg,#dff5ff 0%,#a9dcff 42%,#eaf7ff 100%);
+}
+body:has(.pb-home-hero){
+  color:var(--pb-gallery-ink)!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(191,225,255,.42),transparent 36%),
+    radial-gradient(ellipse at 88% 18%,rgba(216,239,255,.48),transparent 32%),
+    repeating-linear-gradient(135deg,rgba(7,89,223,.018) 0 1px,transparent 1px 12px),
+    linear-gradient(135deg,#fff 0%,#f2f8ff 56%,#eaf4ff 100%)!important;
+  background-attachment:fixed!important;
+}
+body:has(.pb-home-hero)::before{
+  opacity:.22!important;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(7,89,223,.15) 0 1px,transparent 7px),
+    radial-gradient(circle at 84% 26%,rgba(7,89,223,.12) 0 2px,transparent 9px),
+    radial-gradient(circle at 66% 77%,rgba(7,89,223,.10) 0 1px,transparent 7px)!important;
+}
+body:has(.pb-home-hero) .topbar{
+  color:var(--pb-gallery-ink)!important;
+  background:linear-gradient(105deg,rgba(255,255,255,.98),rgba(235,246,255,.97))!important;
+  border:1px solid #b9d6f3!important;
+  border-radius:13px!important;
+  box-shadow:0 7px 22px rgba(25,86,145,.08),inset 0 1px #fff!important;
+  backdrop-filter:blur(18px);
+}
+body:has(.pb-home-hero) .brand{border-right-color:#c8dcf4!important}
+body:has(.pb-home-hero) .brand-wordmark strong,
+body:has(.pb-home-hero) .brand-wordmark small{color:#123d70!important;text-shadow:none!important}
+body:has(.pb-home-hero) .main-nav a,
+body:has(.pb-home-hero) .main-nav summary{
+  color:#174c7b!important;text-shadow:none!important;
+}
+body:has(.pb-home-hero) .main-nav a:hover,
+body:has(.pb-home-hero) .main-nav summary:hover{
+  color:#0759df!important;background:#eaf4ff!important;
+}
+body:has(.pb-home-hero) .topbar-search{
+  border:1px solid #c8dcf4!important;border-radius:9px!important;
+  background:#fff!important;box-shadow:inset 0 1px 2px rgba(20,70,120,.04);
+}
+body:has(.pb-home-hero) .topbar-search input{color:#17385d!important}
+body:has(.pb-home-hero) .topbar-search input::placeholder{color:#8198ad!important}
+body:has(.pb-home-hero) :is(.pb-home-hero,.hero,.panel,.workspace-panel,.content-panel,.dashboard-panel,.section-card,.metric-card,.card,.surface,.widget,.module-card,.common-site-menu-card,.home-ai-card,.vm-home-showcase,.vm-home-card,.menu-card,.file-row,.viewer,.stat,.notice,.status,.sidefoot){
+  border-color:var(--pb-gallery-line)!important;
+  box-shadow:var(--pb-gallery-shadow);
+}
+body:has(.pb-home-hero) :is(.pb-home-hero,.hero,.panel,.workspace-panel,.content-panel,.dashboard-panel,.section-card,.metric-card,.card,.surface,.widget,.module-card,.common-site-menu-card,.home-ai-card,.vm-home-showcase,.vm-home-card){
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(243,249,255,.96))!important;
+  color:var(--pb-gallery-ink)!important;
+}
+body:has(.pb-home-hero) :is(h1,h2,h3,h4,.section-title,.panel-title,.card-title){color:#123d70!important;text-shadow:none!important}
+body:has(.pb-home-hero) :is(p,.description,.muted,.subtitle,.card-description){color:#617b95}
+body:has(.pb-home-hero) :is(.metric-card,.stat){background:linear-gradient(145deg,#fff,#f2f8ff)!important}
+body:has(.pb-home-hero) :is(.metric-card strong,.stat strong,.metric-value){color:#0759df!important}
+body:has(.pb-home-hero) :is(button,.button,.btn,[role="button"]):not(.plain):not(.icon-only){
+  border-color:#bfd8f2;
+}
+body:has(.pb-home-hero) :is(button,.button,.btn,.primary,.btn-primary,.action-primary){
+  background:linear-gradient(135deg,#168be0,#0759c9)!important;
+  color:#fff!important;border-color:#0759df!important;
+  box-shadow:0 3px 10px rgba(7,89,223,.15)!important;
+}
+body:has(.pb-home-hero) :is(button,.button,.btn,.primary,.btn-primary,.action-primary):hover{
+  background:linear-gradient(135deg,#27a8f2,#0649bd)!important;
+}
+body:has(.pb-home-hero) :is(.secondary,.btn-secondary,.ghost,.nav-item,.menu-item){
+  background:#fff!important;color:#315d83!important;border-color:#c8dcf4!important;
+}
+body:has(.pb-home-hero) :is(input,select,textarea){
+  background:#fff!important;color:#17385d!important;border-color:#c8dcf4!important;
+}
+body:has(.pb-home-hero) :is(input,select,textarea):focus{
+  border-color:#168be0!important;box-shadow:0 0 0 3px rgba(22,139,224,.13)!important;outline:0;
+}
+body:has(.pb-home-hero) :is(hr,.divider,.separator){border-color:#d5e5f5!important}
+body:has(.pb-home-hero) a{color:#0759bd}
+body:has(.pb-home-hero) a:hover{color:#087fcf}
+body:has(.pb-home-hero) .vm-home-showcase{
+  background:linear-gradient(120deg,#fafdff,#eaf5ff)!important;
+  color:#17385d!important;border:1px solid #c8dcf4!important;
+}
+body:has(.pb-home-hero) .vm-home-showcase :is(h2,h3){color:#123d70!important}
+body:has(.pb-home-hero) .vm-home-showcase p{color:#617b95!important}
+body:has(.pb-home-hero) .vm-home-tags span{
+  background:#fff!important;border:1px solid #c8dcf4!important;color:#315d83!important;
+}
+body:has(.pb-home-hero) .vm-home-card{
+  background:linear-gradient(145deg,#fff,#f2f8ff)!important;
+}
+body:has(.pb-home-hero) .home-ai-gallery .home-ai-card{
+  background:linear-gradient(145deg,#fff,#f2f8ff)!important;border-color:#c8dcf4!important;
+}
+body:has(.pb-home-hero) :is(.nav-dropdown-menu,.dropdown-menu,.popover,.tooltip,.modal,.dialog,.drawer,.context-menu){
+  background:#fff!important;color:#17385d!important;border-color:#c8dcf4!important;
+  box-shadow:0 12px 32px rgba(23,76,133,.12)!important;
+}
+body:has(.pb-home-hero) :is(.nav-dropdown-menu a,.dropdown-menu a){color:#315d83!important}
+body:has(.pb-home-hero) :is(.topbar,.pb-home-hero,.hero,.panel,.card,.metric-card,.common-site-menu-card,.vm-home-showcase,.vm-home-card){
+  outline-color:#c8dcf4;
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.pb-home-hero) *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
