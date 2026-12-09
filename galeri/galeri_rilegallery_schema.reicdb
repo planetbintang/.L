@@ -1,0 +1,28 @@
+# AIREFER schema contract — 095 RILE Gallery
+schema: AIREFER
+version: 1
+system_id: 095
+entity: GalleryAsset
+fields:
+  id: {type: string, required: true, unique: true}
+  name: {type: string, required: true, max_length: 120}
+  type: {type: enum, values: [image, video, document]}
+  mime: {type: string}
+  size: {type: integer, minimum: 0}
+  createdAt: {type: datetime}
+  modifiedAt: {type: datetime}
+  tags: {type: array, items: string, max_items: 20}
+  description: {type: string, max_length: 500}
+  favorite: {type: boolean, default: false}
+  approved: {type: boolean, default: false}
+  dataUrl: {type: string, private: true}
+stores:
+  AE: {visibility: private, role: primary, approval_required: false}
+  EA: {visibility: public, role: approved_export, approval_required: true}
+indexes: [id, name, type, createdAt, approved, favorite]
+validation:
+  - reject_missing_id_or_name
+  - normalize_tags
+  - reset_approved_on_import
+  - omit_private_secrets_from_public_export
+  - keep_AE_and_EA_separate

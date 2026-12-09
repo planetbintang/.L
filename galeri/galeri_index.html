@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b17"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="Galeri multimedia PlanetBintang — jelajahi foto, video, film, animasi, dokumenter, dan karya digital.">
+<title>Galeri Multimedia · PlanetBintang</title>
+<script src="./api-config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#040b17;--panel:#091a2d;--panel2:#0d2239;--line:#1b4164;--text:#f3f8ff;--muted:#a9bdd2;--blue:#087dff;--cyan:#08baff;--green:#13bd78;--shadow:0 14px 34px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#153f69 0,transparent 55%),linear-gradient(180deg,#030916,#071426 60%,#030916);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{color:inherit}
+.sitebar{min-height:76px;display:flex;align-items:center;gap:clamp(12px,2vw,30px);padding:8px 22px;background:#030a16ed;border-bottom:1px solid #153657;position:sticky;top:0;z-index:30;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:210px}.brand img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 0 12px #00aaff88)}.brand strong{display:block;font-size:19px;line-height:1.1}.brand small{display:block;font-size:10px;color:#b7c9dc}
+.nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,25px);flex:1;overflow-x:auto;scrollbar-width:none}.nav a{white-space:nowrap;color:#d7e5f5;font-size:12px;font-weight:700;padding:23px 2px;border-bottom:3px solid transparent}.nav a.active,.nav a:hover{color:#fff;border-color:var(--blue)}.nav-tools{display:flex;gap:13px;align-items:center}.nav-tools a,.nav-tools button{border:0;background:none;color:#dcecff;font-size:20px;cursor:pointer}
+main{width:100%;max-width:1800px;margin:auto;padding:0 26px 48px}
+.hero{position:relative;min-height:365px;margin:0 -26px 0;overflow:hidden;border-bottom:1px solid #1260a0;background:#07172b}.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,9,20,.96),rgba(2,12,27,.82) 38%,rgba(3,12,25,.1) 83%),linear-gradient(0deg,rgba(3,10,21,.3),transparent 60%),url('./1777794051d51d.png?v=20261104-gallery-assets-v2') center 45%/cover;transition:background-image .3s}
+.hero-copy{position:relative;z-index:1;max-width:740px;padding:45px clamp(32px,6.5vw,112px) 54px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #1477c5;background:#09284cdd;color:#e9f7ff;font-size:12px;font-weight:800}.hero h1{font-size:clamp(30px,4vw,49px);line-height:1.06;letter-spacing:-.035em;margin:20px 0 2px}.hero h1 span{display:block;color:var(--cyan)}.hero p{max-width:570px;color:#d2dfef;font-size:16px;line-height:1.55;margin:12px 0 20px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 17px;border:1px solid #2e5d8a;background:#07172b;color:#f4f9ff;font-weight:750;cursor:pointer}.btn.primary{border-color:#078dff;background:linear-gradient(110deg,#079cff,#075be8);box-shadow:0 8px 24px #007cff55}.btn:hover{filter:brightness(1.15)}.hero-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #078dff;background:#03152bcc;color:#fff;font-size:25px;cursor:pointer;box-shadow:0 0 20px #008cff55}.hero-arrow.prev{left:24px}.hero-arrow.next{right:24px}.hero-dots{display:flex;gap:12px;position:absolute;z-index:2;bottom:20px;left:50%;transform:translateX(-50%)}.hero-dots button{width:11px;height:11px;border:0;border-radius:50%;background:#a9bed5;cursor:pointer}.hero-dots button[aria-current=true]{background:#fff;box-shadow:0 0 12px #fff}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}.metric{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);background:linear-gradient(135deg,#0a2038,#071426);min-height:86px}.metric-icon{width:43px;height:43px;display:grid;place-items:center;background:#087dff22;border:1px solid #147bd0;color:#61c8ff;font-size:20px;flex:0 0 auto}.metric strong{display:block;font-size:21px;line-height:1.1}.metric small{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:.04em}
+.categories{display:flex;align-items:center;gap:7px;overflow:auto;padding:9px;margin:0 0 24px;background:#061426;border:1px solid #16304b;scrollbar-width:thin}.categories button{flex:0 0 auto;border:1px solid transparent;background:transparent;color:#d0dced;padding:10px 13px;font-weight:700;cursor:pointer}.categories button.active,.categories button:hover{background:linear-gradient(120deg,#087dff,#0757df);border-color:#2197ff;color:white}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-head h2{font-size:23px;line-height:1.2;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.section-head>a{border:1px solid #087dff;padding:8px 14px;color:#e8f5ff;font-weight:700;white-space:nowrap}
+.featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.mini-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;margin-top:15px}
+.tile{position:relative;min-width:0;overflow:hidden;border:1px solid #164b77;background:#08172a;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.tile:hover{border-color:#0daaff;transform:translateY(-3px);box-shadow:0 16px 35px #0008}.tile:focus-visible{outline:2px solid #16a5ff;outline-offset:2px}.tile img,.tile video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#071321}.tile-body{padding:11px 12px}.tile h3{font-size:15px;line-height:1.3;margin:0 0 5px}.tile p{font-size:11px;color:#b3c5da;margin:0}.tag{position:absolute;top:11px;left:11px;z-index:2;background:#087dff;color:white;padding:4px 9px;font-size:11px;font-weight:800;box-shadow:0 3px 12px #0006}.tag.purple{background:#7215d9}.tag.green{background:#079d57}.tile-meta{display:flex;gap:12px;margin-top:8px;color:#c2d2e4;font-size:11px}.tile-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #24425e;color:#a9bfd8;font-size:10px}.tile-open{border:1px solid #28618d;background:#0a2541;color:#dff4ff;padding:5px 9px;font-size:10px;font-weight:750;cursor:pointer}.tile-open:hover{background:#087dff}.mini-grid .tile-body{padding:8px 10px}.mini-grid h3{font-size:12px}
+.library-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0 12px;padding:12px;border:1px solid #183b5c;background:#071629}.library-tools input,.library-tools select{min-height:42px;border:1px solid #1b3d5e;background:#071629;color:#eef7ff;padding:0 12px}.library-tools input{flex:1;min-width:200px}.library-tools input:focus,.library-tools select:focus,.composer input:focus,.composer textarea:focus,.composer select:focus{outline:2px solid #087dff;outline-offset:1px}.count{font-size:11px;color:#a9bfd8;padding:0 8px}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.library-grid .tile img,.library-grid .tile video{aspect-ratio:16/10}.empty-state{padding:38px 16px;text-align:center;border:1px dashed #315271;color:#a8bdd3;grid-column:1/-1}
+.panel{border:1px solid #234564;background:#09192b;padding:18px;margin:18px 0}.hidden{display:none!important}.composer{display:grid;grid-template-columns:1fr 1fr;gap:12px}.composer label{display:grid;gap:6px;color:#afc2d8;font-size:12px}.composer input,.composer textarea,.composer select{width:100%;min-width:0;padding:11px;background:#061426;border:1px solid #234564;color:white}.composer textarea{min-height:85px;resize:vertical}.wide{grid-column:1/-1}.hint{font-size:11px;color:#9db1c9}.upload-status{font-size:12px;color:#7dd6ff;margin-top:8px}
+.viewer{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:22px;background:#020712ed;backdrop-filter:blur(12px)}.viewer.open{display:flex}.viewer-card{width:min(1100px,100%);max-height:92vh;overflow:auto;background:#08182b;border:1px solid #1d5a88;box-shadow:0 25px 90px #000b}.viewer-media{display:grid;place-items:center;min-height:220px;background:#020813}.viewer-media img,.viewer-media video{display:block;max-width:100%;max-height:68vh;object-fit:contain}.viewer-info{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:16px 18px}.viewer-info h2{font-size:20px;margin:0 0 5px}.viewer-info p{color:#afc3d9;font-size:12px;margin:0}.viewer-close{border:1px solid #315878;background:#0b2540;color:white;padding:8px 12px;cursor:pointer}
+footer{border-top:1px solid #193653;padding:22px 26px;color:#91a8c2;font-size:11px;text-align:center}
+.light-mode{color-scheme:light;background:#edf4fb!important;color:#10243a}.light-mode .sitebar,.light-mode .categories,.light-mode .panel,.light-mode .tile,.light-mode .library-tools,.light-mode .library-tools input,.light-mode .library-tools select{background:#fff;color:#10243a}.light-mode .nav a,.light-mode .nav-tools a,.light-mode .nav-tools button,.light-mode .categories button{color:#263f59}.light-mode .tile p,.light-mode .section-head p,.light-mode .tile-meta,.light-mode .tile-footer{color:#52677e}.light-mode .metric{background:#fff;color:#10243a;border-color:#c7d8e8}.light-mode .metric small{color:#52677e}.light-mode .categories button.active{color:#fff}.light-mode .tile-open{background:#e7f3ff;color:#0755a3}
+@media(max-width:1100px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{min-width:180px}.nav{gap:12px}}
+@media(max-width:760px){.sitebar{min-height:66px;padding:8px 12px;flex-wrap:wrap;gap:4px}.brand{min-width:0;flex:1}.brand img{width:40px;height:40px}.brand strong{font-size:15px}.nav{order:3;flex-basis:100%;gap:18px}.nav a{padding:8px 0;font-size:11px}.nav-tools{gap:8px}.hero{min-height:330px;margin:0 -12px}.hero-copy{padding:36px 32px 58px}.hero h1{font-size:34px}.hero p{font-size:13px}.hero-arrow{width:36px;height:36px;font-size:19px}.hero-arrow.prev{left:8px}.hero-arrow.next{right:8px}main{padding:0 12px 35px}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:10px;min-height:72px}.metric-icon{width:34px;height:34px}.metric strong{font-size:17px}.featured{gap:9px}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.section-head h2{font-size:19px}.tile h3{font-size:12px}.tile-body{padding:8px}.categories{margin-bottom:18px}.composer{grid-template-columns:1fr}.wide{grid-column:auto}.viewer{padding:8px}.viewer-info{padding:12px}}
+@media(max-width:420px){.featured{grid-template-columns:1fr 1fr}.mini-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:29px}.hero-copy{padding-left:28px;padding-right:28px}.nav-tools a{font-size:17px}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+.rile-storage-note{margin:-10px 0 24px;padding:12px 16px;border:1px solid #b8d9ed;background:#f0f9ff;color:#23465c;border-radius:8px;font-size:13px}.rile-storage-note a{font-weight:800;text-decoration:underline}#rileMediaStats .stat b{font-variant-numeric:tabular-nums}#rilePhysicalStatus{font-size:clamp(12px,1.4vw,17px)}
+</style>
+
+<style id="planetbintang-script-styles">
+.script-studio{margin:38px 0 46px;padding:clamp(18px,3vw,34px);border:1px solid #17619a;background:linear-gradient(145deg,#071b35,#041020 72%);box-shadow:0 18px 50px #0005;color:#f1f8ff}
+.script-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}.script-kicker{color:#49d5ff;font-size:10px;font-weight:900;letter-spacing:.2em}.script-heading h2{font-size:clamp(25px,3vw,38px);margin:8px 0;letter-spacing:-.03em}.script-heading p{max-width:720px;color:#b6cce2;margin:0;line-height:1.7}.script-code{border:1px solid #1e78b8;padding:8px 11px;color:#8ee5ff;font-size:10px;white-space:nowrap}
+.script-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch}.script-reference{margin:0;background:#0565ed;border:1px solid #3989f5;min-width:0}.script-reference img{display:block;width:100%;height:auto;object-fit:contain}.script-reference figcaption{padding:10px 13px;background:#04172d;color:#bcd8f4;font-size:11px}
+.script-tool{padding:18px;background:#091a2d;border:1px solid #1b4164;display:flex;flex-direction:column;gap:10px}.script-tool label{font-size:10px;font-weight:900;letter-spacing:.14em;color:#78dfff}.script-tool textarea{width:100%;resize:vertical;min-height:94px;padding:13px;border:1px solid #28557d;background:#041020;color:#f4f9ff;outline:none}.script-tool textarea:focus{border-color:#17baff;box-shadow:0 0 0 2px #08baff22}.script-actions{display:flex;gap:9px;flex-wrap:wrap}.script-output{min-height:112px;padding:18px 14px;background:#041020;border:1px solid #17649a;color:#8ce6ff;font-size:clamp(23px,3vw,36px);line-height:1.7;overflow-wrap:anywhere;letter-spacing:.08em;font-family:"Segoe UI Symbol",system-ui,sans-serif}.script-note{font-size:11px;color:#9db5cf;line-height:1.65;margin:0}.script-alphabet{margin-top:22px;border-top:1px solid #1b4164;padding-top:17px}.script-alphabet-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.script-alphabet-title h3{margin:0;font-size:15px}.script-alphabet-title span{font-size:11px;color:#9db5cf}.script-letters{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px}.script-letter{padding:9px 4px;text-align:center;background:#091a2d;border:1px solid #1b4164}.script-letter b{display:block;font-size:10px;color:#91aac4}.script-letter span{display:block;margin-top:3px;color:#8ce6ff;font-size:24px;line-height:1.2}
+
+.script-output{min-height:100px;display:flex;align-items:center;align-content:center;flex-wrap:wrap;gap:8px;padding:16px;background:#075be8;border:1px solid #2678ff;border-radius:10px;color:#fff;overflow-x:auto}.script-output .script-glyph{width:38px;height:46px;color:#fff;flex:0 0 auto}.script-word-gap{width:18px}.script-line-break{flex-basis:100%;height:0}.script-punctuation{font-size:20px;color:#fff}.script-letter .script-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.script-pair{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.script-pair .script-glyph{width:30px;height:36px;color:#8ce6ff}.script-variant-label{font-size:9px;color:#91a9c2}.script-letter{min-width:0}.script-letters{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+.script-style-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.script-style{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:11px 12px;background:#091a2d;border:1px solid #1b4164;color:#dcecff;cursor:pointer;text-align:left}
+.script-style b{font-size:13px}.script-style small{font-size:10px;color:#9db5cf}.script-style.active{border-color:#08baff;background:#0b3151;box-shadow:inset 0 0 0 1px #08baff55}
+.script-letter{display:grid;gap:4px}.script-letter .script-cases{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;color:#8ce6ff;font-size:19px;line-height:1.35}.script-letter .script-cases span{display:inline-block;margin:0;font-size:19px}
+
+.script-output{min-height:90px;display:block;padding:14px;background:#075be8;border:1px solid #2678ff;border-radius:10px;overflow-x:auto}.script-result-line{display:flex;align-items:center;flex-wrap:wrap;gap:3px;min-height:66px}.script-glyph{height:54px;width:auto;max-width:92px;object-fit:contain}.script-space{width:18px}.script-pair{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0}.script-glyph-small{height:26px;width:auto;max-width:34px;object-fit:contain}.script-letter{min-width:0}.script-letter .script-cases{display:grid;gap:5px}.script-alphabet{overflow:hidden}
+@media(max-width:520px){.script-style-picker{grid-template-columns:1fr}.script-letters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+@media(max-width:760px){.script-layout{grid-template-columns:1fr}.script-heading{align-items:flex-start;flex-direction:column}.script-letters{grid-template-columns:repeat(7,minmax(0,1fr))}.script-reference img{max-height:480px;object-fit:contain}}
+body.light-mode .script-studio{background:#eaf4ff;color:#10263e;border-color:#9cc8ec}body.light-mode .script-heading p,body.light-mode .script-note,body.light-mode .script-reference figcaption{color:#385775}body.light-mode .script-tool,body.light-mode .script-letter{background:#f5faff;color:#10263e}body.light-mode .script-tool textarea,body.light-mode .script-output{background:#fff;color:#10263e}
+</style>
+
+<style id="bintang-layout-system">
+:root{color-scheme:light;--blue:#0755c9;--deep:#073b91;--ink:#10213c;--muted:#60718c;--line:#dce6f4;--soft:#eef5ff;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0!important;background:#f5f8fd!important;color:var(--ink)!important;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif!important}
+a{color:inherit;text-decoration:none}
+.utility{min-height:38px;background:#073e9f;color:#fff;padding:8px clamp(16px,3vw,42px);display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:12px}
+.utility nav{display:flex;gap:13px;flex-wrap:wrap}
+.utility nav a{color:#fff}
+.brandbar{background:#fff;border-bottom:1px solid var(--line);padding:17px clamp(16px,3vw,42px);display:grid;grid-template-columns:minmax(190px,1fr) minmax(220px,1.4fr) auto;gap:22px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .mark{width:46px;height:42px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#1478ff,#073e9f);font-size:24px;font-weight:900;clip-path:polygon(50% 0,100% 100%,0 100%);flex:0 0 auto}
+.brand strong{display:block;font-size:23px;letter-spacing:-.04em;color:var(--ink)}
+.brand small{display:block;color:var(--muted);font-weight:650;font-size:11px}
+.search{display:flex;border:1px solid #bdcde5;min-width:0;background:#fff}
+.search input{width:100%;min-width:0;border:0;padding:12px 14px;font:inherit;outline:none;color:var(--ink);background:#fff}
+.search span{background:var(--blue);color:#fff;padding:11px 17px;font-size:18px}
+.utility-links{color:var(--blue);font-size:12px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:0;overflow:auto;background:linear-gradient(90deg,#0755c9,#073e9f);color:#fff;padding:0 clamp(12px,2vw,28px);white-space:nowrap;flex:initial}
+.nav a{padding:13px 14px;font-size:12px;font-weight:800;letter-spacing:.035em;color:#fff;border:0;border-radius:0}
+.nav a+a{border-left:1px solid #ffffff55}
+main{width:100%;max-width:1540px;margin:0 auto;padding:22px clamp(14px,2vw,30px) 50px}
+.hero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,.9fr);gap:14px;margin:0 0 18px;min-height:260px;position:relative;border:0;background:transparent}
+.hero-main{min-height:260px;padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;justify-content:end;color:#fff;background:#052c68;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,#052c68e8,#063b8c77),url('./1777794051d51d.png?v=20261104-gallery-assets-v2');background-position:center;background-size:cover;z-index:0}
+.hero-copy{position:relative;z-index:1;max-width:740px;padding:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:850;color:#b7d9ff;border:0;background:transparent;padding:0}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.045em;margin:10px 0;color:#fff}
+.hero h1 span{display:block;color:#a9dcff}
+.hero p{max-width:680px;color:#e0edff;font-size:14px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:38px;padding:0 13px;border:1px solid #cbdaf0;background:#fff;color:var(--blue);font-weight:800;box-shadow:none;border-radius:0}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:none}
+.hero-side{display:grid;grid-template-columns:1fr;gap:12px}
+.hero-tile{padding:20px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+.hero-tile b{font-size:24px;color:var(--blue)}
+.hero-tile span{color:var(--muted);font-size:12px}
+.hero-arrow{width:38px;height:38px;border-radius:0;border:1px solid #fff;background:#073b91cc;color:#fff;font-size:23px;box-shadow:none}
+.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}
+.hero-dots{bottom:12px}
+.hero-dots button{width:9px;height:9px;border-radius:0;background:#dce6f4}
+.hero-dots button[aria-current=true]{background:#fff;box-shadow:0 0 0 2px #0755c9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);padding:14px;color:var(--ink)}
+.stat b{display:block;color:var(--blue);font-size:25px}
+.stat span{color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:26px 0 12px}
+.section-head h2{font-size:22px;margin:0;letter-spacing:-.03em;color:var(--ink)}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.categories button{border:1px solid #c9d8ed;background:#fff;color:#27456d;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;border-radius:0}
+.filters button.active,.categories button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile,.card{min-width:0;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #173d6b0b;border-radius:0;color:var(--ink)}
+.tile:hover{border-color:#8db7e7;transform:translateY(-2px);box-shadow:0 6px 18px #173d6b12}
+.tile img,.tile video{background:#e8f2ff}
+.tile-body{padding:14px}
+.tile h3{color:var(--ink);font-size:16px}
+.tile p{color:var(--muted)}
+.tile-meta,.tile-footer{color:#536985}
+.tile-footer{border-top:1px solid var(--line)}
+.tile-open{border:1px solid #cbdaf0;background:#fff;color:var(--blue);border-radius:0;padding:7px 9px}
+.tile-open:hover{background:var(--blue);color:#fff}
+.categories{display:flex;align-items:center;gap:8px;overflow:auto;padding:10px;margin:0 0 24px;background:#fff;border:1px solid var(--line);scrollbar-width:thin}
+.categories button{flex:0 0 auto}
+.library-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0 12px;padding:12px;border:1px solid var(--line);background:#fff}
+.library-tools input,.library-tools select{min-height:42px;border:1px solid #bdcde5;background:#fff;color:var(--ink);padding:0 12px;border-radius:0}
+.library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.library-grid .tile img,.library-grid .tile video{aspect-ratio:16/10}
+.count{font-size:11px;color:var(--muted)}
+.panel{border:1px solid var(--line);background:#fff;padding:18px;margin:18px 0;color:var(--ink);border-radius:0;box-shadow:0 3px 12px #173d6b0b}
+.composer label{color:#536985}
+.composer input,.composer textarea,.composer select{background:#fff;border:1px solid #bdcde5;color:var(--ink);border-radius:0}
+.hint,.upload-status{color:var(--muted)}
+.empty-state{padding:30px;background:#fff;border:1px dashed var(--line);color:var(--muted)}
+.viewer{background:#10213ccc}
+.viewer-card{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:0}
+.viewer-media{background:#eef5ff}
+.viewer-info p{color:var(--muted)}
+.viewer-close{border:1px solid #cbdaf0;background:#fff;color:var(--blue);border-radius:0}
+.script-studio{background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #173d6b0b;color:var(--ink);border-radius:0}
+.script-kicker{color:var(--blue)}
+.script-heading p,.script-note,.script-reference figcaption{color:var(--muted)}
+.script-code{border:1px solid #cbdaf0;color:var(--blue)}
+.script-reference{background:#eef5ff;border-color:#cbdaf0}
+.script-reference figcaption{background:#eef5ff}
+.script-tool{background:#f8fbff;border-color:var(--line)}
+.script-tool label{color:var(--blue)}
+.script-tool textarea{background:#fff;border-color:#bdcde5;color:var(--ink)}
+.script-output{background:#075be8;border-color:#2678ff;color:#fff;border-radius:0}
+.script-alphabet{border-color:var(--line)}
+.script-letter{background:#fff;border-color:var(--line)}
+.script-letter b,.script-variant-label{color:var(--muted)}
+.script-letter .script-cases{color:var(--blue)}
+footer{background:#092e69;color:#d9e9ff;padding:22px clamp(16px,3vw,42px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;text-align:left;border:0}
+body.light-mode .script-tool{background:#f8fbff;color:var(--ink)}
+@media(max-width:980px){.featured,.mini-grid,.library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.brandbar{grid-template-columns:1fr 1.5fr}.utility-links{display:none}}
+@media(max-width:680px){.utility{align-items:flex-start;flex-direction:column}.brandbar{grid-template-columns:1fr;gap:12px}.hero{grid-template-columns:1fr}.hero-main{min-height:240px}.hero-side{grid-template-columns:repeat(3,1fr)}.hero-tile{padding:12px}.hero-tile b{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}.featured,.mini-grid,.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:flex-start;flex-direction:column}.nav{padding:0 10px}.nav a{padding:12px 11px}}
+@media(max-width:380px){.featured,.mini-grid,.library-grid{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr}}
+</style>
+ <link rel="stylesheet" href="../planetbintang-reic-grid-theme.css?v=20261113-grid-blue-v1"><style>
+.utility{display:none!important}
+body{background:#111318;color:#f4f6fa}
+.brandbar{position:fixed;z-index:40;top:0;left:212px;right:0;height:68px;display:flex;align-items:center;gap:18px;padding:0 22px;background:#15171d;border-bottom:1px solid #303640}
+.brand .mark{background:#147df5;border-radius:7px;padding:7px}.brand strong{font-size:17px}.brand small{font-size:9px;color:#a5abb6}
+.search{flex:1;max-width:440px;background:#242832;border:1px solid #353b47;border-radius:8px;padding:8px 12px}.search input{background:transparent;color:white;border:0;outline:0;width:100%}
+.nav{position:fixed;z-index:42;top:0;bottom:0;left:0;width:212px;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:18px 14px;background:#15171d;border-right:1px solid #303640;overflow:auto}
+.nav:before{content:"PLANETBINTANG";font-weight:900;font-size:16px;padding:3px 12px 22px}.nav a{display:flex;align-items:center;min-height:42px;padding:0 12px;border-radius:7px;color:#b6bdc8;font-size:13px}.nav a.active,.nav a:nth-child(2),.nav a:hover{background:#292e38;color:white}
+main{max-width:none;width:auto;margin:0 300px 0 212px;padding:86px 24px 48px}
+.hero{display:grid;grid-template-columns:36% 1fr;min-height:150px;margin:0 0 18px;border:1px solid #343a44;border-radius:10px;background:#20242b;overflow:hidden}.hero-main{min-height:150px}.hero-copy{grid-column:2;grid-row:1;padding:17px 22px}.hero h1{font-size:22px;margin:4px 0}.hero h1 span{display:block;color:white}.hero p{font-size:11px;color:#b5bdc8;margin:6px 0 10px}.hero-arrow,.hero-dots{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}.stat{padding:10px 12px;background:#1b1e25;border:1px solid #303640;border-radius:7px}.stat b{font-size:17px}.stat span{font-size:9px;color:#a6aeba}
+.categories,.library-tools{background:#1b1e25;border:1px solid #303640;border-radius:8px}.categories{gap:6px;padding:7px}.categories button{padding:8px 11px;border-radius:6px}.categories button.active{background:#147df5;color:white}
+.section-head{margin:17px 0 9px}.section-head h2{font-size:16px}.section-head p{font-size:10px;color:#969eaa}
+.featured,.mini-grid,.library-grid,#videoFeed{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.mini-grid{margin-top:10px}
+.tile{background:#20242c;border:1px solid #303640;border-radius:8px;overflow:hidden}.tile img,.tile video{width:100%;aspect-ratio:16/9;object-fit:cover}.tile-body{padding:8px 9px}.tile h3{font-size:12px}.tile p{font-size:10px;color:#a9b0bc}.tile-footer{border-top:1px solid #363d48;padding-top:6px}.tile-open,.btn.primary,.header-action{background:#147df5;color:white;border:0;border-radius:6px}
+.right-rail{position:fixed;top:84px;right:24px;width:256px;display:grid;gap:14px}.rail-card{background:#1b1e25;border:1px solid #303640;border-radius:9px;padding:15px}.rail-card h3{font-size:13px}.rail-card p{font-size:10px;color:#aab2bd}.progress{height:7px;background:#343a44;border-radius:10px;overflow:hidden}.progress span{height:100%;width:0;background:#147df5;display:block}.rail-separator{height:1px;background:#343a44;margin:13px 0}.activity-item{padding:10px;background:#292e37;border-radius:7px;font-size:10px}
+@media(max-width:1200px){.right-rail{right:12px;width:230px}main{margin-right:260px}.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:950px){.right-rail{display:none}main{margin-right:0}}
+@media(max-width:680px){.brandbar{left:0;height:60px;padding:0 10px}.nav{top:auto;bottom:0;width:100%;height:58px;left:0;right:0;flex-direction:row;overflow-x:auto;padding:5px 8px;border:0;border-top:1px solid #303640}.nav:before{display:none}.nav a{flex:0 0 auto;min-height:42px;padding:0 10px;font-size:10px}main{margin:0;padding:70px 10px 82px}.hero{grid-template-columns:1fr;min-height:180px}.hero-main{display:none}.hero-copy{grid-column:1;padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-chip{display:none}footer{margin:0 0 58px}}
+
+/* GALERI refreshed public grid layout */
+main{max-width:none;width:auto;margin:0!important;padding:88px 24px 52px!important}
+.right-rail{display:none!important}
+.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{min-width:0;border-radius:9px;overflow:hidden}
+.tile img,.tile video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.tile-body{padding:12px 13px}
+.tile h3,.tile-body h3{font-size:clamp(13px,1vw,15px);line-height:1.35;font-weight:750;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.tile p,.tile-body p{font-size:12px;line-height:1.55;margin:0 0 9px;color:#b5bdc9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.5em}
+.section-head{align-items:flex-end;gap:14px;margin:24px 0 12px}
+.section-head h2{font-size:clamp(17px,1.5vw,21px);line-height:1.25;margin:0 0 5px}
+.section-head p{font-size:12px;line-height:1.5;margin:0;max-width:680px}
+.hero h1{font-size:clamp(24px,3vw,38px);line-height:1.15}
+.hero p{font-size:clamp(12px,1vw,14px);line-height:1.6;max-width:620px}
+@media(max-width:1400px){.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-left:18px!important;padding-right:18px!important}}
+@media(max-width:680px){main{padding:72px 10px 82px!important}.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile-body{padding:9px}.tile h3,.tile-body h3{font-size:12px}.tile p,.tile-body p{font-size:10px;min-height:3em}.section-head h2{font-size:16px}.section-head p{font-size:10px}}
+@media(max-width:380px){.featured,.mini-grid,.library-grid,#videoFeed{grid-template-columns:1fr}}
+</style>
+<style id="galeri-collapsible-sidebar">
+:root{--gallery-sidebar-open:244px;--gallery-sidebar-closed:68px}
+body{--gallery-sidebar-width:var(--gallery-sidebar-open)}
+body.gallery-sidebar-collapsed{--gallery-sidebar-width:var(--gallery-sidebar-closed)}
+.brandbar{margin-left:var(--gallery-sidebar-width)!important;transition:margin-left .22s ease}
+.nav#mainNav{position:fixed!important;z-index:60!important;inset:0 auto 0 0!important;width:var(--gallery-sidebar-open)!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;white-space:normal!important;background:linear-gradient(180deg,#e8f5ff 0%,#dceefc 100%)!important;color:#244968!important;border-right:1px solid #d4e8f7!important;box-shadow:5px 0 22px rgba(36,88,132,.07);transition:width .22s ease,transform .22s ease!important}
+.gallery-sidebar-head{min-height:74px;padding:0 14px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(114,160,197,.22)}
+.gallery-sidebar-brand{min-width:0;display:flex;align-items:center;gap:11px;color:#183b5d!important}
+.gallery-sidebar-mark{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;color:#fff;background:linear-gradient(145deg,#54b6ef,#2563eb);border-radius:11px;font-size:21px;font-weight:900}
+.gallery-sidebar-brand-copy{min-width:0}.gallery-sidebar-brand-copy strong,.gallery-sidebar-brand-copy small{display:block;white-space:nowrap}.gallery-sidebar-brand-copy strong{font-size:15px;letter-spacing:.04em}.gallery-sidebar-brand-copy small{margin-top:3px;color:#7691aa;font-size:9px;letter-spacing:.1em}
+.gallery-sidebar-toggle{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;color:#567895;background:rgba(255,255,255,.65);border:1px solid #c9deef;border-radius:9px;font-size:22px;line-height:1;cursor:pointer}
+.gallery-sidebar-toggle:hover{color:#0755c9;background:#fff;border-color:#9dc9ed}
+.toggle-closed{display:none}
+.gallery-sidebar-section{padding:17px 11px 5px;display:grid;gap:5px}
+.gallery-sidebar-label{padding:0 11px 7px;color:#88a1b7;font-size:9px;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+.nav#mainNav .gallery-sidebar-section a{min-height:42px;padding:0 11px!important;display:flex!important;align-items:center!important;gap:12px!important;color:#54718e!important;background:transparent!important;border:0!important;border-radius:9px!important;font-size:13px!important;font-weight:650!important;letter-spacing:0!important;white-space:nowrap!important;transition:background .16s,color .16s!important}
+.nav#mainNav .gallery-sidebar-section a:hover{color:#24598d!important;background:rgba(255,255,255,.62)!important}
+.nav#mainNav .gallery-sidebar-section a.active{color:#155bb3!important;background:#c5e5ff!important;box-shadow:inset 0 0 0 1px rgba(133,198,243,.27)}
+.gallery-nav-icon{width:22px;height:22px;display:grid;place-items:center;flex:0 0 22px;color:#4e83b0;font-size:19px;font-weight:700}
+.gallery-nav-label{overflow:hidden;text-overflow:ellipsis}
+.gallery-sidebar-bottom{margin-top:12px;padding-top:14px;border-top:1px solid rgba(114,160,197,.2)}
+.gallery-sidebar-foot{margin-top:auto;min-height:56px;padding:13px 20px;display:flex;align-items:center;gap:9px;border-top:1px solid rgba(114,160,197,.2);color:#7895ad;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.gallery-sidebar-status{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#25b981;box-shadow:0 0 0 4px #25b98120}
+body{padding-left:var(--gallery-sidebar-width);transition:padding-left .22s ease}
+.brandbar{margin-left:0!important}
+main{margin-left:0!important}
+.right-rail{right:18px}
+body.gallery-sidebar-collapsed .nav#mainNav{width:var(--gallery-sidebar-closed)!important}
+body.gallery-sidebar-collapsed .gallery-sidebar-head{padding:0;justify-content:center;flex-direction:column;gap:6px}
+body.gallery-sidebar-collapsed .gallery-sidebar-brand-copy,
+body.gallery-sidebar-collapsed .gallery-sidebar-label,
+body.gallery-sidebar-collapsed .gallery-nav-label{display:none}
+body.gallery-sidebar-collapsed .gallery-sidebar-brand{justify-content:center}
+body.gallery-sidebar-collapsed .gallery-sidebar-toggle{width:36px;height:30px}
+body.gallery-sidebar-collapsed .toggle-open{display:none}
+body.gallery-sidebar-collapsed .toggle-closed{display:inline}
+body.gallery-sidebar-collapsed .gallery-sidebar-section{padding-left:8px;padding-right:8px}
+body.gallery-sidebar-collapsed .nav#mainNav .gallery-sidebar-section a{justify-content:center;padding:0!important}
+body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:center;padding:12px 0}
+@media(max-width:1250px) and (min-width:951px){.right-rail{display:none!important}main{margin-right:0!important}}
+@media(max-width:950px){body{padding-left:0}.brandbar{margin-left:0!important}.nav#mainNav{transform:translateX(-100%);width:min(280px,84vw)!important;box-shadow:12px 0 35px #173b5b33}.nav#mainNav.gallery-sidebar-mobile-open{transform:translateX(0)}body.gallery-sidebar-collapsed .nav#mainNav{width:min(280px,84vw)!important}body.gallery-sidebar-collapsed .gallery-sidebar-head{padding:0 14px 0 18px;flex-direction:row;justify-content:space-between}body.gallery-sidebar-collapsed .gallery-sidebar-brand-copy,body.gallery-sidebar-collapsed .gallery-sidebar-label,body.gallery-sidebar-collapsed .gallery-nav-label{display:block}body.gallery-sidebar-collapsed .gallery-sidebar-section{padding-left:11px;padding-right:11px}body.gallery-sidebar-collapsed .nav#mainNav .gallery-sidebar-section a{justify-content:flex-start;padding:0 11px!important}body.gallery-sidebar-collapsed .gallery-sidebar-foot{justify-content:flex-start;padding:13px 20px}body.gallery-sidebar-collapsed .gallery-sidebar-toggle{width:34px;height:34px}.gallery-sidebar-toggle .toggle-closed{display:none!important}.gallery-sidebar-toggle .toggle-open{display:inline!important}.gallery-sidebar-toggle[aria-expanded=false] .toggle-open{display:none!important}.gallery-sidebar-toggle[aria-expanded=false] .toggle-closed{display:inline!important}}
+@media(max-width:680px){.brandbar{padding-left:12px!important;padding-right:12px!important}.right-rail{display:none!important}main{margin-right:0!important}}
+@media(min-width:951px){.gallery-sidebar-toggle[aria-expanded=true] .toggle-open{display:inline}.gallery-sidebar-toggle[aria-expanded=true] .toggle-closed{display:none}}
+</style>
+
+<style id="galeri-sidebar-mobile-trigger">
+.gallery-mobile-trigger{display:none}
+.gallery-sidebar-backdrop{display:none}
+@media(max-width:950px){
+ .gallery-mobile-trigger{position:fixed;display:grid;place-items:center;top:12px;left:12px;z-index:55;width:38px;height:38px;border:1px solid #c9deef;border-radius:9px;background:#fff;color:#24598d;font-size:19px;box-shadow:0 4px 15px #173b5b20;cursor:pointer}
+ body.gallery-sidebar-open .gallery-mobile-trigger{opacity:0;pointer-events:none}
+ .gallery-sidebar-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:58;background:rgba(10,25,42,.42);backdrop-filter:blur(2px)}
+ .nav#mainNav{z-index:60!important}
+ .brandbar .brand{margin-left:44px}
+}
+</style>
+<style id="galeri-quality-refresh">
+:root{--galeri-ink:#10243d;--galeri-blue:#1768c5;--galeri-cyan:#40b7e9}
+#mainNav .gallery-nav-group{min-width:0;border:1px solid rgba(114,160,197,.15);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.16)}
+#mainNav .gallery-nav-group summary{min-height:42px;padding:0 11px;display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;color:#54718e;font-size:12px;font-weight:750}
+#mainNav .gallery-nav-group summary::-webkit-details-marker{display:none}
+#mainNav .gallery-nav-group summary:hover,#mainNav .gallery-nav-group[open] summary{color:#155bb3;background:rgba(255,255,255,.5)}
+#mainNav .gallery-nav-chevron{margin-left:auto;transition:transform .16s}
+#mainNav .gallery-nav-group[open] .gallery-nav-chevron{transform:rotate(180deg)}
+#mainNav .gallery-nav-group>a{min-height:36px!important;padding:7px 12px 7px 43px!important;font-size:11px!important;border-top:1px solid rgba(114,160,197,.12)}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-label,body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-chevron{display:none}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group summary{justify-content:center;padding:0!important}
+body.gallery-sidebar-collapsed #mainNav .gallery-nav-group>a{display:none!important}
+@media(max-width:950px){#mainNav .gallery-nav-group>a{padding-left:43px!important}body.gallery-sidebar-collapsed #mainNav .gallery-nav-group .gallery-nav-label{display:inline}}
+#accountPanel{scroll-margin-top:88px}
+#accountPanel .section-head{align-items:flex-start}
+#accountPanel .auth-shell{max-width:760px;margin:18px auto 24px;padding:18px;background:linear-gradient(145deg,#0b2035,#102d49);border:1px solid #315a7c;border-radius:14px;box-shadow:0 18px 44px #00172b55}
+#accountPanel .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#06182a;border:1px solid #31516f;border-radius:10px;margin-bottom:17px}
+#accountPanel .auth-mode{min-height:44px;background:transparent;color:#a9c1d7;border:1px solid transparent;border-radius:7px;font-size:12px;font-weight:850;letter-spacing:.08em}
+#accountPanel .auth-mode.active{background:linear-gradient(120deg,#1476df,#1ba6db);color:white;box-shadow:0 6px 18px #087dff44}
+#accountPanel .auth-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+#accountPanel .auth-form label{display:grid;gap:7px;color:#d6e8f8;font-size:12px;font-weight:750}
+#accountPanel .auth-form input{width:100%;min-height:46px;padding:11px 13px;background:#071a2d;color:#f5faff;border:1px solid #355675;border-radius:7px;outline:none}
+#accountPanel .auth-form input:focus{border-color:#42b7ff;box-shadow:0 0 0 3px #1689df30}
+#accountPanel .auth-actions{display:flex;gap:9px;flex-wrap:wrap}
+#accountPanel .auth-actions .btn{min-height:46px;min-width:150px}
+#accountPanel .auth-form .hint{color:#9db8d0;line-height:1.6;margin:0}
+#accountPanel [hidden]{display:none!important}
+#galeriAccountStatus{display:block;padding:12px 14px;background:#0b2035;border:1px solid #294b6a;border-radius:8px;color:#c4d8eb;line-height:1.6}
+#galeriRemoteFiles:empty:after{content:"Belum ada berkas untuk ditampilkan.";display:block;color:#8fa8bf;font-size:12px;padding:16px}
+@media(max-width:640px){#accountPanel .auth-shell{padding:13px;margin:14px 0}#accountPanel .auth-form{grid-template-columns:1fr}#accountPanel .auth-actions .btn{width:100%}}
+</style>
+<link rel="stylesheet" href="../vmdesktopreic/media-assets/media-assets.reicss">
+</head>
+<body>
+<header class="brandbar">
+<a class="brand" href="./"><span class="mark">✦</span><span><strong>GALERI</strong><small>PLANETBINTANG · MEDIA CENTER</small></span></a>
+<label class="search"><input id="headerSearch" type="search" placeholder="Cari foto, video, film, koleksi..." aria-label="Cari media GALERI"><span>⌕</span></label>
+<div class="utility-links"><button class="header-icon" type="button" aria-label="Notifikasi">♧</button><button class="header-action" id="headerUpload" type="button">⇧ Upload</button><a class="profile-chip" href="#accountPanel"><span class="profile-avatar">P</span><span><b>Pengguna GALERI</b><small id="headerAccountStatus">Login / Register</small></span></a></div>
+</header>
+<nav class="nav" id="mainNav" aria-label="Menu utama" data-sidebar>
+  <div class="gallery-sidebar-head">
+    <a class="gallery-sidebar-brand" href="./"><span class="gallery-sidebar-mark">✦</span><span class="gallery-sidebar-brand-copy"><strong>GALERI</strong><small>PLANETBINTANG</small></span></a>
+    <button class="gallery-sidebar-toggle" id="gallerySidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="mainNav" title="Ciutkan sidebar"><span class="toggle-open" aria-hidden="true">‹</span><span class="toggle-closed" aria-hidden="true">☰</span></button>
+  </div>
+  <div class="gallery-sidebar-section"><span class="gallery-sidebar-label">MENU UTAMA</span>
+    <a href="./" class="active" title="Beranda"><span class="gallery-nav-icon">⌂</span><span class="gallery-nav-label">Beranda</span></a>
+    <a href="#videoSection" data-quick="video" title="Video"><span class="gallery-nav-icon">▷</span><span class="gallery-nav-label">Video</span></a>
+    <a href="#videoSection" data-quick="film" title="Film"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Film</span></a>
+    <a href="#koleksi" data-quick="image" title="Foto"><span class="gallery-nav-icon">▧</span><span class="gallery-nav-label">Foto</span></a>
+    <a href="#accountPanel" title="Berkas Bersama"><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Berkas Bersama</span></a>
+    <a href="#pilihan" title="Favorit"><span class="gallery-nav-icon">☆</span><span class="gallery-nav-label">Favorit</span></a>
+  </div>
+  <div class="gallery-sidebar-section">
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">▦</span><span class="gallery-nav-label">Kategori Media</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#kategori" data-select-category="all">Semua Media</a><a href="#kategori" data-select-category="image">Foto & Gambar</a><a href="#kategori" data-select-category="video">Video</a><a href="#kategori" data-select-category="film">Film</a><a href="#kategori" data-select-category="animation">Animasi</a><a href="#kategori" data-select-category="documentary">Dokumenter</a><a href="#kategori" data-select-category="sport">Sport</a><a href="#kategori" data-select-category="music">Musik</a><a href="#kategori" data-select-category="technology">Teknologi</a><a href="#kategori" data-select-category="nature">Alam</a><a href="#kategori" data-select-category="science">Sains</a><a href="#kategori" data-select-category="other">Lainnya</a>
+    </details>
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">▤</span><span class="gallery-nav-label">Perpustakaan</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#koleksi">Semua Koleksi</a><a href="#pilihan">Koleksi Pilihan</a><a href="#koleksi">Media Terbaru</a><a href="#videoSection">Video & Film</a><a href="#search">Cari Media</a>
+    </details>
+    <details class="gallery-nav-group"><summary><span class="gallery-nav-icon">♙</span><span class="gallery-nav-label">Akun & Sistem</span><span class="gallery-nav-chevron">⌄</span></summary>
+      <a href="#accountPanel">Profil Akun</a><a href="#accountPanel">Shared Files</a><a href="#accountPanel">Cloud Storage</a><a href="./dashboard_index.html">Dashboard</a><a href="./admin.html">Pusat Admin</a>
+    </details>
+  </div>
+  <div class="gallery-sidebar-section gallery-sidebar-bottom"><span class="gallery-sidebar-label">LAINNYA</span>
+    <a href="#accountPanel" title="Pengaturan"><span class="gallery-nav-icon">⚙</span><span class="gallery-nav-label">Pengaturan</span></a>
+    <a href="#accountPanel" title="Bantuan"><span class="gallery-nav-icon">?</span><span class="gallery-nav-label">Bantuan</span></a>
+    <a href="./dashboard_index.html">DASHBOARD</a><a href="./admin.html" title="Pusat Admin"><span class="gallery-nav-icon">▣</span><span class="gallery-nav-label">Admin</span></a>
+  </div>
+  <div class="gallery-sidebar-foot"><span class="gallery-sidebar-status"></span><span class="gallery-sidebar-label">MEDIA CENTER</span></div>
+</nav>
+<button class="gallery-mobile-trigger" id="galleryMobileTrigger" type="button" aria-label="Buka sidebar" aria-expanded="false" aria-controls="mainNav">☰</button>
+<div class="gallery-sidebar-backdrop" id="gallerySidebarBackdrop" hidden></div>
+<main>
+<section class="hero" aria-label="Sorotan galeri">
+<div class="hero-main"><div class="hero-bg" id="heroBackground"></div><div class="hero-copy"><span class="eyebrow">PLANETBINTANG / GALERI MULTIMEDIA</span><h1 id="heroTitle">Eksplorasi Tanpa Batas<span>Foto, Video &amp; Film</span></h1><p id="heroDescription">Nikmati koleksi galeri berkualitas tinggi dari seluruh dunia—foto menakjubkan, video inspiratif, dan film pilihan terbaik.</p><div class="hero-actions"><a class="btn primary" href="#koleksi">▶ Mulai Menjelajah</a><a class="btn" href="#kategori">▦ Lihat Kategori</a></div></div><button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Sorotan sebelumnya">‹</button><button class="hero-arrow next" id="heroNext" type="button" aria-label="Sorotan berikutnya">›</button><div class="hero-dots" id="heroDots"><button type="button" aria-label="Sorotan 1" aria-current="true"></button><button type="button" aria-label="Sorotan 2" aria-current="false"></button><button type="button" aria-label="Sorotan 3" aria-current="false"></button></div></div>
+<div class="hero-side"><div class="hero-tile"><b id="heroMediaTotal">13</b><span>Total media dalam registri GALERI</span></div><div class="hero-tile"><b id="heroPhotoTotal">13</b><span>Foto dan visual pilihan</span></div><div class="hero-tile"><b id="heroVideoTotal">0</b><span>Video dan film tersedia</span></div></div>
+</section>
+<section class="stats" aria-label="Ringkasan koleksi">
+<div class="stat"><b id="mediaMetric">13</b><span>TOTAL MEDIA TERSEDIA</span></div><div class="stat"><b id="videoMetric">0</b><span>VIDEO &amp; FILM</span></div><div class="stat"><b>12</b><span>KATEGORI PENJELAJAHAN</span></div><div class="stat"><b>Publik</b><span>SUMBER KOLEKSI REPOSITORI</span></div>
+</section>
+<section class="stats" id="rileMediaStats" aria-label="Jumlah file fisik RILEMANAJER">
+<div class="stat"><b id="rilePhysicalTotal">—</b><span>TOTAL FILE FISIK RILEMANAJER</span></div>
+<div class="stat"><b id="rilePhysicalImages">—</b><span>GAMBAR FISIK</span></div>
+<div class="stat"><b id="rilePhysicalAnimations">—</b><span>ANIMASI FISIK</span></div>
+<div class="stat"><b id="rilePhysicalStatus">MEMERIKSA</b><span>STATUS PENYIMPANAN LOKAL</span></div>
+</section>
+<p class="rile-storage-note">Jumlah dihitung dari file yang benar-benar tersimpan di RILEMANAJER pada browser ini, bukan dari kapasitas ID katalog. Daftar dan pratinjau tersedia melalui <a href="../vmdesktopreic/">File Manager / RILEMANAJER</a>.</p>
+<nav class="filters categories" id="kategori" aria-label="Kategori galeri">
+<button class="active" data-category="all">▦ Semua</button><button data-category="image">▣ Foto</button><button data-category="video">▶ Video</button><button data-category="film">▣ Film</button><button data-category="animation">★ Animasi</button><button data-category="documentary">▤ Dokumenter</button><button data-category="sport">♜ Sport</button><button data-category="music">♫ Musik</button><button data-category="technology">⚙ Teknologi</button><button data-category="nature">❧ Alam</button><button data-category="science">⚗ Sains</button><button data-category="other">••• Lainnya</button>
+</nav>
+<section id="pilihan" aria-labelledby="featuredTitle"><div class="section-head"><div><h2 id="featuredTitle">Trending Movies</h2><p>Kurasi utama PlanetBintang · Buka kartu untuk melihat media lebih besar</p></div><a href="#koleksi">Lihat Semua →</a></div>
+<div class="featured" id="featuredGrid">
+
+
+<article class="tile" data-category="image science" data-title="eksplorasi antariksa"><span class="tag green">▣ FOTO</span><img src="./1783464948.png?v=20261104-gallery-assets-v2" alt="Visual eksplorasi antariksa" loading="lazy" decoding="async"><div class="tile-body"><h3>Eksplorasi Antariksa</h3><p>Visual sains, ruang angkasa, dan penjelajahan.</p><div class="tile-meta"><span>▧ Foto</span><span>◉ Pilihan</span></div><div class="tile-footer"><span>Sains · 16:9</span><button class="tile-open" type="button">Lihat detail ↗</button></div></div></article>
+<article class="tile" data-category="image nature" data-title="keajaiban alam"><span class="tag">▣ FOTO</span><img src="./1783464953.png?v=20261104-gallery-assets-v2" alt="Visual kehidupan alam" loading="lazy"><div class="tile-body"><h3>Keajaiban Alam</h3><p>Keanekaragaman hayati dan keindahan bumi.</p><div class="tile-meta"><span>▧ Foto</span><span>◉ Pilihan</span></div><div class="tile-footer"><span>Alam · 16:9</span><button class="tile-open" type="button">Lihat detail ↗</button></div></div></article>
+</div></section>
+<section aria-label="Koleksi visual lainnya"><div class="section-head"><div><h2>Trending Collections</h2><p>Seluruh berkas foto tambahan yang tersedia di folder galeri repositori</p></div></div><div class="mini-grid" id="miniGrid">
+<article class="tile" data-category="image nature" data-title="flora dan fauna"><span class="tag">FOTO</span><img src="./1792841119.png?v=20261104-gallery-assets-v2" alt="Flora dan fauna" loading="lazy"><div class="tile-body"><h3>Flora dan Fauna</h3></div></article>
+
+
+
+
+
+<article class="tile" data-category="image science" data-title="sains dan teknologi"><span class="tag purple">FOTO</span><img src="./d482119cdabc9232339169.png?v=20261104-gallery-assets-v2" alt="Sains dan teknologi" loading="lazy"><div class="tile-body"><h3>Sains dan Teknologi</h3></div></article><article class="tile" data-category="image" data-title="arsip fotografi 27 oktober 2026 — koleksi 02"><span class="tag">FOTO</span><img src="./2610271456346.jpg?v=20261104-gallery-assets-v2" alt="Arsip Fotografi 27 Oktober 2026 — Koleksi 02" loading="lazy"><div class="tile-body"><h3>Arsip Fotografi 27 Oktober 2026 — Koleksi 02</h3><p>Dokumentasi visual dari arsip galeri PlanetBintang.</p></div></article></div></section>
+<section id="videoSection"><div class="section-head"><div><h2>Video Gallery</h2><p>Video dan film yang telah dipublikasikan</p></div><a href="./admin.html">Kelola →</a></div><div class="library-grid" id="videoFeed"><div class="empty-state">Video dan film publik akan muncul di sini setelah dipublikasikan dari Dashboard Admin.</div></div></section>
+<section id="koleksi"><div class="section-head"><div><h2>Photo Collections</h2><p>Perpustakaan media · Cari, saring, urutkan, dan buka detail setiap berkas</p></div><button class="btn primary" id="toggleComposer" type="button">＋ Tambah Media</button></div>
+<div class="library-tools" id="search"><input id="filter" type="search" placeholder="⌕ Cari judul atau deskripsi media…" aria-label="Cari koleksi"><select id="typeFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="image">Foto</option><option value="video">Video</option><option value="film">Film</option><option value="animation">Animasi</option><option value="documentary">Dokumenter</option><option value="sport">Sport</option><option value="music">Musik</option><option value="technology">Teknologi</option><option value="nature">Alam</option><option value="science">Sains</option><option value="other">Lainnya</option></select><select id="sortFilter" aria-label="Urutkan koleksi"><option value="default">Urutan bawaan</option><option value="az">Nama A–Z</option><option value="za">Nama Z–A</option></select><span class="count" id="count" aria-live="polite">13 media</span></div>
+<p id="publishedFeedStatus" class="hint" role="status" aria-live="polite">Memeriksa feed publik GALERI…</p>
+<div class="library-grid" id="feed">
+
+
+<article class="tile" data-category="image science" data-title="eksplorasi antariksa sains"><img src="./1783464948.png?v=20261104-gallery-assets-v2" alt="Eksplorasi antariksa" loading="lazy"><div class="tile-body"><h3>Eksplorasi Antariksa</h3><p>Foto · Sains dan ruang angkasa</p></div></article>
+<article class="tile" data-category="image nature" data-title="keajaiban alam hayati"><img src="./1783464953.png?v=20261104-gallery-assets-v2" alt="Keajaiban alam" loading="lazy"><div class="tile-body"><h3>Keajaiban Alam</h3><p>Foto · Keanekaragaman hayati</p></div></article>
+<article class="tile" data-category="image nature" data-title="flora fauna bunga"><img src="./1792841119.png?v=20261104-gallery-assets-v2" alt="Flora dan fauna" loading="lazy"><div class="tile-body"><h3>Flora dan Fauna</h3><p>Foto · Alam</p></div></article>
+
+
+
+
+
+
+
+<article class="tile" data-category="image science" data-title="sains dan teknologi"><img src="./d482119cdabc9232339169.png?v=20261104-gallery-assets-v2" alt="Sains dan teknologi" loading="lazy"><div class="tile-body"><h3>Sains dan Teknologi</h3><p>Foto · Sains</p></div></article>
+<article class="tile" data-category="image" data-title="arsip fotografi 27 oktober 2026 — koleksi 02"><img src="./2610271456346.jpg?v=20261104-gallery-assets-v2" alt="Arsip Fotografi 27 Oktober 2026 — Koleksi 02" loading="lazy"><div class="tile-body"><h3>Arsip Fotografi 27 Oktober 2026 — Koleksi 02</h3><p>Foto · Arsip Galeri PlanetBintang</p></div></article></div></section>
+<section class="panel" id="accountPanel" aria-labelledby="accountTitle">
+<div class="section-head"><div><h2 id="accountTitle">Akun & Penyimpanan</h2><p>Login, profil, dan berkas akun akan tersinkron setelah layanan backend PlanetBintang aktif</p></div><span id="accountState" class="hint">Belum terhubung</span></div>
+<div class="auth-shell">
+<div class="auth-switch" role="group" aria-label="Pilih formulir akun"><button class="auth-mode active" type="button" id="authModeLogin" aria-pressed="true">LOGIN</button><button class="auth-mode" type="button" id="authModeRegister" aria-pressed="false">REGISTRASI</button></div>
+<form id="galeriAuthForm" class="composer auth-form wide" novalidate>
+<label class="wide" id="registerNameWrap" hidden>Nama tampilan<input name="displayName" maxlength="80" autocomplete="name" placeholder="Nama yang ditampilkan"></label>
+<label class="wide">Alamat Email<input name="email" type="email" autocomplete="username" required placeholder="nama@email.com"></label>
+<label class="wide">Kata Sandi<input name="password" type="password" minlength="12" autocomplete="current-password" required placeholder="Minimal 12 karakter"></label>
+<div class="wide auth-actions"><button class="btn primary" type="submit" id="galeriAuthSubmit">Masuk ke GALERI</button><button class="btn" type="button" id="galeriLogout" hidden>Keluar</button></div>
+<p class="hint wide" id="authModeHint">Masuk untuk mengakses profil dan penyimpanan akun GALERI.</p>
+</form>
+<div class="wide" id="galeriProfile" hidden></div>
+<div class="wide"><div class="section-head"><div><h3>Berkas Bersama · Penyimpanan</h3><p id="galeriFileSummary">Login untuk melihat berkas yang tersimpan di server</p></div><button class="btn" type="button" id="refreshGaleriFiles">Muat ulang</button></div><div id="galeriRemoteFiles" class="library-grid"></div></div>
+<p class="hint wide" id="galeriAccountStatus" role="status">Akun dan berkas tidak disimpan ke GitHub Pages. Setelah API siap, data dikelola di server GALERI.</p>
+</div>
+</section>
+<section class="panel hidden" id="composerPanel"><div class="section-head"><div><h2>＋ Tambahkan Media</h2><p>Unggah media ke penyimpanan akun GALERI</p></div><button class="viewer-close" id="closeComposer" type="button">Tutup ✕</button></div><form id="postForm" class="composer"><label>Judul media<input name="title" maxlength="100" required placeholder="Contoh: Pemandangan Danau"></label><label>Kategori<select name="type"><option value="image">Foto</option><option value="video">Video</option><option value="film">Film</option><option value="animation">Animasi</option><option value="documentary">Dokumenter</option><option value="sport">Sport</option><option value="music">Musik</option><option value="technology">Teknologi</option><option value="nature">Alam</option><option value="science">Sains</option><option value="other">Lainnya</option></select></label><label class="wide">Deskripsi<textarea name="description" maxlength="600" placeholder="Tuliskan keterangan media"></textarea></label><label class="wide">Pilih berkas<input name="file" type="file" required accept="image/*,video/*"></label><div class="wide"><button class="btn primary" type="submit">Unggah ke GALERI</button><p class="hint">Berkas dikirim ke API GALERI dan disimpan pada storage privat server. Login dan alamat API aktif diperlukan.</p><p class="upload-status" id="uploadStatus" role="status"></p></div></form></section>
+<section class="panel" id="pbMediaAssetsGallery"><div id="pbMediaAssetsGalleryMount"></div></section>
+<section id="sistem-galeri-025-030" style="margin:28px 0;padding:24px;border:1px solid #8dbde7;background:#fff;color:#10243a;border-radius:14px"><p style="color:#0755c9;font-weight:800;letter-spacing:.12em">GALERI TERPADU · SISTEM 025–030</p><h2>Enam sistem galeri aktif</h2><p>Akses langsung ke sistem foto, video, ilustrasi, dokumenter, animasi, dan arsip media. Semua menggunakan metadata AIREBER.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-025/index.html">025 · Galeri Foto</a><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-026/index.html">026 · Galeri Video</a><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-027/index.html">027 · Galeri Ilustrasi</a><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-028/index.html">028 · Galeri Dokumenter</a><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-029/index.html">029 · Galeri Animasi</a><a style="padding:16px;border:1px solid #c8d9ec;border-radius:10px;color:#0755c9;font-weight:800" href="./sistem-030/index.html">030 · Galeri Arsip Media</a></div><p style="font-size:12px;color:#536b84">Penyimpanan media pada versi ini bersifat lokal di browser perangkat. Sinkronisasi server dan publikasi publik memerlukan backend terautentikasi.</p></section></main>
+<aside class="right-rail" aria-label="Ringkasan akun dan penyimpanan"><section class="rail-card"><div class="storage-head"><span class="storage-ring">◉</span><div><h3>Penyimpanan</h3><p id="railStorageText">Menunggu koneksi akun</p></div></div><div class="rail-separator"></div><p>Aktivitas Terbaru</p><strong id="railRecentActivity">Belum ada aktivitas terbaru</strong></section><section class="rail-card"><h3>Profil Pengguna & Ringkasan Penyimpanan</h3><p>Penyimpanan Terpakai</p><strong id="railStorageUsage">— / —</strong><div class="progress"><span id="railStorageProgress"></span></div><strong id="railStoragePercent">0%</strong><div class="rail-separator"></div><a class="btn primary" href="#accountPanel">Kelola Akun</a><div class="rail-separator"></div><p>Recent Activity</p><div class="activity-item" id="railActivityItem">GALERI siap menerima konten yang dipublikasikan.</div></section></aside><div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-card"><div class="viewer-media" id="viewerMedia"></div><div class="viewer-info"><div><h2 id="viewerTitle">Detail media</h2><p id="viewerDescription">Informasi media</p></div><button class="viewer-close" id="viewerClose" type="button">Tutup ✕</button></div></div></div>
+<section class="script-studio" id="aksara" aria-labelledby="scriptTitle">
+  <div class="script-heading">
+    <div><span class="script-kicker">SISTEM AKSARA GEOMETRIS · PB-03</span><h2 id="scriptTitle">Aksara Titik &amp; Garis PlanetBintang</h2>
+    <p>Sistem tulisan visual baru yang dibangun dari titik, garis lurus, garis patah, lengkungan, dan sambungan. Setiap karakter digambar sebagai jalur vektor tersendiri, bukan memakai huruf Latin atau font simbol.</p></div>
+    <span class="script-code">26 KARAKTER · 6 BENTUK</span>
+  </div>
+  <div class="script-layout">
+    <div class="script-tool">
+      <label for="scriptInput">MASUKKAN TEKS</label>
+      <textarea id="scriptInput" rows="4" maxlength="500" spellcheck="false">PlanetBintang Galeri</textarea>
+      <div class="script-style-picker" role="group" aria-label="Pilih sistem bentuk aksara">
+        <button type="button" class="script-style active" data-script-style="0" aria-pressed="true"><b>Sistem I</b><small>Kapital I · Kecil I</small></button>
+        <button type="button" class="script-style" data-script-style="1" aria-pressed="false"><b>Sistem II</b><small>Kapital II · Kecil II</small></button>
+        <button type="button" class="script-style" data-script-style="2" aria-pressed="false"><b>Sistem III</b><small>Kapital III · Kecil III</small></button>
+      </div>
+      <div class="script-actions"><button class="btn primary" id="scriptConvert" type="button">Bentuk aksara ↗</button><button class="btn" id="scriptClear" type="button">Bersihkan</button></div>
+      <label for="scriptOutput">HASIL AKSARA VEKTOR</label>
+      <div class="script-output" id="scriptOutput" aria-live="polite"></div>
+      <p class="script-note">Huruf kapital dan kecil mempunyai gambar jalur yang berbeda. Huruf yang diketik hanya menjadi kunci pemetaan; hasil yang ditampilkan adalah gambar vektor baru. Spasi dan tanda baca tetap dipertahankan.</p>
+    </div>
+  </div>
+  <div class="script-alphabet"><div class="script-alphabet-title"><h3>Atlas 26 karakter · enam bentuk per karakter</h3><span>3 kapital + 3 huruf kecil</span></div><div class="script-letters" id="scriptLetters"></div></div>
+</section>
+<footer><span>PLANETBINTANG · GALERI CENTRAL INDEX</span><span>Satu pintu. Seluruh sistem. · Koleksi visual, video, dan karya digital.</span></footer>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],feed=$('#feed'),panel=$('#composerPanel'),form=$('#postForm'),storageKey='planetbintang.galeri.local.v2',themeKey='planetbintang.galeri.theme';
+let activeCategory='all',localPosts=[],slide=0,lastFocus=null;
+const slides=[{image:'./1777794051d51d.png?v=20261104-gallery-assets-v2',title:'Eksplorasi Tanpa Batas',subtitle:'Foto, Video & Film',description:'Nikmati koleksi galeri berkualitas tinggi dari seluruh dunia—foto menakjubkan, video inspiratif, dan film pilihan terbaik.'},{image:'./ALUNIVERSINDONESIA.jpg?v=20261104-gallery-assets-v2',title:'Temukan Cerita Dunia',subtitle:'Kota & Teknologi',description:'Jelajahi arsitektur, inovasi, dan kehidupan modern melalui koleksi visual pilihan.'},{image:'./1783464948.png?v=20261104-gallery-assets-v2',title:'Jelajahi Imajinasi',subtitle:'Sains & Antariksa',description:'Temukan visual inspiratif tentang ilmu pengetahuan, eksplorasi, dan semesta.'}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getCards(){return $('#feed .tile,#videoFeed .tile')}
+function updateMetrics(){const cards=getCards(),videos=cards.filter(c=>['video','film'].some(t=>(c.dataset.category||'').split(/\s+/).includes(t))).length,photos=cards.filter(c=>(c.dataset.category||'').split(/\s+/).includes('image')).length;$('#mediaMetric').textContent=cards.length;$('#videoMetric').textContent=videos;$('#heroMediaTotal').textContent=cards.length;$('#heroVideoTotal').textContent=videos;$('#heroPhotoTotal').textContent=photos;updateRilePhysicalStats()}
+async function updateRilePhysicalStats(){const total=$('#rilePhysicalTotal'),images=$('#rilePhysicalImages'),animations=$('#rilePhysicalAnimations'),status=$('#rilePhysicalStatus');try{if(!navigator.storage?.getDirectory)throw Error('OPFS tidak didukung browser ini');const root=await navigator.storage.getDirectory(),planet=await root.getDirectoryHandle('PlanetBintang'),rile=await planet.getDirectoryHandle('RILEMANAJER'),assets=await rile.getDirectoryHandle('media-assets');let imageCount=0,animationCount=0;for await(const [name,handle] of assets.entries()){if(handle.kind!=='file')continue;const ext=name.toLowerCase();if(ext.endsWith('.svg-motion')||ext.endsWith('.gif')||ext.endsWith('.apng')||ext.endsWith('.webp')||ext.endsWith('.mp4')||ext.endsWith('.webm'))animationCount++;else if(ext.endsWith('.svg')||ext.endsWith('.png')||ext.endsWith('.jpg')||ext.endsWith('.jpeg')||ext.endsWith('.avif'))imageCount++;}total.textContent=(imageCount+animationCount).toLocaleString('id-ID');images.textContent=imageCount.toLocaleString('id-ID');animations.textContent=animationCount.toLocaleString('id-ID');status.textContent='TERHUBUNG';}catch(err){total.textContent='0';images.textContent='0';animations.textContent='0';status.textContent=err.name==='NotFoundError'?'BELUM ADA FILE':'TIDAK TERSEDIA';}}
+function filterItems(){const q=$('#filter').value.trim().toLocaleLowerCase('id'),type=$('#typeFilter').value,sort=$('#sortFilter').value;const cards=getCards(),sortCards=(list)=>list.sort((a,b)=>{const x=(a.dataset.title||a.querySelector('h3')?.textContent||'').toLocaleLowerCase('id'),y=(b.dataset.title||b.querySelector('h3')?.textContent||'').toLocaleLowerCase('id');return sort==='az'?x.localeCompare(y,'id'):sort==='za'?y.localeCompare(x,'id'):0});sortCards(cards.filter(c=>c.parentElement===feed)).forEach(c=>feed.append(c));const videoFeed=$('#videoFeed');sortCards(cards.filter(c=>c.parentElement===videoFeed)).forEach(c=>videoFeed.append(c));let shown=0;cards.forEach(card=>{const cats=(card.dataset.category||'').split(/\s+/),title=(card.dataset.title||card.textContent).toLocaleLowerCase('id'),ok=(activeCategory==='all'||cats.includes(activeCategory))&&(type==='all'||cats.includes(type))&&(!q||title.includes(q));card.classList.toggle('hidden',!ok);if(ok)shown++});$('#count').textContent=shown+' dari '+cards.length+' media';updateMetrics();let empty=$('#emptyResult');if(!shown){if(!empty){empty=document.createElement('div');empty.id='emptyResult';empty.className='empty-state';empty.textContent='Tidak ada media yang cocok. Ubah kata kunci atau kategori.';feed.append(empty)}}else empty?.remove()}
+function wireCard(card){card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Buka detail '+(card.querySelector('h3')?.textContent||'media'));if(card.dataset.wired==='1')return;card.dataset.wired='1';card.addEventListener('click',e=>{if(e.target.closest('button,a,video'))return;openMedia(card)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMedia(card)}});const open=card.querySelector('.tile-open');open?.addEventListener('click',e=>{e.stopPropagation();openMedia(card)})}
+const viewer=$('#mediaViewer'),viewerMedia=$('#viewerMedia');
+function openMedia(card){const media=card.querySelector('img,video');if(!media)return;lastFocus=document.activeElement;$('#viewerTitle').textContent=card.dataset.title||card.querySelector('h3')?.textContent||'Media Galeri';$('#viewerDescription').textContent=card.querySelector('p')?.textContent||'Koleksi multimedia PlanetBintang';viewerMedia.replaceChildren();const copy=media.cloneNode(true);copy.removeAttribute('loading');if(copy.tagName==='VIDEO'){copy.controls=true;copy.autoplay=false;copy.preload='metadata'}viewerMedia.append(copy);viewer.classList.add('open');document.body.style.overflow='hidden';$('#viewerClose').focus()}
+function closeMedia(){viewer.classList.remove('open');viewerMedia.replaceChildren();document.body.style.overflow='';lastFocus?.focus()}
+$('#viewerClose').addEventListener('click',closeMedia);viewer.addEventListener('click',e=>{if(e.target===viewer)closeMedia()});document.addEventListener('keydown',e=>{if(viewer.classList.contains('open')&&e.key==='Tab'){const focusable=[...viewer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])')];if(!focusable.length){e.preventDefault();return}const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}if(e.key==='Escape'){if(viewer.classList.contains('open'))closeMedia();if(!panel.classList.contains('hidden'))panel.classList.add('hidden')}if(e.key==='ArrowRight'&&!viewer.classList.contains('open'))showSlide(slide+1);if(e.key==='ArrowLeft'&&!viewer.classList.contains('open'))showSlide(slide-1)});
+$$('#feed .tile,#featuredGrid .tile,#miniGrid .tile').forEach(wireCard);
+$('#kategori')?.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;activeCategory=b.dataset.category;$('#kategori button').forEach(x=>x.classList.toggle('active',x===b));$('#typeFilter').value='all';filterItems();$('#koleksi').scrollIntoView({behavior:'smooth',block:'start'})});
+let gallerySearchTimer=null;function scheduleGallerySearch(){clearTimeout(gallerySearchTimer);gallerySearchTimer=setTimeout(filterItems,140)}
+$('#filter').addEventListener('input',()=>{if($('#headerSearch').value!==$('#filter').value)$('#headerSearch').value=$('#filter').value;scheduleGallerySearch()});$('#typeFilter').addEventListener('change',filterItems);$('#sortFilter').addEventListener('change',filterItems);
+$('#headerSearch').addEventListener('input',e=>{$('#filter').value=e.target.value;scheduleGallerySearch()});
+$$('[data-quick]').forEach(a=>a.addEventListener('click',()=>{activeCategory=a.dataset.quick;$$('#categoryBar button').forEach(x=>x.classList.toggle('active',x.dataset.category===activeCategory));$('#typeFilter').value='all';filterItems()}));
+function showSlide(n){slide=(n+slides.length)%slides.length;const s=slides[slide];$('#heroBackground').style.backgroundImage='linear-gradient(90deg,rgba(2,9,20,.96),rgba(2,12,27,.82) 38%,rgba(3,12,25,.1) 83%),linear-gradient(0deg,rgba(3,10,21,.3),transparent 60%),url("'+s.image+'")';$('#heroTitle').innerHTML=esc(s.title)+'<span>'+esc(s.subtitle)+'</span>';$('#heroDescription').textContent=s.description;$$('#heroDots button').forEach((b,i)=>b.setAttribute('aria-current',String(i===slide)))}
+$('#heroPrev').addEventListener('click',()=>showSlide(slide-1));$('#heroNext').addEventListener('click',()=>showSlide(slide+1));$('#heroDots').addEventListener('click',e=>{const i=$$('#heroDots button').indexOf(e.target);if(i>=0)showSlide(i)});
+function applyTheme(){}
+applyTheme();
+$('#headerUpload')?.addEventListener('click',()=>{panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'center'});form.elements.title.focus()});
+$('#toggleComposer').addEventListener('click',()=>{panel.classList.toggle('hidden');if(!panel.classList.contains('hidden')){panel.scrollIntoView({behavior:'smooth',block:'center'});form.elements.title.focus()}});$('#closeComposer').addEventListener('click',()=>panel.classList.add('hidden'));
+function renderLocalPosts(){let posts=[];try{posts=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(posts))posts=[]}catch{}localPosts=posts;posts.forEach(post=>{if(!post||!post.dataUrl||!post.title)return;const card=document.createElement('article');card.className='tile';card.dataset.category=post.type||'image';card.dataset.title=(post.title+' '+(post.description||'')).toLocaleLowerCase('id');const media=(post.type==='video'||post.type==='film')?'<video src="'+esc(post.dataUrl)+'" preload="metadata"></video>':'<img src="'+esc(post.dataUrl)+'" alt="'+esc(post.title)+'" loading="lazy">';card.innerHTML=media+'<div class="tile-body"><h3>'+esc(post.title)+'</h3><p>'+esc(post.description||'Media lokal')+'</p><div class="tile-footer"><span>Media lokal · '+esc(post.type)+'</span><button class="tile-open" type="button">Lihat detail ↗</button></div></div>';feed.prepend(card);wireCard(card)})}
+renderLocalPosts();
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const fd=new FormData(form),file=fd.get('file'),status=$('#uploadStatus');
+ if(!(file instanceof File)||!file.size)return;
+ if(!galeriUser){status.textContent='Silakan login melalui Akun & Penyimpanan GALERI terlebih dahulu.';return}
+ if(file.size>50*1024*1024){status.textContent='Ukuran berkas melebihi batas upload 50 MB.';return}
+ if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){status.textContent='Format berkas tidak didukung.';return}
+ try{
+  status.textContent='Mengirim metadata ke server…';
+  const meta=await apiRequest('/api/v1/files',{method:'POST',body:JSON.stringify({name:file.name,sizeBytes:file.size,mimeType:file.type||'application/octet-stream'})});
+  status.textContent='Mengunggah berkas ke penyimpanan server…';
+  await apiRequest(meta.uploadUrl,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file});
+  form.reset();status.textContent='Media berhasil tersimpan di server GALERI.';
+  await loadRemoteFiles();
+ }catch(error){status.textContent=error.message||'Upload gagal. Periksa koneksi API.'}
+});
+// Sinkronisasi koleksi: tampilkan setiap gambar yang tersimpan di folder /galeri sebagai kartu posting.
+// Arsip posting Galeri diselaraskan dengan berkas gambar yang benar-benar tersedia di folder ini.
+const repositoryGalleryImages = [
+ '_2604121201484.jpg',
+ '_2604121203027.jpg',
+ '_2604130358577.jpg',
+ '_2604130403186.jpg',
+ '_2604130404401.jpg',
+ '_2604130442179.jpg',
+ '_2604130444407.jpg',
+ '_2604130447372.jpg',
+ '_2605190140057.jpg',
+ '_2605190141060.jpg',
+ '_2605190148281.jpg',
+ '1777794051d51d.png',
+ '1779938449.png',
+ '1779938543.png',
+ '1779938611.png',
+ '1783464948.png',
+ '1783464953.png',
+ '1792841119.png',
+ '2610142012197.jpg',
+ '2610271456346.jpg',
+ 'ALUNIVERS.jpg',
+ 'ALUNIVERS1.jpg',
+ 'ALUNIVERS2.jpg',
+ 'ALUNIVERS3.jpg',
+ 'ALUNIVERS4.jpg',
+ 'ALUNIVERS5.jpg',
+ 'ALUNIVERS6.jpg',
+ 'ALUNIVERS7.jpg',
+ 'ALUNIVERS8.jpg',
+ 'ALUNIVERSINDONESIA.jpg',
+ 'APLIKASI.jpg',
+ 'd482119cdabc9232339169.png',
+ 'MONITOR.jpg',
+ 'MONITORLAYAR.jpg',
+ 'PERSMEDIA.png',
+ 'sumberbrowser.png',
+ 'sumberbrowserpencarian.png',
+ 'sumberfolderfilemanajer.png',
+ 'sumberfolderfileponsel.png',
+ 'sumberjam.png',
+ 'sumberjaringanwifi.png',
+ 'sumberkontak.png',
+ 'sumbermappetaponsel.png',
+ 'sumberpemutarvideo.png',
+ 'sumberpesan.png',
+ 'sumberpesanponsel.png',
+ 'sumberteleponponsel.png'
+];
+function galleryArchiveTitle(filename){
+ const known={
+  'ALUNIVERSINDONESIA.jpg':'Alunivers Indonesia',
+  'APLIKASI.jpg':'Aplikasi PlanetBintang',
+  'MONITOR.jpg':'Monitor Sistem',
+  'MONITORLAYAR.jpg':'Monitor Layar',
+  'PERSMEDIA.png':'Pers Media Partner',
+ };
+ if(known[filename])return known[filename];
+ return filename.replace(/\.[^.]+$/,'').replace(/^_+/,'').replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+}
+function cleanUnavailableGalleryPosts(){
+ const available=new Set(repositoryGalleryImages);
+ ['#feed','#featuredGrid','#miniGrid'].forEach(selector=>{
+  const root=$(selector);
+  if(!root)return;
+  root.querySelectorAll('.tile').forEach(card=>{
+   const media=card.querySelector('img');
+   if(!media)return;
+   const raw=media.getAttribute('src')||'';
+   if(/^(https?:|data:|blob:)/i.test(raw))return;
+   let filename='';
+   try{filename=decodeURIComponent(new URL(raw,document.baseURI).pathname.split('/').pop())}catch{}
+   if(filename&&!available.has(filename))card.remove();
+  });
+ });
+}
+function addRepositoryGalleryPosts(){
+ const feed=$('#feed');
+ if(!feed)return;
+ const existing=new Set([...feed.querySelectorAll('.tile img')].map(img=>{
+  try{return decodeURIComponent(new URL(img.getAttribute('src'),document.baseURI).pathname.split('/').pop())}catch{return ''}
+ }));
+ repositoryGalleryImages.forEach(filename=>{
+  if(existing.has(filename))return;
+  const title=galleryArchiveTitle(filename);
+  const card=document.createElement('article');
+  card.className='tile';
+  card.dataset.category='image other';
+  card.dataset.title=(title+' '+filename+' planetbintang galeri arsip').toLocaleLowerCase('id');
+  card.dataset.sourceArchive='galeri';
+  const img=document.createElement('img');
+  img.src='./'+encodeURIComponent(filename);
+  img.alt=title+' — koleksi Galeri PlanetBintang';
+  img.loading='lazy';
+  img.decoding='async';
+  const body=document.createElement('div');body.className='tile-body';
+  const heading=document.createElement('h3');heading.textContent=title;
+  const description=document.createElement('p');description.textContent='Arsip gambar PlanetBintang · '+filename;
+  const footer=document.createElement('div');footer.className='tile-footer';
+  const label=document.createElement('span');label.textContent='GALERI · ARSIP REPOSITORI';
+  const open=document.createElement('button');open.className='tile-open';open.type='button';open.textContent='Lihat detail ↗';
+  footer.append(label,open);body.append(heading,description,footer);card.append(img,body);feed.append(card);wireCard(card);
+ });
+}
+cleanUnavailableGalleryPosts();
+
+addRepositoryGalleryPosts();
+// Konten feed berasal dari media yang tersedia dan publikasi server.
+const API_KEY='planetbintang.galeri.api.v1';
+let galeriApiBase='',galeriUser=null;
+const accountState=$('#accountState'),accountStatus=$('#galeriAccountStatus');
+let authMode='login';
+try{galeriApiBase=window.PB_GALERI_API_URL||localStorage.getItem(API_KEY)||'';if(galeriApiBase.endsWith('/'))galeriApiBase=galeriApiBase.slice(0,-1);if(galeriApiBase)localStorage.setItem(API_KEY,galeriApiBase)}catch{}
+function setAccountMessage(message){accountStatus.textContent=message}
+function setAuthMode(mode){
+ authMode=mode==='register'?'register':'login';
+ const registering=authMode==='register';
+ $('#authModeLogin').classList.toggle('active',!registering);
+ $('#authModeRegister').classList.toggle('active',registering);
+ $('#authModeLogin').setAttribute('aria-pressed',String(!registering));
+ $('#authModeRegister').setAttribute('aria-pressed',String(registering));
+ $('#registerNameWrap').hidden=!registering;
+ $('#registerNameWrap').querySelector('input').required=registering;
+ $('#galeriAuthSubmit').textContent=registering?'Buat Akun GALERI':'Masuk ke GALERI';
+ $('#authModeHint').textContent=registering?'Buat akun untuk mengelola profil dan penyimpanan media.':'Masuk untuk mengakses profil dan penyimpanan akun GALERI.';
+ $('#galeriAuthForm').elements.password.autocomplete=registering?'new-password':'current-password';
+}
+async function apiRequest(route,options={}){
+ if(!galeriApiBase)throw new Error('Layanan akun GALERI belum terhubung. Hubungi administrator untuk mengaktifkan backend autentikasi.');
+ const url=route.startsWith('http')?route:galeriApiBase+route;
+ const headers=new Headers(options.headers||{});
+ if(options.body&&typeof options.body==='string'&&!headers.has('content-type'))headers.set('content-type','application/json');
+ const response=await fetch(url,{...options,headers,credentials:'include'});
+ const type=response.headers.get('content-type')||'';
+ const data=type.includes('application/json')?await response.json():null;
+ if(!response.ok)throw new Error(data?.error||('Permintaan gagal ('+response.status+')'));
+ return data;
+}
+function setGaleriUser(user){
+ galeriUser=user||null;
+ $('#galeriLogout').hidden=!user;
+ accountState.textContent=user?'LOGIN · '+(user.email||'AKUN AKTIF'):'BELUM LOGIN';
+ $('#headerAccountStatus').textContent=user?(user.display_name||user.email):'Login / Register';
+ $('#galeriProfile').hidden=!user;
+ $('#galeriProfile').textContent=user?'Profil: '+(user.display_name||user.email)+' · '+user.email:'';
+}
+async function loadGaleriProfile(){
+ const user=await apiRequest('/api/v1/me');
+ setGaleriUser(user);
+ const quota=Number(user.quota_bytes||0),used=Number(user.used_bytes||0);
+ $('#galeriFileSummary').textContent='Terpakai '+(used/1048576).toFixed(1)+' MB dari '+(quota/1073741824).toFixed(2)+' GB';
+ const pct=quota>0?Math.min(100,Math.round(used/quota*100)):0;$('#railStorageText').textContent=(used/1073741824).toFixed(2)+' GB / '+(quota/1073741824).toFixed(2)+' GB';$('#railStorageUsage').textContent=(used/1073741824).toFixed(2)+' GB / '+(quota/1073741824).toFixed(2)+' GB';$('#railStoragePercent').textContent=pct+'%';$('#railStorageProgress').style.width=pct+'%';
+ await loadRemoteFiles();
+}
+async function loadRemoteFiles(){
+ const box=$('#galeriRemoteFiles');
+ box.replaceChildren();
+ const data=await apiRequest('/api/v1/files');
+ const files=data.files||[];
+ if(!files.length){box.textContent='Belum ada berkas pada penyimpanan akun.';return}
+ files.forEach(file=>{
+  const card=document.createElement('article');card.className='tile';
+  const body=document.createElement('div');body.className='tile-body';
+  const title=document.createElement('h3');title.textContent=file.original_name;
+  const detail=document.createElement('p');detail.textContent=(file.mime_type||'File')+' · '+(Number(file.size_bytes)/1048576).toFixed(2)+' MB';
+  const download=document.createElement('button');download.className='tile-open';download.type='button';download.textContent='Unduh';
+  download.addEventListener('click',async()=>{
+   try{const response=await fetch(galeriApiBase+'/api/v1/files/'+file.id+'/content',{credentials:'include'});if(!response.ok)throw new Error('Unduhan gagal');
+    const blob=await response.blob(),objectUrl=URL.createObjectURL(blob),a=document.createElement('a');a.href=objectUrl;a.download=file.original_name;a.click();URL.revokeObjectURL(objectUrl);
+   }catch(error){setAccountMessage(error.message)}
+  });
+  body.append(title,detail,download);card.append(body);box.append(card);
+ });
+ $('#galeriFileSummary').textContent=files.length+' berkas tersimpan di server';
+}
+async function submitGaleriAuth(mode){
+ const fd=new FormData($('#galeriAuthForm'));
+ try{
+  setAccountMessage(mode==='register'?'Membuat akun…':'Memeriksa login…');
+  const data=await apiRequest('/api/v1/'+mode,{method:'POST',body:JSON.stringify({email:fd.get('email'),password:fd.get('password'),displayName:fd.get('displayName')||''})});
+  if(mode==='register'){setAccountMessage('Akun berhasil dibuat. Silakan login.');return}
+  setGaleriUser(data);await loadGaleriProfile();setAccountMessage('Login berhasil. Penyimpanan akun aktif.');
+ }catch(error){setAccountMessage(error.message)}
+}
+$('#authModeLogin').addEventListener('click',()=>setAuthMode('login'));
+$('#authModeRegister').addEventListener('click',()=>setAuthMode('register'));
+$('#galeriAuthForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;if(authMode==='login')submitGaleriAuth('login');else submitGaleriAuth('register')});
+$('#galeriLogout').hidden=true;
+setAuthMode('login');
+if(!galeriApiBase)setAccountMessage('Layanan akun belum terhubung. Login dan registrasi tidak akan berpura-pura berhasil; data hanya dapat tersimpan setelah backend aktif.');
+$('#galeriLogout').addEventListener('click',async()=>{try{await apiRequest('/api/v1/logout',{method:'POST'});setGaleriUser(null);$('#galeriRemoteFiles').replaceChildren();$('#galeriLogout').hidden=true;setAccountMessage('Anda telah logout.')}catch(error){setAccountMessage(error.message)}});
+$('#refreshGaleriFiles').addEventListener('click',async()=>{try{await loadGaleriProfile();setAccountMessage('Daftar penyimpanan diperbarui.')}catch(error){setAccountMessage(error.message)}});
+async function loadPublishedMedia(){
+ const feedStatus=$('#publishedFeedStatus');
+ if(!galeriApiBase){if(feedStatus)feedStatus.textContent='API publik belum dikonfigurasi. Belum ada konten publik yang tersedia. Hubungkan API publik untuk memuat media terbit.';return}
+ if(feedStatus)feedStatus.textContent='Memuat konten yang sudah dipublikasikan dari server…';
+ try{
+  const response=await fetch(galeriApiBase+'/api/v1/public/media?limit=100',{credentials:'omit',cache:'no-store'});
+  if(!response.ok)throw new Error('Feed publik belum tersedia ('+response.status+')');
+  const data=await response.json(),published=Array.isArray(data.items)?data.items:[];
+  const feed=$('#feed'),featured=$('#featuredGrid'),videoFeed=$('#videoFeed');
+  feed.querySelectorAll('[data-server-media="1"]').forEach(x=>x.remove());videoFeed.querySelectorAll('[data-server-media="1"]').forEach(x=>x.remove());
+  featured.querySelectorAll('[data-server-media="1"]').forEach(x=>x.remove());
+  published.forEach(item=>{
+   if(!item||!item.id||!item.title||!item.public_url)return;
+   const url=galeriApiBase+item.public_url,card=document.createElement('article');
+   const type=String(item.type||'image');card.className='tile';card.dataset.serverMedia='1';
+   card.dataset.category=type==='image'?'image':type;card.dataset.title=(item.title+' '+(item.description||'')+' '+type).toLocaleLowerCase('id');
+   const media=type==='video'||type==='film'?document.createElement('video'):document.createElement('img');
+   media.src=url;if(media.tagName==='VIDEO'){media.controls=false;media.preload='none';media.playsInline=true}else{media.alt=String(item.alt_text||item.title);media.loading='lazy';media.decoding='async'}
+   const body=document.createElement('div');body.className='tile-body';
+   const title=document.createElement('h3');title.textContent=item.title;
+   const desc=document.createElement('p');desc.textContent=item.description||'Konten resmi PlanetBintang GALERI';
+   const footer=document.createElement('div');footer.className='tile-footer';
+   const meta=document.createElement('span');meta.textContent=type.toUpperCase()+' · PUBLIK';
+   const open=document.createElement('button');open.className='tile-open';open.type='button';open.textContent='Lihat detail ↗';
+   footer.append(meta,open);body.append(title,desc,footer);card.append(media,body);(type==='video'||type==='film'?videoFeed:feed).prepend(card);wireCard(card);
+   if(item.placement==='hero'||item.placement==='featured'){const copy=card.cloneNode(true);copy.removeAttribute('data-wired');copy.dataset.serverMedia='1';featured.prepend(copy);wireCard(copy)}
+  });
+  filterItems();
+  if(videoFeed.querySelectorAll('.tile').length===0)videoFeed.innerHTML='<div class="empty-state">Belum ada video atau film yang dipublikasikan.</div>';
+  if(feedStatus)feedStatus.textContent=published.length
+   ? 'Feed publik aktif · '+published.length+' konten diterbitkan dari server. Konten publik ditampilkan sesuai data server.'
+   : 'Feed publik berhasil diakses, tetapi belum ada konten pengguna yang diterbitkan. Belum ada publikasi pengguna.';
+ }catch(error){
+  console.warn('[GALERI public feed]',error);
+  if(feedStatus)feedStatus.textContent='Feed publik gagal dimuat. Konten server tidak ditampilkan; konten dari server belum tersedia.';
+ }
+}
+if(galeriApiBase){loadPublishedMedia();window.addEventListener('focus',loadPublishedMedia);setInterval(loadPublishedMedia,60000);apiRequest('/api/v1/health').then(()=>loadGaleriProfile()).catch(()=>setAccountMessage('API publik dimuat bila tersedia; sesi akun belum login.'))}
+
+// Tiga set glyph kapital dan tiga set glyph kecil; tiap gaya memakai pasangan berbeda.
+// PB-03: sistem glyph orisinal berbasis koordinat titik dan jalur garis SVG.
+const scriptInput=$('#scriptInput'),scriptOutput=$('#scriptOutput'),scriptLetters=$('#scriptLetters');
+let scriptStyle=0;
+const designs=[
+ ['M4 30 Q8 23 12 12 Q14 7 17 5 L20 16 Q22 23 28 26','M7 22 L21 22 M20 8 Q25 10 28 6','M5 29 Q13 23 17 14 Q21 8 27 12'],
+ ['M5 6 Q12 11 18 7 Q24 4 28 10 Q31 16 24 19 L9 25 Q4 28 9 31','M8 10 L8 27 M22 8 L22 27','M6 18 Q15 14 27 18'],
+ ['M5 7 Q12 4 17 10 Q21 16 15 21 Q9 26 5 30','M17 10 Q23 7 28 12 Q32 18 26 23','M8 29 L25 29'],
+ ['M6 5 L6 29 Q15 27 22 20 Q29 13 23 7 Q18 3 12 9','M6 17 L24 17','M12 29 Q21 32 28 25'],
+ ['M5 8 Q14 3 22 8 Q29 13 22 18 Q14 23 7 19','M7 20 Q14 26 23 23 Q30 21 28 29','M15 7 L15 29'],
+ ['M6 5 L6 30 M6 10 Q14 4 22 9 Q29 13 22 18 L7 20 M15 20 Q24 21 27 29','M22 8 L27 8','M7 29 L14 24'],
+ ['M27 8 Q19 3 11 9 Q3 16 8 25 Q13 33 24 27 Q29 24 26 18 L17 18','M8 13 L20 13','M12 28 Q18 22 26 27'],
+ ['M5 6 Q12 12 19 7 Q26 3 29 10 L29 29','M6 18 L27 18','M7 29 Q15 24 22 29'],
+ ['M14 5 Q7 12 14 18 Q21 24 14 31','M25 7 L25 29','M6 18 L29 18'],
+ ['M23 5 L23 24 Q23 33 14 30 Q9 28 7 24','M9 9 L9 18','M18 6 Q23 2 28 6'],
+ ['M5 5 L5 30 M5 18 L25 7 M13 16 L28 30','M8 27 Q16 20 24 14','M18 7 L28 7'],
+ ['M7 5 L7 30 Q16 26 22 20 Q27 14 23 7','M7 18 L25 18','M14 29 L28 29'],
+ ['M4 29 L4 7 Q8 3 12 8 L17 17 L22 7 Q27 3 30 8 L30 29','M4 18 L30 18','M10 28 L24 28'],
+ ['M5 30 L5 8 Q10 4 15 11 L23 22 Q27 27 29 22 L29 6','M8 8 Q16 16 24 8','M5 20 L29 20'],
+ ['M17 5 Q5 5 5 17 Q5 29 17 29 Q29 29 29 17 Q29 5 17 5','M17 10 Q11 10 11 17 Q11 23 17 23 Q23 23 23 17','M17 5 L17 2'],
+ ['M7 30 L7 5 Q16 2 24 8 Q30 14 23 19 L8 20','M17 20 L28 30','M7 12 L25 12'],
+ ['M17 5 Q5 5 5 17 Q5 29 17 29 Q29 29 29 17 Q29 5 17 5','M17 29 L17 35','M11 14 Q17 8 23 14'],
+ ['M7 30 L7 5 Q16 2 24 8 Q30 14 23 19 Q17 23 9 19','M18 20 L27 30','M7 12 L24 12'],
+ ['M27 8 Q19 2 11 7 Q4 12 9 17 Q13 21 22 20 Q30 20 27 27 Q23 33 7 28','M7 17 L27 17','M15 7 L15 28'],
+ ['M5 7 L29 7 M17 7 L17 30','M8 7 Q8 15 17 15 Q26 15 26 7','M10 30 L24 30'],
+ ['M5 6 Q5 29 17 30 Q29 29 29 6','M9 12 Q17 19 25 12','M17 29 L17 34'],
+ ['M4 7 L17 29 L30 7','M8 18 L26 18','M17 29 L17 34'],
+ ['M4 7 Q2 17 7 27 Q12 34 17 20 Q22 34 27 27 Q32 17 29 7','M7 13 L27 13','M17 20 L17 31'],
+ ['M6 5 L28 30 M28 5 L6 30','M17 5 L17 30','M6 17 L28 17'],
+ ['M6 6 L17 17 L28 6','M17 17 L17 30','M8 25 Q17 30 26 25'],
+ ['M6 8 L17 17 L7 28 M17 17 L28 8 M17 17 L28 28','M8 8 L26 8','M8 28 L26 28']
+];
+function makeGlyph(ch,variant){
+ const upper=ch===ch.toUpperCase(),idx=ch.toUpperCase().charCodeAt(0)-65;
+ if(idx<0||idx>25)return null;
+ const paths=designs[idx],v=variant;
+ const scale=upper?1:(v===0?.72:v===1?.78:.74);
+ const offsetY=upper?0:8;
+ const stroke=v===0?2.25:v===1?2.0:2.15;
+ const transform='translate(0 '+offsetY+') scale('+scale+')';
+ const selected=paths[v];
+ const secondary=paths[(v+1)%3];
+ const dotSets=[
+  [[3,4],[29,31]],[[17,4],[5,29],[29,29]],[[7,6],[26,28],[17,18]]
+ ];
+ const dots=dotSets[v].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(v===1?1.45:1.7)+'"/>').join('');
+ const extra=v===2?'<path d="'+secondary+'" opacity=".86"/>':'';
+ const lowerJoin=upper?'':'<path d="M4 34 Q16 37 29 33" opacity=".9"/>';
+ return '<svg class="script-glyph" viewBox="0 0 36 42" role="img" aria-label="Glyph '+(upper?'kapital ':'kecil ')+ch+'" xmlns="http://www.w3.org/2000/svg"><g transform="'+transform+'" fill="none" stroke="currentColor" stroke-width="'+stroke+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+selected+'"/>'+extra+lowerJoin+'</g><g fill="currentColor">'+dots+'</g></svg>';
+}
+function glyphHTML(ch){
+ const idx=scriptStyle;
+ const variant=idx;
+ const html=makeGlyph(ch,variant);
+ if(html)return html;
+ return '<span class="script-punctuation">'+String(ch).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span>';
+}
+function convertMarkup(value){return [...value].map(ch=>ch===' '?' <span class="script-word-gap"></span> ':ch==='\n'?'<span class="script-line-break"></span>':glyphHTML(ch)).join('')}
+function updateScript(){scriptOutput.innerHTML=convertMarkup(scriptInput.value)}
+function renderScriptAlphabet(){
+ scriptLetters.innerHTML=Array.from({length:26},(_,i)=>{
+  const ch=String.fromCharCode(65+i);
+  return '<div class="script-letter"><b>'+ch+'</b><div class="script-cases">'+[0,1,2].map(v=>'<div class="script-pair"><span class="script-variant-label">K'+(v+1)+'</span>'+makeGlyph(ch,v)+'</div>').join('')+[0,1,2].map(v=>'<div class="script-pair"><span class="script-variant-label">k'+(v+1)+'</span>'+makeGlyph(ch.toLowerCase(),v)+'</div>').join('')+'</div></div>';
+ }).join('');
+}
+$$('[data-script-style]').forEach(button=>button.addEventListener('click',()=>{
+ scriptStyle=Number(button.dataset.scriptStyle);
+ $$('[data-script-style]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ updateScript();
+}));
+renderScriptAlphabet();updateScript();
+$('#scriptConvert').addEventListener('click',updateScript);
+$('#scriptClear').addEventListener('click',()=>{scriptInput.value='';updateScript();scriptInput.focus()});
+scriptInput.addEventListener('input',updateScript);
+
+})();
+</script>
+
+<script id="galeri-sidebar-controller">
+(()=>{'use strict';
+const sidebar=document.getElementById('mainNav');
+const toggle=document.getElementById('gallerySidebarToggle');
+const mobileTrigger=document.getElementById('galleryMobileTrigger');
+const backdrop=document.getElementById('gallerySidebarBackdrop');
+if(!sidebar||!toggle)return;
+const mobile=()=>window.matchMedia('(max-width: 950px)').matches;
+const saved=(()=>{try{return localStorage.getItem('planetbintang.galeri.sidebar')==='collapsed'}catch(_){return false}})();
+if(saved&&!mobile())document.body.classList.add('gallery-sidebar-collapsed');
+function render(){
+ const isMobile=mobile();
+ const collapsed=document.body.classList.contains('gallery-sidebar-collapsed');
+ const open= isMobile ? sidebar.classList.contains('gallery-sidebar-mobile-open') : !collapsed;
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar'));
+ toggle.title=isMobile?(open?'Tutup sidebar':'Buka sidebar'):(collapsed?'Buka sidebar':'Ciutkan sidebar');
+}
+function setMobileOpen(open){
+ sidebar.classList.toggle('gallery-sidebar-mobile-open',open);
+ document.body.classList.toggle('gallery-sidebar-open',open);
+ if(backdrop)backdrop.hidden=!open;
+ if(mobileTrigger){mobileTrigger.setAttribute('aria-expanded',String(open));mobileTrigger.setAttribute('aria-label',open?'Sidebar terbuka':'Buka sidebar');mobileTrigger.textContent=open?'×':'☰'}
+}
+if(mobileTrigger)mobileTrigger.addEventListener('click',()=>setMobileOpen(true));
+if(backdrop)backdrop.addEventListener('click',()=>setMobileOpen(false));
+toggle.addEventListener('click',()=>{
+ if(mobile()){setMobileOpen(false)}
+ else{
+  document.body.classList.toggle('gallery-sidebar-collapsed');
+  try{localStorage.setItem('planetbintang.galeri.sidebar',document.body.classList.contains('gallery-sidebar-collapsed')?'collapsed':'expanded')}catch(_){}
+ }
+ render();
+});
+sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile()){setMobileOpen(false);render()}}));
+window.addEventListener('resize',()=>{if(!mobile())setMobileOpen(false);render()});
+render();
+})();
+</script>
+<script id="galeri-submenu-controller">
+(()=>{'use strict';
+document.querySelectorAll('#mainNav [data-select-category]').forEach(link=>link.addEventListener('click',()=>{
+ const category=link.dataset.selectCategory;
+ const target=document.querySelector('#kategori [data-category="'+category+'"]');
+ if(target)target.click();
+}));
+document.querySelectorAll('#mainNav .gallery-nav-group').forEach(group=>{
+ group.addEventListener('toggle',()=>{if(group.open)document.querySelectorAll('#mainNav .gallery-nav-group').forEach(other=>{if(other!==group)other.open=false})});
+});
+})();
+</script>
+<script id="galeri-pwa-registration">if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(error=>console.warn('[GALERI PWA]',error)))}</script>
+
+<script src="../vmdesktopreic/media-assets/media-assets.reicjs"></script><script>document.addEventListener("DOMContentLoaded",()=>window.PBMediaAssets&&window.PBMediaAssets.mount(document.querySelector("#pbMediaAssetsGalleryMount")));</script>
+<script src="../shared/list-blok.js?v=20261118-shared-list-blok-v1" defer></script>
+<link rel="stylesheet" href="./galeri-systems-101-106.css"><script src="./galeri-systems-101-106.js" defer></script>
+
+<section id="sistem-galeri-066-071" style="margin:28px 0;padding:24px;border:1px solid #9bc7e6;border-radius:18px;background:#fff;color:#12304b"><p style="margin:0;color:#0981d1;font-weight:900;letter-spacing:.12em">GALERI TERPADU · AIREBER</p><h2>SISTEM GALERI 066–071</h2><p>Enam sistem galeri aktif dengan pencarian, filter, unggah, pratinjau, dan penyimpanan lokal AIREBER.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-066/index.html">066 · Motion Graphics</a><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-067/index.html">067 · Animasi 3D</a><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-068/index.html">068 · Koleksi Suara</a><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-069/index.html">069 · Visualisasi Audio</a><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-070/index.html">070 · Template Video</a><a style="padding:14px;border:1px solid #cfe2f0;border-radius:12px;color:#075b9a;font-weight:800" href="./sistem-071/index.html">071 · Manajer Unggah</a></div><p style="font-size:12px;color:#607b92">AIREBER aktif pada penyimpanan lokal IndexedDB. Sinkronisasi server memerlukan backend AIREBER terautentikasi.</p></section>
+</body></html>

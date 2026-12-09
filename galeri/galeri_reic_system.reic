@@ -1,0 +1,147 @@
+{
+  "$reic": "planetbintang.reic.system/v1",
+  "system": "GALERI",
+  "release": "1.0",
+  "language": "id-ID",
+  "runtime": {
+    "web": "React + TypeScript",
+    "api": "Node.js 20+",
+    "database": "PostgreSQL (legacy active adapter; REICDB is the approved target and is not active yet)",
+    "contract": "REIC",
+    "note": "REIC menjadi kontrak deklaratif tunggal; runtime menjalankan modul sesuai adapter yang dinyatakan, bukan mengeksekusi ekstensi .reic secara langsung."
+  },
+  "modules": [
+    {
+      "id": "identity",
+      "name": "Identitas dan Sesi",
+      "contract": "api-v1",
+      "entry": "/api/v1/register|/api/v1/login|/api/v1/logout|/api/v1/me",
+      "roles": [
+        "member",
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "profile",
+      "name": "Profil Pengguna",
+      "contract": "api-v1",
+      "entry": "/api/v1/profile",
+      "roles": [
+        "member",
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "media-library",
+      "name": "Perpustakaan Media",
+      "contract": "api-v1",
+      "entry": "/api/v1/admin/media",
+      "roles": [
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "review-workflow",
+      "name": "Review dan Publikasi",
+      "contract": "workflow.reic",
+      "entry": "draft -> review -> published",
+      "roles": [
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "public-gallery",
+      "name": "Galeri Publik",
+      "contract": "api-v1",
+      "entry": "/api/v1/public/media",
+      "roles": [
+        "public"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "rile-manager-storage",
+      "name": "Penyimpanan RILEMANAJER",
+      "contract": "storage-adapter",
+      "entry": "RILEMANAJER_STORAGE_ROOT",
+      "roles": [
+        "service"
+      ],
+      "status": "filesystem-adapter"
+    },
+    {
+      "id": "private-files",
+      "name": "Berkas Privat",
+      "contract": "api-v1",
+      "entry": "/api/v1/files",
+      "roles": [
+        "member",
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "audit",
+      "name": "Audit Aktivitas",
+      "contract": "api-v1",
+      "entry": "/api/v1/admin/activity",
+      "roles": [
+        "editor",
+        "admin"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "operations",
+      "name": "Operasional Server",
+      "contract": "deployment",
+      "entry": "galeri-server/deploy",
+      "roles": [
+        "operator"
+      ],
+      "status": "requires-production-host"
+    }
+  ],
+  "security": {
+    "defaultRole": "member",
+    "publishRole": "admin",
+    "editorCanPublish": false,
+    "publicMediaRequires": [
+      "status=published",
+      "uploaded_at!=null"
+    ],
+    "privateStorageOutsideWebRoot": true,
+    "uploadLimitBytes": 52428800,
+    "passwordMinimumLength": 12,
+    "sessionCookie": "HttpOnly; Secure; SameSite=None; Partitioned",
+    "productionRegistration": "keep-disabled-until-email-verification-and-rate-limits-are-configured"
+  },
+  "storage": {
+    "provider": "RILEMANAJER filesystem adapter",
+    "root": "/srv/planetbintang/rilemanajer/data/galeri",
+    "namespaces": [
+      "media/{userId}/{mediaId}",
+      "data/{userId}/{fileId}"
+    ],
+    "metadata": "PostgreSQL",
+    "remoteStorageApi": "not-configured"
+  },
+  "releaseGates": [
+    "reic-contract-validation",
+    "backend-syntax-check",
+    "backend-tests",
+    "pages-build",
+    "production-health-check"
+  ],
+  "databaseContract": "galeri/reic/reicdb.reic",
+  "databaseMigrationStatus": "contract-defined; native engine, driver, data migration and cutover pending"
+}

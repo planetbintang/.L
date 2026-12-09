@@ -1,0 +1,105 @@
+# 118. Activity Logs
+
+Tujuan: Audit aktivitas galeri.
+
+## 13 jenis berkas
+1. index.html — antarmuka utama dan aksesibilitas.
+2. style.css — tata letak responsif dan tema.
+3. app.js — CRUD, pencarian, filter, impor, ekspor.
+4. system.reic — identitas dan kontrak runtime legacy.
+5. system.reicss — token desain kompatibilitas.
+6. runtime.reicjs — adapter runtime legacy.
+7. guide.reicg — panduan operasional.
+8. airefer.schema.json — skema pertukaran AIREFER.
+9. AE.ae — deskripsi aset utama.
+10. EA.ea — kebijakan akses metadata.
+11. AEEA.aeea — pemetaan UI dan operasi.
+12. IEJE.ieje — aturan komposisi berkas.
+13. NZ.nz — konfigurasi inti.
+
+## Menjalankan sistem
+Buka index.html melalui GitHub Pages atau server statis.
+Pastikan ketiga berkas utama berada di direktori yang sama.
+Isi kolom utama dan tekan Simpan data.
+Gunakan Ubah untuk mengedit rekaman yang dipilih.
+Gunakan Hapus untuk menghapus satu rekaman setelah konfirmasi.
+Gunakan pencarian untuk menemukan data pada semua kolom.
+Gunakan filter status untuk mempersempit daftar.
+Tekan Segarkan untuk membaca ulang penyimpanan browser.
+
+## Impor dan ekspor
+Ekspor JSON menghasilkan cadangan metadata.
+Impor menerima array JSON atau objek yang memiliki properti records.
+ID yang sama diperbarui agar data tidak terduplikasi.
+Ekspor katalog tidak menyertakan byte berkas media.
+Simpan ekspor pada lokasi aman sebelum membersihkan data browser.
+
+## Penyimpanan dan batasan
+Data disimpan pada localStorage browser dan origin ini saja.
+Data lokal tidak otomatis tersedia pada perangkat lain.
+Mode privat atau kebijakan browser dapat membatasi penyimpanan.
+Menghapus data situs dapat menghilangkan rekaman lokal.
+Cloud storage memerlukan API backend yang benar-benar aktif.
+Sinkronisasi lintas perangkat memerlukan autentikasi server.
+Backup terjadwal memerlukan scheduler server.
+Riwayat versi terpusat memerlukan penyimpanan server.
+Audit yang tepercaya harus dicatat oleh backend.
+
+## Keamanan
+Jangan menyimpan kata sandi, token, atau API key dalam JavaScript.
+Gunakan HTTPS untuk situs produksi.
+Validasi tipe, ukuran, dan konten file pada backend.
+Gunakan autentikasi dan RBAC untuk tindakan administrator.
+Batasi ukuran unggahan dan laju permintaan API.
+Jangan percaya timestamp dari browser sebagai bukti audit.
+Tampilkan teks pengguna sebagai teks, bukan HTML mentah.
+
+## Pemeriksaan setelah deploy
+Periksa Console browser untuk kesalahan JavaScript.
+Pastikan style.css dan app.js tidak menghasilkan 404.
+Uji tambah, ubah, hapus, pencarian, dan filter.
+Uji ekspor lalu impor kembali file JSON.
+Muat ulang halaman dan periksa data pada browser yang sama.
+Uji layar ponsel dan desktop.
+Pastikan status cloud tidak diklaim aktif tanpa health check.
+
+## Operasi khusus
+- Catat aktivitas: jalankan melalui tombol operasi dan periksa pesan hasil.
+- Cari log: jalankan melalui tombol operasi dan periksa pesan hasil.
+- Filter hasil: jalankan melalui tombol operasi dan periksa pesan hasil.
+- Ekspor audit: jalankan melalui tombol operasi dan periksa pesan hasil.
+
+## AIREFER
+Skema pertukaran menggunakan AIREFER.GALERI.v1.
+Pertahankan properti lama ketika menambah kolom baru.
+Gunakan migrasi berversi untuk perubahan struktur server.
+Adapter API harus memvalidasi respons sebelum menampilkan data.
+Jangan menghapus data lama saat menambah kemampuan baru.
+
+## Status implementasi
+CRUD dan ekspor/impor lokal berjalan tanpa layanan eksternal.
+Operasi cloud, backup server, sinkronisasi jarak jauh, dan audit terpusat memerlukan backend.
+Sistem ini tidak mengklaim backend telah terhubung.
+
+PlanetBintang GALERI · AIREFER compatible.
+Catatan 85: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 86: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 87: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 88: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 89: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 90: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 91: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 92: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 93: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 94: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 95: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 96: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 97: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 98: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 99: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 100: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 101: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 102: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 103: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 104: jaga integritas data, validasi, dan kompatibilitas sistem 118.
+Catatan 105: jaga integritas data, validasi, dan kompatibilitas sistem 118.

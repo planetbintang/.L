@@ -1,0 +1,24 @@
+# PlanetBintang Integrated Gallery System 097
+name: Screenshots
+number: 097
+kind: integrated-gallery-system
+standalone_module: false
+parent: PlanetBintang-GALERI
+feature: screenshot asset library
+contracts:
+  private_storage: AE
+  public_storage: EA
+  display_functions: AEEA
+  display_layers: IEJE
+  core_boundary: NZ
+  metadata_schema: AIREFER
+  runtime: REICJS
+  stylesheet_contract: REICSS
+  operator_guide: REICG
+behavior:
+  - preserve_shared_gallery_identity
+  - store_private_assets_before_public_approval
+  - publish_only_explicitly_approved_records
+  - keep_existing_gallery_data
+  - validate_imported_airefer_records
+  - never_claim_local_export_is_remote_upload

@@ -1,0 +1,391 @@
+{
+  "$format": "PLANETBINTANG.IEJE.LAYERS.1",
+  "name": "Image Gallery Interface Layers",
+  "summary": "Kontrak urutan lapisan tampilan.",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "image-gallery",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "verifyBeforeLoad": true
+  },
+  "permissions": {
+    "read": "owner-or-public-policy",
+    "write": "authenticated-owner",
+    "delete": "owner-with-confirmation"
+  },
+  "entries": {
+    "entry-001": {
+      "field": "search",
+      "purpose": "Image Gallery Search contract",
+      "sequence": 1,
+      "enabled": true
+    },
+    "entry-002": {
+      "field": "filter",
+      "purpose": "Image Gallery Filter contract",
+      "sequence": 2,
+      "enabled": true
+    },
+    "entry-003": {
+      "field": "sort",
+      "purpose": "Image Gallery Sort contract",
+      "sequence": 3,
+      "enabled": true
+    },
+    "entry-004": {
+      "field": "preview",
+      "purpose": "Image Gallery Preview contract",
+      "sequence": 4,
+      "enabled": true
+    },
+    "entry-005": {
+      "field": "lazyload",
+      "purpose": "Image Gallery LazyLoad contract",
+      "sequence": 5,
+      "enabled": true
+    },
+    "entry-006": {
+      "field": "decode",
+      "purpose": "Image Gallery Decode contract",
+      "sequence": 6,
+      "enabled": true
+    },
+    "entry-007": {
+      "field": "alttext",
+      "purpose": "Image Gallery AltText contract",
+      "sequence": 7,
+      "enabled": true
+    },
+    "entry-008": {
+      "field": "emptystate",
+      "purpose": "Image Gallery EmptyState contract",
+      "sequence": 8,
+      "enabled": true
+    },
+    "entry-009": {
+      "field": "runtimestatus",
+      "purpose": "Image Gallery RuntimeStatus contract",
+      "sequence": 9,
+      "enabled": true
+    },
+    "entry-010": {
+      "field": "refresh",
+      "purpose": "Image Gallery Refresh contract",
+      "sequence": 10,
+      "enabled": true
+    },
+    "entry-011": {
+      "field": "responsivegrid",
+      "purpose": "Image Gallery ResponsiveGrid contract",
+      "sequence": 11,
+      "enabled": true
+    },
+    "entry-012": {
+      "field": "mimevalidation",
+      "purpose": "Image Gallery MimeValidation contract",
+      "sequence": 12,
+      "enabled": true
+    },
+    "entry-013": {
+      "field": "metadatavalidation",
+      "purpose": "Image Gallery MetadataValidation contract",
+      "sequence": 13,
+      "enabled": true
+    },
+    "entry-014": {
+      "field": "keyboardaccess",
+      "purpose": "Image Gallery KeyboardAccess contract",
+      "sequence": 14,
+      "enabled": true
+    },
+    "entry-015": {
+      "field": "focusring",
+      "purpose": "Image Gallery FocusRing contract",
+      "sequence": 15,
+      "enabled": true
+    },
+    "entry-016": {
+      "field": "reducedmotion",
+      "purpose": "Image Gallery ReducedMotion contract",
+      "sequence": 16,
+      "enabled": true
+    },
+    "entry-017": {
+      "field": "safetext",
+      "purpose": "Image Gallery SafeText contract",
+      "sequence": 17,
+      "enabled": true
+    },
+    "entry-018": {
+      "field": "unicodesearch",
+      "purpose": "Image Gallery UnicodeSearch contract",
+      "sequence": 18,
+      "enabled": true
+    },
+    "entry-019": {
+      "field": "stableid",
+      "purpose": "Image Gallery StableId contract",
+      "sequence": 19,
+      "enabled": true
+    },
+    "entry-020": {
+      "field": "imagedimensions",
+      "purpose": "Image Gallery ImageDimensions contract",
+      "sequence": 20,
+      "enabled": true
+    },
+    "entry-021": {
+      "field": "checksum",
+      "purpose": "Image Gallery Checksum contract",
+      "sequence": 21,
+      "enabled": true
+    },
+    "entry-022": {
+      "field": "fallback",
+      "purpose": "Image Gallery Fallback contract",
+      "sequence": 22,
+      "enabled": true
+    },
+    "entry-023": {
+      "field": "liveregion",
+      "purpose": "Image Gallery LiveRegion contract",
+      "sequence": 23,
+      "enabled": true
+    },
+    "entry-024": {
+      "field": "dialog",
+      "purpose": "Image Gallery Dialog contract",
+      "sequence": 24,
+      "enabled": true
+    },
+    "entry-025": {
+      "field": "category",
+      "purpose": "Image Gallery Category contract",
+      "sequence": 25,
+      "enabled": true
+    },
+    "entry-026": {
+      "field": "publicregistry",
+      "purpose": "Image Gallery PublicRegistry contract",
+      "sequence": 26,
+      "enabled": true
+    },
+    "entry-027": {
+      "field": "privatestorage",
+      "purpose": "Image Gallery PrivateStorage contract",
+      "sequence": 27,
+      "enabled": true
+    },
+    "entry-028": {
+      "field": "ae",
+      "purpose": "Image Gallery AE contract",
+      "sequence": 28,
+      "enabled": true
+    },
+    "entry-029": {
+      "field": "ea",
+      "purpose": "Image Gallery EA contract",
+      "sequence": 29,
+      "enabled": true
+    },
+    "entry-030": {
+      "field": "aeea",
+      "purpose": "Image Gallery AEEA contract",
+      "sequence": 30,
+      "enabled": true
+    },
+    "entry-031": {
+      "field": "ieje",
+      "purpose": "Image Gallery IEJE contract",
+      "sequence": 31,
+      "enabled": true
+    },
+    "entry-032": {
+      "field": "nz",
+      "purpose": "Image Gallery NZ contract",
+      "sequence": 32,
+      "enabled": true
+    },
+    "entry-033": {
+      "field": "reicdb",
+      "purpose": "Image Gallery REICDB contract",
+      "sequence": 33,
+      "enabled": true
+    },
+    "entry-034": {
+      "field": "reicjs",
+      "purpose": "Image Gallery REICJS contract",
+      "sequence": 34,
+      "enabled": true
+    },
+    "entry-035": {
+      "field": "reicss",
+      "purpose": "Image Gallery REICSS contract",
+      "sequence": 35,
+      "enabled": true
+    },
+    "entry-036": {
+      "field": "reic",
+      "purpose": "Image Gallery REIC contract",
+      "sequence": 36,
+      "enabled": true
+    },
+    "entry-037": {
+      "field": "reicg",
+      "purpose": "Image Gallery REICG contract",
+      "sequence": 37,
+      "enabled": true
+    },
+    "entry-038": {
+      "field": "versioning",
+      "purpose": "Image Gallery Versioning contract",
+      "sequence": 38,
+      "enabled": true
+    },
+    "entry-039": {
+      "field": "caching",
+      "purpose": "Image Gallery Caching contract",
+      "sequence": 39,
+      "enabled": true
+    },
+    "entry-040": {
+      "field": "https",
+      "purpose": "Image Gallery HTTPS contract",
+      "sequence": 40,
+      "enabled": true
+    },
+    "entry-041": {
+      "field": "backendauth",
+      "purpose": "Image Gallery BackendAuth contract",
+      "sequence": 41,
+      "enabled": true
+    },
+    "entry-042": {
+      "field": "authorization",
+      "purpose": "Image Gallery Authorization contract",
+      "sequence": 42,
+      "enabled": true
+    },
+    "entry-043": {
+      "field": "audit",
+      "purpose": "Image Gallery Audit contract",
+      "sequence": 43,
+      "enabled": true
+    },
+    "entry-044": {
+      "field": "backup",
+      "purpose": "Image Gallery Backup contract",
+      "sequence": 44,
+      "enabled": true
+    },
+    "entry-045": {
+      "field": "retention",
+      "purpose": "Image Gallery Retention contract",
+      "sequence": 45,
+      "enabled": true
+    },
+    "entry-046": {
+      "field": "migration",
+      "purpose": "Image Gallery Migration contract",
+      "sequence": 46,
+      "enabled": true
+    },
+    "entry-047": {
+      "field": "pagination",
+      "purpose": "Image Gallery Pagination contract",
+      "sequence": 47,
+      "enabled": true
+    },
+    "entry-048": {
+      "field": "collection",
+      "purpose": "Image Gallery Collection contract",
+      "sequence": 48,
+      "enabled": true
+    },
+    "entry-049": {
+      "field": "tags",
+      "purpose": "Image Gallery Tags contract",
+      "sequence": 49,
+      "enabled": true
+    },
+    "entry-050": {
+      "field": "favorites",
+      "purpose": "Image Gallery Favorites contract",
+      "sequence": 50,
+      "enabled": true
+    },
+    "entry-051": {
+      "field": "downloads",
+      "purpose": "Image Gallery Downloads contract",
+      "sequence": 51,
+      "enabled": true
+    },
+    "entry-052": {
+      "field": "sharing",
+      "purpose": "Image Gallery Sharing contract",
+      "sequence": 52,
+      "enabled": true
+    },
+    "entry-053": {
+      "field": "moderation",
+      "purpose": "Image Gallery Moderation contract",
+      "sequence": 53,
+      "enabled": true
+    },
+    "entry-054": {
+      "field": "copyright",
+      "purpose": "Image Gallery Copyright contract",
+      "sequence": 54,
+      "enabled": true
+    },
+    "entry-055": {
+      "field": "attribution",
+      "purpose": "Image Gallery Attribution contract",
+      "sequence": 55,
+      "enabled": true
+    },
+    "entry-056": {
+      "field": "colorprofile",
+      "purpose": "Image Gallery ColorProfile contract",
+      "sequence": 56,
+      "enabled": true
+    },
+    "entry-057": {
+      "field": "orientation",
+      "purpose": "Image Gallery Orientation contract",
+      "sequence": 57,
+      "enabled": true
+    },
+    "entry-058": {
+      "field": "thumbnail",
+      "purpose": "Image Gallery Thumbnail contract",
+      "sequence": 58,
+      "enabled": true
+    },
+    "entry-059": {
+      "field": "previewsize",
+      "purpose": "Image Gallery PreviewSize contract",
+      "sequence": 59,
+      "enabled": true
+    },
+    "entry-060": {
+      "field": "originalfile",
+      "purpose": "Image Gallery OriginalFile contract",
+      "sequence": 60,
+      "enabled": true
+    },
+    "entry-061": {
+      "field": "filesize",
+      "purpose": "Image Gallery FileSize contract",
+      "sequence": 61,
+      "enabled": true
+    },
+    "entry-062": {
+      "field": "ownerisolation",
+      "purpose": "Image Gallery OwnerIsolation contract",
+      "sequence": 62,
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "114 Backup Gallery AIREFER",
+  "type": "object",
+  "required": [
+    "schema",
+    "system",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AIREFER.GALERI.v1"
+    },
+    "system": {
+      "const": "PB-GALERI-114"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nama_backup"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nama_backup": {
+            "type": "string"
+          },
+          "tanggal": {
+            "type": "string"
+          },
+          "jumlah_aset": {
+            "type": "string"
+          },
+          "ukuran": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "aktif",
+              "selesai",
+              "gagal"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

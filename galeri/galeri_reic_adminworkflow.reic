@@ -1,0 +1,135 @@
+{
+  "$reic": "planetbintang.reic.galeri.admin-workflow/v1",
+  "system": "GALERI",
+  "database": "REICDB",
+  "contractVersion": "1.0",
+  "implementationStatus": "schema-contract-only",
+  "runtimeStatus": "pending-native-reicdb-engine-and-api-adapter",
+  "principles": {
+    "sourceOfTruth": "REICDB schema contracts",
+    "authorization": "server-enforced-role-and-owner-checks",
+    "audit": "append-only-audit-events",
+    "deletion": "soft-delete-first; permanent-delete-requires-retention-policy-and-explicit-server-operation",
+    "demoMode": "read-only; never writes to persistent storage"
+  },
+  "collections": {
+    "media": {
+      "primaryKey": "id",
+      "fields": {
+        "id": "UUID",
+        "ownerId": "UUID",
+        "fileId": "UUID|null",
+        "title": "string(1..120)",
+        "description": "string(0..1000)",
+        "type": "enum(image,video,film,animation,documentary,sport,music,technology,nature,science,other)",
+        "placement": "enum(gallery,featured,hero)",
+        "status": "enum(draft,review,published,archived,deleted)",
+        "publishedAt": "timestamp|null",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp",
+        "deletedAt": "timestamp|null",
+        "deletedBy": "UUID|null",
+        "schemaVersion": "integer"
+      },
+      "indexes": ["primary(id)", "lookup(ownerId,status,updatedAt)", "lookup(status,publishedAt)"],
+      "constraints": ["ownerId not-null", "title not-null", "status enum", "publishedAt required when status=published"]
+    },
+    "files": {
+      "primaryKey": "id",
+      "fields": {
+        "id": "UUID",
+        "ownerId": "UUID",
+        "folderId": "UUID|null",
+        "originalName": "string(1..255)",
+        "storageKey": "private-string",
+        "mimeType": "string(1..255)",
+        "sizeBytes": "uint64",
+        "status": "enum(active,trashed,deleted)",
+        "deletedAt": "timestamp|null",
+        "deletedBy": "UUID|null",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp",
+        "checksumSha256": "string(64)|null"
+      },
+      "indexes": ["primary(id)", "lookup(ownerId,status,createdAt)", "lookup(folderId,status)"],
+      "constraints": ["ownerId not-null", "storageKey unique", "sizeBytes nonnegative"]
+    },
+    "folders": {
+      "primaryKey": "id",
+      "fields": {
+        "id": "UUID",
+        "ownerId": "UUID",
+        "parentId": "UUID|null",
+        "name": "string(1..255)",
+        "kind": "enum(system,custom)",
+        "status": "enum(active,trashed)",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      },
+      "indexes": ["primary(id)", "lookup(ownerId,parentId,status)"]
+    },
+    "storage_quotas": {
+      "primaryKey": "ownerId",
+      "fields": {
+        "ownerId": "UUID",
+        "quotaBytes": "uint64",
+        "usedBytes": "uint64",
+        "updatedAt": "timestamp"
+      },
+      "constraints": ["usedBytes <= quotaBytes"]
+    },
+    "audit_events": {
+      "primaryKey": "id",
+      "fields": {
+        "id": "UUID",
+        "actorId": "UUID",
+        "action": "string(1..100)",
+        "entityType": "enum(media,file,folder,publication,settings)",
+        "entityId": "UUID|null",
+        "details": "object",
+        "createdAt": "timestamp"
+      },
+      "indexes": ["primary(id)", "lookup(actorId,createdAt)", "lookup(entityType,entityId,createdAt)"],
+      "appendOnly": true
+    }
+  },
+  "workflows": {
+    "upload": ["validate-role", "validate-mime-and-size", "create-private-upload-target", "upload-binary", "verify-checksum", "insert-file-record", "insert-media-record", "append-audit-event"],
+    "publish": ["require-publisher-role", "require-status-review-or-draft", "validate-media-file", "update-status-published", "set-publishedAt", "append-audit-event"],
+    "archive": ["require-editor-role", "update-status-archived", "append-audit-event"],
+    "trash": ["require-owner-or-admin", "soft-delete-file-and-related-media-atomically", "set-deletedAt-and-deletedBy", "append-audit-event"],
+    "restore": ["require-owner-or-admin", "validate-retention-and-quota", "restore-file-and-media-atomically", "append-audit-event"],
+    "permanentDelete": ["disabled-until-retention-policy-and-backup-verification-are-implemented", "append-audit-event"]
+  },
+  "apiMapping": {
+    "currentStaticAdmin": {
+      "listMedia": "GET /api/v1/admin/media",
+      "createMediaDraft": "POST /api/v1/admin/media",
+      "uploadBinary": "PUT {uploadUrl}",
+      "sendReview": "POST /api/v1/admin/media/{id}/review",
+      "publish": "POST /api/v1/admin/media/{id}/publish",
+      "softDelete": "POST /api/v1/admin/media/{id}/delete",
+      "restore": "POST /api/v1/admin/media/{id}/restore",
+      "privatePreview": "GET /api/v1/admin/media/{id}/content",
+      "archive": "POST /api/v1/admin/media/{id}/archive",
+      "activity": "GET /api/v1/admin/activity"
+    },
+    "notYetAvailable": ["permanent-delete", "native-reicdb-transaction-adapter"]
+  },
+  "releaseGates": [
+    "native-reicdb-engine-implemented",
+    "atomic-upload-and-media-record-transaction-tested",
+    "role-and-owner-authorization-tested",
+    "trash-restore-retention-tests-passed",
+    "audit-append-only-tests-passed",
+    "backup-restore-and-checksum-verification-passed",
+    "galeri-api-compatibility-tests-passed",
+    "production-cutover-approved"
+  ],
+  "prohibitions": [
+    "Do not claim REICDB is connected while the native engine and API adapter are pending.",
+    "Do not treat archived content as permanently deleted.",
+    "Do not expose private storage keys or signed upload URLs in public records.",
+    "Do not enable permanent deletion before backup, retention, and restore verification."
+  ]
+}

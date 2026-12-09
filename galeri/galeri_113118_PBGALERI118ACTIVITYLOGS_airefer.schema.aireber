@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "118 Activity Logs AIREFER",
+  "type": "object",
+  "required": [
+    "schema",
+    "system",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AIREFER.GALERI.v1"
+    },
+    "system": {
+      "const": "PB-GALERI-118"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "waktu"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "waktu": {
+            "type": "string"
+          },
+          "aktor": {
+            "type": "string"
+          },
+          "aksi": {
+            "type": "string"
+          },
+          "objek": {
+            "type": "string"
+          },
+          "hasil": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "aktif",
+              "selesai",
+              "gagal"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

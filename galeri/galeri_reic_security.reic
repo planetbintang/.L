@@ -1,0 +1,35 @@
+{
+  "$reic": "planetbintang.reic.security/v1",
+  "system": "GALERI",
+  "principals": {
+    "public":{"permissions":["read:published-media"]},
+    "member":{"permissions":["read:own-profile","update:own-profile","read:own-files","create:own-files"]},
+    "editor":{"inherits":"member","permissions":["read:media-library","create:media","upload:own-media","submit:review","read:audit"]},
+    "admin":{"inherits":"editor","permissions":["publish:reviewed-media","unpublish:media","archive:media","feature:published-media","manage:roles"]}
+  },
+  "boundaries": [
+    {"id":"storage-private","rule":"Storage root must be outside static web root and writable only by the GALERI service account."},
+    {"id":"media-owner","rule":"Upload keys and ownership must be bound to the authenticated user."},
+    {"id":"public-feed","rule":"Only published rows with uploaded_at set may be returned."},
+    {"id":"session","rule":"Session token is random, stored hashed in PostgreSQL and sent only in HttpOnly cookie."},
+    {"id":"origin","rule":"Browser origins must be explicitly allowlisted; mutations must be protected from cross-site request forgery."},
+    {"id":"upload","rule":"Enforce byte limits, MIME allowlist, file signature validation and per-user quota."},
+    {"id":"secrets","rule":"Database credentials, SSH keys and API secrets never enter the repository."},
+    {"id":"backup","rule":"Production requires encrypted database and storage backups plus restore tests."}
+  ],
+  "productionGates": {
+    "httpsRequired":true,
+    "databaseRequired":true,
+    "storageRootRequired":true,
+    "adminProvisioningRequired":true,
+    "emailVerificationRequiredBeforePublicRegistration":true,
+    "rateLimitRequiredBeforePublicRegistration":true,
+    "malwareScanningRequiredBeforePublicUploads":true,
+    "backupRestoreTestRequired":true
+  },
+  "knownLimitations": [
+    "RILEMANAJER adapter saat ini menggunakan filesystem pada host REIC yang sama; API storage jarak jauh belum tersedia atau tervalidasi.",
+    "Registrasi akun belum memiliki verifikasi email dan pembatasan percobaan login; jangan dibuka ke publik produksi.",
+    "Deployment backend membutuhkan host, PostgreSQL, TLS dan GitHub Environment secrets yang nyata."
+  ]
+}

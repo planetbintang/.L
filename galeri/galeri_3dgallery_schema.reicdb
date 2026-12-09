@@ -1,0 +1,575 @@
+{
+  "system": "010",
+  "name": "3D Gallery",
+  "role": "schema-validation",
+  "version": "1.0.0",
+  "description": "Galeri model tiga dimensi dengan metadata dan pratinjau.",
+  "privacy": "private-by-default",
+  "publishRequiresOwnerApproval": true,
+  "fields": {
+    "id": "string",
+    "title": "string",
+    "description": "string",
+    "category": "string",
+    "tags": "string[]",
+    "createdAt": "ISO-8601",
+    "visibility": [
+      "private",
+      "public"
+    ]
+  },
+  "operations": [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "search",
+    "filter",
+    "import",
+    "export",
+    "snapshot",
+    "restore"
+  ],
+  "rules": [
+    {
+      "id": "010-R1",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 1 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R2",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 2 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R3",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 3 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R4",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 4 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R5",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 5 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R6",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 6 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R7",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 7 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R8",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 8 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R9",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 9 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R10",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 10 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R11",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 11 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R12",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 12 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R13",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 13 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R14",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 14 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R15",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 15 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R16",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 16 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R17",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 17 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R18",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 18 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R19",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 19 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R20",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 20 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R21",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 21 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R22",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 22 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R23",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 23 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R24",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 24 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R25",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 25 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R26",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 26 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R27",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 27 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R28",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 28 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R29",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 29 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R30",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 30 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R31",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 31 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R32",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 32 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R33",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 33 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R34",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 34 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R35",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 35 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R36",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 36 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R37",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 37 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R38",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 38 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R39",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 39 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R40",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 40 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R41",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 41 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R42",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 42 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R43",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 43 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R44",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 44 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R45",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 45 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R46",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 46 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R47",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 47 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R48",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 48 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R49",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 49 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R50",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 50 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R51",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 51 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R52",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 52 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R53",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 53 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R54",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 54 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R55",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 55 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R56",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 56 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R57",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 57 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R58",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 58 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R59",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 59 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R60",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 60 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R61",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 61 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R62",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 62 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R63",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 63 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R64",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 64 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R65",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 65 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R66",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 66 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R67",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 67 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R68",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 68 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R69",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 69 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R70",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 70 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R71",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 71 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R72",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 72 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R73",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 73 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R74",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 74 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R75",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 75 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R76",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 76 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R77",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 77 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R78",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 78 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R79",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 79 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R80",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 80 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R81",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 81 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R82",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 82 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R83",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 83 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R84",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 84 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R85",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 85 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R86",
+      "enabled": true,
+      "scope": "storage",
+      "description": "3D Gallery rule 86 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R87",
+      "enabled": true,
+      "scope": "display",
+      "description": "3D Gallery rule 87 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R88",
+      "enabled": true,
+      "scope": "privacy",
+      "description": "3D Gallery rule 88 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R89",
+      "enabled": true,
+      "scope": "integrity",
+      "description": "3D Gallery rule 89 preserves validated data and predictable operation."
+    },
+    {
+      "id": "010-R90",
+      "enabled": true,
+      "scope": "compatibility",
+      "description": "3D Gallery rule 90 preserves validated data and predictable operation."
+    }
+  ]
+}

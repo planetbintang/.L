@@ -1,0 +1,108 @@
+# PlanetBintang AIREBER UI Component Gallery
+# File: public.ea
+# Public catalog projection. Entries are published only after explicit owner approval.
+# This file is a native text configuration, not JSON.
+# Preserve existing files, user media, and metadata.
+
+[system]
+name = "UI Component Gallery"
+namespace = "planetbintang.gallery.ui-component-gallery"
+status = "integrated-gallery-system"
+storage_engine = "AIREBER"
+privacy = "private-by-default"
+responsive = true
+accessibility = "keyboard-and-screen-reader"
+version = "1.0.0"
+
+[catalog]
+asset_identifier = "stable-unique-id"
+title = "required-text"
+description = "optional-text"
+media_type = "validated-mime-type"
+created_at = "ISO-8601"
+updated_at = "ISO-8601"
+checksum = "sha256-when-available"
+visibility = "private-until-approved"
+sort_order = "created-descending"
+pagination = "cursor-based"
+
+[features]
+search = true
+filter = true
+sort = true
+preview = true
+metadata_edit = true
+favorites = true
+upload = true
+export = true
+restore_validation = true
+duplicate_detection = true
+empty_state = true
+error_state = true
+loading_state = true
+
+[validation]
+reject_empty_names = true
+reject_invalid_mime = true
+escape_user_text = true
+sanitize_svg_preview = true
+limit_unsafe_markup = true
+preserve_original_file = true
+confirm_destructive_actions = true
+record_operation_timestamp = true
+
+[storage]
+private_store = "storage.ae"
+public_projection = "public.ea"
+schema_contract = "schema.reicdb"
+export_format = "AIREBER text package"
+browser_cache = "temporary-only"
+never_store_credentials = true
+
+[integration]
+entry = "index.html"
+stylesheet = "style.css"
+runtime = "app.js"
+system_manifest = "system.reic"
+style_contract = "style.reicss"
+runtime_contract = "runtime.reicjs"
+guide = "guide.reicg"
+display_contract = "display.aeea"
+layer_contract = "layers.ieje"
+core_contract = "core.nz"
+
+[operations]
+initialize = "load validated catalog"
+upload = "validate then append metadata"
+search = "case-insensitive title and description"
+filter = "match normalized media category"
+sort = "stable and deterministic ordering"
+preview = "render safe native media preview"
+edit = "validate metadata before saving"
+delete = "confirm then remove catalog entry"
+export = "create portable AIREBER archive"
+restore = "validate package before import"
+
+[security]
+public_requires_consent = true
+uploaded_code_is_never_executed = true
+private_asset_urls_are_not_shared = true
+failed_operations_preserve_source = true
+audit_actions = true
+
+[messages]
+ready = "Workspace siap digunakan."
+empty = "Belum ada aset dalam katalog."
+saved = "Metadata berhasil disimpan."
+error = "Operasi gagal; data sumber dipertahankan."
+# contract_098 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_099 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_100 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_101 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_102 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_103 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_104 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_105 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_106 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_107 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."
+# contract_108 = "Maintain UI Component Gallery integrity, validated metadata, reversible operations, and safe rendering."

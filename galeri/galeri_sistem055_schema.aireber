@@ -1,0 +1,10 @@
+AIREBER-SCHEMA-V1
+SYSTEM_ID=055
+SYSTEM_NAME=Pencarian Cerdas
+ENTITY=GalleryRecord
+FIELDS=id:string,name:string,category:string,notes:string,status:active|review|archived,createdAt:datetime,updatedAt:datetime,feature:string
+PRIMARY_KEY=id
+INDEXES=name,category,status,updatedAt
+PERSISTENCE=browser-localStorage
+EXPORT=CSV
+JSON_FILE_EXTENSION=DISALLOWED

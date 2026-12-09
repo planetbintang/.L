@@ -1,0 +1,12 @@
+:root {
+ --pb-primary:#0755c9;
+ --pb-accent:#0b83e6;
+ --pb-surface:#ffffff;
+ --pb-background:#f3f7fc;
+ --pb-text:#10243c;
+ --pb-muted:#60738a;
+ --pb-border:#d8e4f1;
+}
+/* Legacy visual token bridge. */
+[data-pb-primary]{color:var(--pb-primary)}
+[data-pb-surface]{background:var(--pb-surface)}

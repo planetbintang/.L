@@ -1,0 +1,29 @@
+PANDUAN SISTEM GALERI 060
+Berbagi Koleksi
+==============================
+TUJUAN
+Atur tautan berbagi dan visibilitas koleksi.
+
+BERKAS UTAMA
+- index.html: halaman sistem yang dapat dibuka langsung melalui browser.
+- styles.css: tata letak responsif, aksesibilitas, dan komponen antarmuka.
+- app.js: operasi tambah, baca, ubah, hapus, pencarian, filter, dan ekspor CSV.
+
+PENGGUNAAN
+1. Buka index.html dari folder sistem ini.
+2. Masukkan nama item dan informasi kategori atau catatan.
+3. Tekan Simpan data untuk menambahkan entri.
+4. Gunakan pencarian dan filter status untuk menemukan entri.
+5. Gunakan Ubah, Tinjau, Arsip, atau Hapus pada kartu data.
+6. Gunakan Ekspor CSV untuk membuat salinan data yang dapat dibuka pada aplikasi lembar kerja.
+
+PENYIMPANAN
+Data operasional disimpan pada localStorage browser dengan namespace unik 060.
+Skema dan kontrak penyimpanan AIREBER dijelaskan pada schema.aireber dan storage.ae.
+Ekspor memakai CSV; sistem tidak membuat berkas berekstensi JSON.
+
+PEMELIHARAAN
+- Jangan menghapus berkas lama atau mengubah ID menu lain.
+- Pastikan seluruh referensi relatif tetap menunjuk ke berkas pada folder ini.
+- Uji tambah, ubah, hapus, filter, dan ekspor setelah perubahan.
+- Untuk sinkronisasi lintas perangkat, hubungkan adaptor backend AIREBER terautentikasi.

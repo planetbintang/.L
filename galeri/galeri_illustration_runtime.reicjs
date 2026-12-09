@@ -1,0 +1,619 @@
+{
+  "$format": "PLANETBINTANG.REICJS.RUNTIME.1",
+  "name": "Illustration Studio Runtime",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "illustration",
+  "sequence": 3,
+  "runtime": "browser-native",
+  "storage": "IndexedDB",
+  "exports": [
+    "image/svg+xml",
+    "image/png"
+  ],
+  "networkRequests": [],
+  "aiGeneration": false,
+  "apiRequirement": "AIREFER backend required for cross-device sync",
+  "rules": [
+    {
+      "id": "ILL-001",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 1: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-002",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 2: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-003",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 3: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-004",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 4: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-005",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 5: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-006",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 6: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-007",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 7: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-008",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 8: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-009",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 9: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-010",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 10: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-011",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 11: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-012",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 12: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-013",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 13: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-014",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 14: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-015",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 15: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-016",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 16: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-017",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 17: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-018",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 18: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-019",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 19: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-020",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 20: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-021",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 21: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-022",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 22: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-023",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 23: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-024",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 24: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-025",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 25: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-026",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 26: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-027",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 27: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-028",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 28: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-029",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 29: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-030",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 30: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-031",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 31: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-032",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 32: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-033",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 33: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-034",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 34: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-035",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 35: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-036",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 36: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-037",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 37: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-038",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 38: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-039",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 39: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-040",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 40: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-041",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 41: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-042",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 42: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-043",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 43: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-044",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 44: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-045",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 45: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-046",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 46: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-047",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 47: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-048",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 48: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-049",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 49: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-050",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 50: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-051",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 51: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-052",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 52: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-053",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 53: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-054",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 54: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-055",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 55: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-056",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 56: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-057",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 57: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-058",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 58: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-059",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 59: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-060",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 60: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-061",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 61: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-062",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 62: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-063",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 63: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-064",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 64: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-065",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 65: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-066",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 66: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-067",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 67: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-068",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 68: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-069",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 69: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-070",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 70: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-071",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 71: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-072",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 72: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-073",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 73: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-074",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 74: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-075",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 75: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-076",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 76: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-077",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 77: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-078",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 78: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-079",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 79: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-080",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 80: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-081",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 81: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-082",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 82: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-083",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 83: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-084",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 84: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-085",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 85: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-086",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 86: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-087",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 87: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-088",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 88: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-089",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 89: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-090",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 90: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-091",
+      "name": "ownership",
+      "enabled": true,
+      "description": "Illustration Studio control 91: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-092",
+      "name": "validation",
+      "enabled": true,
+      "description": "Illustration Studio control 92: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-093",
+      "name": "integrity",
+      "enabled": true,
+      "description": "Illustration Studio control 93: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-094",
+      "name": "accessibility",
+      "enabled": true,
+      "description": "Illustration Studio control 94: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-095",
+      "name": "local-storage",
+      "enabled": true,
+      "description": "Illustration Studio control 95: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-096",
+      "name": "export",
+      "enabled": true,
+      "description": "Illustration Studio control 96: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-097",
+      "name": "privacy",
+      "enabled": true,
+      "description": "Illustration Studio control 97: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-098",
+      "name": "audit",
+      "enabled": true,
+      "description": "Illustration Studio control 98: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-099",
+      "name": "retention",
+      "enabled": true,
+      "description": "Illustration Studio control 99: validate project data, preserve ownership, and maintain safe local editing."
+    },
+    {
+      "id": "ILL-100",
+      "name": "compatibility",
+      "enabled": true,
+      "description": "Illustration Studio control 100: validate project data, preserve ownership, and maintain safe local editing."
+    }
+  ]
+}

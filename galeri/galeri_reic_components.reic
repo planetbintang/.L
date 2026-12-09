@@ -1,0 +1,48 @@
+{
+  "$reic": "planetbintang.reic.components/v1",
+  "system": "GALERI",
+  "designSystem": {
+    "name": "PLANETBINTANG REIC",
+    "theme": "light",
+    "shape": "square",
+    "surface": "clear-glass",
+    "accent": "ice-blue",
+    "density": "compact",
+    "accessibility": {"minimumTargetPx":44,"keyboardNavigation":true,"visibleFocus":true,"contrastTarget":"WCAG-AA"}
+  },
+  "components": [
+    {"id":"REIC.Shell","purpose":"Kerangka aplikasi, navigasi, status API dan sesi","uses":["Identity","Navigation","Toast"]},
+    {"id":"REIC.Auth.Login","purpose":"Login berbasis sesi HttpOnly","api":"POST /api/v1/login"},
+    {"id":"REIC.Auth.Register","purpose":"Pendaftaran akun member","api":"POST /api/v1/register","defaultRole":"member"},
+    {"id":"REIC.Profile.Card","purpose":"Identitas, peran, status dan preferensi pengguna","api":"GET /api/v1/me"},
+    {"id":"REIC.Dashboard.Overview","purpose":"Ringkasan data yang diambil dari API nyata","api":"GET /api/v1/me"},
+    {"id":"REIC.Media.Library","purpose":"Daftar media untuk Admin dan Editor","api":"GET /api/v1/admin/media"},
+    {"id":"REIC.Media.Uploader","purpose":"Buat metadata lalu unggah byte berkas","api":"POST /api/v1/admin/media + PUT /api/v1/admin/media/:id/content"},
+    {"id":"REIC.Media.Preview","purpose":"Pratinjau media yang sudah diizinkan"},
+    {"id":"REIC.Workflow.Status","purpose":"Status draft, review, published dan archived"},
+    {"id":"REIC.Workflow.SubmitReview","purpose":"Editor mengirim draft ke review","api":"POST /api/v1/admin/media/:id/review"},
+    {"id":"REIC.Workflow.Publish","purpose":"Admin menerbitkan media setelah review dan upload lengkap","api":"POST /api/v1/admin/media/:id/publish","role":"admin"},
+    {"id":"REIC.Storage.Quota","purpose":"Kapasitas dan pemakaian berdasarkan PostgreSQL","api":"GET /api/v1/me"},
+    {"id":"REIC.Storage.FileManager","purpose":"Daftar, unggah dan unduh berkas privat","api":"GET|POST /api/v1/files"},
+    {"id":"REIC.Audit.Timeline","purpose":"Riwayat aktivitas tercatat","api":"GET /api/v1/admin/activity"},
+    {"id":"REIC.System.Health","purpose":"Status kesehatan API","api":"GET /api/v1/health"},
+    {"id":"REIC.System.ErrorState","purpose":"Kegagalan API, jaringan dan izin akses"},
+    {"id":"REIC.System.EmptyState","purpose":"Keadaan daftar kosong tanpa data contoh palsu"},
+    {"id":"REIC.System.ConfirmDialog","purpose":"Konfirmasi aksi berisiko"},
+    {"id":"REIC.System.Pagination","purpose":"Navigasi daftar data"},
+    {"id":"REIC.System.Search","purpose":"Pencarian daftar yang sedang ditampilkan"},
+    {"id":"REIC.System.Filter","purpose":"Filter status, jenis dan penempatan media"},
+    {"id":"REIC.System.Notification","purpose":"Pesan sukses, gagal dan peringatan"},
+    {"id":"REIC.System.AccessGuard","purpose":"Menyembunyikan dan menolak aksi sesuai peran"},
+    {"id":"REIC.System.Loading","purpose":"Indikator pemuatan data API"},
+    {"id":"REIC.System.Settings","purpose":"Konfigurasi API dan preferensi aplikasi"}
+  ],
+  "componentRules": {
+    "noMockMetrics":true,
+    "noClientSideRoleEscalation":true,
+    "allMutationsRequireApiResponse":true,
+    "allFormsHaveLabels":true,
+    "allActionsHavePermissionChecks":true,
+    "unpublishedMediaNeverRenderedInPublicGallery":true
+  }
+}

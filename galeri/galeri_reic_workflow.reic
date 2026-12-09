@@ -1,0 +1,39 @@
+{
+  "$reic": "planetbintang.reic.workflow/v1",
+  "system": "GALERI",
+  "flows": [
+    {
+      "id":"media-publication",
+      "name":"Alur Publikasi Media",
+      "states":["draft","review","published","archived"],
+      "transitions":[
+        {"from":"draft","to":"review","action":"submitReview","allowedRoles":["editor","admin"],"guards":["metadata-valid","upload-complete"]},
+        {"from":"review","to":"published","action":"publish","allowedRoles":["admin"],"guards":["upload-complete","review-approved"]},
+        {"from":"published","to":"draft","action":"unpublish","allowedRoles":["admin"]},
+        {"from":"draft","to":"archived","action":"archive","allowedRoles":["admin"]},
+        {"from":"review","to":"archived","action":"archive","allowedRoles":["admin"]}
+      ],
+      "publicVisibility":{"state":"published","uploadComplete":true}
+    },
+    {
+      "id":"media-upload",
+      "name":"Unggah Media Dua Tahap",
+      "steps":["validate-metadata","reserve-storage-key","stream-upload","verify-size","verify-file-signature","charge-quota","mark-upload-complete"],
+      "allowedMime":["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm","video/quicktime"],
+      "maximumBytes":52428800
+    },
+    {
+      "id":"account-provisioning",
+      "name":"Provisioning Peran",
+      "steps":["register-member","verify-owner-identity-out-of-band","operator-assigns-role","audit-role-change"],
+      "roles":["member","editor","admin"],
+      "selfRoleChange":false
+    }
+  ],
+  "invariants": [
+    "Konten yang belum published tidak boleh muncul pada API publik.",
+    "Editor tidak dapat mem-publish, unpublish, mengarsipkan, atau mengubah role.",
+    "Media tidak dapat dipublikasikan sebelum upload selesai.",
+    "Aksi perubahan status harus dicatat pada audit trail."
+  ]
+}
