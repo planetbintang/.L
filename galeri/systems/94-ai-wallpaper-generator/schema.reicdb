@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIREFER GALERI 94",
+  "type": "object",
+  "required": [
+    "system_id",
+    "prompt",
+    "assets"
+  ],
+  "properties": {
+    "system_id": {
+      "const": "galeri-94-ai-wallpaper-generator"
+    },
+    "prompt": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "size": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mime_type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
