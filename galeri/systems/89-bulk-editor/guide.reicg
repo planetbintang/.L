@@ -1,0 +1,106 @@
+PANDUAN SISTEM GALERI 89 — Bulk Editor
+PLANETBINTANG · GALERI · AIREFER
+
+01. TUJUAN
+Penyuntingan metadata dan properti banyak aset galeri dalam satu operasi terkontrol.
+Sistem ini adalah bagian fungsional dari GALERI, bukan modul demonstrasi.
+Sistem berjalan pada halaman web dan menggunakan API browser yang tersedia.
+
+02. STRUKTUR BERKAS
+index.html adalah antarmuka pengguna.
+style.css mengatur tampilan responsif dan aksesibilitas.
+app.js menjalankan interaksi pada halaman.
+system.reic mendeskripsikan identitas dan kontrak sistem.
+style.reicss menyimpan token tampilan untuk runtime REIC.
+runtime.reicjs menyediakan adaptor runtime.
+guide.reicg adalah panduan operasional ini.
+schema.reicdb mendefinisikan struktur data AIREFER.
+storage.ae menjelaskan penyimpanan utama privat.
+public.ea menjelaskan proyeksi data publik yang diizinkan.
+display.aeea mendeskripsikan fungsi tampilan dan aksi.
+layers.ieje menghubungkan lapisan tampilan dan layanan.
+core.nz menetapkan aturan inti dan batas operasi.
+
+03. MEMULAI
+Buka index.html melalui rute GALERI yang telah dipasang.
+Pastikan style.css dan app.js dapat dimuat tanpa kesalahan.
+Pastikan koneksi sistem induk tidak diblokir kebijakan browser.
+Gunakan navigasi GALERI untuk kembali ke daftar sistem.
+
+04. PENYIMPANAN DAN PRIVASI
+AE adalah sumber utama data privat dan metadata aset.
+EA hanya memuat data yang telah lolos kebijakan publikasi.
+Jangan menyalin token rahasia ke HTML, CSS, JavaScript, atau EA.
+Rahasia layanan harus disimpan dan digunakan di sisi backend.
+Permintaan jaringan menggunakan kredensial sesi sesuai konfigurasi.
+Jangan menganggap perubahan lokal telah tersimpan permanen.
+Gunakan API penyimpanan resmi untuk operasi persistensi.
+
+05. VALIDASI DAN KEAMANAN
+Validasi semua input sebelum mengubah atau mengekspor data.
+Batasi ukuran payload dan panjang teks sesuai skema AIREFER.
+Jangan memproses URL yang tidak dipercaya tanpa pemeriksaan.
+Gunakan HTTPS untuk layanan backend di lingkungan produksi.
+Pastikan autentikasi dan otorisasi diperiksa oleh backend.
+Catat operasi penting melalui audit log server.
+Jangan memublikasikan aset privat tanpa persetujuan pemilik.
+Jangan menampilkan status berhasil jika server belum mengonfirmasi.
+
+06. OPERASI KHUSUS
+Masukkan array aset JSON yang valid ke kolom daftar aset.
+Jalankan Validasi JSON sebelum menerapkan perubahan massal.
+Masukkan nama properti yang aman dan nilai penggantinya.
+Tekan Terapkan ke semua aset untuk membuat hasil lokal.
+Tinjau seluruh hasil sebelum mengirimnya ke penyimpanan induk.
+Event pb:gallery:bulk-edited memberi tahu sistem induk tentang hasil.
+Operasi lokal tidak menimpa berkas server secara otomatis.
+
+07. EVENT INTEGRASI
+pb:gallery:assets dapat mengirim array aset dari sistem induk.
+pb:gallery:bulk-edited membawa hasil suntingan lokal.
+pb:gallery:ai-generated membawa aset hasil layanan AI.
+Event browser bukan pengganti otorisasi backend.
+
+08. PEMECAHAN MASALAH
+Jika halaman kosong, periksa path relatif berkas dan konsol browser.
+Jika gaya tidak muncul, pastikan style.css berhasil dimuat.
+Jika tombol tidak merespons, periksa pemuatan app.js.
+Jika JSON gagal, pastikan format array dan tanda kutip valid.
+Jika ekspor gagal, periksa izin unduhan dan URL media.
+Jika AI tidak tersedia, periksa konfigurasi endpoint AIREFER.
+Jika respons server gagal, periksa status HTTP dan log backend.
+Jangan menonaktifkan validasi untuk menyamarkan kegagalan.
+
+09. KOMPATIBILITAS
+Antarmuka mendukung layar desktop, tablet, dan telepon.
+Kontrol dapat digunakan dengan keyboard.
+Status operasi diumumkan melalui area aria-live.
+Preferensi reduced-motion dihormati oleh stylesheet.
+Data teks ditampilkan melalui textContent untuk mengurangi risiko XSS.
+
+10. PEMELIHARAAN
+Pertahankan seluruh 13 berkas sistem saat memperbarui fitur.
+Perbarui schema.reicdb saat struktur data berubah.
+Perbarui guide.reicg setiap kali perilaku operasi berubah.
+Uji pada salinan data sebelum mengubah penyimpanan produksi.
+Catat perubahan dengan commit yang dapat ditinjau.
+Jangan menghapus kode lama yang masih digunakan sistem induk.
+
+11. KRITERIA SELESAI
+Semua berkas sistem tersedia pada direktori sistem ini.
+Antarmuka dapat dibuka tanpa kesalahan sintaks.
+CSS dan JavaScript dimuat melalui path lokal.
+Operasi lokal menghasilkan keluaran yang dapat diperiksa.
+Operasi backend hanya menyatakan berhasil setelah respons valid.
+Data privat dan publik mengikuti batas AE dan EA.
+
+12. REFERENSI INTERNAL
+AE = penyimpanan utama.
+EA = penyimpanan publik yang telah disetujui.
+AEEA = fungsi dan presentasi.
+IEJE = lapisan penghubung AEEA.
+NZ = inti, batas, dan dukungan sistem.
+AIREFER = skema dan layanan penyimpanan data.
+
+AKHIR PANDUAN
+PLANETBINTANG · INTI PLANETBINTANG
