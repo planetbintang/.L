@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087bc1">
+<title>Galeri — Pusat Sistem PlanetBintang</title>
+<meta name="description" content="Pusat kendali terpadu untuk seluruh sistem, menu, dan berkas di direktori Galeri PlanetBintang.">
+<style>
+:root{color-scheme:light;--blue:#087bc1;--blue2:#e8f4fc;--ink:#173047;--muted:#668096;--line:#dce8f0;--paper:#fff;--bg:#f3f8fc;--shadow:0 12px 32px #16415d12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8fbfe,#edf6fc);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#0b8bd6,#075a9c);color:white;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 7px 18px #087bc133}.brand strong{display:block;font-size:16px}.brand small{color:var(--muted)}
+.navtitle{font-size:10px;font-weight:800;letter-spacing:.13em;color:#8aa0b1;padding:14px 10px 7px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:#496277;display:flex;justify-content:space-between;align-items:center}.nav button:hover,.nav button.active{background:var(--blue2);color:#075f9e}.count{font-size:11px;color:#7790a4}.sidefoot{margin-top:24px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+main{min-width:0;padding:28px clamp(16px,3vw,42px) 60px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}.top h1{margin:4px 0;font-size:clamp(25px,3vw,36px);letter-spacing:-.04em}.sub{color:var(--muted);max-width:760px}.status{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;color:#547087;font-size:12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.stat b{display:block;font-size:25px;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;margin:22px 0 16px}.search{position:relative;flex:1}.search input{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 15px 13px 42px;outline:none}.search input:focus{border-color:#62aee0;box-shadow:0 0 0 3px #087bc11a}.search:before{content:"⌕";position:absolute;left:15px;top:6px;font-size:25px;color:#7c99ad}.select{border:1px solid var(--line);background:#fff;padding:12px;border-radius:12px;color:#476176}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}.sectionhead h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}.menu-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;box-shadow:var(--shadow);transition:.15s;min-width:0}.menu-card:hover{transform:translateY(-2px);border-color:#9ccbe9}.menu-card.active{border-color:var(--blue);box-shadow:0 0 0 2px #087bc11c}.menu-icon{width:34px;height:34px;border-radius:10px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:10px}.menu-card strong{display:block;font-size:14px;overflow-wrap:anywhere}.menu-card small{display:block;color:var(--muted);margin-top:4px}
+.files{display:grid;gap:8px}.file-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}.filetype{width:38px;height:38px;border-radius:10px;background:#f0f5f8;display:grid;place-items:center;font-size:10px;font-weight:800;color:#537087;flex:none}.filemeta{min-width:0;flex:1}.filemeta strong{display:block;font-size:13px;overflow-wrap:anywhere}.filemeta small{color:var(--muted);font-size:11px}.openbtn,.primary{border:0;background:var(--blue);color:white;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:700}.openbtn:hover,.primary:hover{background:#0668a7}.secondary{border:1px solid var(--line);background:#fff;color:#496277;padding:8px 12px;border-radius:9px;font-size:12px}
+.viewer{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}.viewer-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-head strong{font-size:13px;overflow-wrap:anywhere}.viewer-actions{display:flex;gap:7px}.viewer-body{padding:15px;max-height:620px;overflow:auto}.viewer pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fb;padding:15px;border-radius:10px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#20384b}.viewer iframe{width:100%;height:560px;border:0;background:#fff}.viewer img{max-width:100%;height:auto;display:block;margin:auto;border-radius:10px}.empty{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbdce8;border-radius:14px}.notice{padding:12px 14px;background:#f0f8fd;border:1px solid #d4eaf8;border-radius:11px;color:#416b86;font-size:12px;margin-top:14px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:#7b91a2;font-size:11px}
+@media(max-width:850px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}.brand{padding-bottom:8px}.navtitle,.sidefoot{display:none}.nav{display:flex;overflow:auto;padding-bottom:4px}.nav button{white-space:nowrap}.top{display:block}.status{display:inline-block;margin-top:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:20px 13px 40px}.toolbar{flex-direction:column;align-items:stretch}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-card{padding:12px}.file-row{align-items:flex-start}.openbtn{padding:8px}.viewer-head{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">G</div><div><strong>GALERI</strong><small>Pusat Sistem PlanetBintang</small></div></div>
+ <div class="navtitle">Navigasi utama</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="all">▦ Semua Menu <span class="count" id="nav-all">—</span></button>
+  <button data-view="images">▧ Gambar</button>
+  <button data-view="web">◫ Antarmuka Web</button>
+  <button data-view="code">⌘ Kode & Mesin</button>
+  <button data-view="data">▤ Data & Konfigurasi</button>
+ </nav>
+ <div class="navtitle">Pengelolaan</div>
+ <nav class="nav">
+  <button id="refresh">↻ Muat Ulang Indeks</button>
+  <button id="showall">☷ Daftar Seluruh Berkas</button>
+ </nav>
+ <div class="sidefoot">Indeks dibaca langsung dari pohon berkas GitHub pada cabang <b>io</b>. Isi berkas dimuat saat dibuka.</div>
+</aside>
+<main>
+ <header class="top">
+  <div><div class="eyebrow">PlanetBintang · Galeri Terpadu</div><h1>Ruang Kendali Galeri</h1><div class="sub">Satu tempat untuk menjelajahi seluruh menu, sistem, antarmuka, mesin, dan berkas yang tersimpan di dalam direktori <b>galeri/</b>.</div></div>
+  <div class="status" id="status">Menghubungkan indeks…</div>
+ </header>
+ <section class="stats">
+  <div class="stat"><b id="stat-files">—</b><span>Total berkas terindeks</span></div>
+  <div class="stat"><b id="stat-menus">—</b><span>Menu sistem terdeteksi</span></div>
+  <div class="stat"><b id="stat-types">—</b><span>Jenis ekstensi</span></div>
+  <div class="stat"><b id="stat-images">—</b><span>Aset gambar</span></div>
+ </section>
+ <div class="toolbar">
+  <div class="search"><input id="search" type="search" placeholder="Cari menu, nama berkas, atau ekstensi…"></div>
+  <select class="select" id="sort"><option value="name">Urutkan: Nama</option><option value="count">Jumlah berkas terbanyak</option></select>
+ </div>
+ <div class="sectionhead"><h2 id="heading">Semua Menu Galeri</h2><span class="hint" id="result-count">Memuat…</span></div>
+ <section class="grid" id="menus"></section>
+ <div class="sectionhead" id="files-heading" hidden><h2 id="selected-title">Berkas Menu</h2><span class="hint" id="selected-count"></span></div>
+ <section class="files" id="files" hidden></section>
+ <div class="viewer" id="viewer" hidden>
+  <div class="viewer-head"><strong id="viewer-title">Pratinjau Berkas</strong><div class="viewer-actions"><button class="secondary" id="copy">Salin Isi</button><button class="secondary" id="close">Tutup</button></div></div>
+  <div class="viewer-body" id="viewer-body"></div>
+ </div>
+ <div class="notice">Catatan: berkas asli tetap berada di folder masing-masing. Galeri ini menjadi lapisan navigasi dan pratinjau; berkas kode tidak dieksekusi otomatis agar skrip dari setiap sistem tidak berjalan tanpa pemeriksaan.</div>
+ <footer>PlanetBintang · Galeri Terpadu · Sumber: repositori planetbintang/.L · Cabang io</footer>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+const OWNER="planetbintang",REPO=".L",BRANCH="io";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const PAGE="https://planetbintang.github.io/.L/galeri/";
+const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/galeri/";
+const PREFIXES=("aksespengarsipan aksespengaturan aksespengelola aksespengguna aksespenghubung aksespengindeks aksespengiriman aksespengolah aksespengurut aksespemantauan aksespemeriksa aksespemetaan aksespemindai aksespemrosesan aksespemuatan aksespemulih aksespencarian aksespencatat aksespenerbit aksespenerimaan aksespengaman aksespenampil aksespenayangan aksespenulis aksespenyaring aksespenyuntingan aksespenyusun aksesperamban aksesperangkat aksesperizinan aksesunggahan aksesunduhan aksesantarmuka akseskeamanan aksesidentitas aksessumber aksesdigital aksesdokumen akseshalaman aksesjaringan aksesjelajah aksesjendela akseskanvas akseslayanan aksesmedia aksesmesin aksesperaga aksesperekam aksespratinjau aksespublikasi aksesriwayat aksesruang aksessistem aksessuara aksestautan aksestujuan aksesaksara aksesalamat aksesalbum aksesarsip aksesberkas aksesbingkai aksescadangan aksesfoto aksesgerak aksesikon aksesilustrasi aksesjalur akseskoleksi akseslatar aksespiksel aksesproses aksesvideo aksesvisual akseswahana akseswarna bingkaipengarsipan bingkaipengaturan bingkaipengelola bingkaipengguna bingkaipenghubung bingkaipengindeks bingkaipengiriman bingkaipengolah bingkaipengurut bingkaipemantauan bingkaipemeriksa bingkaipemetaan bingkaipemindai bingkaipemrosesan bingkaipemuatan bingkaipemulih bingkaipencarian bingkaipencatat bingkaipenerbit bingkaipenerimaan bingkaipengaman bingkaipenampil bingkaipenayangan bingkaipenulis bingkaipenyaring bingkaipenyuntingan bingkaipenyusun bingkaiperamban bingkaiperangkat bingkaiperizinan bingkaiantarmuka bingkaikeamanan bingkaiidentitas bingkaisumber bingkaidigital bingkaidokumen bingkaihalaman bingkaijaringan bingkaijelajah bingkaijendela bingkaikanvas bingkailayanan bingkaimedia bingkaimesin bingkaiperaga bingkaiperekam bingkaipratinjau bingkaipublikasi bingkairiwayat bingkairuang bingkaisistem bingkaisuara bingkaitautan bingkaitujuan bingkaiaksara bingkaialamat bingkaialbum bingkaiarsip bingkaiberkas bingkaicadangan bingkaifoto bingkaigerak bingkaiikon bingkailustrasi bingkaijalur bingkaikoleksi bingkailatar bingkaipiksel bingkaiproses bingkaivideo bingkaivisual bingkaiwahana bingkaiwarna cadangaksara cadangakses cadangalamat cadangalbum cadangarsip cadangberkas cadangbingkai cadangdigital cadangdokumen cadangfoto cadanggerak cadanghalaman cadangikon cadangilustrasi cadangjalur cadangjaringan cadangkanvas cadangkoleksi cadanglatar cadangmedia cadangmesin cadangpemantauan cadangpembaca cadangpemeriksa cadangpemetaan cadangpemindai cadangpemrosesan cadangpemuatan cadangpemulih cadangpenampil cadangpencarian cadangpencatat cadangpenerbit cadangpengaman cadangpengarsipan cadangpengaturan cadangpengelola cadangpengguna cadangpenghubung cadangpengindeks cadangpengiriman cadangpengolah cadangpengurut cadangpenulis cadangpenyaring cadangpenyuntingan cadangpenyusun cadangperaga cadangperamban cadangperangkat cadangperekam cadangpiksel cadangpratinjau cadangproses cadangpublikasi cadangpustaka cadangriwayat cadangruang cadangsistem cadangsuara cadangsumber cadangtautan cadangtujuan cadangunduhan cadangunggahan cadangvektor cadangvideo cadangvisual cadangwahana cadangwarna alamat album aman arsip akses antarmuka bahan bahasa basis berkas bingkai cadang catat data desain digital dokumen foto gerak halaman identitas ikon ilustrasi jalur jaringan jelajah jendela kanvas keamanan kendali koleksi latar layanan media mesin pemantauan pembaca pemeriksa pemetaan pemindai pemrosesan pemuatan pemulih penampil penayangan pencarian pencatat penerbit penerimaan pengaman pengarsipan pengaturan pengelola pengguna penghubung pengindeks pengiriman pengolah pengurut penulis penyaring penyuntingan penyusun peraga peramban perangkat perekam perizinan piksel pratinjau proses publikasi pustaka riwayat ruang sistem suara sumber tautan tujuan unduhan unggahan vektor video visual wahana warna").split(/\s+/).sort((a,b)=>b.length-a.length);
+const $=id=>document.getElementById(id);
+let allFiles=[],groups=new Map(),currentGroup=null,currentFile=null,currentText="",view="all";
+const extOf=n=>{const i=n.lastIndexOf(".");return i<0?"(tanpa ekstensi)":n.slice(i+1).toLowerCase()};
+const pretty=s=>s.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+function featureOf(name){
+ let stem=name.replace(/\.[^.]+$/,"").replace(/(indonesia|nusantara)$/i,"");
+ const p=PREFIXES.find(x=>stem.toLowerCase().startsWith(x)&&stem.length>x.length);
+ let feature=p?stem.slice(p.length):stem;
+ if(!feature)feature=p||stem;
+ return feature.toLowerCase();
+}
+function labelOf(s){return pretty(s)||"Sistem Lainnya"}
+function typeBucket(ext){
+ if(["png","jpg","jpeg","svg","webp","gif"].includes(ext))return "images";
+ if(["html","css","reicss","js","reicjs","ts","tsx","webmanifest"].includes(ext))return "web";
+ if(["ae","ea","aeea","ieje","nz","reic","reicg","reicdb","aireber"].includes(ext))return "code";
+ return "data";
+}
+function bytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(1)+" MB"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function buildGroups(){
+ groups=new Map();
+ for(const f of allFiles){const key=featureOf(f.name);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)}
+ for(const a of groups.values())a.sort((x,y)=>x.name.localeCompare(y.name));
+ $("stat-files").textContent=allFiles.length.toLocaleString("id-ID");
+ $("stat-menus").textContent=groups.size.toLocaleString("id-ID");
+ $("stat-types").textContent=new Set(allFiles.map(f=>extOf(f.name))).size;
+ $("stat-images").textContent=allFiles.filter(f=>typeBucket(extOf(f.name))==="images").length.toLocaleString("id-ID");
+ $("nav-all").textContent=groups.size.toLocaleString("id-ID");
+ $("status").textContent=allFiles.length.toLocaleString("id-ID")+" berkas · indeks siap";
+ render();
+}
+async function loadTree(){
+ $("status").textContent="Memuat struktur GitHub…";
+ const root=await fetch(API+"/git/trees/"+BRANCH);
+ if(!root.ok)throw new Error("Tidak dapat membaca pohon repositori ("+root.status+")");
+ const rootData=await root.json(),folder=rootData.tree.find(x=>x.path==="galeri"&&x.type==="tree");
+ if(!folder)throw new Error("Folder galeri/ tidak ditemukan pada cabang "+BRANCH);
+ const tree=await fetch(API+"/git/trees/"+folder.sha+"?recursive=1");
+ if(!tree.ok)throw new Error("Tidak dapat membaca indeks galeri ("+tree.status+")");
+ const data=await tree.json();
+ if(data.truncated)throw new Error("Indeks GitHub terpotong; pemuatan dihentikan agar data tidak salah.");
+ allFiles=data.tree.filter(x=>x.type==="blob").map(x=>({name:x.path,path:x.path,size:x.size||0,sha:x.sha}));
+ buildGroups();
+}
+function activeFiles(){
+ const q=$("search").value.trim().toLowerCase();
+ let list=allFiles;
+ if(view!=="all")list=list.filter(f=>typeBucket(extOf(f.name))===view);
+ if(q)list=list.filter(f=>f.name.toLowerCase().includes(q)||labelOf(featureOf(f.name)).toLowerCase().includes(q));
+ return list;
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),list=activeFiles();
+ $("menus").innerHTML="";$("files").hidden=true;$("files-heading").hidden=true;
+ $("heading").textContent=view==="all"?"Semua Menu Galeri":({images:"Aset Gambar",web:"Antarmuka Web",code:"Kode & Mesin",data:"Data & Konfigurasi"}[view]);
+ const menuMap=new Map();
+ for(const f of list){const k=featureOf(f.name);if(!menuMap.has(k))menuMap.set(k,[]);menuMap.get(k).push(f)}
+ const sorted=[...menuMap.entries()].sort((a,b)=>$("sort").value==="count"?b[1].length-a[1].length:labelOf(a[0]).localeCompare(labelOf(b[0])));
+ $("result-count").textContent=sorted.length+" menu · "+list.length.toLocaleString("id-ID")+" berkas";
+ if(!sorted.length){$("menus").innerHTML='<div class="empty">Tidak ada menu atau berkas yang cocok.</div>';return}
+ for(const [key,files] of sorted){
+  const b=document.createElement("button");b.className="menu-card"+(currentGroup===key?" active":"");
+  const extCounts=new Set(files.map(f=>extOf(f.name))).size;
+  b.innerHTML='<span class="menu-icon">✦</span><strong>'+esc(labelOf(key))+'</strong><small>'+files.length+' berkas · '+extCounts+' jenis</small>';
+  b.addEventListener("click",()=>selectGroup(key,files));$("menus").appendChild(b);
+ }
+ if(currentGroup&&menuMap.has(currentGroup))selectGroup(currentGroup,menuMap.get(currentGroup),true);
+}
+function selectGroup(key,files,quiet){
+ currentGroup=key;$("files-heading").hidden=false;$("files").hidden=false;$("selected-title").textContent=labelOf(key);$("selected-count").textContent=files.length+" berkas";
+ $("files").innerHTML="";
+ for(const f of files){
+  const ext=extOf(f.name),row=document.createElement("div");row.className="file-row";
+  row.innerHTML='<div class="filetype">'+esc(ext.slice(0,5).toUpperCase())+'</div><div class="filemeta"><strong>'+esc(f.name)+'</strong><small>'+esc(ext)+' · '+bytes(f.size)+'</small></div><button class="openbtn">Buka</button>';
+  row.querySelector("button").addEventListener("click",()=>openFile(f));$("files").appendChild(row);
+ }
+ if(!quiet){$("viewer").hidden=true;$("files-heading").scrollIntoView({behavior:"smooth",block:"start"})}
+ document.querySelectorAll(".menu-card").forEach(b=>b.classList.toggle("active",b.querySelector("strong")?.textContent===labelOf(key)));
+}
+async function openFile(f){
+ currentFile=f;currentText="";$("viewer").hidden=false;$("viewer-title").textContent=f.name;$("viewer-body").innerHTML='<div class="empty">Memuat berkas…</div>';$("copy").disabled=true;
+ $("viewer").scrollIntoView({behavior:"smooth",block:"start"});
+ const ext=extOf(f.name),url=RAW+encodeURIComponent(f.name);
+ if(["png","jpg","jpeg","svg","webp","gif"].includes(ext)){
+  $("viewer-body").innerHTML='<img src="'+esc(PAGE+encodeURIComponent(f.name))+'" alt="'+esc(f.name)+'">';
+  return;
+ }
+ if(ext==="html"){
+  $("viewer-body").innerHTML='<iframe sandbox="allow-forms allow-scripts allow-same-origin" title="'+esc(f.name)+'" src="'+esc(PAGE+encodeURIComponent(f.name))+'"></iframe>';
+  return;
+ }
+ try{
+  const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);
+  currentText=await r.text();$("copy").disabled=false;
+  const pre=document.createElement("pre");pre.textContent=currentText;$("viewer-body").replaceChildren(pre);
+ }catch(e){$("viewer-body").innerHTML='<div class="empty">Berkas tidak dapat dimuat dari sumber mentah. <a href="'+esc("https://github.com/"+OWNER+"/"+REPO+"/blob/"+BRANCH+"/galeri/"+f.name)+'" target="_blank" rel="noopener">Buka di GitHub</a></div>'}
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;view=b.dataset.view;currentGroup=null;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("search").addEventListener("input",()=>{currentGroup=null;render()});
+$("sort").addEventListener("change",render);
+$("refresh").addEventListener("click",()=>{loadTree().catch(showError)});
+$("showall").addEventListener("click",()=>{view="all";$("search").value="";currentGroup=null;render();$("menus").scrollIntoView({behavior:"smooth"})});
+$("close").addEventListener("click",()=>{$("viewer").hidden=true});
+$("copy").addEventListener("click",async()=>{if(!currentText)return;try{await navigator.clipboard.writeText(currentText);$("copy").textContent="Tersalin";setTimeout(()=>$("copy").textContent="Salin Isi",1400)}catch(e){$("copy").textContent="Gagal menyalin"}});
+function showError(e){$("status").textContent="Indeks gagal dimuat";$("menus").innerHTML='<div class="empty">'+esc(e.message||String(e))+'<br><button class="primary" id="retry" style="margin-top:12px">Coba Lagi</button></div>';$("retry")?.addEventListener("click",()=>loadTree().catch(showError))}
+loadTree().catch(showError);
+})();
+</script>
+</body>
+</html>
