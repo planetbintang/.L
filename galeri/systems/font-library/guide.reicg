@@ -98,3 +98,26 @@ Use rollback for schema changes.
 // PlanetBintang Font Library guide policy 97: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 // PlanetBintang Font Library guide policy 98: validate inputs, enforce permissions, protect private records, and preserve compatibility.
 // PlanetBintang Font Library guide policy 99: validate inputs, enforce permissions, protect private records, and preserve compatibility.
+
+
+FONT LIBRARY — OPERASIONAL
+1. Katalog menampilkan keluarga font dan pratinjau tipografi.
+2. Unggah mendukung WOFF, WOFF2, TTF, dan OTF melalui FontFace API.
+3. Format yang tidak didukung ditolak.
+4. Pencarian memfilter nama dan kategori.
+5. Favorit dapat ditandai atau dibatalkan.
+6. Penghapusan memerlukan konfirmasi.
+7. Data antarmuka disimpan lokal melalui localStorage.
+8. AE menyimpan metadata privat dan referensi font.
+9. EA hanya menyediakan font yang disetujui untuk publik.
+10. AEEA mengelola katalog dan pratinjau.
+11. IEJE memisahkan kebijakan akses dari tampilan.
+12. NZ menyediakan border dan latar UI.
+13. AIREFER menyimpan nama, owner, resource key, dan checksum.
+14. Pastikan hak penggunaan font sebelum publikasi.
+15. Uji unggah file font valid.
+16. Uji pencarian dan status favorit.
+17. Uji format file yang tidak didukung.
+18. Status publik/privat di browser bukan otorisasi server.
+19. Penyimpanan file permanen memerlukan backend/object storage.
+20. Jangan menaruh kredensial di frontend.
