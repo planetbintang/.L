@@ -1,0 +1,105 @@
+PANDUAN SISTEM GALERI 91 — AI IMAGE GENERATOR
+PLANETBINTANG · GALERI · AIREFER
+
+01 TUJUAN
+Membuat gambar melalui layanan AI backend yang dikonfigurasi.
+Halaman ini tidak membuat gambar palsu secara lokal.
+Permintaan hanya dikirim jika endpoint AIREFER tersedia.
+
+02 TIGA BELAS BERKAS
+index.html adalah antarmuka utama.
+style.css mengatur tampilan.
+app.js menangani interaksi dan permintaan backend.
+system.reic berisi identitas sistem.
+style.reicss berisi token tampilan REIC.
+runtime.reicjs adalah adaptor runtime.
+guide.reicg adalah panduan operasional.
+schema.reicdb adalah skema AIREFER.
+storage.ae adalah penyimpanan privat utama.
+public.ea adalah proyeksi publik.
+display.aeea mendeskripsikan tampilan.
+layers.ieje mendeskripsikan lapisan.
+core.nz menetapkan aturan inti.
+
+03 MEMULAI
+Buka halaman dari daftar sistem GALERI.
+Masukkan prompt gambar yang jelas dan terukur.
+Jelaskan subjek, gaya, komposisi, warna, dan pencahayaan.
+Pilih ukuran keluaran yang disediakan antarmuka.
+Tekan Kirim permintaan ke AI.
+Tunggu respons backend dan periksa hasil yang dikembalikan.
+
+04 BACKEND AIREFER
+Konfigurasi PB_AIREFER_API harus disediakan sistem induk.
+Backend menyediakan rute POST /api/v1/ai/gallery/generate.
+Permintaan menggunakan kredensial sesi.
+Jangan menaruh API key rahasia pada browser.
+Backend wajib memvalidasi identitas pengguna.
+Backend wajib memeriksa kuota dan batas penggunaan.
+Backend wajib menerapkan moderasi prompt dan hasil.
+Backend wajib mengembalikan objek asset atau array assets.
+Setiap hasil harus memiliki URL atau alamat sumber yang valid.
+
+05 PENYIMPANAN
+AE menyimpan aset utama secara privat.
+EA hanya memuat hasil yang telah disetujui untuk publik.
+AEEA mengatur fungsi tampilan.
+IEJE menghubungkan komponen tampilan dengan layanan.
+NZ menetapkan aturan inti dan batas sistem.
+AIREFER mengelola skema serta metadata hasil.
+
+06 PRIVASI
+Jangan masukkan data rahasia ke prompt.
+Jangan mengunggah data pihak lain tanpa hak.
+Jangan menganggap hasil otomatis menjadi publik.
+Periksa lisensi dan ketentuan penggunaan hasil.
+Publikasi memerlukan persetujuan pemilik.
+
+07 PENANGANAN KESALAHAN
+Jika endpoint kosong, hubungi administrator sistem.
+Jika server mengembalikan error, periksa status HTTP.
+Jika hasil kosong, backend belum mengembalikan aset valid.
+Jika gambar gagal dimuat, periksa URL dan izin akses.
+Jangan mengubah status gagal menjadi berhasil.
+
+08 KEAMANAN
+Gunakan HTTPS untuk produksi.
+Rahasia hanya disimpan di sisi server.
+Batasi ukuran prompt dan ukuran hasil.
+Catat permintaan penting pada audit backend.
+Pastikan autentikasi dan otorisasi aktif.
+
+09 INTEGRASI GALERI
+Event pb:gallery:ai-generated memberi tahu sistem induk.
+Simpan hasil melalui alur penyimpanan resmi.
+Jangan menulis langsung ke EA tanpa persetujuan.
+
+10 PEMELIHARAAN
+Pertahankan 13 berkas sistem.
+Perbarui schema.reicdb jika kontrak API berubah.
+Uji pada lingkungan staging sebelum produksi.
+Periksa aksesibilitas dan tampilan perangkat seluler.
+Catat setiap perubahan melalui commit.
+
+11 KRITERIA SELESAI
+Prompt dapat dikirim jika backend dikonfigurasi.
+Status berhasil hanya tampil setelah respons valid.
+Hasil yang diterima dapat dibuka dan diperiksa.
+Data mengikuti aturan AE dan EA.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+Operator wajib memeriksa izin, kuota, dan kualitas hasil.
+AKHIR PANDUAN
