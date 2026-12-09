@@ -1,0 +1,9 @@
+(()=>{'use strict';
+const id='PB-GALERI-113';
+const schema='AIREFER.GALERI.v1';
+const health=()=>({id,schema,storage:typeof localStorage!=='undefined',checkedAt:new Date().toISOString()});
+const emit=(name,detail={})=>window.dispatchEvent(new CustomEvent('pb:galeri:'+name,{detail:{id,schema,...detail}}));
+window.PBGaleriRuntime=window.PBGaleriRuntime||{};
+window.PBGaleriRuntime[id]={health,emit};
+emit('runtime-ready',health());
+})();

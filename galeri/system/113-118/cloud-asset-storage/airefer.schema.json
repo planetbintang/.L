@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "113 Cloud Asset Storage AIREFER",
+  "type": "object",
+  "required": [
+    "schema",
+    "system",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AIREFER.GALERI.v1"
+    },
+    "system": {
+      "const": "PB-GALERI-113"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nama"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nama": {
+            "type": "string"
+          },
+          "jenis": {
+            "type": "string"
+          },
+          "ukuran": {
+            "type": "string"
+          },
+          "lokasi": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "aktif",
+              "selesai",
+              "gagal"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

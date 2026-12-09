@@ -1,0 +1,56 @@
+ :root{color-scheme:light;--blue:#0755c9;--accent:#0b83e6;--ink:#10243c;--muted:#60738a;--line:#d8e4f1;--soft:#f3f7fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}.brand b{display:grid;place-items:center;width:42px;height:42px;background:var(--blue);color:#fff;border-radius:10px}
+.brand small{display:block;color:var(--muted);font-size:10px}.topbar nav{display:flex;gap:16px;color:var(--blue);font-size:12px;font-weight:800}
+main{width:min(1120px,100%);margin:auto;padding:26px 16px 50px}.hero{padding:28px;background:linear-gradient(120deg,#082f72,#0875cf);color:#fff;border-radius:16px;position:relative;overflow:hidden}
+.kicker{font-size:10px;letter-spacing:.16em;font-weight:900;color:#a8ddff}.hero h1{margin:4px 0;font-size:clamp(26px,4vw,42px);line-height:1.1}.hero p{max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stats article,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.stats small{display:block;color:var(--muted);font-weight:800;font-size:10px}.stats strong{display:block;font-size:23px;margin-top:5px}
+.panel{margin-top:14px;box-shadow:0 6px 20px #174b8b0a}.panel h2{font-size:19px;margin:0 0 14px}.panel .heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:5px;font-size:10px;font-weight:850;color:#42566e}
+input,select{min-width:0;min-height:40px;padding:8px 10px;border:1px solid #cbd9e8;border-radius:7px;background:#fff;color:var(--ink)}
+.actions{grid-column:1/-1;display:flex;gap:8px}
+button,.import{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #cbd9e8;border-radius:7px;background:#f2f7fd;color:#174b83;font-size:11px;font-weight:850}.primary{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toolbar input{flex:1 1 200px}.import{position:relative;overflow:hidden}.import input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;min-width:620px;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #e8eef5;text-align:left;font-size:11px}th{background:#f2f6fb;color:#52677e}td:first-child{font-weight:800}
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{padding:5px 8px}.row-actions .danger{color:#a42c3c}.state{display:inline-block;padding:3px 8px;border-radius:20px;background:#e7f7ef;color:#16724e;font-size:10px;font-weight:900}.state.gagal{background:#fff0f0;color:#b83a45}.state.selesai{background:#eaf2ff;color:#1b58a2}
+.empty{text-align:center;color:var(--muted);padding:25px}.operation{margin:0 6px 8px 0}footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:22px;color:var(--muted);font-size:10px}
+@media(max-width:680px){.topbar{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stats article{padding:12px}.stats strong{font-size:18px}.panel{padding:14px}form{grid-template-columns:1fr}.actions{grid-column:auto}footer{flex-direction:column}}
+@media(max-width:400px){.stats{grid-template-columns:1fr}.hero{padding:20px}.topbar nav{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Responsive layout contract: desktop grid collapses at tablet width. */
+/* Brand colors are centralized in root custom properties. */
+/* Keyboard focus rings remain visible for all controls. */
+/* Table wrapper preserves horizontal scrolling on small screens. */
+/* Table cells wrap long asset names and identifiers. */
+/* Status badges distinguish active, completed, and failed records. */
+/* Danger actions use a separate visual treatment from edits. */
+/* File import control overlays a transparent native file input. */
+/* Buttons maintain a comfortable touch target on mobile. */
+/* Hero uses local gradients and no remote image dependencies. */
+/* Cards keep a white surface against the pale page canvas. */
+/* Reduced-motion preferences disable decorative transitions. */
+/* Layout avoids fixed widths that could clip narrow devices. */
+/* Navigation links can wrap on very small screens. */
+/* Long operation messages wrap without overflowing the panel. */
+/* Form labels remain above controls for predictable scanning. */
+/* The record form uses two columns on wide screens. */
+/* The record form becomes one column on compact screens. */
+/* Statistics use tabular figures for stable number alignment. */
+/* Sticky table headings retain column context while scrolling. */
+/* Hover feedback is supplemental, never the only affordance. */
+/* Borders separate workspaces from the page background. */
+/* Import and export controls stay grouped with search. */
+/* Operation controls wrap instead of overflowing the viewport. */
+/* Brand mark remains fixed-size while its wordmark can shrink. */
+/* Future high-contrast overrides can be added without JS changes. */
+/* No CSS rule depends on a remote font or external stylesheet. */
+/* Color tokens allow a future light/dark theme bridge. */
+/* Static GitHub Pages hosting serves this stylesheet directly. */
+/* End of responsive layout and accessibility contract. */

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "116 Asset Synchronization AIREFER",
+  "type": "object",
+  "required": [
+    "schema",
+    "system",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AIREFER.GALERI.v1"
+    },
+    "system": {
+      "const": "PB-GALERI-116"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "aset"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "aset": {
+            "type": "string"
+          },
+          "sumber": {
+            "type": "string"
+          },
+          "tujuan": {
+            "type": "string"
+          },
+          "waktu": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "aktif",
+              "selesai",
+              "gagal"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

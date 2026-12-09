@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "117 Storage Analytics AIREFER",
+  "type": "object",
+  "required": [
+    "schema",
+    "system",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AIREFER.GALERI.v1"
+    },
+    "system": {
+      "const": "PB-GALERI-117"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "periode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "periode": {
+            "type": "string"
+          },
+          "total_aset": {
+            "type": "string"
+          },
+          "total_byte": {
+            "type": "string"
+          },
+          "jenis_terbesar": {
+            "type": "string"
+          },
+          "waktu": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "aktif",
+              "selesai",
+              "gagal"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
