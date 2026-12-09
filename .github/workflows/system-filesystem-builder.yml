@@ -1,56 +1,77 @@
-name: PlanetBintang Filesystem Builder
+name: PlanetBintang Filesystem Builder — Large Repository Inventory
 
 on:
   schedule:
-    - cron: '0,20,40 * * * *'
+    - cron: '17 */6 * * *'
   push:
     branches: [io]
+    paths:
+      - 'scripts/repository-inventory.mjs'
+      - '.github/workflows/system-filesystem-builder.yml'
+      - 'data/**'
+      - 'automation/registry/**'
   workflow_dispatch:
-  repository_dispatch:
-    types: [planetbintang-system-maintenance]
+    inputs:
+      expected_file_count:
+        description: 'Target tracked-file count (default 1800000)'
+        required: false
+        default: '1800000'
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: planetbintang-system-maintenance-io
+  group: planetbintang-repository-inventory-io
   cancel-in-progress: false
 
 jobs:
-  maintain:
+  inventory:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
-      - name: Checkout branch io
+      - name: Checkout exact io commit
         uses: actions/checkout@v4
         with:
           ref: io
           fetch-depth: 0
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Run Filesystem Builder
+          node-version: '22'
+      - name: Validate inventory script
+        run: node --check scripts/repository-inventory.mjs
+      - name: Stream tracked Git paths and build inventory
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: io
-        run: node scripts/system-maintenance.mjs filesystem-builder
-
-      - name: Commit generated report and catalog
+          GITHUB_SHA: ${{ github.sha }}
+          PB_EXPECTED_FILE_COUNT: ${{ inputs.expected_file_count || '1800000' }}
+        run: node scripts/repository-inventory.mjs
+      - name: Publish inventory summary
+        if: always()
+        run: |
+          if [ -s automation/reports/maintenance/filesystem-builder.json ]; then
+            node -e "const r=require('./automation/reports/maintenance/filesystem-builder.json'); console.log('Tracked files:',r.totalTrackedFiles); console.log('Target:',r.targetTrackedFiles); console.log('Target status:',r.targetStatus); console.log('Path SHA-256:',r.pathListSha256)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload inventory evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetbintang-repository-inventory-${{ github.sha }}
+          path: |
+            automation/reports/maintenance/filesystem-builder.json
+            automation/catalogs/filesystem-index.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit summary index without touching source files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add automation/reports/maintenance/filesystem-builder.json
-          git add automation/catalogs/filesystem-index.json
-          
-          
+          git add automation/reports/maintenance/filesystem-builder.json automation/catalogs/filesystem-index.json
           if git diff --cached --quiet; then
-            echo "Tidak ada perubahan pada laporan/katalog."
+            echo "Inventory summary unchanged."
             exit 0
           fi
-          git commit -m "automation: refresh filesystem-builder report"
-          git pull --rebase origin io
+          git commit -m "automation: refresh large repository inventory"
           git push origin HEAD:io

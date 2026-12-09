@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "registryId": "planetbintang.dotL.workflow-control-plane",
+  "title": "PlanetBintang .L — 100 Workflow Control Registry",
+  "repository": "planetbintang/.L",
+  "branch": "io",
+  "targetWorkflowCount": 100,
+  "generatedAt": "2026-12-09",
+  "policy": {
+    "sourceOfTruth": "This registry describes the 100 active GitHub Actions workflows under .github/workflows on branch io.",
+    "changeSafety": "Automatic repairs are controlled: scan and propose first; only allowlisted, reversible, tested changes may be applied automatically. Destructive, security-sensitive, deployment, credential, and broad refactor changes require human approval.",
+    "preserveSource": "Never delete or overwrite existing application source as part of inventory or repair scanning. Keep original workflow files in automation/legacy-workflows when they are retired from Actions discovery.",
+    "largeRepository": "Use streaming Git tree enumeration and metadata-only indexes. Do not load all file contents into memory. The 1,800,000 count is a target, not an assertion that the repository already contains that many tracked files.",
+    "staticHosting": "GitHub Pages is static hosting; repository inventory and workflow reports are not evidence of a running server backend."
+  },
+  "sources": {
+    "featureCatalog": "data/git-feature-catalog.json",
+    "moduleRegistry": "data/system-registry.json",
+    "inventoryScript": "scripts/repository-inventory.mjs",
+    "inventoryReport": "automation/reports/maintenance/filesystem-builder.json",
+    "inventoryIndex": "automation/catalogs/filesystem-index.json",
+    "auditLog": "automation/records/changes.jsonl"
+  },
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "ai-runtime.yml",
+      "path": ".github/workflows/ai-runtime.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-002",
+      "name": "analytics-validation.yml",
+      "path": ".github/workflows/analytics-validation.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-003",
+      "name": "apply-rile-global-theme.yml",
+      "path": ".github/workflows/apply-rile-global-theme.yml",
+      "group": "rile",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-004",
+      "name": "automatic-failed-workflow-recovery.yml",
+      "path": ".github/workflows/automatic-failed-workflow-recovery.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-005",
+      "name": "automation-backend.yml",
+      "path": ".github/workflows/automation-backend.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-006",
+      "name": "automation-integrity.yml",
+      "path": ".github/workflows/automation-integrity.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-007",
+      "name": "bangun-leksikon.yml",
+      "path": ".github/workflows/bangun-leksikon.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-008",
+      "name": "bintang-news-ingestion.yml",
+      "path": ".github/workflows/bintang-news-ingestion.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-009",
+      "name": "browser-container.yml",
+      "path": ".github/workflows/browser-container.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-010",
+      "name": "build-vendordomain-infrastructure.yml",
+      "path": ".github/workflows/build-vendordomain-infrastructure.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-011",
+      "name": "build-vendordomain-user-access.yml",
+      "path": ".github/workflows/build-vendordomain-user-access.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-012",
+      "name": "central-workflow-dispatcher.yml",
+      "path": ".github/workflows/central-workflow-dispatcher.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-013",
+      "name": "cip-integrity.yml",
+      "path": ".github/workflows/cip-integrity.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-014",
+      "name": "colon-automation-guard.yml",
+      "path": ".github/workflows/colon-automation-guard.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-015",
+      "name": "complete-galeri.yml",
+      "path": ".github/workflows/complete-galeri.yml",
+      "group": "galeri",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-016",
+      "name": "create-500-repositories.yml",
+      "path": ".github/workflows/create-500-repositories.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-017",
+      "name": "create-planetbintang-repositories.yml",
+      "path": ".github/workflows/create-planetbintang-repositories.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-018",
+      "name": "deploy-pages.yml",
+      "path": ".github/workflows/deploy-pages.yml",
+      "group": "release",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-019",
+      "name": "domain-dns-check.yml",
+      "path": ".github/workflows/domain-dns-check.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-020",
+      "name": "domain-health-check.yml",
+      "path": ".github/workflows/domain-health-check.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-021",
+      "name": "extra-accessibility-audit.yml",
+      "path": ".github/workflows/extra-accessibility-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-022",
+      "name": "extra-asset-audit.yml",
+      "path": ".github/workflows/extra-asset-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-023",
+      "name": "extra-css-audit.yml",
+      "path": ".github/workflows/extra-css-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-024",
+      "name": "extra-dependency-audit.yml",
+      "path": ".github/workflows/extra-dependency-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-025",
+      "name": "extra-documentation-audit.yml",
+      "path": ".github/workflows/extra-documentation-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-026",
+      "name": "extra-html-audit.yml",
+      "path": ".github/workflows/extra-html-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-027",
+      "name": "extra-json-audit.yml",
+      "path": ".github/workflows/extra-json-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-028",
+      "name": "extra-license-audit.yml",
+      "path": ".github/workflows/extra-license-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-029",
+      "name": "extra-markdown-link-audit.yml",
+      "path": ".github/workflows/extra-markdown-link-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-030",
+      "name": "extra-performance-audit.yml",
+      "path": ".github/workflows/extra-performance-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-031",
+      "name": "extra-release-readiness.yml",
+      "path": ".github/workflows/extra-release-readiness.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-032",
+      "name": "extra-repository-health.yml",
+      "path": ".github/workflows/extra-repository-health.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-033",
+      "name": "extra-security-audit.yml",
+      "path": ".github/workflows/extra-security-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-034",
+      "name": "extra-seo-audit.yml",
+      "path": ".github/workflows/extra-seo-audit.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-035",
+      "name": "extra-test-suite.yml",
+      "path": ".github/workflows/extra-test-suite.yml",
+      "group": "quality",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-036",
+      "name": "file-manager-root-contract.yml",
+      "path": ".github/workflows/file-manager-root-contract.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-037",
+      "name": "galeri-backend-ci.yml",
+      "path": ".github/workflows/galeri-backend-ci.yml",
+      "group": "galeri",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-038",
+      "name": "galeri-backend-deploy.yml",
+      "path": ".github/workflows/galeri-backend-deploy.yml",
+      "group": "galeri",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-039",
+      "name": "generat-control-plane.yml",
+      "path": ".github/workflows/generat-control-plane.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-040",
+      "name": "generat-integrity.yml",
+      "path": ".github/workflows/generat-integrity.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-041",
+      "name": "generate-ekspansi-510.yml",
+      "path": ".github/workflows/generate-ekspansi-510.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-042",
+      "name": "generate-interface-txt.yml",
+      "path": ".github/workflows/generate-interface-txt.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-043",
+      "name": "generate-osmediavm-enterprise.yml",
+      "path": ".github/workflows/generate-osmediavm-enterprise.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-044",
+      "name": "generate-reic-batch.yml",
+      "path": ".github/workflows/generate-reic-batch.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-045",
+      "name": "generate-reic.yml",
+      "path": ".github/workflows/generate-reic.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-046",
+      "name": "generate-rilemanajer-modules.yml",
+      "path": ".github/workflows/generate-rilemanajer-modules.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-047",
+      "name": "generate-vendordomain-dns.yml",
+      "path": ".github/workflows/generate-vendordomain-dns.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-048",
+      "name": "generate-vendordomain-pages.yml",
+      "path": ".github/workflows/generate-vendordomain-pages.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-049",
+      "name": "git-feature-catalog-automation.yml",
+      "path": ".github/workflows/git-feature-catalog-automation.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-050",
+      "name": "manage-rulesets-api.yml",
+      "path": ".github/workflows/manage-rulesets-api.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-051",
+      "name": "migrate-html-to-reic.yml",
+      "path": ".github/workflows/migrate-html-to-reic.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-052",
+      "name": "pages-auto-publish.yml",
+      "path": ".github/workflows/pages-auto-publish.yml",
+      "group": "release",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-053",
+      "name": "planetbintang-auth-php-lint.yml",
+      "path": ".github/workflows/planetbintang-auth-php-lint.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-054",
+      "name": "reic-autobuilder.yml",
+      "path": ".github/workflows/reic-autobuilder.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-055",
+      "name": "reic-autonomous-engine-tests.yml",
+      "path": ".github/workflows/reic-autonomous-engine-tests.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-056",
+      "name": "reic-autonomous-session.yml",
+      "path": ".github/workflows/reic-autonomous-session.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-057",
+      "name": "reic-batch-0007.yml",
+      "path": ".github/workflows/reic-batch-0007.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-058",
+      "name": "reic-batch-0008.yml",
+      "path": ".github/workflows/reic-batch-0008.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-059",
+      "name": "reic-batch-0009.yml",
+      "path": ".github/workflows/reic-batch-0009.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-060",
+      "name": "reic-batch-0010.yml",
+      "path": ".github/workflows/reic-batch-0010.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-061",
+      "name": "reic-batch-0011.yml",
+      "path": ".github/workflows/reic-batch-0011.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-062",
+      "name": "reic-batch-0012.yml",
+      "path": ".github/workflows/reic-batch-0012.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-063",
+      "name": "reic-bulk-catalog.yml",
+      "path": ".github/workflows/reic-bulk-catalog.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-064",
+      "name": "reic-continuation.yml",
+      "path": ".github/workflows/reic-continuation.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-065",
+      "name": "reic-documentation.yml",
+      "path": ".github/workflows/reic-documentation.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-066",
+      "name": "reic-generation.yml",
+      "path": ".github/workflows/reic-generation.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-067",
+      "name": "reic-mass-generation.yml",
+      "path": ".github/workflows/reic-mass-generation.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-068",
+      "name": "reic-platform-tests.yml",
+      "path": ".github/workflows/reic-platform-tests.yml",
+      "group": "runtime",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-069",
+      "name": "rerun-workflow-fleet.yml",
+      "path": ".github/workflows/rerun-workflow-fleet.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-070",
+      "name": "retro-blue-theme.yml",
+      "path": ".github/workflows/retro-blue-theme.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-071",
+      "name": "rile-index.yml",
+      "path": ".github/workflows/rile-index.yml",
+      "group": "rile",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-072",
+      "name": "rile-irc-core-tests.yml",
+      "path": ".github/workflows/rile-irc-core-tests.yml",
+      "group": "rile",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-073",
+      "name": "rilemanajer-storage-tests.yml",
+      "path": ".github/workflows/rilemanajer-storage-tests.yml",
+      "group": "rile",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-074",
+      "name": "sync-dashboard.yml",
+      "path": ".github/workflows/sync-dashboard.yml",
+      "group": "platform",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-075",
+      "name": "system-accent-designer.yml",
+      "path": ".github/workflows/system-accent-designer.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-076",
+      "name": "system-code-repair.yml",
+      "path": ".github/workflows/system-code-repair.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-077",
+      "name": "system-code-validator.yml",
+      "path": ".github/workflows/system-code-validator.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-078",
+      "name": "system-documentation-builder.yml",
+      "path": ".github/workflows/system-documentation-builder.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-079",
+      "name": "system-feature-builder.yml",
+      "path": ".github/workflows/system-feature-builder.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-080",
+      "name": "system-feature-catalog.yml",
+      "path": ".github/workflows/system-feature-catalog.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-081",
+      "name": "system-file-organizer.yml",
+      "path": ".github/workflows/system-file-organizer.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-082",
+      "name": "system-filesystem-builder.yml",
+      "path": ".github/workflows/system-filesystem-builder.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-083",
+      "name": "system-layout-builder.yml",
+      "path": ".github/workflows/system-layout-builder.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-084",
+      "name": "system-link-navigation.yml",
+      "path": ".github/workflows/system-link-navigation.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-085",
+      "name": "system-module-catalog.yml",
+      "path": ".github/workflows/system-module-catalog.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-086",
+      "name": "system-module-integrator.yml",
+      "path": ".github/workflows/system-module-integrator.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-087",
+      "name": "system-reic-file-manager.yml",
+      "path": ".github/workflows/system-reic-file-manager.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-088",
+      "name": "system-system-orchestrator.yml",
+      "path": ".github/workflows/system-system-orchestrator.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-089",
+      "name": "system-ui-improvement.yml",
+      "path": ".github/workflows/system-ui-improvement.yml",
+      "group": "system",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-090",
+      "name": "validate-control-center.yml",
+      "path": ".github/workflows/validate-control-center.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-091",
+      "name": "vendordomain-advanced-center.yml",
+      "path": ".github/workflows/vendordomain-advanced-center.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-092",
+      "name": "vendordomain-advanced-modules.yml",
+      "path": ".github/workflows/vendordomain-advanced-modules.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-093",
+      "name": "vendordomain-api-tests.yml",
+      "path": ".github/workflows/vendordomain-api-tests.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-094",
+      "name": "vendordomain-extend-301-350.yml",
+      "path": ".github/workflows/vendordomain-extend-301-350.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-095",
+      "name": "vendordomain-extend-376-400.yml",
+      "path": ".github/workflows/vendordomain-extend-376-400.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-096",
+      "name": "vendordomain-generate-feature-packages.yml",
+      "path": ".github/workflows/vendordomain-generate-feature-packages.yml",
+      "group": "vendordomain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-097",
+      "name": "verify-vendordomain-analytics.yml",
+      "path": ".github/workflows/verify-vendordomain-analytics.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-098",
+      "name": "verify-vendordomain-integration.yml",
+      "path": ".github/workflows/verify-vendordomain-integration.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-099",
+      "name": "verify-vendordomain-system-admin.yml",
+      "path": ".github/workflows/verify-vendordomain-system-admin.yml",
+      "group": "domain",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    },
+    {
+      "id": "WF-100",
+      "name": "workflow-center.yml",
+      "path": ".github/workflows/workflow-center.yml",
+      "group": "orchestration",
+      "enabledInRegistry": true,
+      "repairPolicy": "controlled",
+      "preserveExistingCode": true,
+      "sourceOfTruth": "GitHub Actions workflow file"
+    }
+  ]
+}

@@ -1,44 +1,40 @@
-# PlanetBintang Automation Backend
+# PlanetBintang .L Workflow Control Plane
 
-Workflow: `.github/workflows/automation-backend.yml`
+Branch: `io`  
+Active GitHub Actions workflows: **100**
 
-## Tujuan
+## Control registry
 
-Menerima tugas dari katalog fitur atau instruksi umum, membuat request record, membuat file baru yang diberikan secara eksplisit, memvalidasi data, lalu menyimpan semuanya melalui GitHub Actions dan commit ke branch `io`.
+- `automation/registry/workflow-registry.json`: authoritative index of the 100 active workflows.
+- `data/git-feature-catalog.json`: feature catalog (1,500 entries declared in the current catalog).
+- `data/system-registry.json`: route/module source registry.
+- `automation/records/changes.jsonl`: append-only change event history.
+- `automation/reports/maintenance/`: generated audit reports.
+- `automation/catalogs/`: generated metadata indexes.
 
-## Menjalankan
+## Controlled repair policy
 
-1. Buka tab **Actions** pada repository `planetbintang/.L`.
-2. Pilih **PlanetBintang Automation Backend** lalu **Run workflow** pada branch `io`.
-3. Isi `change_summary`, opsional `feature_id`, dan opsional `files_json`.
-4. Periksa ringkasan workflow dan commit yang dihasilkan.
+1. Inventory and audit are read-only against application source.
+2. Findings are recorded with file path, severity, and evidence.
+3. Automatic changes are restricted to explicit allowlisted, reversible changes with tests.
+4. Any delete, overwrite, security-sensitive change, deployment change, or broad refactor requires human approval.
+5. Keep a pre-change snapshot/diff and append a record to the audit log.
+6. A failed validation blocks publication; do not report a repair as complete until checks pass.
 
-Contoh `files_json`:
+## Large repository inventory
 
-```json
-[
-  {
-    "path": "docs/automation-example.md",
-    "content": "# Contoh\nBerkas baru dari tugas automation.\n"
-  }
-]
-```
+`scripts/repository-inventory.mjs` streams tracked Git paths using `git ls-tree -r -z`. It does not read all file contents or retain the entire path list in memory. It writes a compact report with tracked-file count, extension/top-level summaries, and a SHA-256 digest of the ordered path list.
 
-## Artefak dan pencatatan
+The requested **1,800,000+ files** is a target threshold. The generated report states the actual tracked count and whether that threshold has been reached; it never fabricates the count. Detailed file-content analysis must run in bounded batches against changed files or explicitly selected modules.
 
-- `automation/requests/PB-<run-id>-<run-number>.json`: instruksi, fitur terkait, status, dan daftar file.
-- `automation/records/changes.jsonl`: satu event audit per permintaan.
-- File baru yang diserahkan melalui input `files_json`.
+## Legacy workflow preservation
 
-## Batas keselamatan
+Two retired-from-Actions workflow files are retained byte-for-byte under `automation/legacy-workflows/`:
+- `vendor-analytics-hidden-name.yml` (duplicate/hidden-name analytics validator; active equivalent remains `.github/workflows/analytics-validation.yml`).
+- `ibm-iks-manual.yml` (legacy IBM IKS workflow; manually gated and unrelated to current Pages release path).
 
-- Hanya membuat file baru; tidak menimpa file yang sudah ada.
-- Maksimal 20 file, 64 KiB per file, 256 KiB total per tugas.
-- Menolak path traversal, area workflow/record yang dilindungi, dan pola kredensial umum.
-- Tidak menjalankan prompt sebagai shell, tidak memakai `eval`, dan tidak mengeksekusi REIC arbitrer.
-- Tidak otomatis mengklaim fitur selesai. Status awal `prepared-for-review` sampai implementasi dan tes benar-benar diverifikasi.
-- GitHub Actions hanya memproses prompt sebagai instruksi/data; pembuatan kode oleh model AI memerlukan runner/agent AI terautentikasi yang terpisah.
+They are preserved as source archives and are no longer discovered/executed as Actions workflows.
 
-## Kontrak
+## Operational limits
 
-Ikuti `REKONSTRUKSI-SISTEM.md` dan `SYSTEM-FILE-REGISTRY.md`. Jangan menyimpan token atau rahasia di file repository.
+GitHub Actions is not a persistent agent or database. It executes bounded jobs, stores artifacts for a limited retention period, and commits compact summaries. A live AI repair agent, durable queue, or server-side service requires separately provisioned infrastructure and credentials.
