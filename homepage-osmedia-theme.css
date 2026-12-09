@@ -67,3 +67,40 @@ body:has(#overview) :where(.repo-glyph img,.brand-icon-frame img,.logo-outline i
   body:has(#overview) .topbar{background:rgba(5,10,20,.98)!important}
   body:has(#overview) .hero{background-image:linear-gradient(145deg,#0d1b2d,#081321)!important}
 }
+
+
+/* OSMEDIA visual parity: extend the same surface, border and accent language
+   to every homepage region without changing layout, content or behavior. */
+body:has(#overview){
+  --pb-bg:#07111f;--pb-panel:#0d1a2b;--pb-panel-2:#10243a;
+  --pb-line:#263a50;--pb-text:#edf5ff;--pb-muted:#91a8c3;--pb-cyan:#83e1ff;
+}
+body:has(#overview) :where(.shell,.section-block,.section-heading,.section-card,.panel,.content-panel,.catalog-section,.catalog-heading,.catalog-filters,.feature-grid,.feature-card,.list-blok-section,.list-blok-heading,.list-blok-toolbar,.list-blok-grid,.toolbar,.workspace,.workspace-panel,.workspace-card,.repo-card,.metric-card,.hero,.hero-copy,.hero-art,.showcase-panel,.lower-grid,.category-card,.home-ai-card,.vm-home-showcase,.vm-home-card,.root-details){
+  border-color:var(--pb-line)!important;
+  background-color:var(--pb-panel)!important;
+  color:var(--pb-text)!important;
+  box-shadow:inset 0 1px 0 rgba(164,222,255,.055),0 10px 26px rgba(0,0,0,.16)!important;
+}
+body:has(#overview) :where(.section-block,.section-card,.panel,.content-panel,.catalog-section,.list-blok-section,.showcase-panel,.category-card,.repo-card,.metric-card,.feature-card,.list-blok-grid,.toolbar,.workspace-panel,.workspace-card){
+  background-image:linear-gradient(145deg,rgba(16,36,58,.96),rgba(8,21,36,.98))!important;
+}
+body:has(#overview) :where(input,select,textarea,.search-box,.toolbar input,.list-blok-toolbar input){
+  background:#071523!important;color:var(--pb-text)!important;border-color:var(--pb-line)!important;
+}
+body:has(#overview) :where(input,select,textarea)::placeholder{color:#819ab5!important}
+body:has(#overview) :where(.section-heading,.panel-heading,.catalog-heading,.list-blok-heading,.repo-head,.feature-head,.feature-foot,.metric-card,.list-blok-toolbar){
+  border-color:var(--pb-line)!important;
+}
+body:has(#overview) :where(.eyebrow,.hero-kicker,.metric-label,.section-heading .eyebrow,.category-card strong,.vm-home-kicker){color:var(--pb-cyan)!important}
+body:has(#overview) :where(p,small,.muted,.section-description,.hero-description,.metric-card small,.repo-name small,.detail-label,.list-blok-note){color:var(--pb-muted)}
+body:has(#overview) :where(button,.button,.btn,.text-button,.repo-action,.icon-button,.catalog-filters button,.list-blok-toolbar button){
+  border-color:#31536b!important;
+}
+body:has(#overview) :where(button.primary,.button-primary,.btn-primary,.text-button,.icon-button,.repo-action,.catalog-filters button.selected){
+  background:linear-gradient(100deg,#b8edff,#78c9f4)!important;color:#061320!important;
+}
+body:has(#overview) :where(button:hover,.button:hover,.btn:hover,.repo-card:hover,.category-card:hover,.feature-card:hover,.vm-home-card:hover){
+  border-color:var(--pb-cyan)!important;
+}
+body:has(#overview) :where(hr,.divider,.section-divider){border-color:var(--pb-line)!important}
+body:has(#overview) :where(a,input,select,textarea,button):focus-visible{outline:2px solid var(--pb-cyan)!important;outline-offset:3px}
