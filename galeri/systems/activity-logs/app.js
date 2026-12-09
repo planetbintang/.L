@@ -1,100 +1,43 @@
-// PlanetBintang Activity Logs JS
-(()=>{
+/* PlanetBintang Activity Logs — browser-side activity journal */
+(()=> {
 "use strict";
-const el=id=>document.getElementById(id);
-const state={query:""};
-function render(){const root=el("workspace");root.replaceChildren();const card=document.createElement("article");const h=document.createElement("h2");h.textContent="Activity Logs";const p=document.createElement("p");p.textContent="Workspace siap. Pencarian: "+state.query;card.append(h,p);root.append(card);}
-function init(){el("q").addEventListener("input",e=>{state.query=e.target.value;render();});el("refresh").addEventListener("click",()=>{state.query="";el("q").value="";render();el("status").textContent="Diperbarui.";});render();}
+const KEY="pb.gallery.activity.v1";
+const $=id=>document.getElementById(id);
+const state={items:[],query:"",filter:"all"};
+const now=()=>new Date().toISOString();
+const safe=value=>String(value??"").replace(/[<>]/g,"");
+function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value:[];}catch(error){console.warn("Log storage unavailable",error);return [];}}
+function write(){try{localStorage.setItem(KEY,JSON.stringify(state.items));return true;}catch(error){setStatus("Penyimpanan browser penuh atau tidak tersedia.");return false;}}
+function setStatus(message){const node=$("status");if(node)node.textContent=message;}
+function record(action,detail=""){
+ const entry={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2),action:safe(action),detail:safe(detail),at:now(),level:"info"};
+ state.items.unshift(entry);state.items=state.items.slice(0,500);write();render();
+}
+function formatDate(value){const date=new Date(value);return Number.isNaN(date.getTime())?"Waktu tidak valid":date.toLocaleString("id-ID");}
+function matches(item){const query=state.query.toLowerCase();const text=[item.action,item.detail,item.level].join(" ").toLowerCase();return (!query||text.includes(query))&&(state.filter==="all"||item.level===state.filter);}
+function makeCell(tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node;}
+function render(){
+ const root=$("workspace");if(!root)return;root.replaceChildren();const visible=state.items.filter(matches);
+ const summary=document.createElement("div");summary.className="summary";
+ summary.append(makeCell("strong",String(state.items.length)+" aktivitas tersimpan"),makeCell("span",String(visible.length)+" hasil ditampilkan"));root.append(summary);
+ if(!visible.length){root.append(makeCell("p","Belum ada aktivitas yang cocok."));return;}
+ const list=document.createElement("ol");list.className="activity-list";
+ visible.forEach(item=>{const row=document.createElement("li");row.className="activity-row";const heading=makeCell("strong",item.action);const detail=makeCell("p",item.detail||"Tidak ada rincian tambahan.");const time=makeCell("time",formatDate(item.at));time.dateTime=item.at;row.append(heading,detail,time);list.append(row);});
+ root.append(list);
+}
+function exportLogs(){
+ const blob=new Blob([JSON.stringify(state.items,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");
+ link.href=url;link.download="planetbintang-activity-logs.json";link.click();URL.revokeObjectURL(url);setStatus("Riwayat berhasil diekspor.");
+}
+function clearLogs(){if(!state.items.length){setStatus("Tidak ada riwayat untuk dihapus.");return;}if(!window.confirm("Hapus seluruh riwayat aktivitas lokal?"))return;state.items=[];write();render();setStatus("Riwayat lokal dihapus.");}
+function bind(){
+ $("q")?.addEventListener("input",event=>{state.query=event.target.value;render();});
+ $("filter")?.addEventListener("change",event=>{state.filter=event.target.value;render();});
+ $("refresh")?.addEventListener("click",()=>{state.items=read();render();setStatus("Data dimuat ulang.");});
+ $("export")?.addEventListener("click",exportLogs);$("clear")?.addEventListener("click",clearLogs);
+ $("logAction")?.addEventListener("click",()=>{const detail=$("detail")?.value.trim()||"Aktivitas dicatat dari panel galeri.";record("Catatan manual",detail);if($("detail"))$("detail").value="";setStatus("Aktivitas baru ditambahkan.");});
+}
+function seed(){if(state.items.length)return;state.items=[{id:"seed-1",action:"Sistem galeri dibuka",detail:"Panel Activity Logs siap digunakan.",at:now(),level:"info"},{id:"seed-2",action:"Penyimpanan lokal diperiksa",detail:"Riwayat disimpan pada browser perangkat ini.",at:now(),level:"info"}];write();}
+function init(){state.items=read();seed();bind();render();record("Sesi dimulai","Activity Logs berhasil diinisialisasi.");}
 document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
-// PlanetBintang Activity Logs JS policy 9: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 10: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 11: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 12: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 13: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 14: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 15: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 16: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 17: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 18: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 19: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 20: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 21: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 22: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 23: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 24: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 25: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 26: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 27: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 28: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 29: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 30: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 31: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 32: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 33: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 34: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 35: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 36: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 37: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 38: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 39: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 40: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 41: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 42: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 43: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 44: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 45: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 46: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 47: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 48: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 49: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 50: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 51: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 52: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 53: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 54: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 55: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 56: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 57: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 58: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 59: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 60: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 61: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 62: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 63: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 64: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 65: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 66: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 67: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 68: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 69: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 70: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 71: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 72: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 73: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 74: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 75: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 76: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 77: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 78: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 79: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 80: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 81: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 82: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 83: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 84: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 85: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 86: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 87: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 88: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 89: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 90: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 91: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 92: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 93: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 94: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 95: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 96: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 97: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 98: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Activity Logs JS policy 99: validate inputs, protect private data, enforce permissions, and preserve compatibility.
