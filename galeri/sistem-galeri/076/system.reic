@@ -5,7 +5,7 @@ FEATURE=archive-and-history
 ENTRY=index.html
 STYLE=style.css
 SCRIPT=app.js
-DATABASE=AIREFER
+DATABASE=AIREBER
 AE=main-storage
 EA=public-storage
 AEEA=display
@@ -106,3 +106,8 @@ SYNC=disabled-until-backend-configured
 # PB-76-RULE-106 : archival integrity and lifecycle policy.
 # PB-76-RULE-107 : archival integrity and lifecycle policy.
 # PB-76-RULE-108 : archival integrity and lifecycle policy.
+
+DATABASE=AIREBER
+SCHEMA_FILE=schema.aireber
+SCHEMA_FORMAT=NATIVE_TEXT
+JSON_EXTENSION=FORBIDDEN
