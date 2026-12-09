@@ -36,8 +36,9 @@ function makeCard(item,index){
  const detail=document.createElement("p");detail.textContent=(item.category||"Visual")+" · "+(item.origin||"Perangkat");
  const actions=document.createElement("div");actions.className="card-actions";
  const fav=document.createElement("button");fav.className="favorite";fav.textContent=item.favorite?"★ Favorit":"☆ Favorit";fav.addEventListener("click",()=>toggleFavorite(item));
+ const tag=document.createElement("button");tag.textContent="Tambah tag";tag.addEventListener("click",()=>tagItem(item));
  const view=document.createElement("button");view.textContent="Lihat";view.addEventListener("click",()=>openViewer(index));
- actions.append(fav,view);
+ actions.append(fav,tag,view);
  if(item.origin==="Perangkat"){const remove=document.createElement("button");remove.className="danger";remove.textContent="Hapus";remove.addEventListener("click",()=>removeLocal(item.id));actions.append(remove)}
  body.append(heading,detail,actions);card.append(image,body);return card;
 }
@@ -48,6 +49,16 @@ function render(){
  grid.replaceChildren();visible.forEach((item,index)=>grid.append(makeCard(item,index)));
  count.textContent=String(visible.length);empty.hidden=visible.length>0;
  status.textContent=records.length+" item lokal · "+IMAGE_NAMES.length+" referensi repositori";
+}
+function tagItem(item){
+ const value=prompt("Masukkan kata kunci/tag untuk gambar ini:");
+ if(!value||!value.trim())return;
+ let target=records.find(x=>x.id===item.id);
+ if(!target){target={...item,id:"tagged-"+item.id,origin:"Perangkat",tags:[]};records.push(target)}
+ target.tags=Array.isArray(target.tags)?target.tags:[];
+ const tag=value.trim().replace(/[|\\n\\r]/g," ").slice(0,32);
+ if(!target.tags.includes(tag))target.tags.push(tag);
+ persist();render();status.textContent="Tag "+tag+" ditambahkan dan dapat dicari melalui kolom pencarian.";
 }
 function toggleFavorite(item){
  if(item.origin==="Perangkat"){const target=records.find(x=>x.id===item.id);if(target)target.favorite=!target.favorite}

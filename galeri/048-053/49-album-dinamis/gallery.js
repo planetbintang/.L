@@ -15,6 +15,7 @@ let records=[];
 let visible=[];
 let slideTimer=null;
 let activeIndex=0;
+let albums=["Visual","Perangkat","Antarmuka","Arsip"];
 const escapeText=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function loadLocal(){
  try{const parsed=JSON.parse(localStorage.getItem(KEY)||"[]");records=Array.isArray(parsed)?parsed.filter(x=>x&&typeof x.name==="string"&&typeof x.src==="string"):[]}
@@ -42,6 +43,11 @@ function makeCard(item,index){
  body.append(heading,detail,actions);card.append(image,body);return card;
 }
 function render(){
+ const albumSelect=category;
+ const selectedBefore=albumSelect.value;
+ albumSelect.replaceChildren(new Option("Semua kategori",""));
+ albums.forEach(name=>albumSelect.add(new Option(name,name)));
+ if(albums.includes(selectedBefore))albumSelect.value=selectedBefore;
  const query=search.value.trim().toLowerCase();const selected=category.value;
  visible=sourceRecords().filter(item=>(!query||(item.name+" "+(item.tags||[]).join(" ")).toLowerCase().includes(query))&&(!selected||item.category===selected));
  if("albums"==="favorites")visible=visible.filter(x=>x.favorite);
@@ -81,6 +87,7 @@ function exportMetadata(){
 }
 document.querySelector("#upload").addEventListener("change",event=>{addFiles(event.target.files);event.target.value=""});
 document.querySelector("#refresh").addEventListener("click",()=>{loadLocal();render()});
+document.querySelector("#newAlbum").addEventListener("click",()=>{const name=prompt("Nama album baru:");if(!name||!name.trim())return;const clean=name.trim().slice(0,40);if(!albums.some(x=>x.toLowerCase()===clean.toLowerCase()))albums.push(clean);category.value=clean;render();status.textContent="Album "+clean+" siap digunakan sebagai kategori koleksi."});
 document.querySelector("#export").addEventListener("click",exportMetadata);
 document.querySelector("#clear").addEventListener("click",()=>{if(!confirm("Hapus seluruh gambar yang diunggah pada browser ini? Gambar repositori tidak terpengaruh."))return;records=[];persist();render()});
 document.querySelector("#slideshow").addEventListener("click",startSlide);
