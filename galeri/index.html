@@ -95,6 +95,36 @@ footer{border-top-color:#c8dcf4;color:#6c84a2}
 .top:after{background:#fff;border-color:#b8d5f4;color:#41658c}
 @media(max-width:850px){.top:before{background:linear-gradient(100deg,#dff5ff,#a9dcff 42%,#eaf7ff)}}
 
+/* PENYERAGAMAN GLOBAL: seluruh permukaan mengikuti identitas GALERI 199 */
+:root{
+ --surface-galeri:linear-gradient(100deg,#dff5ff 0%,#a9dcff 42%,#eaf7ff 100%);
+ --border-galeri:#0759df;
+ --ink-galeri:#082f78;
+}
+body{background:var(--surface-galeri);background-attachment:fixed}
+.app,main{background:transparent}
+aside,.stat,.menu-card,.file-row,.viewer,.sidefoot,.status,
+.search input,.select,.secondary,.empty,.notice,
+.nav button,.viewer-head,.viewer pre{
+ background:var(--surface-galeri);
+ border:1px solid var(--border-galeri);
+ color:var(--ink-galeri);
+ box-shadow:none;
+}
+aside{border-top:0;border-bottom:0;border-left:0}
+.top{border-bottom:2px solid var(--border-galeri)}
+.top:before{background:var(--surface-galeri);border:2px solid var(--border-galeri);color:var(--ink-galeri);box-shadow:none}
+.top:after{background:var(--surface-galeri);border:1px solid var(--border-galeri);color:var(--ink-galeri);box-shadow:none}
+.stat,.menu-card,.file-row,.viewer{border-radius:13px}
+.menu-card:hover,.menu-card.active,.nav button:hover,.nav button.active,
+.secondary:hover{background:var(--surface-galeri);border-color:#043d9f;box-shadow:inset 0 0 0 1px #043d9f}
+.menu-icon,.filetype{background:var(--surface-galeri);border:1px solid var(--border-galeri);color:var(--ink-galeri)}
+.viewer-head{border-bottom:1px solid var(--border-galeri)}
+.viewer pre{border-left:3px solid var(--border-galeri)}
+footer{border-top:1px solid var(--border-galeri);color:var(--ink-galeri)}
+.openbtn,.primary{background:linear-gradient(135deg,#08aaff,#0750d4);border:1px solid var(--border-galeri)}
+.openbtn:hover,.primary:hover{background:linear-gradient(135deg,#09c8ff,#0642bd)}
+
 </style>
 </head>
 <body>
