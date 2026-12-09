@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0755c9">
   <meta name="description" content="Dashboard GALERI PlanetBintang yang terintegrasi dengan sistem galeri repository .L.">
   <title>GALERI Dashboard · PlanetBintang</title>
-  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./dashboard_dashboard.css">
 <style id="dashboard-refinement">
 .sidebar{position:relative;transition:width .2s,padding .2s;min-width:0}
 .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:2px}
@@ -25,51 +25,51 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../"><span class="brand-mark">✦</span><span><strong>PLANETBINTANG</strong><small>GALERI / DASHBOARD</small></span></a>
-    <div class="top-actions"><span class="runtime-pill"><i></i> GitHub Pages · Static mode</span><a class="top-link" href="../">Buka GALERI</a><a class="top-link primary" href="../admin.html">Pusat Admin</a></div>
+    <a class="brand" href="./index.html"><span class="brand-mark">✦</span><span><strong>PLANETBINTANG</strong><small>GALERI / DASHBOARD</small></span></a>
+    <div class="top-actions"><span class="runtime-pill"><i></i> GitHub Pages · Static mode</span><a class="top-link" href="./index.html">Buka GALERI</a><a class="top-link primary" href="./admin.html">Pusat Admin</a></div>
   </header>
   <div class="layout">
     <aside class="sidebar" id="dashboardSidebar">
       <div class="sidebar-head"><p class="side-label">WORKSPACE</p><button class="sidebar-collapse" id="dashboardSidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" title="Ciutkan sidebar">‹</button></div>
-      <a class="side-link active" href="./"><span>▦</span> Dashboard</a>
+      <a class="side-link active" href="./dashboard_index.html"><span>▦</span> Dashboard</a>
       <p class="side-label">GALERI EXISTING</p>
-      <a class="side-link" href="../#kategori"><span>▧</span> Kategori</a>
-      <a class="side-link" href="../#pilihan"><span>★</span> Galeri Pilihan</a>
-      <a class="side-link" href="../#koleksi"><span>▦</span> Semua Koleksi</a>
-      <a class="side-link" href="../#accountPanel"><span>◉</span> Akun & Penyimpanan</a>
-      <a class="side-link" href="../#aksara"><span>✧</span> Aksara PB-03</a>
+      <a class="side-link" href="./index.html#kategori"><span>▧</span> Kategori</a>
+      <a class="side-link" href="./index.html#pilihan"><span>★</span> Galeri Pilihan</a>
+      <a class="side-link" href="./index.html#koleksi"><span>▦</span> Semua Koleksi</a>
+      <a class="side-link" href="./index.html#accountPanel"><span>◉</span> Akun & Penyimpanan</a>
+      <a class="side-link" href="./index.html#aksara"><span>✧</span> Aksara PB-03</a>
       <p class="side-label">SISTEM</p>
-      <a class="side-link" href="../admin.html"><span>⚙</span> Pusat Admin</a>
-      <a class="side-link" href="../../"><span>⌂</span> Hub PlanetBintang</a>
+      <a class="side-link" href="./admin.html"><span>⚙</span> Pusat Admin</a>
+      <a class="side-link" href="./index.html"><span>⌂</span> Hub PlanetBintang</a>
       <div class="sidebar-note"><b>Terhubung ke .L/galeri</b><span>Menu dashboard menggunakan halaman dan katalog yang sudah ada di repository.</span></div>
     </aside>
     <main class="content">
-      <div class="breadcrumb"><a href="../">GALERI</a><span>›</span><strong>DASHBOARD</strong></div>
+      <div class="breadcrumb"><a href="./index.html">GALERI</a><span>›</span><strong>DASHBOARD</strong></div>
       <section class="hero">
-        <div><p class="eyebrow">GALERI / CONTROL CENTER</p><h1>Dashboard terintegrasi untuk seluruh menu GALERI.</h1><p class="hero-copy">Satu pintu untuk membuka katalog media, kategori, koleksi pilihan, akun penyimpanan, pusat admin, dan sistem aksara yang telah hidup di folder <code>.L/galeri</code>.</p><div class="hero-actions"><a class="button primary" href="../#koleksi">Jelajahi koleksi <span>→</span></a><a class="button" href="../#accountPanel">Akun & storage <span>↗</span></a></div></div>
+        <div><p class="eyebrow">GALERI / CONTROL CENTER</p><h1>Dashboard terintegrasi untuk seluruh menu GALERI.</h1><p class="hero-copy">Satu pintu untuk membuka katalog media, kategori, koleksi pilihan, akun penyimpanan, pusat admin, dan sistem aksara yang telah hidup di folder <code>.L/galeri</code>.</p><div class="hero-actions"><a class="button primary" href="./index.html#koleksi">Jelajahi koleksi <span>→</span></a><a class="button" href="./index.html#accountPanel">Akun & storage <span>↗</span></a></div></div>
         <div class="hero-orbit"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-core">✦</span><b>GALERI</b><small>REPOSITORY CONNECTED</small></div>
       </section>
       <section class="stats" aria-label="Ringkasan katalog"><article><span class="stat-icon">▦</span><div><strong id="mediaCount">—</strong><small>Media pada katalog existing</small></div></article><article><span class="stat-icon">◈</span><div><strong id="categoryCount">—</strong><small>Kategori menu existing</small></div></article><article><span class="stat-icon">◉</span><div><strong>100%</strong><small>Static Pages compatible</small></div></article><article><span class="stat-icon">↗</span><div><strong>IO</strong><small>Release branch</small></div></article></section>
       <section class="section-head"><div><p class="eyebrow">INTEGRATED MENU REGISTRY</p><h2>Menu dashboard</h2><p>Setiap kartu membuka fungsi asli yang sudah tersedia di <code>galeri/index.html</code> atau <code>galeri/admin.html</code>.</p></div><label class="search"><span>⌕</span><input id="menuSearch" type="search" placeholder="Cari menu dashboard…" aria-label="Cari menu"></label></section>
       <section class="menu-grid" id="menuGrid">
-        <a class="menu-card featured-card" data-menu="dashboard ruang kerja ringkasan" href="./"><span class="menu-icon blue">▦</span><div><h3>Dashboard</h3><p>Ringkasan pusat kontrol dan status integrasi sistem GALERI.</p><small>Aktif · static-compatible</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="kategori filter foto video film animasi dokumenter sport musik teknologi alam sains" href="../#kategori"><span class="menu-icon purple">▧</span><div><h3>Kategori</h3><p>Filter Foto, Video, Film, Animasi, Dokumenter, Sport, Musik, Teknologi, Alam, Sains, dan lainnya.</p><small>12 kategori existing</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="galeri pilihan featured sorotan" href="../#pilihan"><span class="menu-icon gold">★</span><div><h3>Galeri Pilihan</h3><p>Koleksi unggulan dan visual yang ditampilkan sebagai pilihan editorial.</p><small>Featured registry</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="semua koleksi library media pencarian urutkan" href="../#koleksi"><span class="menu-icon cyan">▦</span><div><h3>Semua Koleksi</h3><p>Perpustakaan media existing dengan pencarian, filter, sort, viewer, dan arsip repository.</p><small>Live gallery library</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="akun penyimpanan login register upload api" href="../#accountPanel"><span class="menu-icon green">◉</span><div><h3>Akun & Penyimpanan</h3><p>Login, register, koneksi API, profil, daftar file, dan upload ke storage server.</p><small>Backend-aware · fallback static</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="aksara pb-03 geometris titik garis" href="../#aksara"><span class="menu-icon orange">✧</span><div><h3>Aksara PB-03</h3><p>Studio pembentuk aksara titik dan garis dengan tiga sistem glyph dan atlas 26 karakter.</p><small>Interactive script studio</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="pusat admin konten publikasi draft review" href="../admin.html"><span class="menu-icon red">⚙</span><div><h3>Pusat Admin</h3><p>Content management, upload, featured, activity, dan pengaturan peran melalui API.</p><small>Server permission aware</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="upload media gambar video film" href="../admin.html?view=upload"><span class="menu-icon blue">⇧</span><div><h3>Upload Media</h3><p>Masuk ke formulir upload gambar, video, film, dan berkas konten.</p><small>Pusat Admin · Upload</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="publish review draf publikasi" href="../admin.html?view=library"><span class="menu-icon green">✓</span><div><h3>Review & Publish</h3><p>Periksa draf, antrean review, dan status konten yang sudah diterbitkan.</p><small>Pusat Admin · Publikasi</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="berkas file storage penyimpanan arsip dihapus" href="../admin.html?view=trash"><span class="menu-icon red">▧</span><div><h3>Arsip & Berkas Dihapus</h3><p>Lihat daftar media yang diarsipkan atau ditandai terhapus oleh layanan.</p><small>Pusat Admin · Arsip</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="aktivitas audit log riwayat" href="../admin.html?view=activity"><span class="menu-icon slate">◷</span><div><h3>Aktivitas & Audit</h3><p>Telusuri aktivitas pengelolaan konten dan catatan audit dari server.</p><small>Pusat Admin · Audit Trail</small></div><b>→</b></a>
-        <a class="menu-card" data-menu="hub planetbintang beranda sistem" href="../../"><span class="menu-icon slate">⌂</span><div><h3>Hub PlanetBintang</h3><p>Kembali ke root .L untuk mengakses sistem dan domain PlanetBintang lainnya.</p><small>Repository root</small></div><b>→</b></a>
+        <a class="menu-card featured-card" data-menu="dashboard ruang kerja ringkasan" href="./dashboard_index.html"><span class="menu-icon blue">▦</span><div><h3>Dashboard</h3><p>Ringkasan pusat kontrol dan status integrasi sistem GALERI.</p><small>Aktif · static-compatible</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="kategori filter foto video film animasi dokumenter sport musik teknologi alam sains" href="./index.html#kategori"><span class="menu-icon purple">▧</span><div><h3>Kategori</h3><p>Filter Foto, Video, Film, Animasi, Dokumenter, Sport, Musik, Teknologi, Alam, Sains, dan lainnya.</p><small>12 kategori existing</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="galeri pilihan featured sorotan" href="./index.html#pilihan"><span class="menu-icon gold">★</span><div><h3>Galeri Pilihan</h3><p>Koleksi unggulan dan visual yang ditampilkan sebagai pilihan editorial.</p><small>Featured registry</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="semua koleksi library media pencarian urutkan" href="./index.html#koleksi"><span class="menu-icon cyan">▦</span><div><h3>Semua Koleksi</h3><p>Perpustakaan media existing dengan pencarian, filter, sort, viewer, dan arsip repository.</p><small>Live gallery library</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="akun penyimpanan login register upload api" href="./index.html#accountPanel"><span class="menu-icon green">◉</span><div><h3>Akun & Penyimpanan</h3><p>Login, register, koneksi API, profil, daftar file, dan upload ke storage server.</p><small>Backend-aware · fallback static</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="aksara pb-03 geometris titik garis" href="./index.html#aksara"><span class="menu-icon orange">✧</span><div><h3>Aksara PB-03</h3><p>Studio pembentuk aksara titik dan garis dengan tiga sistem glyph dan atlas 26 karakter.</p><small>Interactive script studio</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="pusat admin konten publikasi draft review" href="./admin.html"><span class="menu-icon red">⚙</span><div><h3>Pusat Admin</h3><p>Content management, upload, featured, activity, dan pengaturan peran melalui API.</p><small>Server permission aware</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="upload media gambar video film" href="./admin.html?view=upload"><span class="menu-icon blue">⇧</span><div><h3>Upload Media</h3><p>Masuk ke formulir upload gambar, video, film, dan berkas konten.</p><small>Pusat Admin · Upload</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="publish review draf publikasi" href="./admin.html?view=library"><span class="menu-icon green">✓</span><div><h3>Review & Publish</h3><p>Periksa draf, antrean review, dan status konten yang sudah diterbitkan.</p><small>Pusat Admin · Publikasi</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="berkas file storage penyimpanan arsip dihapus" href="./admin.html?view=trash"><span class="menu-icon red">▧</span><div><h3>Arsip & Berkas Dihapus</h3><p>Lihat daftar media yang diarsipkan atau ditandai terhapus oleh layanan.</p><small>Pusat Admin · Arsip</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="aktivitas audit log riwayat" href="./admin.html?view=activity"><span class="menu-icon slate">◷</span><div><h3>Aktivitas & Audit</h3><p>Telusuri aktivitas pengelolaan konten dan catatan audit dari server.</p><small>Pusat Admin · Audit Trail</small></div><b>→</b></a>
+        <a class="menu-card" data-menu="hub planetbintang beranda sistem" href="./index.html"><span class="menu-icon slate">⌂</span><div><h3>Hub PlanetBintang</h3><p>Kembali ke root .L untuk mengakses sistem dan domain PlanetBintang lainnya.</p><small>Repository root</small></div><b>→</b></a>
       </section>
       <section class="system-panel"><div><p class="eyebrow">RUNTIME STATUS</p><h2>Mode publikasi GitHub Pages</h2><p id="syncStatus">Memeriksa katalog existing dari <code>../index.html</code>…</p></div><div class="system-actions"><a class="button" href="https://github.com/planetbintang/.L/tree/io/galeri" target="_blank" rel="noreferrer">Lihat source GALERI ↗</a><button class="button" id="refreshStatus" type="button">Segarkan status</button></div></section>
       <footer><span>PlanetBintang · .L/galeri/dashboard</span><span>Static UI terhubung ke sistem existing · Branch io</span></footer>
     </main>
   </div>
-  <script src="./dashboard.js"></script>
+  <script src="./dashboard_dashboard.js"></script>
   <script id="dashboard-sidebar-controller">
 (() => {
   const layout=document.querySelector('.layout');
