@@ -2,8 +2,7 @@
 /**
  * PlanetBintang repository inventory.
  * Enumerates Git-tracked paths from the exact checked-out commit using NUL-delimited
- * git ls-tree output. It is streaming and bounded-memory: no file contents are read.
- * This supports very large repositories and never edits or deletes source files.
+ * git ls-tree output. Streaming and bounded-memory; never reads source file contents.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,7 +12,6 @@ import crypto from 'node:crypto';
 const root = process.cwd();
 const target = Number(process.env.PB_EXPECTED_FILE_COUNT || 1800000);
 const ref = process.env.PB_INVENTORY_REF || 'HEAD';
-const ignoredTop = new Set(['.git']);
 const byTop = Object.create(null);
 const byExtension = Object.create(null);
 const digest = crypto.createHash('sha256');
@@ -24,11 +22,10 @@ let longestPath = 0;
 function record(raw) {
   if (!raw || raw === '.') return;
   const file = raw.replaceAll('\\', '/');
-  if (file.split('/').some(part => ignoredTop.has(part))) return;
   total += 1;
   longestPath = Math.max(longestPath, Buffer.byteLength(file));
   digest.update(file);
-  digest.update('\\n');
+  digest.update('\n');
   const parts = file.split('/');
   const top = parts.length > 1 ? parts[0] : '[root]';
   byTop[top] = (byTop[top] || 0) + 1;
@@ -49,7 +46,7 @@ child.stdout.setEncoding('utf8');
 child.stdout.on('data', chunk => {
   buffer += chunk;
   let split;
-  while ((split = buffer.indexOf('\\0')) !== -1) {
+  while ((split = buffer.indexOf('\0')) !== -1) {
     record(buffer.slice(0, split));
     buffer = buffer.slice(split + 1);
   }
@@ -66,7 +63,7 @@ if (exitCode !== 0) {
 
 const workflowDir = path.join(root, '.github', 'workflows');
 const workflowFiles = fs.existsSync(workflowDir)
-  ? fs.readdirSync(workflowDir).filter(name => /\\.ya?ml$/i.test(name)).sort()
+  ? fs.readdirSync(workflowDir).filter(name => /\.ya?ml$/i.test(name)).sort()
   : [];
 const report = {
   schemaVersion: 1,
@@ -88,7 +85,7 @@ const report = {
 };
 const outDir = path.join(root, 'automation', 'reports', 'maintenance');
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'filesystem-builder.json'), JSON.stringify(report, null, 2) + '\\n');
+fs.writeFileSync(path.join(outDir, 'filesystem-builder.json'), JSON.stringify(report, null, 2) + '\n');
 const catalogDir = path.join(root, 'automation', 'catalogs');
 fs.mkdirSync(catalogDir, { recursive: true });
 fs.writeFileSync(path.join(catalogDir, 'filesystem-index.json'), JSON.stringify({
@@ -103,7 +100,7 @@ fs.writeFileSync(path.join(catalogDir, 'filesystem-index.json'), JSON.stringify(
   pathListSha256: report.pathListSha256,
   topLevel: report.topLevel,
   extensions: report.extensions
-}, null, 2) + '\\n');
+}, null, 2) + '\n');
 console.log(JSON.stringify({
   totalTrackedFiles: total,
   targetTrackedFiles: target,
