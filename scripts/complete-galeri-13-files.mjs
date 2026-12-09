@@ -27,3 +27,5 @@ for(const file of existing){const id=menuFor(file);if(id===null)continue;byMenu.
 let created=0;
 for(const id of menus){const n=String(id).padStart(3,"0"),dir=path.join(root,n);fs.mkdirSync(dir,{recursive:true});const present=byMenu.get(id);for(const [ext,title,description] of types){if(present.has(ext))continue;const file=path.join(dir,`menu-${n}.${ext}`);if(fs.existsSync(file))continue;fs.writeFileSync(file,body(ext,id,title,description),"utf8");created++}}
 console.log(`Menus diperiksa: ${menus.length}; berkas dibuat: ${created}; target jenis per menu: 13; ekstensi JSON: 0.`);
+
+// Generator revision: trigger the gallery completion workflow on branch io.
