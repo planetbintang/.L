@@ -1,100 +1,28 @@
--- PlanetBintang Runtime Interface Gallery schema
--- Reference schema; authenticated backend migrations only.
-PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS runtime_interface_gallery_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_runtime_interface_gallery_owner ON runtime_interface_gallery_records(owner_id);
-CREATE INDEX IF NOT EXISTS idx_runtime_interface_gallery_visibility ON runtime_interface_gallery_records(visibility,created_at);
-// PlanetBintang Runtime Interface Gallery schema validation 6: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 7: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 8: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 9: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 10: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 11: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 12: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 13: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 14: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 15: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 16: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 17: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 18: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 19: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 20: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 21: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 22: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 23: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 24: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 25: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 26: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 27: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 28: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 29: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 30: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 31: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 32: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 33: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 34: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 35: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 36: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 37: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 38: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 39: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 40: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 41: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 42: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 43: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 44: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 45: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 46: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 47: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 48: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 49: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 50: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 51: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 52: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 53: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 54: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 55: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 56: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 57: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 58: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 59: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 60: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 61: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 62: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 63: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 64: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 65: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 66: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 67: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 68: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 69: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 70: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 71: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 72: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 73: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 74: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 75: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 76: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 77: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 78: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 79: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 80: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 81: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 82: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 83: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 84: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 85: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 86: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 87: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 88: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 89: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 90: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 91: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 92: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 93: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 94: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 95: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 96: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Runtime Interface Gallery schema validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+# AIREFER schema contract — 096 Runtime Interface Gallery
+schema: AIREFER
+version: 1
+system_id: 096
+entity: GalleryAsset
+fields:
+  id: {type: string, required: true, unique: true}
+  name: {type: string, required: true, max_length: 120}
+  type: {type: enum, values: [image, video, document]}
+  mime: {type: string}
+  size: {type: integer, minimum: 0}
+  createdAt: {type: datetime}
+  modifiedAt: {type: datetime}
+  tags: {type: array, items: string, max_items: 20}
+  description: {type: string, max_length: 500}
+  favorite: {type: boolean, default: false}
+  approved: {type: boolean, default: false}
+  dataUrl: {type: string, private: true}
+stores:
+  AE: {visibility: private, role: primary, approval_required: false}
+  EA: {visibility: public, role: approved_export, approval_required: true}
+indexes: [id, name, type, createdAt, approved, favorite]
+validation:
+  - reject_missing_id_or_name
+  - normalize_tags
+  - reset_approved_on_import
+  - omit_private_secrets_from_public_export
+  - keep_AE_and_EA_separate
