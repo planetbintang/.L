@@ -93,13 +93,13 @@ loadLocal();render();
 window.PBGallery={system:SYSTEM,refresh:render,exportMetadata};
 })();
 
-// Runtime: initialize after the deferred script is parsed.
-// State: isolate records under a unique system storage key.
-// Validation: reject malformed local records before rendering.
-// Assets: repository images remain read-only.
-// Network: browser code never writes to the remote repository.
-// Upload: limit image size before data URL conversion.
-// Errors: storage failures are reported without crashing.
-// Timers: slideshow timer stops when the viewer closes.
-// Safety: user-controlled labels use DOM text APIs.
-// Search: filtering remains deterministic and immediate.
+// Initialize after the deferred script is parsed.
+// Isolate records under a unique storage key.
+// Reject malformed local records before rendering.
+// Keep repository assets read-only.
+// Never write to the remote repository from browser code.
+// Limit image size before data URL conversion.
+// Report storage failures without crashing.
+// Stop slideshow timers when viewer closes.
+// Use DOM text APIs for user-controlled labels.
+// Filter search results deterministically.
