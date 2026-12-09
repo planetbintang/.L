@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0755c9">
+  <meta name="description" content="Ekspor daftar aset, metadata, dan unduhan berkas media yang dipilih.">
+  <title>90 · Asset Exporter — PlanetBintang GALERI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html" aria-label="Kembali ke GALERI PlanetBintang">
+      <span class="brand-mark">PB</span>
+      <span><strong>PLANETBINTANG</strong><small>GALERI · SISTEM ASET</small></span>
+    </a>
+    <nav aria-label="Navigasi sistem">
+      <a href="../../index.html">GALERI</a>
+      <a href="../index.html">DAFTAR SISTEM</a>
+      <span aria-current="page">90 · Asset Exporter</span>
+    </nav>
+  </header>
+  <main class="workspace">
+    <section class="intro">
+      <p class="eyebrow">SISTEM GALERI 90</p>
+      <h1>Asset Exporter</h1>
+      <p>Ekspor daftar aset, metadata, dan unduhan berkas media yang dipilih.</p>
+      <div class="status-row"><span class="status-dot"></span><span id="systemStatus" role="status">Siap memeriksa konfigurasi</span></div>
+    </section>
+    <section class="work-card" aria-labelledby="workTitle">
+      <h2 id="workTitle">Asset Exporter · Ruang Kerja</h2>
+      <p class="subtext">Operasi dilakukan pada data yang Anda masukkan atau aset yang disediakan sistem induk.</p>
+      <form id="systemForm" novalidate>
+        <div class="form-grid">
+      <label for="assetInput">Daftar aset (JSON)</label>
+      <textarea id="assetInput" rows="8" spellcheck="false">[]</textarea>
+      <label for="exportFormat">Format ekspor</label>
+      <select id="exportFormat"><option value="json">JSON</option><option value="csv">CSV</option></select>
+      <button id="exportAssets" type="button">Ekspor data terpilih</button>
+      <button id="downloadMedia" type="button" class="secondary">Unduh media terpilih</button>
+        </div>
+      </form>
+      <div id="resultArea" class="result-area" aria-live="polite">
+        <h3>Hasil dan aktivitas</h3>
+        <p>Belum ada operasi yang dijalankan.</p>
+      </div>
+    </section>
+    <section class="work-card integration-card">
+      <h2>Integrasi GALERI dan AIREFER</h2>
+      <p>Data privat tetap berada pada penyimpanan utama. Publikasi memerlukan kebijakan dan izin sistem induk.</p>
+      <ul>
+        <li>AE menyimpan data utama dan status perubahan.</li>
+        <li>EA menyediakan representasi publik yang telah diizinkan.</li>
+        <li>AEEA mengatur tampilan dan fungsi antarmuka.</li>
+        <li>IEJE menghubungkan lapisan tampilan dengan layanan sistem.</li>
+        <li>NZ menjaga aturan inti, batas operasi, dan dukungan sistem.</li>
+      </ul>
+    </section>
+    <section class="work-card details-card">
+      <h2>Riwayat lokal sesi ini</h2>
+      <ol id="activityLog"><li>Sistem dibuka.</li></ol>
+      <button id="clearLog" class="secondary" type="button">Bersihkan riwayat sesi</button>
+    </section>
+  </main>
+  <footer>PLANETBINTANG · INTI PLANETBINTANG · GALERI 90</footer>
+</body>
+</html>
