@@ -1,0 +1,34 @@
+name: Complete Gallery Menus
+on:
+  push:
+    branches: [io]
+    paths:
+      - "scripts/complete-galeri-13-files.mjs"
+      - ".github/workflows/complete-galeri.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate missing gallery files
+        run: node scripts/complete-galeri-13-files.mjs
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add galeri/
+          if git diff --cached --quiet; then
+            echo "Tidak ada berkas yang perlu ditambahkan."
+          else
+            git commit -m "Complete 13 system files for gallery menus"
+            git push origin io
+          fi
