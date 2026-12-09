@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087dff">
+<title>Sistem Galeri · PlanetBintang</title>
+<style>
+:root{color-scheme:light;--ink:#102a43;--muted:#60758a;--blue:#087dff;--line:#d6e5f1;--paper:#f4f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Inter,system-ui,sans-serif}
+header{padding:24px clamp(16px,5vw,64px);background:#fff;border-bottom:1px solid var(--line)}
+header a{color:#075ba8;font-weight:800;text-decoration:none}main{width:min(1200px,calc(100% - 32px));margin:30px auto}
+h1{font-size:clamp(32px,5vw,54px);margin:0;letter-spacing:-.05em}p{color:var(--muted)}
+.toolbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--line);border-radius:9px;background:white}
+.toolbar input{flex:1;min-width:220px}.group{margin:28px 0}.group h2{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.item{padding:14px;background:white;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.item strong{font-size:14px}.item small{color:var(--muted)}.item a{color:#075ba8;font-weight:800}
+.status{font-size:10px;font-weight:800;color:#805500;background:#fff3cf;padding:4px 8px;border-radius:20px;width:max-content}
+.status.ready{background:#ddf8eb;color:#087344}.item[hidden]{display:none}
+footer{text-align:center;color:var(--muted);padding:28px;border-top:1px solid var(--line)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:10px}}
+</style>
+</head>
+<body>
+<header><a href="../">← Kembali ke GALERI PlanetBintang</a></header>
+<main>
+<p>PLANETBINTANG / GALERI / SISTEM</p>
+<h1>120 Sistem Galeri</h1>
+<p>Katalog modul terpisah. Modul Photo Gallery tersedia sebagai tahap pertama; modul lainnya ditandai dalam pembangunan dan tidak diarahkan ke halaman kosong.</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Cari nama sistem…" aria-label="Cari sistem"><select id="groupFilter" aria-label="Filter kelompok"><option value="all">Semua kelompok</option></select><span id="count" aria-live="polite"></span></div>
+<section class="group" data-group="Galeri Utama">
+<h2>Galeri Utama</h2>
+<div class="grid">
+<article class="item" data-name="photo gallery">
+<strong>001. Photo Gallery</strong>
+<small>Modul awal dengan 13 berkas terpisah.</small>
+<span class="status ready">TERSEDIA</span>
+<a href="./photo-gallery/">Buka modul →</a>
+</article>
+<article class="item" data-name="image gallery">
+<strong>002. Image Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="illustration">
+<strong>003. Illustration</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="wallpaper">
+<strong>004. Wallpaper</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="background">
+<strong>005. Background</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="animation">
+<strong>006. Animation</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="gif">
+<strong>007. GIF</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="video">
+<strong>008. Video</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="3d">
+<strong>009. 3D</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="digital design">
+<strong>010. Digital Design</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="poster">
+<strong>011. Poster</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="banner">
+<strong>012. Banner</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="infographics">
+<strong>013. Infographics</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="diagrams">
+<strong>014. Diagrams</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="screenshots">
+<strong>015. Screenshots</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Desain &amp; Identitas">
+<h2>Desain &amp; Identitas</h2>
+<div class="grid">
+<article class="item" data-name="planetbintang logo">
+<strong>016. PlanetBintang Logo</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="icon library">
+<strong>017. Icon Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="logo generator">
+<strong>018. Logo Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="icon generator">
+<strong>019. Icon Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="typography gallery">
+<strong>020. Typography Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="font library">
+<strong>021. Font Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="color palette">
+<strong>022. Color Palette</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="texture library">
+<strong>023. Texture Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="gradient library">
+<strong>024. Gradient Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="pattern library">
+<strong>025. Pattern Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="brand identity">
+<strong>026. Brand Identity</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="design templates">
+<strong>027. Design Templates</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ui design collection">
+<strong>028. UI Design Collection</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="3d logo collection">
+<strong>029. 3D Logo Collection</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="illustration collection">
+<strong>030. Illustration Collection</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Komponen UI">
+<h2>Komponen UI</h2>
+<div class="grid">
+<article class="item" data-name="button gallery">
+<strong>031. Button Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="card gallery">
+<strong>032. Card Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="navigation gallery">
+<strong>033. Navigation Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="sidebar gallery">
+<strong>034. Sidebar Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="dashboard gallery">
+<strong>035. Dashboard Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="window gallery">
+<strong>036. Window Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="modal gallery">
+<strong>037. Modal Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="form gallery">
+<strong>038. Form Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="input gallery">
+<strong>039. Input Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="menu gallery">
+<strong>040. Menu Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="toolbar gallery">
+<strong>041. Toolbar Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="widget gallery">
+<strong>042. Widget Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="desktop theme gallery">
+<strong>043. Desktop Theme Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="loading animation">
+<strong>044. Loading Animation</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="notification design">
+<strong>045. Notification Design</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Sistem PlanetBintang">
+<h2>Sistem PlanetBintang</h2>
+<div class="grid">
+<article class="item" data-name=".l interface gallery">
+<strong>046. .L Interface Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="vmdesktopreic gallery">
+<strong>047. VMDESKTOPREIC Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="osmedia gallery">
+<strong>048. OSMEDIA Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="rile gallery">
+<strong>049. RILE Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="irc interface gallery">
+<strong>050. IRC Interface Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai interface gallery">
+<strong>051. AI Interface Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="airefer interface gallery">
+<strong>052. AIREFER Interface Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="vendordomain gallery">
+<strong>053. VendorDomain Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="file manager gallery">
+<strong>054. File Manager Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="runtime interface gallery">
+<strong>055. Runtime Interface Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="kernel visualization">
+<strong>056. Kernel Visualization</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="process manager visualization">
+<strong>057. Process Manager Visualization</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="database visualization">
+<strong>058. Database Visualization</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="server dashboard gallery">
+<strong>059. Server Dashboard Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="network topology gallery">
+<strong>060. Network Topology Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Multimedia">
+<h2>Multimedia</h2>
+<div class="grid">
+<article class="item" data-name="audio library">
+<strong>061. Audio Library</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="sound effects">
+<strong>062. Sound Effects</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="music collection">
+<strong>063. Music Collection</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="sora media gallery">
+<strong>064. SORA Media Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="video editor assets">
+<strong>065. Video Editor Assets</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="motion graphics">
+<strong>066. Motion Graphics</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="3d animation">
+<strong>067. 3D Animation</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="voice collection">
+<strong>068. Voice Collection</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="audio visualization">
+<strong>069. Audio Visualization</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="video templates">
+<strong>070. Video Templates</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Manajemen Galeri">
+<h2>Manajemen Galeri</h2>
+<div class="grid">
+<article class="item" data-name="upload manager">
+<strong>071. Upload Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="download manager">
+<strong>072. Download Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="asset manager">
+<strong>073. Asset Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="folder manager">
+<strong>074. Folder Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="album manager">
+<strong>075. Album Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="collection manager">
+<strong>076. Collection Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="tag manager">
+<strong>077. Tag Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="search gallery">
+<strong>078. Search Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="filter gallery">
+<strong>079. Filter Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="sort gallery">
+<strong>080. Sort Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="favorites">
+<strong>081. Favorites</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="recently viewed">
+<strong>082. Recently Viewed</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="recently uploaded">
+<strong>083. Recently Uploaded</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="trash manager">
+<strong>084. Trash Manager</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="duplicate detector">
+<strong>085. Duplicate Detector</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="metadata viewer">
+<strong>086. Metadata Viewer</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="image preview">
+<strong>087. Image Preview</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="fullscreen viewer">
+<strong>088. Fullscreen Viewer</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="bulk editor">
+<strong>089. Bulk Editor</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="asset exporter">
+<strong>090. Asset Exporter</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="AI Gallery">
+<h2>AI Gallery</h2>
+<div class="grid">
+<article class="item" data-name="ai image generator">
+<strong>091. AI Image Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai logo generator">
+<strong>092. AI Logo Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai icon generator">
+<strong>093. AI Icon Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai wallpaper generator">
+<strong>094. AI Wallpaper Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai background generator">
+<strong>095. AI Background Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai illustration generator">
+<strong>096. AI Illustration Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai texture generator">
+<strong>097. AI Texture Generator</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai image enhancer">
+<strong>098. AI Image Enhancer</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai image upscaler">
+<strong>099. AI Image Upscaler</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai image classifier">
+<strong>100. AI Image Classifier</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai image search">
+<strong>101. AI Image Search</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai background remover">
+<strong>102. AI Background Remover</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai color extractor">
+<strong>103. AI Color Extractor</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai design assistant">
+<strong>104. AI Design Assistant</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="ai asset organizer">
+<strong>105. AI Asset Organizer</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+<section class="group" data-group="Administrasi &amp; Integrasi">
+<h2>Administrasi &amp; Integrasi</h2>
+<div class="grid">
+<article class="item" data-name="gallery administration">
+<strong>106. Gallery Administration</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="asset permission">
+<strong>107. Asset Permission</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="user gallery">
+<strong>108. User Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="shared gallery">
+<strong>109. Shared Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="public gallery">
+<strong>110. Public Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="private gallery">
+<strong>111. Private Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="api gallery">
+<strong>112. API Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="cloud asset storage">
+<strong>113. Cloud Asset Storage</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="backup gallery">
+<strong>114. Backup Gallery</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="version history">
+<strong>115. Version History</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="asset synchronization">
+<strong>116. Asset Synchronization</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="storage analytics">
+<strong>117. Storage Analytics</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="activity logs">
+<strong>118. Activity Logs</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="asset security">
+<strong>119. Asset Security</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+<article class="item" data-name="gallery configuration">
+<strong>120. Gallery Configuration</strong>
+<small>Modul masuk antrean implementasi bertahap.</small>
+<span class="status ">DALAM PEMBANGUNAN</span>
+<span aria-label="Belum tersedia">Belum tersedia</span>
+</article>
+</div>
+</section>
+</main>
+<footer>PLANETBINTANG · GALERI SYSTEMS · Katalog bertahap</footer>
+<script>
+const search=document.getElementById('search');const filter=document.getElementById('groupFilter');
+const groups=[...document.querySelectorAll('.group')];
+groups.forEach(group=>{const option=document.createElement('option');option.value=group.dataset.group;option.textContent=group.dataset.group;filter.append(option)});
+function apply(){const q=search.value.trim().toLocaleLowerCase('id');let shown=0;
+groups.forEach(group=>{const groupOk=filter.value==='all'||filter.value===group.dataset.group;let groupShown=0;
+group.querySelectorAll('.item').forEach(item=>{const ok=groupOk&&(!q||item.dataset.name.includes(q));item.hidden=!ok;if(ok){shown++;groupShown++}});group.hidden=groupShown===0});
+document.getElementById('count').textContent=shown+' dari '+document.querySelectorAll('.item').length+' sistem';}
+search.addEventListener('input',apply);filter.addEventListener('change',apply);apply();
+</script>
+</body>
+</html>
