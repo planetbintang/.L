@@ -1,9 +1,10 @@
 /* PlanetBintang shared gallery runtime for systems 54-59 */
 (()=>{
  'use strict';
- const title=(document.querySelector('h1')?.textContent||'Gallery').replace('PlanetBintang ','').trim();
- const key=title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
- const root=document.getElementById('workspace'); if(!root)return;
+ const pathKey=(location.pathname.split('/').filter(Boolean).pop()||'gallery').toLowerCase();
+ const title=(document.querySelector('h1')?.textContent||pathKey).trim();
+ const key=['filter-gallery','folder-manager','font-library','form-gallery','fullscreen-viewer','gallery-administration'].includes(pathKey)?pathKey:title.replace(/^PlanetBintang\\s+/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const root=document.getElementById('workspace')||document.getElementById('gallery'); if(!root)return;
  const $=(tag,attrs={},text='')=>{const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;return n;};
  const storageKey='pb-gallery-'+key; let rows=[];
  try{rows=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){rows=[]}
