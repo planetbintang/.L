@@ -32,7 +32,72 @@ body:before{
   opacity:.48!important;
 }
 .matrix-texture{display:none!important}
-</style></head><body><div class="matrix-texture" id="matrixTexture" aria-hidden="true"></div><main class="shell">
+</style>
+<style id="rile-galeri-unified-theme">
+/* Identitas visual GALERI: putih-biru bersih, elegan, dan konsisten. */
+:root{
+ color-scheme:light;
+ --blue:#1769b2;--blue2:#edf6ff;--ink:#203b58;--muted:#71869c;
+ --line:#dce8f3;--paper:#fff;--bg:#f3f8fc;
+ --shadow:0 5px 18px rgba(25,72,118,.055);
+}
+*{box-sizing:border-box}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(205,231,255,.32),transparent 34%),
+  linear-gradient(180deg,#f8fbff 0%,#f2f7fc 52%,#f8fbff 100%)!important;
+ background-attachment:fixed!important;color:var(--ink)!important;
+}
+body:before{background-image:radial-gradient(circle,rgba(115,166,205,.16) 1px,transparent 1.5px)!important;background-size:18px 18px!important;opacity:.28!important}
+.matrix-texture{display:none!important}
+.shell{max-width:1700px;padding:22px;z-index:1}
+.top,.metric,.panel{
+ background:rgba(255,255,255,.94)!important;
+ color:var(--ink)!important;
+ border:1px solid var(--line)!important;
+ box-shadow:var(--shadow)!important;
+ backdrop-filter:blur(12px);
+}
+.top{border-radius:14px!important;padding:14px 18px}
+.brand{color:#183d65!important;letter-spacing:.12em}
+.status{color:#56738e!important}
+.lamp{box-shadow:0 0 8px rgba(45,160,110,.2)!important}
+.kicker{color:#397caf!important}
+h1{color:#183d65!important;text-shadow:none!important;letter-spacing:.08em}
+h1 .dot,.brand .dot{color:#398bc5!important}
+.lead{color:#607b94!important}
+.actions a,.actions button,.toolbar button,.toolbar input,.toolbar select{
+ background:#fff!important;color:#315675!important;border:1px solid #dce7f1!important;
+ border-radius:9px!important;box-shadow:0 1px 2px rgba(20,60,100,.025)!important;
+}
+.actions a:hover,.actions button:hover,.toolbar button:hover{
+ background:#edf6ff!important;border-color:#bfd7eb!important;color:#155d9d!important;
+}
+.metrics{gap:12px}
+.metric{border-radius:13px!important;padding:15px;min-height:96px}
+.metric small{color:#71869c!important}
+.metric strong{color:#246da8!important;text-shadow:none!important}
+.layout{gap:12px}
+.panel{border-radius:13px!important;padding:17px}
+.panel h2{color:#244f78!important;text-shadow:none!important;letter-spacing:.12em}
+.toolbar button[aria-pressed=true]{background:linear-gradient(135deg,#398bc5,#2169a7)!important;color:#fff!important;border-color:#2b76b3!important}
+.toolbar input::placeholder{color:#8ba0b3}
+.chart-wrap{background:linear-gradient(135deg,#f6faff,#edf5fc)!important;border:1px solid #dce8f3!important;border-radius:10px!important}
+.note,.target{color:#71869c!important}
+.rowline,.item{border-bottom:1px solid #e1eaf3!important;color:#49657e!important}
+.rowline b,.item b{color:#294965!important}
+.item small{color:#71869c!important}
+.item a{color:#246da8!important}
+.pill{border:1px solid #dce8f3!important;border-radius:7px!important;background:#f7fbff!important;color:#56738e!important}
+.ok{color:#21845b!important}.bad{color:#c45151!important}.wait{color:#a87520!important}
+.dot-cloud{color:#398bc5!important}.dot-cloud .out{color:#21845b!important}
+.empty{color:#71869c!important;background:#fbfdff!important;border:1px dashed #cbdce9!important;border-radius:10px!important}
+.footer{color:#8193a5!important;border-top:1px solid #e0eaf3;margin-top:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8dbce0!important;outline-offset:3px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:10px}.top{border-radius:12px!important}.panel{padding:12px}.metric{border-radius:11px!important}}
+</style>
+</head><body><div class="matrix-texture" id="matrixTexture" aria-hidden="true"></div><main class="shell">
 <header class="top"><a class="brand" href="../">PLANETBINTANG <span class="dot">.</span> RILE</a><div class="status"><i class="lamp" id="lamp"></i><span id="live">MENUNGGU DATA INDEKS</span></div></header>
 <div class="kicker">.L / RILE / PLANETBINTANG GLOBAL DEPLOY PIPELINE</div><h1>RILE<span class="dot"> .</span></h1>
 <p class="lead">Pusat indeks workflow dan pemantauan deployment lintas repositori publik PlanetBintang. Setiap titik mewakili satu peristiwa input atau output yang tercatat oleh GitHub Actions. Data diperbarui otomatis melalui workflow indeks.</p>
