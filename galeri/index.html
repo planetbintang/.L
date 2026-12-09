@@ -23,12 +23,43 @@ main{min-width:0;padding:28px clamp(16px,3vw,42px) 60px}.top{display:flex;align-
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:#7b91a2;font-size:11px}
 @media(max-width:850px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}.brand{padding-bottom:8px}.navtitle,.sidefoot{display:none}.nav{display:flex;overflow:auto;padding-bottom:4px}.nav button{white-space:nowrap}.top{display:block}.status{display:inline-block;margin-top:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){main{padding:20px 13px 40px}.toolbar{flex-direction:column;align-items:stretch}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-card{padding:12px}.file-row{align-items:flex-start}.openbtn{padding:8px}.viewer-head{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}}
+
+/* GALERI 199 · penyatuan identitas biru-putih dan jendela web */
+:root{--blue:#0759df;--blue2:#eaf4ff;--ink:#10294c;--muted:#607b9b;--line:#c8dcf4;--paper:#fff;--bg:#f2f7ff;--shadow:0 12px 30px #073e8b16}
+body{background:radial-gradient(ellipse at 82% 0%,#e4f3ff 0,transparent 38%),linear-gradient(135deg,#fff,#f0f6ff 60%,#e9f3ff)}
+aside{background:linear-gradient(180deg,#fff,#f7fbff);border-right:1px solid #bcd5f5}
+.logo{width:48px;height:48px;border:2px solid #8bcaff;border-radius:15px;background:linear-gradient(145deg,#08c8ff 0%,#075be8 48%,#071e78 100%);box-shadow:0 0 0 3px #d8efff,0 8px 22px #075be855;font-size:0;position:relative}
+.logo:after{content:"199";font-size:17px;font-weight:950;font-style:italic;letter-spacing:-1.5px;color:#fff;text-shadow:0 2px 0 #082b76,0 0 12px #8beaff}
+.nav button:hover,.nav button.active{background:linear-gradient(90deg,#e5f3ff,#f5faff);color:#064fc5;box-shadow:inset 3px 0 #0786ff}
+main{background:transparent}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;padding:0 0 20px;border-bottom:2px solid #c9e0fb}
+.top:before{content:"GALERI 199  ·  PLANETBINTANG";grid-column:1/-1;background:linear-gradient(90deg,#d7a7ff,#eacfff 65%,#d9c4ff);border:2px solid #173e85;border-radius:13px 13px 0 0;padding:8px 14px;color:#172f69;font-size:11px;font-weight:950;letter-spacing:.13em;box-shadow:4px 5px 0 #153d7a}
+.top:after{content:"⌂   planetbintang.github.io/.L/galeri/";grid-column:1/-1;grid-row:2;background:#fff;border:1px solid #b8d5f4;border-radius:9px;padding:9px 13px;color:#41658c;font:600 12px ui-monospace,monospace;box-shadow:inset 0 1px 3px #123b6b12}
+.top>div:first-child{grid-column:1;grid-row:3}
+.top>.status{grid-column:2;grid-row:3;align-self:center;border-color:#a9cdf5;background:#fafdff;color:#0756c8}
+.top h1{color:#092c72;text-shadow:0 1px #fff}
+.eyebrow{color:#0878ed}
+.stat,.menu-card,.file-row,.viewer{border-color:#c8dcf4;box-shadow:0 8px 22px #0a4d9810}
+.stat b{color:#0759d9}
+.menu-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#f8fbff)}
+.menu-card:after{content:"";position:absolute;inset:auto -28px -42px auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#c9eaff99,transparent 70%);pointer-events:none}
+.menu-card:hover{border-color:#4da7ff;box-shadow:0 12px 28px #0759d928}
+.menu-icon{background:linear-gradient(145deg,#e4f7ff,#d9e8ff);border:1px solid #a8d7ff;color:#0759d9}
+.search input:focus{border-color:#178bff;box-shadow:0 0 0 3px #087bff20}
+.openbtn,.primary{background:linear-gradient(135deg,#087cff,#073dbb);box-shadow:0 3px 10px #0759d933}
+.openbtn:hover,.primary:hover{background:linear-gradient(135deg,#09a8ff,#0750d4)}
+.filetype{background:linear-gradient(145deg,#e9f6ff,#e2eaff);color:#0759c9;border:1px solid #c3ddfa}
+.viewer-head{background:linear-gradient(90deg,#f1f8ff,#fff)}
+.notice{background:#eff8ff;border-color:#c9e5ff;color:#285b8d}
+footer{color:#6c84a2}
+@media(max-width:850px){.top{grid-template-columns:1fr}.top>div:first-child,.top>.status{grid-column:1;grid-row:auto}.top:before,.top:after{grid-column:1}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside>
- <div class="brand"><div class="logo">G</div><div><strong>GALERI</strong><small>Pusat Sistem PlanetBintang</small></div></div>
+ <div class="brand"><div class="logo" aria-label="Logo 199">199</div><div><strong>GALERI</strong><small>Pusat Sistem PlanetBintang</small></div></div>
  <div class="navtitle">Navigasi utama</div>
  <nav class="nav" id="nav">
   <button class="active" data-view="all">▦ Semua Menu <span class="count" id="nav-all">—</span></button>
@@ -156,8 +187,11 @@ function selectGroup(key,files,quiet){
  $("files").innerHTML="";
  for(const f of files){
   const ext=extOf(f.name),row=document.createElement("div");row.className="file-row";
-  row.innerHTML='<div class="filetype">'+esc(ext.slice(0,5).toUpperCase())+'</div><div class="filemeta"><strong>'+esc(f.name)+'</strong><small>'+esc(ext)+' · '+bytes(f.size)+'</small></div><button class="openbtn">Buka</button>';
-  row.querySelector("button").addEventListener("click",()=>openFile(f));$("files").appendChild(row);
+  row.innerHTML='<div class="filetype">'+esc(ext.slice(0,5).toUpperCase())+'</div><div class="filemeta"><strong>'+esc(f.name)+'</strong><small>'+esc(ext)+' · '+bytes(f.size)+'</small></div><button class="openbtn" data-action="open">Buka</button><button class="secondary" data-action="download">Unduh</button><button class="secondary" data-action="github">GitHub</button>';
+  row.querySelector('[data-action="open"]').addEventListener("click",()=>openFile(f));
+  row.querySelector('[data-action="download"]').addEventListener("click",()=>{const a=document.createElement("a");a.href=RAW+encodeURIComponent(f.name);a.download=f.name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
+  row.querySelector('[data-action="github"]').addEventListener("click",()=>window.open("https://github.com/"+OWNER+"/"+REPO+"/blob/"+BRANCH+"/galeri/"+encodeURIComponent(f.name),"_blank","noopener"));
+  $("files").appendChild(row);
  }
  if(!quiet){$("viewer").hidden=true;$("files-heading").scrollIntoView({behavior:"smooth",block:"start"})}
  document.querySelectorAll(".menu-card").forEach(b=>b.classList.toggle("active",b.querySelector("strong")?.textContent===labelOf(key)));
