@@ -125,6 +125,168 @@ footer{border-top:1px solid var(--border-galeri);color:var(--ink-galeri)}
 .openbtn,.primary{background:linear-gradient(135deg,#08aaff,#0750d4);border:1px solid var(--border-galeri)}
 .openbtn:hover,.primary:hover{background:linear-gradient(135deg,#09c8ff,#0642bd)}
 
+/* FINISHING ELEGAN · bersih, ringan, dan teratur */
+:root{
+ --surface-galeri:linear-gradient(135deg,#f7fbff 0%,#eaf4ff 100%);
+ --border-galeri:#d8e5f2;
+ --ink-galeri:#17385d;
+ --blue:#1769b2;
+ --blue2:#edf6ff;
+ --muted:#71869c;
+ --shadow:0 5px 18px rgba(25,72,118,.055);
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(205,231,255,.32),transparent 34%),
+  linear-gradient(180deg,#f8fbff 0%,#f2f7fc 52%,#f8fbff 100%);
+ color:#203b58;
+}
+.app{background:transparent}
+aside{
+ background:rgba(255,255,255,.88);
+ border-right:1px solid #e0eaf3;
+ box-shadow:4px 0 24px rgba(31,75,115,.025);
+ backdrop-filter:blur(12px);
+}
+.logo{
+ border:1px solid #b8d8f5;
+ background:linear-gradient(145deg,#62b9ed,#1769b2);
+ box-shadow:0 3px 10px rgba(23,105,178,.15);
+}
+.logo:after{text-shadow:0 1px 2px rgba(5,49,99,.35)}
+.brand strong,.top h1,.sectionhead h2{color:#183d65}
+.brand small,.sub,.stat span,.menu-card small,.filemeta small{color:#71869c}
+.navtitle,.eyebrow{color:#397caf}
+.nav button{
+ background:transparent;
+ border:1px solid transparent;
+ color:#4c6680;
+ box-shadow:none;
+ transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.nav button:hover,.nav button.active{
+ background:#edf6ff;
+ border-color:#dceafa;
+ color:#155d9d;
+ box-shadow:inset 2px 0 #4b9bd4;
+}
+.sidefoot{
+ background:#f8fbff;
+ border:1px solid #e1ebf5;
+ color:#6e8297;
+}
+main{background:transparent}
+.top{
+ border-bottom:1px solid #dce8f3;
+ padding-bottom:18px;
+}
+.top:before{
+ background:linear-gradient(105deg,#e9f5ff 0%,#d8edff 48%,#f4faff 100%);
+ border:1px solid #c7def2;
+ border-bottom-color:#b8d4eb;
+ border-radius:12px;
+ color:#244f78;
+ box-shadow:0 3px 10px rgba(30,87,137,.045);
+ letter-spacing:.12em;
+}
+.top:after{
+ background:rgba(255,255,255,.8);
+ border:1px solid #e0eaf3;
+ color:#69839b;
+ box-shadow:none;
+}
+.top h1{text-shadow:none}
+.status{
+ background:#f7fbff;
+ border:1px solid #dce8f3;
+ color:#56738e;
+}
+.stat,.menu-card,.file-row,.viewer{
+ background:rgba(255,255,255,.94);
+ border:1px solid #e0e9f2;
+ box-shadow:var(--shadow);
+}
+.stat{border-radius:13px}
+.stat b{color:#246da8}
+.menu-card{
+ border-radius:13px;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.menu-card:after{
+ background:radial-gradient(circle,rgba(196,226,250,.32),transparent 72%);
+}
+.menu-card:hover{
+ transform:translateY(-2px);
+ border-color:#b9d7ef;
+ box-shadow:0 9px 22px rgba(31,86,135,.09);
+}
+.menu-card.active{
+ border-color:#8dbce0;
+ box-shadow:0 0 0 2px rgba(77,151,204,.12),var(--shadow);
+}
+.menu-icon,.filetype{
+ background:linear-gradient(145deg,#f0f8ff,#e5f1fb);
+ border:1px solid #d9e8f5;
+ color:#397caf;
+}
+.search input,.select{
+ background:#fff;
+ border:1px solid #dce7f1;
+ color:#294965;
+ box-shadow:0 1px 2px rgba(20,60,100,.025);
+}
+.search input:focus,.select:focus{
+ border-color:#8dbce0;
+ outline:none;
+ box-shadow:0 0 0 3px rgba(74,145,197,.10);
+}
+.search:before{color:#86a3bc}
+.openbtn,.primary{
+ background:linear-gradient(135deg,#398bc5,#2169a7);
+ border:1px solid #2b76b3;
+ box-shadow:0 2px 6px rgba(25,91,145,.13);
+}
+.openbtn:hover,.primary:hover{background:linear-gradient(135deg,#287db9,#185b96)}
+.secondary{
+ background:#fff;
+ border:1px solid #dce7f1;
+ color:#4d6b85;
+}
+.secondary:hover{
+ background:#f1f7fc;
+ border-color:#bfd7eb;
+ box-shadow:none;
+}
+.file-row{border-radius:11px}
+.viewer{border-radius:13px;overflow:hidden}
+.viewer-head{
+ background:linear-gradient(90deg,#f2f8fd,#fff);
+ border-bottom:1px solid #e1eaf3;
+}
+.viewer pre{
+ background:#f6f9fc;
+ border-left:2px solid #8dbce0;
+ color:#29445e;
+}
+.empty{
+ background:#fbfdff;
+ border:1px dashed #cbdce9;
+ color:#71869c;
+}
+.notice{
+ background:#f3f9fe;
+ border:1px solid #dceaf5;
+ color:#5d7890;
+}
+footer{
+ border-top:1px solid #e0eaf3;
+ color:#8193a5;
+}
+@media(max-width:850px){
+ aside{background:rgba(255,255,255,.96);border-bottom:1px solid #e0eaf3}
+ .top:before{background:linear-gradient(105deg,#e9f5ff,#d8edff 48%,#f4faff)}
+}
+
 </style>
 </head>
 <body>
