@@ -1,0 +1,246 @@
+/* AIREBER — tema permukaan GALERI 199 · putih-biru elegan.
+   Lapisan visual tambahan; tidak mengubah markup, data, atau perilaku aplikasi. */
+:root{
+  color-scheme:light;
+  --bg:#f5f9fd;
+  --surface:rgba(255,255,255,.96);
+  --ink:#203b58;
+  --muted:#71869c;
+  --line:#dce8f3;
+  --accent:#1769b2;
+  --accent2:#62b9ed;
+  --soft:#edf6ff;
+  --shadow:0 5px 18px rgba(25,72,118,.055);
+  --galeri-blue:#1769b2;
+  --galeri-blue-deep:#183d65;
+  --galeri-blue-soft:#e9f5ff;
+  --galeri-border:#e0eaf3;
+}
+html,body{
+  min-height:100%;
+  color:var(--ink)!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(205,231,255,.32),transparent 34%),
+    radial-gradient(ellipse at 88% 4%,rgba(216,237,255,.28),transparent 34%),
+    linear-gradient(180deg,#f8fbff 0%,#f2f7fc 52%,#f8fbff 100%)!important;
+  background-attachment:fixed!important;
+}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app-shell,.main-area,.workbench,.view-panel,.view-panel.active{background:transparent!important}
+.app-shell{color:var(--ink)!important}
+.appbar{
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid var(--galeri-border)!important;
+  border-bottom:1px solid var(--galeri-border)!important;
+  border-radius:13px!important;
+  box-shadow:0 5px 18px rgba(25,72,118,.055)!important;
+  backdrop-filter:blur(14px);
+}
+.brand b,.brand strong,.view-heading h2,.system-banner h1,
+.aireber-welcome h1,.aireber-panel-head h2,.ai-capability-heading h2,
+.panel-head b,.list-heading b,.preview-head b{color:#183d65!important}
+.brand small,.view-heading p:not(.eyebrow),.system-banner p,
+.aireber-welcome p:not(.eyebrow),.aireber-kpi small,
+.aireber-kpi>span,.aireber-panel-head small,.side-label,
+.philosophy,.side-note span,.ai-capability-card small,
+.ai-capability-foot,.reber-launch-card small{color:#71869c!important}
+.brand-mark{
+  border:1px solid #b8d8f5!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#62b9ed,#1769b2)!important;
+  color:#fff!important;
+  box-shadow:0 3px 10px rgba(23,105,178,.15)!important;
+}
+.tabs button,.back-link{
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  background:#f3f8fd!important;
+  color:#4c6680!important;
+  box-shadow:none!important;
+}
+.tabs button:hover,.back-link:hover{
+  transform:translateY(-1px);
+  background:#edf6ff!important;border-color:#dceafa!important;color:#155d9d!important;
+}
+.tabs button.active{
+  background:linear-gradient(135deg,#398bc5,#2169a7)!important;
+  border-color:#2b76b3!important;color:#fff!important;
+  box-shadow:0 2px 6px rgba(25,91,145,.13)!important;
+}
+.runtime-pill,.status-tag,.theme-picker{
+  border:1px solid #dce8f3!important;border-radius:8px!important;
+  background:#f7fbff!important;color:#397caf!important;
+}
+.theme-picker select{background:#fff!important;color:#294965!important}
+.system-banner,.aireber-welcome,.aireber-promo,.ai-capability-dashboard,
+.aireber-engine-card,.aireber-kpi,.aireber-panel,.surface,.sidebar,
+.project-card,.chat-shell,.reber-gateway-access,.reber-launch-card,
+.ai-capability-card,.aireber-alert,.aireber-session-chip,.aireber-module-list>div,
+.aireber-quick-grid button,.aireber-feed-row,.prompt-entry,.node-row,
+.prompt-history,.project-form,.compose-panel,.chat-panel,.preview-panel,
+.fs-toolbar,.source-row,.file-card,.file-row,.dashboard-card,.panel,.card,.metric-card{
+  color:var(--ink)!important;
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid #e0e9f2!important;
+  border-radius:13px!important;
+  box-shadow:var(--shadow)!important;
+  backdrop-filter:none!important;
+}
+.system-banner{
+  min-height:0!important;margin:12px 0 14px!important;
+  padding:clamp(20px,3vw,32px)!important;
+  background:linear-gradient(105deg,#fff 0%,#e9f5ff 54%,#f4faff 100%)!important;
+  color:#203b58!important;
+}
+.system-banner:after{border-color:rgba(141,188,224,.25)!important;box-shadow:0 0 0 18px rgba(196,226,250,.12),0 0 0 40px rgba(196,226,250,.08)!important}
+.system-banner h1{color:#183d65!important}
+.system-banner .eyebrow,.eyebrow,.aireber-welcome .eyebrow,
+.aireber-panel-head>div>span,.ai-capability-heading .eyebrow{color:#397caf!important}
+.banner-meta,.aireber-session-chip,.aireber-data-period,
+.aireber-notice-count,.ai-capability-state{
+  border:1px solid #dce8f3!important;border-radius:9px!important;
+  background:#f7fbff!important;color:#56738e!important;
+}
+.banner-meta b{color:#246da8!important}
+.workbench{gap:14px!important}
+.sidebar{
+  background:rgba(255,255,255,.92)!important;
+  border:1px solid #e0e9f2!important;
+}
+.side-label{color:#397caf!important}
+.tree-link{
+  border:1px solid transparent!important;border-radius:9px!important;
+  color:#4c6680!important;background:transparent!important;
+}
+.tree-link:hover,.tree-link:focus-visible,.tree-link.active{
+  background:#edf6ff!important;border-color:#dceafa!important;
+  color:#155d9d!important;box-shadow:inset 2px 0 #4b9bd4!important;
+}
+.side-rule{background:linear-gradient(90deg,transparent,#dce8f3,transparent)!important}
+.side-note{background:#f8fbff!important;border:1px solid #e1ebf5!important;color:#4c6680!important}
+.side-open-fm{
+  background:linear-gradient(135deg,#398bc5,#2169a7)!important;
+  border:1px solid #2b76b3!important;border-radius:9px!important;color:#fff!important;
+}
+.aireber-welcome{
+  background:linear-gradient(105deg,#fff 0%,#e9f5ff 54%,#f4faff 100%)!important;
+}
+.aireber-welcome h1{color:#183d65!important}
+.aireber-welcome p:not(.eyebrow){color:#71869c!important}
+.aireber-session-chip{color:#56738e!important}
+.aireber-session-chip i{background:#4b9bd4!important;box-shadow:none!important}
+.aireber-engine-state,.aireber-engine-metrics,.aireber-engine-foot{
+  color:#294965!important;border-color:#e0eaf3!important;
+}
+.aireber-kpi strong,.aireber-engine-metrics b{color:#246da8!important}
+.aireber-panel-head>div>span{color:#397caf!important}
+.aireber-module-list>div,.aireber-feed-row,.aireber-chart-main,
+.aireber-chart-placeholder,.aireber-empty-chart,.aireber-quick-grid button,
+.aireber-alert,.aireber-chart-placeholder span{
+  background:#f8fbff!important;border:1px solid #e1ebf5!important;color:#294965!important;
+}
+.aireber-quick-grid button:hover,.aireber-alert button{
+  background:#edf6ff!important;border-color:#bfd7eb!important;color:#155d9d!important;
+}
+.aireber-chart-grid,.aireber-chart-y,.aireber-chart-x,
+.aireber-chart-legend,.aireber-module-list span{color:#71869c!important}
+.aireber-chart-placeholder{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,rgba(110,160,220,.12) 37px,transparent 38px)!important}
+.aireber-chart-legend i,.aireber-chart-legend i:nth-of-type(2){background:#4b9bd4!important}
+.aireber-promo{
+  background:linear-gradient(105deg,#fff,#eaf4ff 58%,#f5faff)!important;
+}
+.aireber-promo-art{background:radial-gradient(circle,#d8edff,#f7fbff 70%)!important;color:#397caf!important}
+.aireber-engine-icon,.ai-capability-icon,.launch-icon{
+  background:linear-gradient(145deg,#f0f8ff,#e5f1fb)!important;
+  border:1px solid #d9e8f5!important;color:#397caf!important;box-shadow:none!important;
+}
+.reber-launch-card,.ai-capability-card{
+  background:linear-gradient(145deg,#fff,#f5faff)!important;
+  color:#294965!important;border:1px solid #e0e9f2!important;
+}
+.reber-launch-card:hover,.ai-capability-card:hover,
+.aireber-quick-grid button:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(145deg,#fff,#edf6ff)!important;
+  border-color:#b9d7ef!important;
+  box-shadow:0 9px 22px rgba(31,86,135,.09)!important;
+}
+.reber-launch-card b,.ai-capability-card b{color:#183d65!important}
+.reber-launch-card>i{color:#397caf!important}
+.aireber-feature-checks{background:#f8fbff!important;border:1px solid #dce8f3!important;color:#294965!important;box-shadow:none!important}
+.aireber-feature-checks span:before{background:#398bc5!important;box-shadow:none!important}
+input,textarea,select,.compose-panel textarea,.project-form input,
+.project-form textarea,.fs-toolbar input,.fs-toolbar select,
+.preview-panel textarea,.chat-compose textarea,.reber-gateway-access input{
+  color:#294965!important;background:#fff!important;
+  border:1px solid #dce7f1!important;border-radius:9px!important;
+  box-shadow:0 1px 2px rgba(20,60,100,.025)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a4b7!important}
+input:focus,textarea:focus,select:focus{
+  border-color:#8dbce0!important;outline:none!important;
+  box-shadow:0 0 0 3px rgba(74,145,197,.10)!important;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+  outline:2px solid #8dbce0!important;outline-offset:3px!important;
+}
+button,.quiet-button,.secondary-button,.back-link{
+  border-radius:9px;
+}
+.quiet-button,.secondary-button,.back-link,.danger-button{
+  background:#fff!important;border:1px solid #dce7f1!important;
+  color:#4d6b85!important;box-shadow:none!important;
+}
+.quiet-button:hover,.secondary-button:hover,.back-link:hover{
+  background:#f1f7fc!important;border-color:#bfd7eb!important;
+}
+.primary-button,.primary,.openbtn{
+  background:linear-gradient(135deg,#398bc5,#2169a7)!important;
+  border:1px solid #2b76b3!important;color:#fff!important;
+  border-radius:9px!important;box-shadow:0 2px 6px rgba(25,91,145,.13)!important;
+}
+.primary-button:hover,.primary:hover,.openbtn:hover{
+  background:linear-gradient(135deg,#287db9,#185b96)!important;
+}
+.danger-button{color:#a84958!important;border-color:#efd5d9!important;background:#fff8f8!important}
+.notice,.empty-state,.empty,.prompt-history,.chat-log,.file-list,
+.fs-list,.source-list,.project-list{
+  background:#f8fbff!important;border:1px solid #dceaf5!important;
+  border-radius:11px!important;color:#5d7890!important;
+}
+.notice b{color:#294965!important}
+.prompt-entry,.project-card,.node-row,.source-row,.file-row{
+  background:#fff!important;border-color:#e0e9f2!important;color:#294965!important;
+}
+.node-row:hover,.node-row.selected,.file-row:hover,.source-row:hover{
+  background:#f1f7fc!important;border-color:#bfd7eb!important;
+}
+.chat-shell{background:#fff!important;border-color:#e0e9f2!important}
+.chat-compose,.chat-foot,.chat-quick{background:#fff!important;color:#71869c!important;border-color:#e0eaf3!important}
+.chat-compose textarea,.reber-gateway-access input{background:#fff!important;color:#294965!important;border-color:#dce7f1!important}
+.reber-chat-message,.chat-message,.message-bubble{
+  background:#f3f8fd!important;border:1px solid #e0eaf3!important;
+  color:#294965!important;border-radius:12px!important;
+}
+.reber-chat-message.user,.chat-message.user,.message-bubble.user{
+  background:#eaf4ff!important;border-color:#cfe2f4!important;color:#183d65!important;
+}
+.reber-gateway-access{
+  background:linear-gradient(135deg,#fff,#f3f8fd)!important;color:#294965!important;
+}
+.reber-gateway-access b,.reber-gateway-access p,
+.reber-gateway-access label,.reber-gateway-access>small{color:#56738e!important}
+.app-footer,.app-footer footer{
+  border-top:1px solid #e0eaf3!important;color:#8193a5!important;
+}
+hr,.divider,.side-rule{border-color:#e0eaf3!important}
+@media(max-width:760px){
+  .app-shell{padding:0 8px 14px!important}
+  .appbar{border-radius:0 0 12px 12px!important}
+  .main-area{padding:12px 8px!important}
+  .system-banner{padding:18px 14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}
+}
