@@ -1,0 +1,10 @@
+INTERFACE EVENT / IEJE
+SYSTEM=032
+EVENTS
+- file input change: register selected media in the current browser session.
+- search input: filter visible cards.
+- beforeunload: release temporary object URLs.
+ACCESSIBILITY
+- Inputs have visible labels.
+- Status changes are announced through role=status.
+- Media previews receive accessible alternative text or controls.
