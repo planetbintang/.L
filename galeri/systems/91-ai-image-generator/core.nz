@@ -1,0 +1,16 @@
+{
+  "format": "NZ",
+  "system_id": "galeri-91-ai-image-generator",
+  "rules": [
+    "backend-required",
+    "validate-prompt",
+    "check-user-quota",
+    "never-expose-secrets",
+    "never-fake-generation-success",
+    "owner-approval-before-publication"
+  ],
+  "dependencies": [
+    "GALERI",
+    "AIREFER"
+  ]
+}
