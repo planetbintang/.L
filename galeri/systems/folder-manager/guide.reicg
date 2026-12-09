@@ -98,3 +98,26 @@ Use rollback for schema changes.
 // PlanetBintang Folder Manager guide validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Folder Manager guide validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Folder Manager guide validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+
+
+FOLDER MANAGER — OPERASIONAL
+1. Sistem mengelola daftar folder koleksi pada penyimpanan lokal browser.
+2. Buat folder melalui kolom nama folder di atas toolbar.
+3. Nama folder kosong ditolak.
+4. Item folder diberi kategori Uploaded dan status privat awal.
+5. Pencarian memfilter nama folder dan kategori.
+6. Urutan nama, terbaru, dan favorit tersedia.
+7. Favorit dapat ditandai untuk akses cepat.
+8. Status publik/privat pada UI hanya metadata; backend wajib memvalidasi izin.
+9. Penghapusan meminta konfirmasi pengguna.
+10. Penyimpanan browser menggunakan localStorage.
+11. AE adalah lapisan penyimpanan privat.
+12. EA adalah proyeksi publik yang telah disetujui.
+13. AEEA menampilkan daftar folder dan aksi.
+14. IEJE memisahkan kebijakan akses dari tampilan.
+15. NZ memasok garis, border, dan latar antarmuka.
+16. AIREFER menyimpan metadata folder, owner, visibility, dan checksum.
+17. Uji dengan membuat folder bernama Desain.
+18. Cari folder tersebut melalui kotak pencarian.
+19. Muat ulang halaman untuk memeriksa persistensi lokal.
+20. Integrasi penyimpanan server memerlukan API dan autentikasi backend.
