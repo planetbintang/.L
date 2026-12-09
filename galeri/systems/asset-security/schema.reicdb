@@ -4,97 +4,113 @@ PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS asset_security_records(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,title TEXT NOT NULL,payload TEXT NOT NULL,visibility TEXT NOT NULL DEFAULT 'private',checksum TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_asset_security_owner ON asset_security_records(owner_id);
 CREATE INDEX IF NOT EXISTS idx_asset_security_visibility ON asset_security_records(visibility,created_at);
-// PlanetBintang Asset Security schema policy 6: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 7: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 8: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 9: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 10: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 11: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 12: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 13: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 14: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 15: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 16: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 17: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 18: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 19: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 20: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 21: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 22: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 23: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 24: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 25: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 26: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 27: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 28: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 29: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 30: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 31: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 32: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 33: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 34: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 35: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 36: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 37: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 38: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 39: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 40: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 41: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 42: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 43: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 44: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 45: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 46: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 47: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 48: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 49: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 50: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 51: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 52: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 53: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 54: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 55: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 56: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 57: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 58: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 59: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 60: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 61: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 62: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 63: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 64: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 65: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 66: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 67: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 68: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 69: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 70: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 71: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 72: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 73: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 74: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 75: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 76: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 77: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 78: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 79: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 80: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 81: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 82: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 83: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 84: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 85: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 86: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 87: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 88: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 89: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 90: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 91: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 92: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 93: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 94: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 95: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 96: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 97: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 98: validate inputs, protect private data, enforce permissions, and preserve compatibility.
-// PlanetBintang Asset Security schema policy 99: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 6: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 7: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 8: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 9: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 10: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 11: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 12: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 13: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 14: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 15: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 16: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 17: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 18: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 19: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 20: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 21: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 22: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 23: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 24: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 25: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 26: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 27: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 28: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 29: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 30: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 31: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 32: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 33: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 34: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 35: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 36: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 37: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 38: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 39: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 40: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 41: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 42: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 43: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 44: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 45: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 46: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 47: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 48: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 49: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 50: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 51: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 52: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 53: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 54: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 55: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 56: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 57: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 58: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 59: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 60: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 61: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 62: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 63: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 64: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 65: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 66: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 67: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 68: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 69: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 70: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 71: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 72: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 73: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 74: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 75: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 76: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 77: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 78: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 79: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 80: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 81: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 82: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 83: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 84: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 85: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 86: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 87: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 88: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 89: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 90: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 91: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 92: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 93: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 94: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 95: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 96: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 97: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 98: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+-- PlanetBintang Asset Security schema policy 99: validate inputs, protect private data, enforce permissions, and preserve compatibility.
+
+-- AIREBER canonical persistence contract for asset_security.
+CREATE TABLE IF NOT EXISTS aireber_asset_security_records (
+ id TEXT PRIMARY KEY,
+ owner_id TEXT NOT NULL,
+ record_type TEXT NOT NULL,
+ record_key TEXT NOT NULL,
+ payload_json TEXT NOT NULL,
+ visibility TEXT NOT NULL DEFAULT 'private' CHECK (visibility IN ('private','shared','public')),
+ checksum_sha256 TEXT NOT NULL,
+ created_at TEXT NOT NULL,
+ updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_aireber_asset_security_owner ON aireber_asset_security_records(owner_id);
+CREATE INDEX IF NOT EXISTS idx_aireber_asset_security_visibility ON aireber_asset_security_records(visibility, updated_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_aireber_asset_security_key ON aireber_asset_security_records(owner_id, record_key);
