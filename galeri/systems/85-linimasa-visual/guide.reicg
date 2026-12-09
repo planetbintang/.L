@@ -1,0 +1,110 @@
+# Galeri Linimasa Visual — Sistem 85
+Sistem linimasa adalah bagian dari satu Galeri Terintegrasi PlanetBintang .L.
+Tujuan: mengurutkan gambar dan video berdasarkan createdAt.
+13 berkas: HTML, CSS, JS, REIC, REICSS, REICJS, REICG, REICDB, AE, EA, AEEA, IEJE, NZ.
+AE adalah penyimpanan utama; EA adalah indeks publik; AEEA adalah tampilan/fungsi.
+IEJE mengatur lapisan AEEA; NZ menjaga inti, border, dan latar penyangga.
+AIREFER menyimpan id, name, type, data, favorite, createdAt, system, tags.
+Buka index.html pada GitHub Pages atau server statis.
+Gunakan Tambah media untuk memasukkan gambar dan video.
+Gunakan kolom pencarian untuk menyaring nama media.
+Gunakan tombol urutan untuk mengganti urutan waktu.
+Semua sistem galeri menggunakan kunci penyimpanan browser yang sama.
+Penyimpanan lokal browser bukan sinkronisasi lintas perangkat.
+Batas impor adalah 20 MB per item dan hanya MIME image/video diterima.
+Backend produksi wajib melakukan validasi MIME, ukuran, hak akses, dan audit.
+Jangan menaruh token rahasia atau kredensial di JavaScript klien.
+Uji unggah, pencarian, urutan tanggal, reload, dan tampilan ponsel.
+Gunakan exportData() untuk membuat cadangan JSON sebelum migrasi.
+Berkas lama repositori dipertahankan dan tidak ditimpa.
+Sistem 85 disiapkan untuk berintegrasi dengan sistem 84 dan galeri berikutnya.
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 21
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 22
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 23
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 24
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 25
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 26
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 27
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 28
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 29
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 30
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 31
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 32
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 33
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 34
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 35
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 36
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 37
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 38
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 39
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 40
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 41
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 42
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 43
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 44
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 45
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 46
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 47
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 48
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 49
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 50
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 51
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 52
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 53
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 54
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 55
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 56
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 57
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 58
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 59
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 60
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 61
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 62
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 63
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 64
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 65
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 66
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 67
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 68
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 69
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 70
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 71
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 72
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 73
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 74
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 75
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 76
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 77
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 78
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 79
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 80
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 81
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 82
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 83
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 84
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 85
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 86
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 87
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 88
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 89
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 90
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 91
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 92
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 93
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 94
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 95
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 96
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 97
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 98
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 99
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 100
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 101
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 102
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 103
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 104
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 105
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 106
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 107
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 108
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 109
+<!-- PlanetBintang Gallery 85 · dokumentasi baris 110

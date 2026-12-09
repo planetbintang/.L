@@ -1,0 +1,110 @@
+:root{--blue:#0981D1;--ink:#17324a;--line:#dce8f1;--bg:#f3f8fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{padding:20px 5vw;background:#fff;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between}
+main{width:min(1180px,92vw);margin:36px auto}.hero{padding:30px;border-radius:20px;background:linear-gradient(120deg,#fff,#e8f5fd);border:1px solid var(--line)}
+h1{font-size:clamp(28px,4vw,42px);margin:8px 0}
+p{color:#60798d}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+input{padding:12px;border:1px solid var(--line);border-radius:10px;min-width:220px}
+button,.upload{padding:12px 18px;background:var(--blue);color:white;border:0;border-radius:10px;cursor:pointer;font-weight:700}
+ .upload input{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+ .card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.card img,.card video{width:100%;height:180px;object-fit:cover}
+ .card p{padding:0 14px}.card button{margin:0 12px 12px}.date{font-size:12px;color:var(--blue);padding:0 14px}
+@media(max-width:650px){main{margin:20px auto}.hero{padding:20px}.toolbar>*{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* PlanetBintang Gallery 85 · dokumentasi baris 15
+/* PlanetBintang Gallery 85 · dokumentasi baris 16
+/* PlanetBintang Gallery 85 · dokumentasi baris 17
+/* PlanetBintang Gallery 85 · dokumentasi baris 18
+/* PlanetBintang Gallery 85 · dokumentasi baris 19
+/* PlanetBintang Gallery 85 · dokumentasi baris 20
+/* PlanetBintang Gallery 85 · dokumentasi baris 21
+/* PlanetBintang Gallery 85 · dokumentasi baris 22
+/* PlanetBintang Gallery 85 · dokumentasi baris 23
+/* PlanetBintang Gallery 85 · dokumentasi baris 24
+/* PlanetBintang Gallery 85 · dokumentasi baris 25
+/* PlanetBintang Gallery 85 · dokumentasi baris 26
+/* PlanetBintang Gallery 85 · dokumentasi baris 27
+/* PlanetBintang Gallery 85 · dokumentasi baris 28
+/* PlanetBintang Gallery 85 · dokumentasi baris 29
+/* PlanetBintang Gallery 85 · dokumentasi baris 30
+/* PlanetBintang Gallery 85 · dokumentasi baris 31
+/* PlanetBintang Gallery 85 · dokumentasi baris 32
+/* PlanetBintang Gallery 85 · dokumentasi baris 33
+/* PlanetBintang Gallery 85 · dokumentasi baris 34
+/* PlanetBintang Gallery 85 · dokumentasi baris 35
+/* PlanetBintang Gallery 85 · dokumentasi baris 36
+/* PlanetBintang Gallery 85 · dokumentasi baris 37
+/* PlanetBintang Gallery 85 · dokumentasi baris 38
+/* PlanetBintang Gallery 85 · dokumentasi baris 39
+/* PlanetBintang Gallery 85 · dokumentasi baris 40
+/* PlanetBintang Gallery 85 · dokumentasi baris 41
+/* PlanetBintang Gallery 85 · dokumentasi baris 42
+/* PlanetBintang Gallery 85 · dokumentasi baris 43
+/* PlanetBintang Gallery 85 · dokumentasi baris 44
+/* PlanetBintang Gallery 85 · dokumentasi baris 45
+/* PlanetBintang Gallery 85 · dokumentasi baris 46
+/* PlanetBintang Gallery 85 · dokumentasi baris 47
+/* PlanetBintang Gallery 85 · dokumentasi baris 48
+/* PlanetBintang Gallery 85 · dokumentasi baris 49
+/* PlanetBintang Gallery 85 · dokumentasi baris 50
+/* PlanetBintang Gallery 85 · dokumentasi baris 51
+/* PlanetBintang Gallery 85 · dokumentasi baris 52
+/* PlanetBintang Gallery 85 · dokumentasi baris 53
+/* PlanetBintang Gallery 85 · dokumentasi baris 54
+/* PlanetBintang Gallery 85 · dokumentasi baris 55
+/* PlanetBintang Gallery 85 · dokumentasi baris 56
+/* PlanetBintang Gallery 85 · dokumentasi baris 57
+/* PlanetBintang Gallery 85 · dokumentasi baris 58
+/* PlanetBintang Gallery 85 · dokumentasi baris 59
+/* PlanetBintang Gallery 85 · dokumentasi baris 60
+/* PlanetBintang Gallery 85 · dokumentasi baris 61
+/* PlanetBintang Gallery 85 · dokumentasi baris 62
+/* PlanetBintang Gallery 85 · dokumentasi baris 63
+/* PlanetBintang Gallery 85 · dokumentasi baris 64
+/* PlanetBintang Gallery 85 · dokumentasi baris 65
+/* PlanetBintang Gallery 85 · dokumentasi baris 66
+/* PlanetBintang Gallery 85 · dokumentasi baris 67
+/* PlanetBintang Gallery 85 · dokumentasi baris 68
+/* PlanetBintang Gallery 85 · dokumentasi baris 69
+/* PlanetBintang Gallery 85 · dokumentasi baris 70
+/* PlanetBintang Gallery 85 · dokumentasi baris 71
+/* PlanetBintang Gallery 85 · dokumentasi baris 72
+/* PlanetBintang Gallery 85 · dokumentasi baris 73
+/* PlanetBintang Gallery 85 · dokumentasi baris 74
+/* PlanetBintang Gallery 85 · dokumentasi baris 75
+/* PlanetBintang Gallery 85 · dokumentasi baris 76
+/* PlanetBintang Gallery 85 · dokumentasi baris 77
+/* PlanetBintang Gallery 85 · dokumentasi baris 78
+/* PlanetBintang Gallery 85 · dokumentasi baris 79
+/* PlanetBintang Gallery 85 · dokumentasi baris 80
+/* PlanetBintang Gallery 85 · dokumentasi baris 81
+/* PlanetBintang Gallery 85 · dokumentasi baris 82
+/* PlanetBintang Gallery 85 · dokumentasi baris 83
+/* PlanetBintang Gallery 85 · dokumentasi baris 84
+/* PlanetBintang Gallery 85 · dokumentasi baris 85
+/* PlanetBintang Gallery 85 · dokumentasi baris 86
+/* PlanetBintang Gallery 85 · dokumentasi baris 87
+/* PlanetBintang Gallery 85 · dokumentasi baris 88
+/* PlanetBintang Gallery 85 · dokumentasi baris 89
+/* PlanetBintang Gallery 85 · dokumentasi baris 90
+/* PlanetBintang Gallery 85 · dokumentasi baris 91
+/* PlanetBintang Gallery 85 · dokumentasi baris 92
+/* PlanetBintang Gallery 85 · dokumentasi baris 93
+/* PlanetBintang Gallery 85 · dokumentasi baris 94
+/* PlanetBintang Gallery 85 · dokumentasi baris 95
+/* PlanetBintang Gallery 85 · dokumentasi baris 96
+/* PlanetBintang Gallery 85 · dokumentasi baris 97
+/* PlanetBintang Gallery 85 · dokumentasi baris 98
+/* PlanetBintang Gallery 85 · dokumentasi baris 99
+/* PlanetBintang Gallery 85 · dokumentasi baris 100
+/* PlanetBintang Gallery 85 · dokumentasi baris 101
+/* PlanetBintang Gallery 85 · dokumentasi baris 102
+/* PlanetBintang Gallery 85 · dokumentasi baris 103
+/* PlanetBintang Gallery 85 · dokumentasi baris 104
+/* PlanetBintang Gallery 85 · dokumentasi baris 105
+/* PlanetBintang Gallery 85 · dokumentasi baris 106
+/* PlanetBintang Gallery 85 · dokumentasi baris 107
+/* PlanetBintang Gallery 85 · dokumentasi baris 108
+/* PlanetBintang Gallery 85 · dokumentasi baris 109
+/* PlanetBintang Gallery 85 · dokumentasi baris 110

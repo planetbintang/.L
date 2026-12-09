@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIREFER Gallery 85",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "type",
+    "createdAt",
+    "system"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "integer"
+    },
+    "system": {
+      "const": 85
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
