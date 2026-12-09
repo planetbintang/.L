@@ -92,3 +92,14 @@ search.addEventListener("input",render);category.addEventListener("change",rende
 loadLocal();render();
 window.PBGallery={system:SYSTEM,refresh:render,exportMetadata};
 })();
+
+// Runtime: initialize after the deferred script is parsed.
+// State: isolate records under a unique system storage key.
+// Validation: reject malformed local records before rendering.
+// Assets: repository images remain read-only.
+// Network: browser code never writes to the remote repository.
+// Upload: limit image size before data URL conversion.
+// Errors: storage failures are reported without crashing.
+// Timers: slideshow timer stops when the viewer closes.
+// Safety: user-controlled labels use DOM text APIs.
+// Search: filtering remains deterministic and immediate.
