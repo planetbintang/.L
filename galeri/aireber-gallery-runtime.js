@@ -291,7 +291,10 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLocalPanel, { once: true });\n  else mountLocalPanel();\n\n  openDatabase().then(() => emit('ready', { database: DB_NAME })).catch(error => {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLocalPanel, { once: true });
+  else mountLocalPanel();
+
+  openDatabase().then(() => emit('ready', { database: DB_NAME })).catch(error => {
     console.warn('[AIREBER Gallery] Penyimpanan lokal belum siap:', error.message);
     emit('error', { message: error.message });
   });
