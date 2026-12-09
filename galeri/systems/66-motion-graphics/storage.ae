@@ -1,0 +1,16 @@
+[AE.primary]
+namespace = "planetbintang.gallery.66"
+role = "private-primary-storage"
+write_policy = "authenticated-owner"
+metadata_schema = "AIREFER.gallery.asset.v1"
+checksum = "sha256"
+retention = "configured-by-owner"
+
+[transaction]
+atomic_write = true
+verify_checksum = true
+rollback_on_failure = true
+
+[privacy]
+public_by_default = false
+secrets_in_files = false
