@@ -54,6 +54,68 @@ main{background:transparent}
 footer{color:#6c84a2}
 @media(max-width:850px){.top{grid-template-columns:1fr}.top>div:first-child,.top>.status{grid-column:1;grid-row:auto}.top:before,.top:after{grid-column:1}}
 
+
+/* SATU IDENTITAS AKSEN: mengikuti bilah GALERI 199 · PLANETBINTANG */
+:root{
+ --accent:#d7a7ff;
+ --accent-light:#f3e8ff;
+ --accent-mid:#e6ccff;
+ --accent-ink:#172f69;
+ --accent-border:#173e85;
+ --blue:#0759df;
+ --blue2:#eaf4ff;
+ --ink:#10294c;
+ --muted:#607b9b;
+ --line:#c8dcf4;
+ --shadow:0 10px 26px #173e8518;
+}
+.logo{
+ border:2px solid var(--accent-border);
+ background:linear-gradient(145deg,#eacfff 0%,#d7a7ff 52%,#b985ef 100%);
+ box-shadow:0 0 0 3px #f4eaff,0 7px 18px #68418c35;
+}
+.logo:after{color:var(--accent-ink);text-shadow:0 1px #fff,0 0 8px #fff;font-weight:1000}
+.brand strong,.top h1{color:var(--accent-ink)}
+.eyebrow{color:#8050ad}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(90deg,var(--accent-light),#fff);
+ color:var(--accent-ink);
+ box-shadow:inset 3px 0 var(--accent-border);
+}
+.count{color:#8050ad}
+.navtitle{color:#8662a6}
+.status{border-color:#c9afe7;background:#fbf7ff;color:var(--accent-ink)}
+.stat{border-color:#d9c2ef}
+.stat b{color:var(--accent-ink)}
+.search input:focus{border-color:#b985ef;box-shadow:0 0 0 3px #d7a7ff45}
+.select:focus{outline:2px solid #d7a7ff;outline-offset:1px}
+.menu-card{border-color:#d7c3ed}
+.menu-card:hover{border-color:#b985ef;box-shadow:0 12px 28px #7b51a52b}
+.menu-card.active{border-color:var(--accent-border);box-shadow:0 0 0 2px #d7a7ff66}
+.menu-icon,.filetype{
+ background:linear-gradient(145deg,#f5ebff,#e7d3ff);
+ border:1px solid #c8a7e9;
+ color:var(--accent-ink);
+}
+.openbtn,.primary{
+ color:#fff;
+ background:linear-gradient(135deg,#8050ad,#493078);
+ border:1px solid var(--accent-border);
+ box-shadow:0 3px 10px #49307835;
+}
+.openbtn:hover,.primary:hover{background:linear-gradient(135deg,#9867c4,#5c3d91)}
+.secondary{border-color:#cdb5e7;color:var(--accent-ink);background:#fff}
+.secondary:hover{background:var(--accent-light);border-color:#b985ef}
+.viewer{border-color:#cdb5e7}
+.viewer-head{background:linear-gradient(90deg,var(--accent-light),#fff);border-bottom-color:#d8c3ed}
+.viewer pre{border-left:3px solid #b985ef;background:#faf7ff}
+.notice{background:#f8f1ff;border-color:#d8c2ef;color:var(--accent-ink)}
+.sectionhead h2{color:var(--accent-ink)}
+footer{border-top-color:#d8c2ef;color:#80699b}
+.sidefoot{border-color:#d8c2ef}
+.file-row{border-color:#d8c2ef}
+.empty{border-color:#cdb5e7;background:#fdfaff;color:#6f5b87}
+
 </style>
 </head>
 <body>
