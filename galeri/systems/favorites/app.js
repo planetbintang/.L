@@ -1,100 +1,104 @@
-// PlanetBintang Favorites JS
-(()=>{
-"use strict";
-const el=id=>document.getElementById(id);
-const state={query:""};
-function render(){const root=el("workspace");root.replaceChildren();const card=document.createElement("article");const h=document.createElement("h2");h.textContent="Favorites";const p=document.createElement("p");p.textContent="Workspace siap. Pencarian: "+state.query;card.append(h,p);root.append(card);}
-function init(){el("q").addEventListener("input",e=>{state.query=e.target.value;render();});el("refresh").addEventListener("click",()=>{state.query="";el("q").value="";render();el("status").textContent="Diperbarui.";});render();}
-document.addEventListener("DOMContentLoaded",init,{once:true});
+(()=>{'use strict';
+const SYSTEM='favorites',KEY='planetbintang.gallery.assets.v1';
+const $=s=>document.querySelector(s),gallery=$('#gallery'),query=$('#query'),category=$('#category'),sort=$('#sort'),upload=$('#upload'),status=$('#status'),empty=$('#empty');
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){status.textContent='AIREBER gagal membaca data lokal.';console.error(e);return[]}}
+let assets=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(assets));return true}catch(e){status.textContent='Kuota penyimpanan browser penuh atau tidak tersedia.';return false}}
+function formatSize(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function detectCategory(f){return f.type.startsWith('image/')?'Foto':f.type.startsWith('video/')?'Video':f.type==='application/pdf'?'Dokumen':'Lainnya'}
+function selectRows(){let term=query.value.trim().toLowerCase();let rows=assets.filter(x=>(x.name+' '+x.type+' '+x.category+' '+(x.tags||[]).join(' ')).toLowerCase().includes(term)&&(category.value==='all'||x.category===category.value));
+if(SYSTEM==='favorites')rows=rows.filter(x=>x.favorite);if(SYSTEM==='recently-viewed')rows=rows.filter(x=>x.lastViewedAt).sort((a,b)=>(b.lastViewedAt||0)-(a.lastViewedAt||0));if(SYSTEM==='recently-uploaded')rows=rows.sort((a,b)=>b.createdAt-a.createdAt);
+if(sort.value==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));else if(sort.value==='oldest')rows.sort((a,b)=>a.createdAt-b.createdAt);else if(sort.value==='size')rows.sort((a,b)=>b.size-a.size);else if(SYSTEM!=='recently-viewed'&&SYSTEM!=='recently-uploaded')rows.sort((a,b)=>b.createdAt-a.createdAt);return rows}
+function createCard(x){let el=document.createElement('article');let media=x.dataUrl&&x.type.startsWith('image/')?`<img src="${x.dataUrl}" alt="${escapeHTML(x.name)}">`:x.dataUrl&&x.type.startsWith('video/')?`<video src="${x.dataUrl}" muted controls></video>`:'<span>▧</span>';
+el.innerHTML=`<div class="preview">${media}</div><div class="body"><h2>${escapeHTML(x.name)}</h2><small>${escapeHTML(x.category)} · ${formatSize(x.size)} · ${new Date(x.createdAt).toLocaleString('id-ID')}</small><div><button data-action="favorite" data-id="${escapeHTML(x.id)}" aria-pressed="${!!x.favorite}">${x.favorite?'♥ Favorit':'♡ Favorit'}</button><button data-action="view" data-id="${escapeHTML(x.id)}">Lihat</button></div></div>`;return el}
+function render(){let rows=selectRows();gallery.replaceChildren(...rows.map(createCard));empty.hidden=rows.length>0;status.textContent=`${rows.length} ditampilkan · ${assets.length} total · AIREBER ${SYSTEM} aktif`}
+function readFile(file){return new Promise(resolve=>{let reader=new FileReader();reader.onload=()=>resolve({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:file.name,type:file.type||'application/octet-stream',category:detectCategory(file),size:file.size,createdAt:Date.now(),favorite:false,tags:[],dataUrl:reader.result});reader.onerror=()=>resolve(null);reader.readAsDataURL(file)})}
+upload.addEventListener('change',async()=>{let files=Array.from(upload.files||[]);for(let file of files){let item=await readFile(file);if(item)assets.unshift(item)}if(save())status.textContent=`${files.length} berkas disimpan melalui AIREBER lokal.`;upload.value='';render()});
+gallery.addEventListener('click',event=>{let button=event.target.closest('button[data-action]');if(!button)return;let item=assets.find(x=>x.id===button.dataset.id);if(!item)return;if(button.dataset.action==='favorite')item.favorite=!item.favorite;if(button.dataset.action==='view'){item.lastViewedAt=Date.now();if(item.dataUrl)window.open(item.dataUrl,'_blank','noopener')}save();render()});
+[query,category,sort].forEach(control=>control.addEventListener('input',render));
+window.addEventListener('storage',event=>{if(event.key===KEY){assets=load();render()}});
+window.AIREBERGallery={list:()=>assets.slice(),refresh:render,system:SYSTEM,storageKey:KEY};
+render();
 })();
-// PlanetBintang Favorites JS validation 9: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 10: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 11: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 12: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 13: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 14: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 15: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 16: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 17: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 18: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 19: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 20: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 21: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 22: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 23: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 24: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 25: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 26: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 27: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 28: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 29: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 30: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 31: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 32: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 33: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 34: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 35: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 36: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 37: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 38: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 39: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 40: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 41: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 42: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 43: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 44: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 45: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 46: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 47: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 48: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 49: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 50: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 51: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 52: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 53: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 54: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 55: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 56: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 57: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 58: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 59: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 60: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 61: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 62: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 63: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 64: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 65: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 66: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 67: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 68: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 69: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 70: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 71: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 72: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 73: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 74: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 75: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 76: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 77: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 78: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 79: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 80: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 81: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 82: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 83: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 84: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 85: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 86: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 87: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 88: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 89: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 90: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 91: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 92: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 93: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 94: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 95: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 96: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
-// PlanetBintang Favorites JS validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
