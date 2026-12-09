@@ -98,3 +98,16 @@ footer{text-align:center;padding:26px;color:var(--muted)}
 // PlanetBintang Filter Gallery CSS */ validation 97: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Filter Gallery CSS */ validation 98: protect private data, validate inputs, enforce permissions, and preserve compatibility.
 // PlanetBintang Filter Gallery CSS */ validation 99: protect private data, validate inputs, enforce permissions, and preserve compatibility.
+
+/* Functional gallery workspace */
+.pb-toolbar,.pb-inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.pb-toolbar input[type=search]{flex:1;min-width:180px}
+.pb-toolbar input,.pb-toolbar select,.pb-inline input{background:#fff;color:#102a43;min-height:42px}
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+.pb-card{background:#fff;border:1px solid #d6e5f1;border-radius:16px;padding:14px;box-shadow:0 8px 24px #163b5b0d}
+.pb-thumb{height:130px;border-radius:12px;background:linear-gradient(135deg,#e5f3ff,#c7e5ff);display:grid;place-items:center;font-size:44px;color:#075ba8;overflow:hidden}
+.pb-thumb img{width:100%;height:100%;object-fit:cover}.pb-card h3{margin:12px 0 4px;overflow-wrap:anywhere}
+.pb-meta,.pb-count{font-size:13px;color:#60758a}.pb-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pb-actions button{background:#edf6ff;color:#075ba8;padding:7px 9px;font-size:12px}.pb-empty{padding:28px;text-align:center;border:1px dashed #aac9e0;border-radius:14px}
+.pb-viewer{border:0;border-radius:16px;padding:18px}.pb-viewer img{max-width:85vw;max-height:72vh;object-fit:contain;display:block}
+@media(max-width:640px){.pb-toolbar>*{width:100%}.pb-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
