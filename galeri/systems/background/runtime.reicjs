@@ -1,100 +1,624 @@
-// PlanetBintang Background runtime
-/* PlanetBintang extension runtime */
-(function(g){
-"use strict";
-const MODULE="background";
-const EXTENSIONS=["index.html","style.css","app.js","system.reic","style.reicss","runtime.reicjs","guide.reicg","schema.reicdb","storage.ae","public.ea","display.aeea","layers.ieje","core.nz"];
-function extension(p){const m=String(p||"").toUpperCase().match(/\.[A-Z0-9]+$/);return m?m[0]:"";}
-function supported(p){return EXTENSIONS.some(x=>x.toUpperCase()===extension(p));}
-function normalize(v){return String(v??"").normalize("NFKC").toLocaleLowerCase("id-ID").trim();}
-function publicAllowed(x){return Boolean(x&&x.visibility==="public"&&x.approved===true);}
-function valid(x){return Boolean(x&&typeof x.id==="string"&&x.id.length>0);}
-if(g)g.PBModuleRuntime=Object.freeze({MODULE,EXTENSIONS,supported,normalize,publicAllowed,valid});
-})(typeof window!=="undefined"?window:globalThis);
-// PlanetBintang Background runtime rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang Background runtime rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+{
+  "$format": "PLANETBINTANG.REICJS.RUNTIME.1",
+  "name": "Background Designer",
+  "version": "1.0.0",
+  "owner": "PlanetBintang",
+  "module": "background",
+  "sequence": 5,
+  "runtime": "browser-native",
+  "processing": "local-only",
+  "networkRequests": [],
+  "features": [
+    "solid-color",
+    "linear-gradient",
+    "radial-gradient",
+    "pattern",
+    "css-export",
+    "copy-css"
+  ],
+  "aiGeneration": false,
+  "cloudSync": false,
+  "backendRequirement": "AIREFER authenticated API required",
+  "rules": [
+    {
+      "id": "M5-001",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 1: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-002",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 2: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-003",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 3: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-004",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 4: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-005",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 5: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-006",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 6: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-007",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 7: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-008",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 8: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-009",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 9: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-010",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 10: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-011",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 11: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-012",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 12: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-013",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 13: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-014",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 14: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-015",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 15: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-016",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 16: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-017",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 17: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-018",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 18: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-019",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 19: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-020",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 20: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-021",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 21: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-022",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 22: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-023",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 23: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-024",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 24: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-025",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 25: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-026",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 26: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-027",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 27: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-028",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 28: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-029",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 29: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-030",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 30: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-031",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 31: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-032",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 32: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-033",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 33: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-034",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 34: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-035",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 35: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-036",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 36: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-037",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 37: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-038",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 38: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-039",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 39: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-040",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 40: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-041",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 41: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-042",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 42: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-043",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 43: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-044",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 44: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-045",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 45: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-046",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 46: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-047",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 47: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-048",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 48: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-049",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 49: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-050",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 50: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-051",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 51: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-052",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 52: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-053",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 53: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-054",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 54: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-055",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 55: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-056",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 56: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-057",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 57: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-058",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 58: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-059",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 59: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-060",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 60: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-061",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 61: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-062",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 62: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-063",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 63: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-064",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 64: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-065",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 65: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-066",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 66: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-067",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 67: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-068",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 68: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-069",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 69: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-070",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 70: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-071",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 71: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-072",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 72: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-073",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 73: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-074",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 74: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-075",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 75: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-076",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 76: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-077",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 77: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-078",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 78: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-079",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 79: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-080",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 80: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-081",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 81: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-082",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 82: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-083",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 83: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-084",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 84: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-085",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 85: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-086",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 86: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-087",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 87: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-088",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 88: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-089",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 89: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-090",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 90: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-091",
+      "control": "ownership",
+      "enabled": true,
+      "description": "Background Designer operational rule 91: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-092",
+      "control": "validation",
+      "enabled": true,
+      "description": "Background Designer operational rule 92: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-093",
+      "control": "integrity",
+      "enabled": true,
+      "description": "Background Designer operational rule 93: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-094",
+      "control": "accessibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 94: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-095",
+      "control": "local-processing",
+      "enabled": true,
+      "description": "Background Designer operational rule 95: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-096",
+      "control": "privacy",
+      "enabled": true,
+      "description": "Background Designer operational rule 96: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-097",
+      "control": "audit",
+      "enabled": true,
+      "description": "Background Designer operational rule 97: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-098",
+      "control": "retention",
+      "enabled": true,
+      "description": "Background Designer operational rule 98: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-099",
+      "control": "compatibility",
+      "enabled": true,
+      "description": "Background Designer operational rule 99: validate data, preserve ownership, and report failures."
+    },
+    {
+      "id": "M5-100",
+      "control": "recovery",
+      "enabled": true,
+      "description": "Background Designer operational rule 100: validate data, preserve ownership, and report failures."
+    }
+  ]
+}
