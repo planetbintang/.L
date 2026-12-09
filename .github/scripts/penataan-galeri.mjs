@@ -42,3 +42,5 @@ const names=afterFiles.map(f=>path.basename(f));if(new Set(names).size!==names.l
 if(names.some(n=>/[0-9]/.test(n)))throw new Error("Angka ditemukan pada nama berkas.");
 fs.writeFileSync(path.join(gallery,"catatan-migrasi-nama-berkas.md"),"# Catatan Penataan Nama Berkas Galeri\n\nSeluruh nama berkas galeri ditata menggunakan kosakata bahasa Indonesia tanpa angka. Tautan dan rujukan teks diperbarui sebelum pemindahan nama. Jumlah berkas dan jumlah masing-masing dari 13 ekstensi inti diperiksa oleh proses migrasi.\n");
 console.log(JSON.stringify({jumlahSebelum:files.length,jumlahSesudah:afterFiles.length,ekstensiInti:Object.fromEntries(core.map(e=>[e,before.get(e)])),namaUnik:true,tanpaAngka:true},null,2));
+
+// Pemicu penerapan otomatis melalui alur kerja branch io.
