@@ -72,7 +72,7 @@
   function findMountTarget() {
     return document.querySelector('#file-window .file-main')
       || document.querySelector('[role="dialog"][aria-label="File Manager"] .reic-app-content')
-      || document.querySelector('.reic-app-window .reic-github');
+      || document.querySelector('.reic-app-window[aria-label="File Manager"] .reic-github');
   }
 
   function mount() {
