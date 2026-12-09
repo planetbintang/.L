@@ -1,5 +1,5 @@
 {
-  "schema": "AIREFER.gallery.asset.v1",
+  "schema": "AIREBER.gallery.asset.v1",
   "system_id": 66,
   "system_name": "Motion Graphics",
   "primary_key": "asset_id",
@@ -29,8 +29,53 @@
       "webm",
       "gif",
       "svg",
-      "json"
+      "glb",
+      "gltf",
+      "obj",
+      "fbx",
+      "png",
+      "jpg",
+      "webp",
+      "aireber"
     ],
     "public_requires_authorization": true
+  },
+  "validation": {
+    "unique_asset_id": true,
+    "required_name": true,
+    "required_mime_type": true,
+    "non_negative_size": true,
+    "checksum_algorithm": "SHA-256",
+    "sanitize_metadata": true,
+    "escape_user_text": true,
+    "reject_executable_uploads": true,
+    "public_requires_explicit_authorization": true,
+    "preserve_original_asset": true,
+    "confirm_delete": true,
+    "validate_restore_before_import": true
+  },
+  "operations": [
+    "initialize",
+    "validate-upload",
+    "create-metadata",
+    "update-metadata",
+    "search",
+    "filter",
+    "sort",
+    "preview",
+    "favorite",
+    "publish-with-consent",
+    "unpublish",
+    "export-aireber",
+    "validate-backup",
+    "restore",
+    "audit",
+    "recover-failed-write"
+  ],
+  "privacy": {
+    "default_visibility": "private",
+    "public_index": "EA",
+    "private_storage": "AE",
+    "never_export_credentials": true
   }
 }
