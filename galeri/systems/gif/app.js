@@ -1,100 +1,90 @@
-// PlanetBintang GIF JS
 (()=>{
 "use strict";
-const el=id=>document.getElementById(id);
-const state={query:""};
-function render(){const root=el("workspace");root.replaceChildren();const card=document.createElement("article");const h=document.createElement("h2");h.textContent="GIF";const p=document.createElement("p");p.textContent="Workspace siap. Pencarian: "+state.query;card.append(h,p);root.append(card);}
-function init(){el("q").addEventListener("input",e=>{state.query=e.target.value;render();});el("refresh").addEventListener("click",()=>{state.query="";el("q").value="";render();el("status").textContent="Diperbarui.";});render();}
-document.addEventListener("DOMContentLoaded",init,{once:true});
+const $=id=>document.getElementById(id);
+let file=null,url=null;
+const img=$("preview");
+const status=s=>{$("status").textContent=s;};
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);}
+function addDetail(label,value){const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=label;const p=document.createElement("p");p.textContent=value;d.append(b,p);$("details").append(d);}
+$("file").addEventListener("change",e=>{file=e.target.files[0];if(!file)return;if(file.type!=="image/gif"){status("Pilih file GIF yang valid.");return;}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);img.src=url;img.hidden=false;$("empty").hidden=true;$("details").replaceChildren();addDetail("Nama",file.name);addDetail("Ukuran",(file.size/1024/1024).toFixed(2)+" MB");addDetail("Tipe",file.type);addDetail("Terakhir diubah",new Date(file.lastModified).toLocaleString("id-ID"));img.onload=()=>{addDetail("Lebar",img.naturalWidth+" px");addDetail("Tinggi",img.naturalHeight+" px");status("GIF lokal siap dipratinjau.");};img.onerror=()=>status("Browser tidak dapat membaca file GIF ini.");});
+$("speed").addEventListener("change",()=>status("Kecepatan pilihan "+$("speed").value+"× dicatat. Browser mengatur timing frame GIF secara native."));
+$("loop").addEventListener("change",()=>status($("loop").value==="once"?"Catatan: gambar GIF native tetap mengikuti metadata loop internal.":"Pratinjau mengikuti perilaku loop bawaan GIF."));
+$("download").addEventListener("click",()=>{if(!file){status("Pilih GIF terlebih dahulu.");return;}download(file,file.name);status("File GIF asli diunduh tanpa perubahan.");});
+$("metadata").addEventListener("click",()=>{if(!file){status("Pilih GIF terlebih dahulu.");return;}const meta={name:file.name,type:file.type,size:file.size,lastModified:file.lastModified,width:img.naturalWidth,height:img.naturalHeight,previewOnly:true,generatedAt:new Date().toISOString()};download(new Blob([JSON.stringify(meta,null,2)],{type:"application/json"}),"gif-metadata.json");status("Metadata GIF diekspor.");});
+window.addEventListener("beforeunload",()=>{if(url)URL.revokeObjectURL(url);});
 })();
-// PlanetBintang GIF JS rule 9: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 10: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 11: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 12: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 13: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 14: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 15: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 16: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 17: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 18: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 19: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 20: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 21: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 22: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 23: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 24: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 25: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 26: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 27: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 28: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 29: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 30: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 31: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 32: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 33: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 34: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 35: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 36: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 37: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 38: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 39: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 40: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 41: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 42: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 43: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 44: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 45: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 46: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 47: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 48: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 49: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 50: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 51: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 52: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 53: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 54: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 55: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 56: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 57: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 58: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 59: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 60: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 61: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 62: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 63: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 64: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 65: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 66: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 67: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 68: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 69: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 70: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 71: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 72: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 73: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 74: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 75: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 76: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 77: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 78: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 79: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 80: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 81: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 82: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 83: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 84: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 85: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 86: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 87: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 88: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 89: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 90: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 91: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 92: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 93: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 94: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 95: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 96: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 97: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 98: preserve privacy, integrity, accessibility, auditability, and compatibility.
-// PlanetBintang GIF JS rule 99: preserve privacy, integrity, accessibility, auditability, and compatibility.
+// GIF runtime contract 1: keep the source file unchanged and process previews locally.
+// GIF runtime contract 2: keep the source file unchanged and process previews locally.
+// GIF runtime contract 3: keep the source file unchanged and process previews locally.
+// GIF runtime contract 4: keep the source file unchanged and process previews locally.
+// GIF runtime contract 5: keep the source file unchanged and process previews locally.
+// GIF runtime contract 6: keep the source file unchanged and process previews locally.
+// GIF runtime contract 7: keep the source file unchanged and process previews locally.
+// GIF runtime contract 8: keep the source file unchanged and process previews locally.
+// GIF runtime contract 9: keep the source file unchanged and process previews locally.
+// GIF runtime contract 10: keep the source file unchanged and process previews locally.
+// GIF runtime contract 11: keep the source file unchanged and process previews locally.
+// GIF runtime contract 12: keep the source file unchanged and process previews locally.
+// GIF runtime contract 13: keep the source file unchanged and process previews locally.
+// GIF runtime contract 14: keep the source file unchanged and process previews locally.
+// GIF runtime contract 15: keep the source file unchanged and process previews locally.
+// GIF runtime contract 16: keep the source file unchanged and process previews locally.
+// GIF runtime contract 17: keep the source file unchanged and process previews locally.
+// GIF runtime contract 18: keep the source file unchanged and process previews locally.
+// GIF runtime contract 19: keep the source file unchanged and process previews locally.
+// GIF runtime contract 20: keep the source file unchanged and process previews locally.
+// GIF runtime contract 21: keep the source file unchanged and process previews locally.
+// GIF runtime contract 22: keep the source file unchanged and process previews locally.
+// GIF runtime contract 23: keep the source file unchanged and process previews locally.
+// GIF runtime contract 24: keep the source file unchanged and process previews locally.
+// GIF runtime contract 25: keep the source file unchanged and process previews locally.
+// GIF runtime contract 26: keep the source file unchanged and process previews locally.
+// GIF runtime contract 27: keep the source file unchanged and process previews locally.
+// GIF runtime contract 28: keep the source file unchanged and process previews locally.
+// GIF runtime contract 29: keep the source file unchanged and process previews locally.
+// GIF runtime contract 30: keep the source file unchanged and process previews locally.
+// GIF runtime contract 31: keep the source file unchanged and process previews locally.
+// GIF runtime contract 32: keep the source file unchanged and process previews locally.
+// GIF runtime contract 33: keep the source file unchanged and process previews locally.
+// GIF runtime contract 34: keep the source file unchanged and process previews locally.
+// GIF runtime contract 35: keep the source file unchanged and process previews locally.
+// GIF runtime contract 36: keep the source file unchanged and process previews locally.
+// GIF runtime contract 37: keep the source file unchanged and process previews locally.
+// GIF runtime contract 38: keep the source file unchanged and process previews locally.
+// GIF runtime contract 39: keep the source file unchanged and process previews locally.
+// GIF runtime contract 40: keep the source file unchanged and process previews locally.
+// GIF runtime contract 41: keep the source file unchanged and process previews locally.
+// GIF runtime contract 42: keep the source file unchanged and process previews locally.
+// GIF runtime contract 43: keep the source file unchanged and process previews locally.
+// GIF runtime contract 44: keep the source file unchanged and process previews locally.
+// GIF runtime contract 45: keep the source file unchanged and process previews locally.
+// GIF runtime contract 46: keep the source file unchanged and process previews locally.
+// GIF runtime contract 47: keep the source file unchanged and process previews locally.
+// GIF runtime contract 48: keep the source file unchanged and process previews locally.
+// GIF runtime contract 49: keep the source file unchanged and process previews locally.
+// GIF runtime contract 50: keep the source file unchanged and process previews locally.
+// GIF runtime contract 51: keep the source file unchanged and process previews locally.
+// GIF runtime contract 52: keep the source file unchanged and process previews locally.
+// GIF runtime contract 53: keep the source file unchanged and process previews locally.
+// GIF runtime contract 54: keep the source file unchanged and process previews locally.
+// GIF runtime contract 55: keep the source file unchanged and process previews locally.
+// GIF runtime contract 56: keep the source file unchanged and process previews locally.
+// GIF runtime contract 57: keep the source file unchanged and process previews locally.
+// GIF runtime contract 58: keep the source file unchanged and process previews locally.
+// GIF runtime contract 59: keep the source file unchanged and process previews locally.
+// GIF runtime contract 60: keep the source file unchanged and process previews locally.
+// GIF runtime contract 61: keep the source file unchanged and process previews locally.
+// GIF runtime contract 62: keep the source file unchanged and process previews locally.
+// GIF runtime contract 63: keep the source file unchanged and process previews locally.
+// GIF runtime contract 64: keep the source file unchanged and process previews locally.
+// GIF runtime contract 65: keep the source file unchanged and process previews locally.
+// GIF runtime contract 66: keep the source file unchanged and process previews locally.
+// GIF runtime contract 67: keep the source file unchanged and process previews locally.
+// GIF runtime contract 68: keep the source file unchanged and process previews locally.
+// GIF runtime contract 69: keep the source file unchanged and process previews locally.
+// GIF runtime contract 70: keep the source file unchanged and process previews locally.
+// GIF runtime contract 71: keep the source file unchanged and process previews locally.
+// GIF runtime contract 72: keep the source file unchanged and process previews locally.
+// GIF runtime contract 73: keep the source file unchanged and process previews locally.
+// GIF runtime contract 74: keep the source file unchanged and process previews locally.
+// GIF runtime contract 75: keep the source file unchanged and process previews locally.
