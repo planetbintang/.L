@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087dff">
+<meta name="description" content="Modul Photo Gallery PlanetBintang dengan pencarian, filter, pratinjau, dan metadata aset.">
+<title>Photo Gallery · PlanetBintang</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Kembali ke Galeri PlanetBintang">PLANETBINTANG <span>PHOTO GALLERY</span></a>
+  <nav aria-label="Navigasi modul"><a href="#collection">Koleksi</a><a href="#about">Tentang</a><a href="#system">Sistem</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="pageTitle">
+    <p class="eyebrow">GALERI / SISTEM MEDIA / 001</p>
+    <h1 id="pageTitle">Photo Gallery</h1>
+    <p>Kelola dan jelajahi foto dengan pencarian, kategori, metadata, aksesibilitas, dan pratinjau lokal.</p>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari foto, tag, atau deskripsi" autocomplete="off"></label>
+      <select id="categoryFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="nature">Alam</option><option value="technology">Teknologi</option><option value="science">Sains</option><option value="design">Desain</option></select>
+      <select id="sortFilter" aria-label="Urutkan"><option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="title">Nama A–Z</option></select>
+    </div>
+  </section>
+  <section id="collection" aria-labelledby="collectionTitle">
+    <div class="section-head"><div><h2 id="collectionTitle">Koleksi foto</h2><p id="resultCount" aria-live="polite">Memuat koleksi…</p></div><button id="refreshButton" type="button">Muat ulang</button></div>
+    <div id="galleryGrid" class="gallery-grid" aria-busy="true"></div>
+    <p id="emptyState" class="empty" hidden>Tidak ada foto yang sesuai dengan pencarian.</p>
+  </section>
+  <section id="about" class="info-panel"><h2>Pengelolaan yang aman</h2><p>Modul ini hanya menampilkan aset yang tercatat pada registri publik. Unggahan dan perubahan data memerlukan layanan penyimpanan yang terautentikasi.</p></section>
+  <section id="system" class="info-panel"><h2>Lapisan sistem</h2><p>AE adalah penyimpanan utama, EA adalah penyimpanan publik, AEEA mengatur tampilan dan fungsi, IEJE mengatur lapisan tampilan, dan NZ mengatur inti serta buffer latar dan garis tepi.</p><p id="runtimeStatus" role="status">Runtime sedang diperiksa…</p></section>
+</main>
+<dialog id="previewDialog" aria-labelledby="previewTitle"><button id="closePreview" class="close" type="button" aria-label="Tutup pratinjau">×</button><img id="previewImage" alt=""><div><h2 id="previewTitle"></h2><p id="previewDescription"></p></div></dialog>
+<footer>PLANETBINTANG · PHOTO GALLERY · <span id="moduleVersion">1.0.0</span></footer>
+<script src="./runtime.reicjs" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

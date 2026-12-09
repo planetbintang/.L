@@ -1,0 +1,44 @@
+/* REICJS-compatible runtime adapter for browser-readable PlanetBintang modules. */
+(function (global) {
+"use strict";
+const VERSION = "1.0.0";
+const EXTENSIONS = Object.freeze([".REIC",".REICSS",".REICJS",".REICG",".REICDB",".AE",".EA",".AEEA",".IEJE",".NZ"]);
+const CONTRACTS = Object.freeze({
+  ".AE": "primary-storage-manifest",
+  ".EA": "public-storage-registry",
+  ".AEEA": "display-and-function-contract",
+  ".IEJE": "display-layer-contract",
+  ".NZ": "core-border-and-background-buffer",
+  ".REICDB": "database-schema-contract"
+});
+function isSameOrigin(url) {
+  try { return new URL(url, global.location.href).origin === global.location.origin; }
+  catch (_) { return false; }
+}
+async function readText(path) {
+  if (!isSameOrigin(path)) throw new Error("External module paths are not permitted.");
+  const response = await fetch(path, { credentials:"same-origin", cache:"no-cache" });
+  if (!response.ok) throw new Error("Unable to load " + path + " (" + response.status + ")");
+  return response.text();
+}
+async function readStructured(path) {
+  const source = await readText(path);
+  try { return JSON.parse(source); }
+  catch (_) { throw new Error("Invalid structured module document: " + path); }
+}
+function validateContract(document, expectedFormat) {
+  if (!document || typeof document !== "object") throw new Error("Module document must be an object.");
+  if (document["$format"] !== expectedFormat) throw new Error("Unexpected module format: " + expectedFormat);
+  if (document.version !== VERSION) throw new Error("Unsupported module version.");
+  return document;
+}
+async function inspect() {
+  const names = ["storage.ae","public.ea","display.aeea","layers.ieje","core.nz","schema.reicdb"];
+  const docs = await Promise.all(names.map((name) => readStructured("./" + name).catch((error) => ({ error:error.message }))));
+  const loaded = docs.filter((doc) => !doc.error).length;
+  return { version:VERSION, extensions:EXTENSIONS, contracts:CONTRACTS, loaded, total:docs.length,
+    message:"Runtime inti aktif · " + loaded + "/" + docs.length + " kontrak terbaca." };
+}
+const api = Object.freeze({ version:VERSION, extensions:EXTENSIONS, contracts:CONTRACTS, readText, readStructured, validateContract, inspect });
+Object.defineProperty(global, "PBExtensionRuntime", { value:api, configurable:false, writable:false });
+})(window);

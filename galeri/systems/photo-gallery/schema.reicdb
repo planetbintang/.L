@@ -1,0 +1,37 @@
+-- PlanetBintang Photo Gallery schema contract
+-- This file is a portable SQL reference; it is not executed by GitHub Pages.
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS gallery_assets (
+  asset_id TEXT PRIMARY KEY,
+  title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 180),
+  description TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT 'other',
+  mime_type TEXT NOT NULL,
+  storage_key TEXT NOT NULL UNIQUE,
+  visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','shared','public')),
+  owner_id TEXT NOT NULL,
+  byte_size INTEGER NOT NULL CHECK(byte_size >= 0),
+  width INTEGER CHECK(width IS NULL OR width > 0),
+  height INTEGER CHECK(height IS NULL OR height > 0),
+  checksum_sha256 TEXT NOT NULL,
+  alt_text TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS gallery_tags (
+  asset_id TEXT NOT NULL REFERENCES gallery_assets(asset_id) ON DELETE CASCADE,
+  tag TEXT NOT NULL,
+  PRIMARY KEY(asset_id, tag)
+);
+CREATE TABLE IF NOT EXISTS gallery_permissions (
+  asset_id TEXT NOT NULL REFERENCES gallery_assets(asset_id) ON DELETE CASCADE,
+  principal_id TEXT NOT NULL,
+  permission TEXT NOT NULL CHECK(permission IN ('read','write','share')),
+  granted_at TEXT NOT NULL,
+  PRIMARY KEY(asset_id, principal_id, permission)
+);
+CREATE INDEX IF NOT EXISTS idx_assets_category ON gallery_assets(category);
+CREATE INDEX IF NOT EXISTS idx_assets_visibility ON gallery_assets(visibility);
+CREATE INDEX IF NOT EXISTS idx_assets_created ON gallery_assets(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_tags_tag ON gallery_tags(tag);
+CREATE INDEX IF NOT EXISTS idx_permissions_principal ON gallery_permissions(principal_id);
