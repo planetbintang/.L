@@ -3,7 +3,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const THEME_FILE = "site-retro-blue-theme.css";
-const THEME_VERSION = "20261209-ketiklab-blue-gold-v3";
+const THEME_VERSION = "20261211-retro-menu-universal-v6";
 const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "dist", "build", ".next"]);
 const SKIP_FILES = new Set(["404.html"]);
 let scanned = 0;
