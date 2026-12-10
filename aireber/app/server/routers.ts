@@ -77,10 +77,16 @@ export const appRouter = router({
       confirm: z.literal(true),
     })).mutation(async ({ input }) => {
       await ensureDatabase();
-      const result = await writeFile(input);
-      await upsertRepository({ id: ids(), actorKey: input.actorKey, fullName: input.repo, branch: result.branch, status: "connected" });
-      await logActivity({ id: ids(), actorKey: input.actorKey, type: "write", title: `Updated ${input.path}`, detail: `${input.repo} · ${result.branch}`, metadata: JSON.stringify(result) });
-      return result;
+      try {
+        const result = await writeFile(input);
+        await upsertRepository({ id: ids(), actorKey: input.actorKey, fullName: input.repo, branch: result.branch, status: "connected" });
+        await logActivity({ id: ids(), actorKey: input.actorKey, type: "write", title: `Updated ${input.path}`, detail: `${input.repo} · ${result.branch}`, metadata: JSON.stringify(result) });
+        return result;
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : "Unknown GitHub write error";
+        await logActivity({ id: ids(), actorKey: input.actorKey, type: "write", title: `Write failed for ${input.path}`, detail: `${input.repo} · ${input.branch} · ${detail}`, status: "error" });
+        throw error;
+      }
     }),
   }),
 

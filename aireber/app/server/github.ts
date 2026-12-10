@@ -37,7 +37,7 @@ export async function listRepositories(owner?: string) {
 }
 
 export async function searchCode(query: string, repo?: string): Promise<GithubSource[]> {
-  if (!token()) throw new Error("GITHUB_TOKEN belum dikonfigurasi; code search RAG membutuhkan token GitHub.");
+  if (!token()) return searchPublicTree(query, repo);
   const q = repo ? `${query} repo:${repo}` : query;
   const data = await githubFetch(`/search/code?q=${encodeURIComponent(q)}&per_page=8`);
   const results: GithubSource[] = [];
@@ -47,6 +47,33 @@ export async function searchCode(query: string, repo?: string): Promise<GithubSo
       results.push(file);
     } catch {
       // Keep search resilient when an individual file disappears between search and read.
+    }
+  }
+  return results;
+}
+
+async function searchPublicTree(query: string, repo?: string): Promise<GithubSource[]> {
+  if (!repo) return [];
+  const repository = await githubFetch(`/repos/${repo}`);
+  const branch = repository.default_branch || "main";
+  const tree = await githubFetch(`/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+  const terms = query.toLowerCase().split(/[^a-z0-9_.-]+/).filter(term => term.length > 1).slice(0, 8);
+  const isTextFile = (path: string) => /\.(c|cc|cpp|css|go|h|html|java|js|json|jsx|md|mjs|py|rb|rs|sh|sql|toml|ts|tsx|tsx|vue|yaml|yml)$/i.test(path);
+  const candidates = (tree.tree || [])
+    .filter((item: any) => item.type === "blob" && typeof item.path === "string" && isTextFile(item.path))
+    .map((item: any) => {
+      const haystack = item.path.toLowerCase();
+      const score = terms.reduce((total, term) => total + (haystack.includes(term) ? 2 : 0), 0) + (haystack.includes("readme") ? 1 : 0);
+      return { path: item.path, score };
+    })
+    .sort((a: any, b: any) => b.score - a.score || a.path.localeCompare(b.path))
+    .slice(0, 8);
+  const results: GithubSource[] = [];
+  for (const candidate of candidates) {
+    try {
+      results.push(await readFile(repo, candidate.path, branch));
+    } catch {
+      // Keep public tree search resilient when a file changes during indexing.
     }
   }
   return results;

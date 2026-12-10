@@ -10,6 +10,10 @@ import "./index.css";
 
 const queryClient = new QueryClient();
 
+type AireberRuntimeWindow = Window & { __AIREBER_API_BASE__?: string };
+const runtimeApiBase = typeof window !== "undefined" ? (window as AireberRuntimeWindow).__AIREBER_API_BASE__ : undefined;
+const apiBase = (runtimeApiBase || import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 const redirectToLoginIfUnauthorized = (error: unknown) => {
   if (!(error instanceof TRPCClientError)) return;
   if (typeof window === "undefined") return;
@@ -40,7 +44,7 @@ queryClient.getMutationCache().subscribe(event => {
 const trpcClient = trpc.createClient({
   links: [
     httpBatchLink({
-      url: "/api/trpc",
+      url: `${apiBase}/api/trpc`,
       transformer: superjson,
       headers() {
         // Preview auto-login fallback: when the browser blocks iframe cookies

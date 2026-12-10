@@ -168,7 +168,24 @@ function vitePluginPublicPlatformConfig(): Plugin {
   };
 }
 
-const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+function vitePluginAireberRuntimeConfig(): Plugin {
+  const runtimeScript = () => `window.__AIREBER_API_BASE__ = ${JSON.stringify(process.env.AIREBER_API_BASE_URL || process.env.VITE_API_BASE_URL || "")};\n`;
+  return {
+    name: "aireber-runtime-config",
+    configureServer(server) {
+      server.middlewares.use("/aireber-config.js", (_req, res) => {
+        res.setHeader("Content-Type", "application/javascript");
+        res.setHeader("Cache-Control", "no-store");
+        res.end(runtimeScript());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "aireber-config.js", source: runtimeScript() });
+    },
+  };
+}
+
+const plugins = [vitePluginPublicPlatformConfig(), vitePluginAireberRuntimeConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES === "true" ? "/.L/aireber/" : "/",
