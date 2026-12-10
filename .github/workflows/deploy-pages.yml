@@ -109,15 +109,38 @@ jobs:
           print("GALERI API endpoint configured:", "yes" if url else "not configured (manual API entry remains available)")
           PY
 
-      - name: Validate GALERI dashboard static integration
+      - name: Validate GALERI public browse and account application
         run: |
           test -s galeri/index.html
-          test -s galeri/dashboard_index.html
-          test -s galeri/dashboard_dashboard.css
-          test -s galeri/dashboard_dashboard.js
-          grep -q 'href="./dashboard/"' galeri/index.html
-          grep -q 'dashboard_index.html' galeri/dashboard_index.html
-          node --check galeri/dashboard_dashboard.js
+          test -s galeri/cariilustrasiindonesia.html
+          grep -q 'id="menus"' galeri/index.html
+          grep -q 'id="accountPanel"' galeri/cariilustrasiindonesia.html
+          grep -q 'id="postForm"' galeri/cariilustrasiindonesia.html
+          grep -q '/api/v1/public/media?limit=100' galeri/cariilustrasiindonesia.html
+          python3 - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          for relative in ('galeri/index.html', 'galeri/cariilustrasiindonesia.html'):
+              html = Path(relative).read_text(encoding='utf-8')
+              blocks = re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>', html, re.I)
+              checked = 0
+              for index, match in enumerate(blocks, 1):
+                  attrs, code = match.groups()
+                  if not code.strip():
+                      continue
+                  kind = re.search(r'\btype\s*=\s*["\']([^"\']+)', attrs, re.I)
+                  suffix = '.mjs' if kind and kind.group(1).lower() == 'module' else '.js'
+                  with tempfile.NamedTemporaryFile('w', suffix=suffix, encoding='utf-8') as script:
+                      script.write(code)
+                      script.flush()
+                      result = subprocess.run(['node', '--check', script.name], text=True, capture_output=True)
+                  if result.returncode:
+                      raise SystemExit(f'{relative} inline script {index} has invalid syntax:\n{result.stderr}')
+                  checked += 1
+              if not checked:
+                  raise SystemExit(f'{relative} has no inline JavaScript to validate')
+              print(f'{relative}: {checked} inline script(s) valid')
+          PY
 
       - name: Upload complete static site
         uses: actions/upload-pages-artifact@v4
