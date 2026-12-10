@@ -85,6 +85,16 @@ jobs:
       - name: Validate Node.js source syntax
         run: node --check vendordomain/features/verify-feature-system.mjs
 
+      - name: Check browser runtime JavaScript syntax
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate VMDESKTOPREIC runtime source syntax
+        run: |
+          node --check vmdesktopreic/runtime.reicjs
+          node --check vmdesktopreic/rilemanajer-client.js
+
       - name: Check patch whitespace and record release identity
         run: |
           git diff --check
