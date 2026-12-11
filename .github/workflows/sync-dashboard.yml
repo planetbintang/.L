@@ -26,10 +26,17 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Refresh repository metadata snapshot
+      - name: Refresh repository metadata snapshot (vendor-domain model, branch io)
         env:
           PLANETBINTANG_READ_TOKEN: ${{ secrets.PLANETBINTANG_READ_TOKEN }}
         run: python3 scripts/sync-dashboard.py
+
+      - name: Publish vendor domains (create io branch + enable Pages from io)
+        if: ${{ env.PLANETBINTANG_READ_TOKEN != '' }}
+        continue-on-error: true
+        env:
+          PLANETBINTANG_READ_TOKEN: ${{ secrets.PLANETBINTANG_READ_TOKEN }}
+        run: python3 scripts/publish-vendor-domains.py
 
       - name: Commit updated snapshot to Pages source
         run: |

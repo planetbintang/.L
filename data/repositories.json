@@ -5,9 +5,16 @@
     "label": ".",
     "owner": "planetbintang",
     "source": "GitHub REST API snapshot",
-    "sync": "GitHub Actions; daily when PLANETBINTANG_READ_TOKEN is configured"
+    "sync": "GitHub Actions; daily when PLANETBINTANG_READ_TOKEN is configured",
+    "vendorDomain": {
+      "model": "Each repository is a real vendor domain served by GitHub Pages from the dedicated 'io' branch.",
+      "pagesBranch": "io",
+      "publishBranch": "io",
+      "namespace": "https://planetbintang.github.io/",
+      "policy": "All code in this organization (tens of thousands of files) is processed on the io branch and published to GitHub Pages using the io branch as the Pages source."
+    }
   },
-  "updatedAt": "2026-10-23T07:13:34Z",
+  "updatedAt": "2026-12-11T09:09:26Z",
   "repositoryCount": 45,
   "publicCount": 6,
   "privateCount": 39,
@@ -19,46 +26,8 @@
     "pageSize": 500,
     "loading": "lazy per directory; path, Git SHA, mode and size only"
   },
-  "dnsCheckedAt": "2026-10-23T06:44:17Z",
+  "dnsCheckedAt": "2026-12-11T09:09:26Z",
   "domainMap": {
-    "0123456789pay.github.io": {
-      "addresses": [
-        "185.199.108.153",
-        "185.199.109.153",
-        "185.199.110.153",
-        "185.199.111.153",
-        "2606:50c0:8000::153",
-        "2606:50c0:8001::153",
-        "2606:50c0:8002::153",
-        "2606:50c0:8003::153"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
-    "api.github.com": {
-      "addresses": [
-        "20.205.243.168"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
-    "digitalmediaindonesia.github.io": {
-      "addresses": [
-        "185.199.108.153",
-        "185.199.109.153",
-        "185.199.110.153",
-        "185.199.111.153",
-        "2606:50c0:8000::153",
-        "2606:50c0:8001::153",
-        "2606:50c0:8002::153",
-        "2606:50c0:8003::153"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
-    "github.com": {
-      "addresses": [
-        "20.205.243.166"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
     "planetbintang.github.io": {
       "addresses": [
         "185.199.108.153",
@@ -70,33 +39,7 @@
         "2606:50c0:8002::153",
         "2606:50c0:8003::153"
       ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
-    "southeastapp.github.io": {
-      "addresses": [
-        "185.199.108.153",
-        "185.199.109.153",
-        "185.199.110.153",
-        "185.199.111.153",
-        "2606:50c0:8000::153",
-        "2606:50c0:8001::153",
-        "2606:50c0:8002::153",
-        "2606:50c0:8003::153"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
-    },
-    "southeasthigerware.github.io": {
-      "addresses": [
-        "185.199.108.153",
-        "185.199.109.153",
-        "185.199.110.153",
-        "185.199.111.153",
-        "2606:50c0:8000::153",
-        "2606:50c0:8001::153",
-        "2606:50c0:8002::153",
-        "2606:50c0:8003::153"
-      ],
-      "checkedAt": "2026-10-23T06:44:17Z"
+      "checkedAt": "2026-12-11T09:09:26Z"
     }
   },
   "privacy": {
@@ -116,11 +59,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "i",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/.../",
       "homepage": "https://0123456789pay.github.io/.../",
-      "domain": "0123456789pay.github.io",
-      "host": "0123456789pay.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -207,7 +150,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "i",
+      "pagesSourceBranch": "i",
+      "vendorDomainPending": true
     },
     {
       "name": ".L",
@@ -443,7 +390,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": ".southeastapp.digital",
@@ -452,13 +404,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/.southeastapp.digital/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "61770e8e56f8b8717b1c129c477a8bb139735009",
       "lastCommitAt": "2026-07-17T16:52:30Z",
@@ -571,7 +530,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": ".sumberkode",
@@ -654,7 +618,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "0",
@@ -663,13 +632,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/0/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "341f7f2bb346bc1ebeb8b580237eb2c4b0f0c804",
       "lastCommitAt": "2026-07-05T19:06:47Z",
@@ -758,7 +734,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "1",
@@ -767,13 +748,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/1/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "d53c9c2fadd82ab6259d9ef44df1883fa8508660",
       "lastCommitAt": "2026-07-05T20:21:09Z",
@@ -862,7 +850,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "2",
@@ -871,13 +864,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/2/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "c848c5ecf67f53856a8e87cf495f360f639deaef",
       "lastCommitAt": "2026-07-05T19:04:55Z",
@@ -966,7 +966,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "3",
@@ -975,13 +980,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/3/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "e02fd72954205ce40e4874b63df19b95ad9d3e55",
       "lastCommitAt": "2026-07-05T18:53:22Z",
@@ -1090,7 +1102,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "4",
@@ -1099,13 +1116,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/4/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "b29b55c6c6e6c08d27f0363dc2648d349c23ca9c",
       "lastCommitAt": "2026-07-05T18:56:48Z",
@@ -1194,7 +1218,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "5",
@@ -1203,13 +1232,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/5/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "bb49851e9c5f27f66c824677758a019d72f84baf",
       "lastCommitAt": "2026-07-05T19:02:02Z",
@@ -1313,7 +1349,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "6",
@@ -1322,13 +1363,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/6/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "fa06033a2ed5752b8e883066773f0efef34eebba",
       "lastCommitAt": "2026-07-05T19:03:01Z",
@@ -1417,7 +1465,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "7",
@@ -1426,13 +1479,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/7/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "5d592338dc25cc954e62968922b178d439ad231f",
       "lastCommitAt": "2026-07-05T19:09:37Z",
@@ -1541,7 +1601,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "8",
@@ -1550,13 +1615,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/8/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "34b9db5a3692ace99ee34514990bbb766c394816",
       "lastCommitAt": "2026-07-05T19:10:09Z",
@@ -1645,7 +1717,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "9",
@@ -1654,13 +1731,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/9/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "f8823397642098d318f3f9283398a550286dfdfd",
       "lastCommitAt": "2026-07-05T19:22:52Z",
@@ -1749,7 +1833,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "aiueon",
@@ -1758,13 +1847,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/aiueon/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "9cdf3a119059d7276053f7bcee2fc3190a99145e",
       "lastCommitAt": "2026-07-24T07:07:02Z",
@@ -1885,7 +1981,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "al.l",
@@ -1894,13 +1995,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/al.l/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "2aa619e73fdf6cec688ea91475da0756d7384891",
       "lastCommitAt": "2026-10-22T17:25:42Z",
@@ -2027,7 +2135,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "bank",
@@ -2036,13 +2149,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/bank/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -2097,7 +2217,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "browser",
@@ -2106,13 +2231,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/browser/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -2167,7 +2299,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "cd",
@@ -2176,11 +2313,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/cd/",
       "homepage": "https://southeasthigerware.github.io/cd/",
-      "domain": "southeasthigerware.github.io",
-      "host": "southeasthigerware.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -2278,7 +2415,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "Dashboard",
@@ -2287,13 +2429,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/Dashboard/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "7b48b09af95cf0ee3ea702e66a5f4e5079b8fec0",
       "lastCommitAt": "2026-07-31T14:50:00Z",
@@ -2354,7 +2503,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "datapost",
@@ -2363,13 +2517,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/datapost/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "e6264fe9eefbfe38f1339920387ec566f80bf9a0",
       "lastCommitAt": "2026-07-30T05:00:11Z",
@@ -2440,7 +2601,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "Docs",
@@ -2449,13 +2615,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/Docs/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -2510,7 +2683,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "elit..",
@@ -2519,11 +2697,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/elit../",
       "homepage": "https://digitalmediaindonesia.github.io/elit../",
-      "domain": "digitalmediaindonesia.github.io",
-      "host": "digitalmediaindonesia.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -2621,7 +2799,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "file.online",
@@ -2630,13 +2813,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/file.online/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "affe1adbd92e91f6ec5e3e46b909e9dcb3d4ad79",
       "lastCommitAt": "2026-07-25T21:06:25Z",
@@ -2765,7 +2955,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "hubcodepanel",
@@ -2774,13 +2969,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/hubcodepanel/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "110d560254357fc815e7c0fae1314c703ae238a4",
       "lastCommitAt": "2026-06-08T17:35:01Z",
@@ -2879,7 +3081,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "index.html.app",
@@ -3230,7 +3436,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "io",
@@ -3239,11 +3450,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/io/",
       "homepage": "https://southeastapp.github.io/io/",
-      "domain": "southeastapp.github.io",
-      "host": "southeastapp.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -3638,7 +3849,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "jenis",
@@ -3647,13 +3863,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/jenis/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "e3062c65f082c5b4ea9aeafa0e741a9dc62a9fda",
       "lastCommitAt": "2026-07-26T20:26:06Z",
@@ -4323,7 +4546,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "launcerutama",
@@ -4332,13 +4560,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/launcerutama/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "7250e616c38719bf58a77a9bc59e43fdbd0d3bb2",
       "lastCommitAt": "2026-06-23T04:38:00Z",
@@ -4437,7 +4672,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "lisensimediadigital",
@@ -4446,13 +4686,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/lisensimediadigital/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "0b7e952f32708c6820c415b34aa9f18282c7a7fd",
       "lastCommitAt": "2026-07-05T18:29:54Z",
@@ -4646,7 +4893,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "meapp",
@@ -4655,13 +4907,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/meapp/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -4716,7 +4975,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "menu",
@@ -4725,13 +4988,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/menu/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "d6ffbd024e0b60ca454962c4bdcb216edec57695",
       "lastCommitAt": "2026-07-05T17:22:51Z",
@@ -4845,7 +5115,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "modeperbaikan",
@@ -4854,11 +5129,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/modeperbaikan/",
       "homepage": "https://southeastapp.github.io/modeperbaikan/",
-      "domain": "southeastapp.github.io",
-      "host": "southeastapp.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -5008,7 +5283,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "myapp",
@@ -5017,13 +5297,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/myapp/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "eda0a6861b21f0f0d511e910329357355b24246a",
       "lastCommitAt": "2026-06-26T23:45:27Z",
@@ -5112,7 +5399,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "owner",
@@ -5121,13 +5412,20 @@
       "state": "available",
       "visibility": "public",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/owner/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "65837632dee84a028c5e6f400cc71d32739815b7",
       "lastCommitAt": "2026-10-07T04:17:32Z",
@@ -5188,7 +5486,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "payment",
@@ -5197,13 +5500,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/payment/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -5258,7 +5568,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "pencarianutama",
@@ -5267,13 +5581,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/pencarianutama/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "01116b1b2315b6b3851e747c07c92f5e0b17aeca",
       "lastCommitAt": "2026-06-04T11:26:06Z",
@@ -5429,7 +5750,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "Profile",
@@ -5438,13 +5764,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/Profile/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "3d3db117cbb1f609c7d3f5a092a691e2363eeda9",
       "lastCommitAt": "2026-07-17T15:05:56Z",
@@ -5505,7 +5838,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "project",
@@ -5514,13 +5852,20 @@
       "state": "empty",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/project/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "",
       "lastCommitAt": "",
@@ -5575,7 +5920,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "ptl",
@@ -6139,7 +6488,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "digital",
+      "pagesSourceBranch": "digital",
+      "vendorDomainPending": true
     },
     {
       "name": "ptlstudio",
@@ -6148,13 +6501,20 @@
       "state": "available",
       "visibility": "public",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/ptlstudio/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "11f1ee751a4db1e8baeae96b1cf5c2073db9d365",
       "lastCommitAt": "2026-10-11T12:46:54Z",
@@ -6215,7 +6575,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "public_html",
@@ -6224,13 +6588,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/public_html/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "4593eee6bd6c448e436291cacc374efdb03f3623",
       "lastCommitAt": "2026-07-31T14:50:48Z",
@@ -6291,7 +6662,12 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     },
     {
       "name": "Reber",
@@ -6300,13 +6676,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/Reber/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "78a881c022b6930733b4f81168bd9f6b6d68bb50",
       "lastCommitAt": "2026-06-23T00:57:40Z",
@@ -6367,7 +6750,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "rep",
@@ -6376,11 +6763,11 @@
       "state": "available",
       "visibility": "private",
       "branch": "main",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/rep/",
       "homepage": "https://southeastapp.github.io/rep/",
-      "domain": "southeastapp.github.io",
-      "host": "southeastapp.github.io",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
         "185.199.108.153",
         "185.199.109.153",
@@ -6483,7 +6870,11 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "main",
+      "pagesSourceBranch": "main",
+      "vendorDomainPending": true
     },
     {
       "name": "southeastapp",
@@ -6492,13 +6883,20 @@
       "state": "available",
       "visibility": "private",
       "branch": "io",
-      "pagesEnabled": false,
-      "pagesUrl": "",
+      "pagesEnabled": true,
+      "pagesUrl": "https://planetbintang.github.io/southeastapp/",
       "homepage": "",
-      "domain": "",
-      "host": "github.com",
+      "domain": "planetbintang.github.io",
+      "host": "planetbintang.github.io",
       "ipAddresses": [
-        "20.205.243.166"
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153",
+        "2606:50c0:8000::153",
+        "2606:50c0:8001::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153"
       ],
       "headSha": "9933f6f599700e62c0b605f37facbace70d9ded4",
       "lastCommitAt": "2026-07-05T20:02:06Z",
@@ -6587,8 +6985,13 @@
       "members": {
         "published": false,
         "note": "Identitas anggota hanya tersedia setelah login ke GitHub."
-      }
+      },
+      "pagesBranch": "io",
+      "defaultBranch": "io",
+      "ioBranchExists": true,
+      "pagesSourceBranch": "io",
+      "vendorDomainPending": false
     }
   ],
-  "dataSha256": "9d1ae48a7a6c2c60c13b5a662da6c75fe109bd446cc4e235c0e322f82337ff59"
+  "dataSha256": "06e1abf5d7ae1aa5ae53d275f01f1d3e1c20d18808f8d98616b44dca5f54790f"
 }

@@ -117,8 +117,8 @@
   function repoAction(repo, config) {
     const base = safeRepoUrl(repo);
     if (!base) return '';
-    if (config.kind === 'branch') return `${base}/tree/${escapePath(repo.branch || repo.defaultBranch || 'main')}`;
-    if (config.kind === 'commit') return repo.headSha ? `${base}/commit/${encodeURIComponent(repo.headSha)}` : `${base}/commits/${escapePath(repo.branch || 'main')}`;
+    if (config.kind === 'branch') return `${base}/tree/${escapePath(repo.pagesBranch || repo.branch || repo.defaultBranch || 'io')}`;
+    if (config.kind === 'commit') return repo.headSha ? `${base}/commit/${encodeURIComponent(repo.headSha)}` : `${base}/commits/${escapePath(repo.branch || 'io')}`;
     if (config.kind === 'deployment' && repo.pagesUrl) {
       try { const url = new URL(repo.pagesUrl); if (url.protocol === 'https:') return url.href; } catch {}
     }
@@ -127,9 +127,9 @@
   }
 
   function statusFor(repo, config) {
-    if (config.kind === 'branch') return repo.branch ? 'Branch default tercatat' : 'Branch belum terpetakan';
+    if (config.kind === 'branch') return repo.branch ? `Branch ${repo.pagesBranch || 'io'} tercatat` : 'Branch io belum terpetakan';
     if (config.kind === 'commit') return repo.headSha ? `HEAD ${repo.headSha.slice(0, 12)}` : 'SHA tidak tersedia';
-    if (config.kind === 'deployment') return repo.pagesUrl ? 'GitHub Pages terdeteksi' : 'Deployment tidak tercatat';
+    if (config.kind === 'deployment') return repo.pagesUrl ? 'Vendor domain Pages aktif' : 'Vendor domain menunggu branch io';
     if (repo.state === 'empty') return 'Repository kosong';
     return 'Data live berada di provider';
   }
@@ -148,7 +148,7 @@
       const detail = node('td', 'platform-detail-cell');
       if (config.kind === 'branch') detail.append(node('code', '', repo.branch || '—'), node('small', '', repo.headSha ? `HEAD ${repo.headSha.slice(0, 12)}` : 'SHA tidak tersedia'));
       else if (config.kind === 'commit' || config.kind === 'commit-feed') detail.append(node('code', '', repo.headSha ? repo.headSha.slice(0, 12) : '—'), node('small', '', repo.lastCommitAt || 'Waktu commit tidak tersedia'));
-      else if (config.kind === 'deployment') detail.append(node('code', '', repo.pagesUrl || repo.homepage || 'Tidak ada URL Pages'), node('small', '', repo.branch ? `source branch ${repo.branch}` : 'source branch tidak diketahui'));
+      else if (config.kind === 'deployment') detail.append(node('code', '', repo.pagesUrl || repo.homepage || 'Vendor domain menunggu branch io'), node('small', '', `source branch ${repo.pagesBranch || 'io'}`));
       else detail.append(node('code', '', config.href ? `/${config.href}` : 'provider source'), node('small', '', 'Konten ini tidak masuk snapshot publik'));
       const actionCell = node('td');
       const url = repoAction(repo, config); const action = node(url ? 'a' : 'span', `platform-open-link${url ? '' : ' is-disabled'}`, config.kind === 'deployment' && repo.pagesUrl ? 'Buka aplikasi ↗' : config.kind === 'branch' ? 'Lihat branch ↗' : config.kind === 'commit' || config.kind === 'commit-feed' ? 'Lihat commit ↗' : `Buka ${config.href || 'repo'} ↗`);

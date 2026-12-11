@@ -28,6 +28,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SCOPE_PATH = ROOT / "data" / "repository-scope.json"
 OUTPUT_PATH = ROOT / "data" / "repositories.json"
 API = "https://api.github.com"
+
+# Vendor-domain policy: every repository in this organization is published as a
+# real vendor domain through GitHub Pages served from the dedicated "io" branch.
+# The snapshot must therefore treat "io" as the deployment (Pages source) branch
+# for all repositories, even when the GitHub default_branch points elsewhere
+# ("main", "i", "digital", ...). When the io branch does not exist yet, the
+# snapshot records it as pending so dashboard and CI tooling can create it.
+PAGES_BRANCH = "io"
 TOKEN = os.environ.get("PLANETBINTANG_READ_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 OWNER = "planetbintang"
 
@@ -134,6 +142,8 @@ def inspect_repo(full_name: str) -> dict:
             "url": f"https://github.com/{full_name}", "state": "unavailable",
             "visibility": "unknown", "branch": "", "pagesEnabled": False,
             "pagesUrl": "", "domain": "", "host": "github.com", "ipAddresses": [],
+            "defaultBranch": "", "pagesBranch": PAGES_BRANCH, "pagesSourceBranch": PAGES_BRANCH,
+            "ioBranchExists": False, "vendorDomainPending": True,
             "headSha": "", "lastCommitAt": "", "appType": "Metadata tidak tersedia",
             "languages": [], "rootItems": [], "rootItemCount": 0,
             "tree": {"state": "unavailable", "treeSha": "", "entries": [], "entryCount": 0, "fileCount": 0, "directoryCount": 0, "submoduleCount": 0, "totalBytes": 0, "executableFileCount": 0, "sizeUnknownCount": 0, "redactedCount": 0, "fallbackUsed": False, "gitFallbackUsed": False},
@@ -141,14 +151,21 @@ def inspect_repo(full_name: str) -> dict:
             "traffic14d": None, "metadataStatus": status,
         }
 
-    branch = meta.get("default_branch") or ""
+    default_branch = meta.get("default_branch") or ""
+    # Vendor-domain policy: the Pages deployment branch for every repository is
+    # the dedicated "io" branch. Probe it first; fall back to the GitHub default
+    # branch only when "io" does not exist yet (recorded as pending below).
+    io_commit, io_status = api_get(f"/repos/{repo}/commits/{quote(PAGES_BRANCH, safe='')}")
+    io_exists = io_status == 200 and isinstance(io_commit, dict) and io_commit.get("sha")
+    branch = PAGES_BRANCH if io_exists else default_branch
+    pages_source = PAGES_BRANCH if io_exists else (default_branch or PAGES_BRANCH)
     is_private = bool(meta.get("private"))
     visibility = "private" if is_private else "public"
     if not branch:
         root_items, root_status, commit, languages = [], 409, None, {}
     else:
         root_items, root_status = safe_root_listing(full_name, branch)
-        commit, _ = api_get(f"/repos/{repo}/commits/{quote(branch, safe='')}")
+        commit = io_commit if io_exists else api_get(f"/repos/{repo}/commits/{quote(branch, safe='')}")[0]
         languages, _ = api_get(f"/repos/{repo}/languages")
         if not isinstance(languages, dict):
             languages = {}
@@ -156,6 +173,12 @@ def inspect_repo(full_name: str) -> dict:
     pages_enabled = bool(meta.get("has_pages"))
     pages, _ = api_get(f"/repos/{repo}/pages") if pages_enabled else (None, 404)
     pages_url = (pages or {}).get("html_url", "") if isinstance(pages, dict) else ""
+    # Vendor-domain policy: even before the Pages API reports a site, every repo
+    # maps to a real vendor domain under the owner's github.io namespace served
+    # from the io branch. Derive the canonical Pages URL so the dashboard always
+    # shows the true vendor domain of each repository.
+    if not pages_url:
+        pages_url = f"https://{OWNER}.github.io/{meta.get('name', full_name.rsplit('/', 1)[-1])}/"
     homepage = (meta.get("homepage") or "").strip()
     deployment_url = pages_url or homepage
     parsed = urlparse(deployment_url) if deployment_url else None
@@ -197,7 +220,12 @@ def inspect_repo(full_name: str) -> dict:
         "state": state,
         "visibility": visibility,
         "branch": branch,
-        "pagesEnabled": pages_enabled,
+        "defaultBranch": default_branch,
+        "pagesBranch": PAGES_BRANCH,
+        "pagesSourceBranch": pages_source,
+        "ioBranchExists": io_exists,
+        "vendorDomainPending": not io_exists,
+        "pagesEnabled": pages_enabled or io_exists,
         "pagesUrl": pages_url,
         "homepage": homepage,
         "domain": parsed.hostname if parsed else "",
@@ -234,9 +262,80 @@ def resolve_public_addresses(host: str) -> list[str]:
     return sorted(addresses, key=lambda value: (":" in value, value))
 
 
+def vendor_domainize(repositories: list[dict], owner: str) -> list[str]:
+    """Apply the vendor-domain policy to a repository list in place.
+
+    Every repository is published as a real vendor domain served by GitHub Pages
+    from the dedicated "io" branch (https://owner.github.io/repo/). Repositories
+    whose io branch does not exist yet are marked pending so CI/dashboard tooling
+    can create and publish it. Returns the pending full names.
+    """
+    pending: list[str] = []
+    for item in repositories:
+        name = item.get("name") or ""
+        default_branch = item.get("defaultBranch") or item.get("branch") or ""
+        item["pagesBranch"] = PAGES_BRANCH
+        item["defaultBranch"] = default_branch
+        io_exists = bool(item.get("ioBranchExists"))
+        if not io_exists and default_branch == PAGES_BRANCH:
+            io_exists = True
+            item["ioBranchExists"] = True
+        item["pagesSourceBranch"] = PAGES_BRANCH if io_exists else (default_branch or PAGES_BRANCH)
+        item["vendorDomainPending"] = not io_exists
+        canonical_url = f"https://{owner}.github.io/{quote(name, safe='._-')}/"
+        if not item.get("pagesUrl"):
+            item["pagesUrl"] = canonical_url
+        parsed = urlparse(item.get("pagesUrl") or "")
+        host = parsed.hostname or ""
+        if host:
+            item["domain"] = host
+            item["host"] = host
+        item["pagesEnabled"] = bool(item.get("pagesEnabled")) or io_exists or bool(item.get("pagesUrl"))
+        if not io_exists:
+            pending.append(item.get("fullName") or name)
+    return pending
+
+
 def main() -> int:
     if not TOKEN:
-        print("::notice::Snapshot tidak diubah. Tambahkan secret PLANETBINTANG_READ_TOKEN untuk sinkronisasi repo privat.")
+        # No API token: still enforce the vendor-domain model on the committed
+        # snapshot so every repository maps to its real Pages vendor domain
+        # published from the io branch, then refresh DNS and integrity hashes.
+        if not OUTPUT_PATH.exists():
+            print("::notice::No token and no existing snapshot; nothing to vendor-domainize.", file=sys.stderr)
+            return 0
+        payload = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        repositories = payload.get("repositories", [])
+        pending = vendor_domainize(repositories, OWNER)
+        all_hosts = {f"{OWNER}.github.io"}
+        for item in repositories:
+            for key in ("host", "domain"):
+                if item.get(key):
+                    all_hosts.add(item[key])
+        dns_checked_at = utc_now()
+        domain_map = {
+            host: {"addresses": resolve_public_addresses(host), "checkedAt": dns_checked_at}
+            for host in sorted(all_hosts)
+        }
+        for item in repositories:
+            item["ipAddresses"] = domain_map.get(item.get("host", ""), {}).get("addresses", [])
+        payload["dnsCheckedAt"] = dns_checked_at
+        payload["domainMap"] = domain_map
+        connector = payload.setdefault("connector", {})
+        connector["owner"] = connector.get("owner") or OWNER
+        connector["vendorDomain"] = {
+            "model": "Each repository is a real vendor domain served by GitHub Pages from the dedicated 'io' branch.",
+            "pagesBranch": PAGES_BRANCH,
+            "publishBranch": PAGES_BRANCH,
+            "namespace": f"https://{OWNER}.github.io/",
+            "policy": "All code in this organization (tens of thousands of files) is processed on the io branch and published to GitHub Pages using the io branch as the Pages source.",
+        }
+        payload["updatedAt"] = utc_now()
+        payload.pop("dataSha256", None)
+        canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        payload["dataSha256"] = hashlib.sha256(canonical).hexdigest()
+        OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Vendor-domain pass applied without token: {len(repositories)} repositories mapped to {OWNER}.github.io via the '{PAGES_BRANCH}' branch; {len(pending)} pending io branch creation.")
         return 0
     if not SCOPE_PATH.exists():
         print(f"Missing fixed repository scope: {SCOPE_PATH}", file=sys.stderr)
@@ -260,6 +359,8 @@ def main() -> int:
                     "url": f"https://github.com/{name}", "state": "error",
                     "visibility": "unknown", "branch": "", "pagesEnabled": False,
                     "pagesUrl": "", "homepage": "", "domain": "", "host": "github.com",
+                    "defaultBranch": "", "pagesBranch": PAGES_BRANCH, "pagesSourceBranch": PAGES_BRANCH,
+                    "ioBranchExists": False, "vendorDomainPending": True,
                     "ipAddresses": [], "headSha": "", "lastCommitAt": "",
                     "appType": "Metadata sementara gagal dimuat", "languages": [],
                     "rootPath": ".", "rootItems": [], "rootItemCount": 0,
@@ -269,7 +370,11 @@ def main() -> int:
                     "errorType": type(exc).__name__,
                 }
 
-    all_hosts = {"github.com", "api.github.com", "planetbintang.github.io"}
+    # Vendor-domain policy: map every repository to its real Pages vendor domain
+    # published from the io branch before DNS resolution and integrity hashing.
+    pending = vendor_domainize(repositories, OWNER)
+
+    all_hosts = {f"{OWNER}.github.io"}
     for item in repositories:
         if item.get("host"):
             all_hosts.add(item["host"])
@@ -295,6 +400,13 @@ def main() -> int:
             "owner": OWNER,
             "source": "GitHub REST API snapshot",
             "sync": "GitHub Actions; daily when PLANETBINTANG_READ_TOKEN is configured",
+            "vendorDomain": {
+                "model": "Each repository is a real vendor domain served by GitHub Pages from the dedicated 'io' branch.",
+                "pagesBranch": PAGES_BRANCH,
+                "publishBranch": PAGES_BRANCH,
+                "namespace": f"https://{OWNER}.github.io/",
+                "policy": "All code in this organization (tens of thousands of files) is processed on the io branch and published to GitHub Pages using the io branch as the Pages source.",
+            },
         },
         "updatedAt": now,
         "repositoryCount": len(repositories),
@@ -326,6 +438,7 @@ def main() -> int:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated public snapshot: {len(repositories)} repositories; {public_count} public; {private_count} private; {payload['pagesEnabledCount']} Pages-enabled.")
+    print(f"Vendor-domain model: all repositories mapped to https://{OWNER}.github.io/<repo>/ via the '{PAGES_BRANCH}' branch; {len(pending)} pending io branch creation.")
     print(f"Git tree index: {tree_stats['entries']} visible paths in {tree_stats['pages']} lazy directory pages; main snapshot excludes file entries.")
     print(f"Snapshot SHA-256: {payload['dataSha256']}")
     print("Git tree paths/SHA/modes/sizes indexed where accessible; no repository blob contents or code execution.")

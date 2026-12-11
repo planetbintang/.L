@@ -119,7 +119,9 @@
     const logo = document.createElement('img'); logo.src = './brand-logo-browser.png'; logo.alt = ''; glyph.append(logo);
     const nameWrap = document.createElement('div'); nameWrap.className = 'repo-name';
     const title = document.createElement('h3'); title.append(anchor(repo.url, repo.fullName || repo.name));
-    nameWrap.append(title, text('small', `branch: ${repo.branch || '—'} · ${repo.state === 'empty' ? 'repo kosong' : repo.state === 'unavailable' ? 'akses tidak tersedia' : 'metadata publik'}`));
+    const pagesBranch = repo.pagesBranch || 'io';
+    const branchNote = repo.vendorDomainPending ? `menunggu branch ${pagesBranch}` : `Pages dari branch ${pagesBranch}`;
+    nameWrap.append(title, text('small', `branch: ${repo.branch || '—'} · ${branchNote} · ${repo.state === 'empty' ? 'repo kosong' : repo.state === 'unavailable' ? 'akses tidak tersedia' : 'metadata publik'}`));
     titleRow.append(glyph, nameWrap);
     const badge = text('span', (repo.visibility || 'unknown').toUpperCase(), `visibility-badge ${repo.visibility || ''}`);
     head.append(titleRow, badge); card.append(head);
@@ -127,7 +129,12 @@
     const details = document.createElement('div'); details.className = 'repo-details';
     details.append(detail('Sistem / aplikasi', text('span', repo.appType || 'Tidak terklasifikasi', 'app-tag')));
     details.append(detail('Bahasa utama', (repo.languages || []).length ? repo.languages.slice(0, 3).map((language) => language.name).join(' · ') : '—'));
-    details.append(detail('Domain deployment', repo.pagesUrl || repo.homepage ? anchor(repo.pagesUrl || repo.homepage, repo.domain || 'Buka domain') : 'Belum ada domain Pages'));
+    if (repo.pagesUrl || repo.homepage) {
+      const vendorDomain = repo.domain || (() => { try { return new URL(repo.pagesUrl || repo.homepage).hostname; } catch { return ''; } })();
+      details.append(detail('Vendor domain (Pages · branch io)', anchor(repo.pagesUrl || repo.homepage, vendorDomain || 'Buka domain')));
+    } else {
+      details.append(detail('Vendor domain (Pages · branch io)', 'Menunggu publikasi branch io'));
+    }
     const hostValue = document.createElement('div'); hostValue.className = 'detail-value';
     hostValue.append(text('span', repo.host || 'snapshot-local'));
     hostValue.append(document.createElement('br'));
